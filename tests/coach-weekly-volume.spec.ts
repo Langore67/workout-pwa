@@ -233,7 +233,7 @@ test("unknown exercises do not crash and remain unclassified", async () => {
   expect(volume.unclassified?.[0].exerciseName).toBe("mystery machine");
 });
 
-test("weekly volume maps through coach state and renders into the coach report", async () => {
+test("legacy volume may pass through compatibility state but is never rendered", async () => {
   const bench = makeExercise("bench", "Bench Press", "Chest");
   const pulldown = makeExercise("pulldown", "Lat Pulldown", "Back");
   const benchTrack = makeTrack("bench-track", bench.id, "Bench Press", "strength");
@@ -316,17 +316,13 @@ test("weekly volume maps through coach state and renders into the coach report",
   } as any;
 
   const text = formatCoachReportText(report);
-  expect(text).toContain("Rolling 7-Day Volume");
-  expect(text).toContain("Rollups");
-  expect(text).toContain("Antagonistic Balance");
-  expect(text).toContain("Current:");
-  expect(text).toContain("What it means:");
-  expect(text).toContain("What to change:");
-  expect(text).toContain("prime");
-  expect(text).toContain("support");
+  // I.1.C: transport compatibility never reactivates retired analytics.
+  expect(text).not.toContain("Rolling 7-Day Volume");
+  expect(text).not.toContain("Antagonistic Balance");
+  expect(text).not.toContain("What to change:");
 });
 
-test("weekly volume report uses effective volume and coach-language balance labels", async () => {
+test("legacy volume credits and balance judgments never enter the current report", async () => {
   const bench = makeExercise("bench", "Bench Press", "Chest");
   const pulldown = makeExercise("pulldown", "Lat Pulldown", "Back");
   const hammer = makeExercise("hammer", "Hammer Curl", "Arms");
@@ -394,29 +390,11 @@ test("weekly volume report uses effective volume and coach-language balance labe
   const coachState = buildCoachStateFromExportMetrics(metrics);
   const report = buildCoachReport({ coachState, metrics });
 
-  expect(report.weeklyVolume?.rows.find((row) => row.label === "Chest / Push")?.value).toContain("effective set");
-  expect(report.weeklyVolume?.rows.find((row) => row.label === "Chest / Push")?.value).toContain("effective set");
-  expect(report.weeklyVolume?.rows.find((row) => row.label === "Back / Pull")?.value).toContain("effective set");
-  expect(report.weeklyVolume?.rows.find((row) => row.label === "Arms")?.value).toContain("direct");
-  expect(report.weeklyVolume?.rows.find((row) => row.label === "Arms")?.value).toContain("indirect support");
-  expect(report.weeklyVolume?.rows.find((row) => row.label === "Shoulders / Scapula")?.value).toContain("control exposure");
-  expect(report.weeklyVolume?.balanceRows.find((row) => row.label === "Push / Pull")?.statusLabel).toBe("Balanced");
-  expect(report.weeklyVolume?.balanceRows.find((row) => row.label === "Push / Pull")?.currentText).toContain("Push:");
-  expect(report.weeklyVolume?.balanceRows.find((row) => row.label === "Push / Pull")?.currentText).toContain("Pull:");
-  expect(report.weeklyVolume?.balanceRows.find((row) => row.label === "Push / Pull")?.explanation).toContain("expected range");
-  expect(report.weeklyVolume?.balanceRows.find((row) => row.label === "Push / Pull")?.action).toContain("Maintain the current distribution");
 
   const text = formatCoachReportText(report);
-  expect(text).toContain("effective set");
-  expect(text).toContain("Prime");
-  expect(text).toContain("Support");
-  expect(text).toContain("Effective");
-  expect(text).toContain("Exposure");
-  expect(text).toContain("Antagonistic Balance");
-  expect(text).toContain("×");
-  expect(text).toContain("Current:");
-  expect(text).toContain("What it means:");
-  expect(text).toContain("What to change:");
+  expect(report.weeklyVolume).toBeUndefined();
+  expect(text).not.toContain("Antagonistic Balance");
+  expect(text).not.toContain("What to change:");
 });
 
 test("mobility and exposure-style movements stay out of unclassified volume", async () => {

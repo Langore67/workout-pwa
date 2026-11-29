@@ -55,7 +55,6 @@ import { buildCurrentMovementFocus } from "./currentMovementFocus";
 import { buildMovementCoverage } from "./movementCoverage";
 import { buildGoalProgress } from "./goalEngine";
 import { buildLeanPreservationComposite } from "./leanPreservationComposite";
-import { buildWeeklyVolume } from "./weeklyVolume";
 import { selectRecentStrengthBuildingSessions } from "./strengthBuildingSessions";
 import { buildCoachProgrammingContext } from "./programmingContext";
 import { buildRecentExerciseProgressionPacket } from "./recentExerciseProgression";
@@ -558,14 +557,6 @@ export async function buildCoachExportMetrics(): Promise<CoachExportMetrics> {
     intendedWeeklySchedule,
     asOf: generatedAt,
   });
-  const weeklyVolume = buildWeeklyVolume({
-    sessions: sessions ?? [],
-    sets: sets ?? [],
-    tracks: tracks ?? [],
-    exercises: exercises ?? [],
-    asOf: generatedAt,
-    windowDays: 7,
-  });
   const sharedStrengthTrend = await computeStrengthTrend(12, 28);
   const anchorLifts = await buildAnchorLifts(generatedAt);
   const anchorIntelligence = buildAnchorIntelligence({
@@ -681,7 +672,6 @@ export async function buildCoachExportMetrics(): Promise<CoachExportMetrics> {
     sets: sets ?? [],
     tracks: tracks ?? [],
     exercises: exercises ?? [],
-    weeklyVolume,
     anchorIntelligence,
     constraintSignals: [
       ...trainingSignalBundle.trainingSignals.movementQuality,
@@ -733,7 +723,6 @@ export async function buildCoachExportMetrics(): Promise<CoachExportMetrics> {
     cardioProgression,
     aerobicBase,
     aerobicBaseGoalProgress,
-    weeklyVolume,
     bodyConfidence,
     goalProgress,
     leanPreservation,

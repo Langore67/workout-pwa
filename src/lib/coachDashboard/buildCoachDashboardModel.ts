@@ -144,9 +144,9 @@ export function buildCoachDashboardModel(report?: CoachReport | null): CoachDash
       emptyState: "No current coaching priorities identified.",
     }),
     weeklyVolume: Object.freeze({
-      note: report?.weeklyVolume?.note,
-      rows: readonlyLines(report?.weeklyVolume?.rows),
-      balanceRows: Object.freeze([...(report?.weeklyVolume?.balanceRows ?? [])]),
+      // Inert compatibility shape; legacy volume is no longer user-facing.
+      rows: readonlyLines([]),
+      balanceRows: Object.freeze([]),
     }),
     goals: Object.freeze({
       trajectory: report?.goals?.trajectory ?? DASH,

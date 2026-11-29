@@ -328,35 +328,7 @@ function renderSectionBlocks(section?: CoachReportSection) {
   return section.blocks.flatMap((block) => ["", block.heading, ...block.items.map((item) => `- ${item}`)]);
 }
 
-function renderWeeklyVolume(volume: CoachReport["weeklyVolume"]) {
-  if (!volume) return [] as string[];
 
-  const lines: string[] = [volume.title];
-  if (volume.status) lines.push(`- Status: ${volume.status}`);
-  if (volume.note) lines.push(`- Note: ${volume.note}`);
-  if (volume.rows?.length) {
-    lines.push("", "Rollups", ...volume.rows.map((row) => row.text));
-  }
-  if (volume.balanceRows?.length) {
-    lines.push("", "Antagonistic Balance");
-    for (const row of volume.balanceRows) {
-      lines.push(`- ${row.label}: ${row.statusLabel}`);
-      lines.push(`  - Summary: ${row.summary}`);
-      lines.push(`  - Current: ${row.currentText}`);
-      lines.push(`  - What it means: ${row.explanation}`);
-      lines.push(`  - What to change: ${row.action}`);
-      if (row.ratioText) lines.push(`  - ${row.ratioText}`);
-    }
-  }
-  if (volume.detailRows?.length) {
-    lines.push("", "Detailed Buckets", ...volume.detailRows.map((row) => row.text));
-  }
-  if (volume.unclassified?.length) {
-    lines.push("", "Unclassified Exercises", ...volume.unclassified.map((item) => `- ${item}`));
-  }
-  lines.push("");
-  return lines;
-}
 
 function renderMovementCoverage(coverage: NonNullable<CoachReport["exportOnly"]>["movementCoverage"]) {
   if (!coverage) return [] as string[];
@@ -838,7 +810,6 @@ export function formatCoachReportText(
   const readinessNotes = report.readinessNotes;
   const dataGaps = report.dataGaps;
   const performance = report.performance;
-  const weeklyVolume = report.weeklyVolume;
   const learnings = report.learnings;
   const cardio = report.cardio;
   const exportOnly = report.exportOnly;
@@ -883,7 +854,6 @@ export function formatCoachReportText(
         ]
       : []),
     ...(exportOnly?.comparableStrength ? [...renderSection(exportOnly.comparableStrength)] : []),
-    ...(!hasFactualTrainingExposure && weeklyVolume ? [...renderWeeklyVolume(weeklyVolume)] : []),
     ...formatRecentSessionObservations(report),
     ...renderBodyRecovery(report, bodyHeading, bodyConfidenceSummarized),
     ...(trainingSignals ? [...renderSection(trainingSignals)] : []),

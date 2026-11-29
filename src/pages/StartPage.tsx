@@ -52,7 +52,6 @@ import { LearningsCard } from "../components/coachDashboard/LearningsCard";
 import { PerformanceCard } from "../components/coachDashboard/PerformanceCard";
 import { ProgrammingIntelligenceCard } from "../components/coachDashboard/ProgrammingIntelligenceCard";
 import { AICoachingPromptCard } from "../components/AICoachingPromptCard";
-import { WeeklyVolumeCard } from "../components/coachDashboard/WeeklyVolumeCard";
 import { TrainingExposureCard } from '../components/coachDashboard/TrainingExposureCard';
 import { loadTrainingExposureCardModel, type TrainingExposureCardModel } from '../lib/coachDashboard/trainingExposureCardModel';
 import { buildCoachExportMetrics } from "../lib/coachExport/buildCoachExportMetrics";
@@ -171,7 +170,7 @@ type TemplatePreviewRow = {
 const OPEN_FOLDERS_KEY = "STARTPAGE_OPEN_FOLDERS_V1";
 const UNGROUPED_KEY = "__UNGROUPED__";
 
-function hasCoachDashboardSourceData(metrics?: CoachExportMetrics | null) {
+export function hasCoachDashboardSourceData(metrics?: CoachExportMetrics | null) {
   if (!metrics) return false;
   return Boolean(
     metrics.bodyComp.weight.latest != null ||
@@ -194,9 +193,9 @@ function hasCoachDashboardSourceData(metrics?: CoachExportMetrics | null) {
           anchor.performedAt != null
       ) ||
       (metrics.goalProgress?.rows?.length ?? 0) > 0 ||
-      (metrics.weeklyVolume?.rollups?.length ?? 0) > 0 ||
-      (metrics.weeklyVolume?.balances?.length ?? 0) > 0 ||
-      (metrics.weeklyVolume?.unclassified?.length ?? 0) > 0 ||
+      Object.values(metrics.trainingExposure?.windows ?? {}).some((window) =>
+        window.completedStrengthSessions > 0 || window.taxonomy.qualifyingSetCount > 0 || window.taxonomy.controlExposureCount > 0
+      ) ||
       (metrics.coachingMemory?.validatedLearnings?.length ?? 0) > 0 ||
       (metrics.coachingMemory?.activeWatchItems?.length ?? 0) > 0 ||
       (metrics.coachingMemory?.resolvedItems?.length ?? 0) > 0 ||
@@ -929,7 +928,6 @@ export default function StartPage() {
               }}
             >
               <ProgrammingIntelligenceCard programming={coachDashboardModel.programming} />
-              <WeeklyVolumeCard weeklyVolume={coachDashboardModel.weeklyVolume} />
               <GoalsCard goals={coachDashboardModel.goals} />
               <CardioCard cardio={coachDashboardModel.cardio} />
               <LearningsCard learnings={coachDashboardModel.learnings} />

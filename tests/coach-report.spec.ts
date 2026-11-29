@@ -350,18 +350,7 @@ test("coach report maps snapshot, body, performance, goals, learnings, and cardi
   expect(report.learnings?.whatsWorking).toContain("Pull: strong lat stimulus");
   expect(report.learnings?.watchNow).toContain("Trap compensation remains a carry constraint");
 
-  expect(report.weeklyVolume?.title).toBe("Rolling 7-Day Volume");
-  expect(report.weeklyVolume?.note).toContain("Recent pulling volume exceeds pressing volume.");
-  expect(report.weeklyVolume?.rows.map((row) => row.value).join(" ")).toContain("effective sets");
-  expect(report.weeklyVolume?.rows.map((row) => row.value).join(" ")).toContain("control exposures");
-  expect(report.weeklyVolume?.rows.find((row) => row.label === "Arms")?.value).toContain("indirect support");
-  expect(report.weeklyVolume?.balanceRows.find((row) => row.label === "Push / Pull")?.statusLabel).toBe("Push Behind");
-  expect(report.weeklyVolume?.balanceRows.find((row) => row.label === "Push / Pull")?.currentText).toContain("Push:");
-  expect(report.weeklyVolume?.balanceRows.find((row) => row.label === "Push / Pull")?.currentText).toContain("Pull:");
-  expect(report.weeklyVolume?.balanceRows.find((row) => row.label === "Push / Pull")?.action).toContain("pushing sets");
-  expect(report.weeklyVolume?.detailRows?.find((row) => row.label === "Chest Pressing")?.value).toContain("Prime");
-  expect(report.weeklyVolume?.detailRows?.find((row) => row.label === "Glute Med/Min")?.value).toContain("Exposure");
-  expect(report.weeklyVolume?.unclassified).toContain("Mystery Row: 1 set");
+  expect(report.weeklyVolume).toBeUndefined();
 
   expect(report.cardio?.isEmpty).toBeFalsy();
   expect(report.cardio?.rows.map((line) => line.label)).toContain("Last 7 Days");
@@ -546,7 +535,7 @@ test("coach report includes structured export-only sections", async () => {
   );
 });
 
-test("coach report weekly volume balances use corrected direction labels and multipliers", async () => {
+test("coach report suppresses legacy volume judgments even in older report inputs", async () => {
   const report = {
     generatedAt: new Date(Date.UTC(2026, 6, 6, 9, 0, 0, 0)).toLocaleString(),
     snapshot: {
@@ -656,21 +645,10 @@ test("coach report weekly volume balances use corrected direction labels and mul
   } as any;
 
   const text = formatCoachReportText(report as any);
-  expect(text).toContain("Push / Pull: Push Behind");
-  expect(text).toContain("Pull volume is about 3.8× push volume over the recent 7-day window.");
-  expect(text).toContain("Pressing / Scapular: Scapular Support Ahead");
-  expect(text).toContain("Scapular-support volume is about 2.8× pressing volume over the recent 7-day window.");
-  expect(text).toContain("Quads / Posterior Chain: Posterior Chain Ahead");
-  expect(text).toContain("Posterior-chain volume is about 1.6× quad volume over the recent 7-day window.");
-  expect(text).toContain("Glute Max / Med-Min: Strong Hip-Extension Bias");
-  expect(text).toContain("Glute-max volume is about 21.3× hip-stability volume.");
-  expect(text).toContain("Core / Carry: Core Ahead");
-  expect(text).toContain("Core work is present, while no recent carry exposure was recorded.");
-  expect(text).toContain("No immediate change needed. Maintain the current emphasis for now.");
-  expect((text.match(/No immediate change needed\. Maintain the current emphasis for now\./g) ?? [])).toHaveLength(1);
-  expect(text).not.toContain("0.3x higher");
-  expect(text).not.toContain("0.4x higher");
-  expect(text).not.toContain("0.6x higher");
+  // I.1.C: older report inputs cannot reactivate retired volume analytics.
+  expect(text).not.toContain("Rolling 7-Day Volume");
+  expect(text).not.toContain("What to change:");
+  expect(text).not.toContain("Strong Hip-Extension Bias");
   expect(text).not.toContain("Infinity");
 });
 

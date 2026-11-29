@@ -30,8 +30,6 @@ import type {
   CoachProgrammingSummary,
   CoachReportSection,
   CoachRecentObservation,
-  CoachReportWeeklyVolumeBalance,
-  CoachReportWeeklyVolume,
   CoachReportSnapshot,
 } from "./coachReportTypes";
 
@@ -175,152 +173,7 @@ function buildLine(label: string, value: string): CoachReportLine {
   return { label, value, text: `- ${label}: ${value}` };
 }
 
-const WEEKLY_VOLUME_SUPPORT_WEIGHT = 0.25;
 
-function roundOne(value: number) {
-  return Math.round(value * 10) / 10;
-}
-
-function effectiveWeeklyVolume(primeCredit: number, supportCredit: number) {
-  return roundOne(primeCredit + supportCredit * WEEKLY_VOLUME_SUPPORT_WEIGHT);
-}
-
-function fmtEffectiveVolume(value: number) {
-  return `${fmtNumber(value, 1)} effective set${Math.abs(value - 1) < 0.05 ? "" : "s"}`;
-}
-
-function fmtExposureCount(value: number, label = "exposure") {
-  return `${value} ${label}${value === 1 ? "" : "s"}`;
-}
-
-function weeklyVolumeStatusLabel(status: string) {
-  const normalized = String(status ?? "").trim().toLowerCase();
-  if (!normalized || normalized === "not_enough_data") return "Not Enough Data";
-  if (normalized === "solid" || normalized === "target") return "Target";
-  if (normalized === "watch" || normalized === "intervene") return "Watch";
-  return status;
-}
-
-function weeklyVolumeStatusValue(status: string) {
-  return weeklyVolumeStatusLabel(status);
-}
-
-function classifyWeeklyVolumeStatus(effective: number, exposureCount: number, size: "large" | "small" | "exposure") {
-  if (effective <= 0 && exposureCount <= 0) return "not_enough_data";
-
-  if (size === "exposure") {
-    if (exposureCount <= 0 && effective <= 0) return "not_enough_data";
-    if (exposureCount >= 2) return "solid";
-    return "watch";
-  }
-
-  if (effective < 1) return "watch";
-  if (size === "small") {
-    if (effective < 3) return "watch";
-    return "solid";
-  }
-
-  if (effective < 5) return "watch";
-  if (effective < 11) return "watch";
-  return "solid";
-}
-
-function classifyWeeklyBalanceStatus(leftEffective: number, rightEffective: number) {
-  const total = leftEffective + rightEffective;
-  if (total <= 0) return "not_enough_data";
-  if (total < 1) return "watch";
-  if (leftEffective <= 0 || rightEffective <= 0) return total >= 4 ? "intervene" : "watch";
-  const ratio = leftEffective / rightEffective;
-  if (ratio >= 0.67 && ratio <= 1.5) return "solid";
-  if (ratio >= 0.5 && ratio < 0.67) return "watch";
-  if (ratio > 1.5 && ratio <= 2) return "watch";
-  return "intervene";
-}
-
-function isSmallWeeklyVolumeRollup(label: string) {
-  return label === "Shoulders / Scapula" || label === "Arms" || label === "Core / Carry";
-}
-
-function summarizeBuckets(volume: NonNullable<CoachState["trainingVolume"]>, bucketIds: string[]) {
-  const groupsByBucket = new Map(volume.groups.map((group) => [group.bucket, group]));
-  let primeCredit = 0;
-  let supportCredit = 0;
-  let exposureCount = 0;
-  const examples = new Set<string>();
-
-  for (const bucketId of bucketIds) {
-    const group = groupsByBucket.get(bucketId as never);
-    if (!group) continue;
-    primeCredit += group.primeCredit;
-    supportCredit += group.supportCredit;
-    exposureCount += group.exposureCount;
-    for (const example of group.examples ?? []) {
-      if (examples.size < 3) examples.add(example);
-    }
-  }
-
-  const effective = effectiveWeeklyVolume(primeCredit, supportCredit);
-  return {
-    primeCredit: roundOne(primeCredit),
-    supportCredit: roundOne(supportCredit),
-    exposureCount,
-    effective,
-    examples: Array.from(examples),
-  };
-}
-
-function weeklyVolumeRollupValue(args: {
-  label: string;
-  effective: number;
-  exposureCount: number;
-  direct?: number;
-  indirect?: number;
-}) {
-  const status = weeklyVolumeStatusValue(
-    classifyWeeklyVolumeStatus(args.effective, args.exposureCount, isSmallWeeklyVolumeRollup(args.label) ? "small" : "large")
-  );
-  const parts: string[] = [status, fmtEffectiveVolume(args.effective)];
-  if (typeof args.direct === "number") {
-    parts.push(`direct ${fmtNumber(args.direct, 1)}`);
-  }
-  if (typeof args.indirect === "number") {
-    parts.push(`indirect support ${fmtNumber(args.indirect, 1)}`);
-  }
-  if (args.exposureCount > 0) {
-    parts.push(`${fmtExposureCount(args.exposureCount, "control exposure")}`);
-  }
-  return parts.join(" | ");
-}
-
-function balanceSummary(balanceId: WeeklyVolumeBalanceId, direction: "balanced" | "left_ahead" | "right_ahead" | "not_enough_data") {
-  if (direction === "not_enough_data") return "Not enough recent training data to judge the balance.";
-  if (direction === "balanced") return "The two sides are well matched over the recent 7-day window.";
-
-  switch (balanceId) {
-    case "push_pull":
-      return direction === "left_ahead"
-        ? "Push volume is ahead of pull volume."
-        : "Pull volume is ahead of push volume.";
-    case "pressing_scapular":
-      return direction === "left_ahead"
-        ? "Pressing volume is ahead of scapular support."
-        : "Scapular support is ahead of pressing volume.";
-    case "quad_posterior_chain":
-      return direction === "left_ahead"
-        ? "Quad volume is ahead of posterior-chain work."
-        : "Posterior-chain work is ahead of quad volume.";
-    case "glute_max_med_min":
-      return direction === "left_ahead"
-        ? "Glute max volume is ahead of hip-stability work."
-        : "Hip-stability work is ahead of glute-max work.";
-    case "arms":
-      return direction === "left_ahead" ? "Biceps volume is ahead of triceps volume." : "Triceps volume is ahead of biceps volume.";
-    case "core_carry":
-      return direction === "left_ahead" ? "Core work is ahead of carry exposure." : "Carry exposure is ahead of core work.";
-    default:
-      return "The balance is still developing.";
-  }
-}
 
 function buildBodyValueLine(
   label: string,
@@ -551,136 +404,10 @@ function formatCardioSection(cardio: CoachState["cardio"]): CoachReportCardio {
   };
 }
 
-function formatWeeklyVolumeSection(volume: CoachState["trainingVolume"]): CoachReportWeeklyVolume | undefined {
-  if (!volume) return undefined;
-  const chestPush = summarizeBuckets(volume, ["chest_pressing", "upper_chest", "chest_isolation"]);
-  const backPull = summarizeBuckets(volume, ["lats", "mid_back_rows", "rear_delts", "biceps_pull_support"]);
-  const shouldersScapula = summarizeBuckets(volume, [
-    "anterior_delts",
-    "lateral_delts",
-    "rear_delts",
-    "rotator_cuff_external_rotation",
-    "serratus_scapular_control",
-    "lower_traps_scapular_control",
-    "upper_traps",
-  ]);
-  const arms = summarizeBuckets(volume, [
-    "biceps_pull_support",
-    "biceps_curl_supinated",
-    "biceps_hammer_brachialis",
-    "triceps_press_support",
-    "triceps_isolation",
-    "triceps_overhead_long_head",
-  ]);
-  const lowerGlutes = summarizeBuckets(volume, ["quads", "hamstrings", "glute_max", "glute_med_min", "adductors", "hip_flexors", "calves"]);
-  const coreCarry = summarizeBuckets(volume, ["anterior_core", "lateral_core", "anti_rotation_core", "carry_grip"]);
-  const directArms = summarizeBuckets(volume, ["biceps_curl_supinated", "biceps_hammer_brachialis", "triceps_isolation", "triceps_overhead_long_head"]);
-  const indirectArms = summarizeBuckets(volume, ["biceps_pull_support", "triceps_press_support"]);
 
-  const rows: CoachReportLine[] = [
-    {
-      label: "Chest / Push",
-      value: weeklyVolumeRollupValue({ label: "Chest / Push", effective: chestPush.effective, exposureCount: chestPush.exposureCount }),
-      text: `- Chest / Push: ${weeklyVolumeRollupValue({ label: "Chest / Push", effective: chestPush.effective, exposureCount: chestPush.exposureCount })}`,
-    },
-    {
-      label: "Back / Pull",
-      value: weeklyVolumeRollupValue({ label: "Back / Pull", effective: backPull.effective, exposureCount: backPull.exposureCount }),
-      text: `- Back / Pull: ${weeklyVolumeRollupValue({ label: "Back / Pull", effective: backPull.effective, exposureCount: backPull.exposureCount })}`,
-    },
-    {
-      label: "Shoulders / Scapula",
-      value: weeklyVolumeRollupValue({
-        label: "Shoulders / Scapula",
-        effective: shouldersScapula.effective,
-        exposureCount: shouldersScapula.exposureCount,
-      }),
-      text: `- Shoulders / Scapula: ${weeklyVolumeRollupValue({
-        label: "Shoulders / Scapula",
-        effective: shouldersScapula.effective,
-        exposureCount: shouldersScapula.exposureCount,
-      })}`,
-    },
-    {
-      label: "Arms",
-      value: weeklyVolumeRollupValue({
-        label: "Arms",
-        effective: arms.effective,
-        exposureCount: arms.exposureCount,
-        direct: directArms.effective,
-        indirect: indirectArms.effective,
-      }),
-      text: `- Arms: ${weeklyVolumeRollupValue({
-        label: "Arms",
-        effective: arms.effective,
-        exposureCount: arms.exposureCount,
-        direct: directArms.effective,
-        indirect: indirectArms.effective,
-      })}`,
-    },
-    {
-      label: "Lower / Glutes",
-      value: weeklyVolumeRollupValue({ label: "Lower / Glutes", effective: lowerGlutes.effective, exposureCount: lowerGlutes.exposureCount }),
-      text: `- Lower / Glutes: ${weeklyVolumeRollupValue({
-        label: "Lower / Glutes",
-        effective: lowerGlutes.effective,
-        exposureCount: lowerGlutes.exposureCount,
-      })}`,
-    },
-    {
-      label: "Core / Carry",
-      value: weeklyVolumeRollupValue({ label: "Core / Carry", effective: coreCarry.effective, exposureCount: coreCarry.exposureCount }),
-      text: `- Core / Carry: ${weeklyVolumeRollupValue({ label: "Core / Carry", effective: coreCarry.effective, exposureCount: coreCarry.exposureCount })}`,
-    },
-  ];
-
-  const balanceRows: CoachReportWeeklyVolumeBalance[] = (volume.balances ?? []).map((balance) => ({ ...balance }));
-
-  const detailRows: CoachReportLine[] = (volume.groups ?? []).map((group) => {
-    const effective = effectiveWeeklyVolume(group.primeCredit, group.supportCredit);
-    const parts = [
-      `Prime ${fmtNumber(group.primeCredit, 1)}`,
-      `Support ${fmtNumber(group.supportCredit, 1)}`,
-      `Effective ${fmtNumber(effective, 1)}`,
-      `Exposure ${group.exposureCount}`,
-    ];
-    return {
-      label: group.label,
-      value: parts.join(" | "),
-      text: `- ${group.label}: ${parts.join(" | ")}`,
-    };
-  });
-
-  const unclassified = (volume.unclassified ?? []).map((item) => `${item.exerciseName}: ${item.setCount} set${item.setCount === 1 ? "" : "s"}`);
-
-  const summaryParts: string[] = [];
-  summaryParts.push(backPull.effective >= chestPush.effective ? "Recent pulling volume exceeds pressing volume." : "Recent pressing volume is keeping pace with pulling volume.");
-  summaryParts.push(shouldersScapula.exposureCount > 0 ? "Scapular control work is strong." : "Scapular control work remains below target.");
-  summaryParts.push(lowerGlutes.effective >= 11 ? "Lower-body volume is on target." : "Hip stability work remains below target.");
-  if (directArms.effective > 0 || indirectArms.effective > 0) {
-    summaryParts.push(
-      directArms.effective >= indirectArms.effective
-        ? "Direct arm work is driving the week."
-        : "Indirect pulling and pressing are providing some arm stimulus."
-    );
-  }
-
-  const totalEffective = roundOne(chestPush.effective + backPull.effective + shouldersScapula.effective + arms.effective + lowerGlutes.effective + coreCarry.effective);
-  const totalExposure = chestPush.exposureCount + backPull.exposureCount + shouldersScapula.exposureCount + arms.exposureCount + lowerGlutes.exposureCount + coreCarry.exposureCount;
-
-  return {
-    title: "Rolling 7-Day Volume",
-    status: weeklyVolumeStatusValue(classifyWeeklyVolumeStatus(totalEffective, totalExposure, "large")),
-    note: summaryParts.slice(0, 3).join(" "),
-    rows,
-    balanceRows,
-    detailRows,
-    unclassified: unclassified.length ? unclassified : undefined,
-  };
-}
 
 export function hasCoachReportDashboardContent(
-  report?: Pick<CoachReport, "body" | "performance" | "weeklyVolume" | "goals" | "learnings" | "cardio"> | null
+  report?: Pick<CoachReport, "body" | "performance" | "weeklyVolume" | "trainingExposure" | "goals" | "learnings" | "cardio"> | null
 ) {
   if (!report) return false;
   const hasMeaningfulText = (value?: string | null) => {
@@ -698,9 +425,9 @@ export function hasCoachReportDashboardContent(
       hasMeaningfulText(report.goals?.trajectory) ||
       hasMeaningfulText(report.goals?.read) ||
       (report.goals?.targets?.length ?? 0) > 0 ||
-      hasMeaningfulText(report.weeklyVolume?.status) ||
-      (report.weeklyVolume?.rows?.length ?? 0) > 0 ||
-      (report.weeklyVolume?.balanceRows?.length ?? 0) > 0 ||
+      Object.values(report.trainingExposure?.windows ?? {}).some((window) =>
+        window.completedStrengthSessions > 0 || window.taxonomy.qualifyingSetCount > 0 || window.taxonomy.controlExposureCount > 0
+      ) ||
       (report.learnings?.whatsWorking?.length ?? 0) > 0 ||
       (report.learnings?.watchNow?.length ?? 0) > 0 ||
       (report.cardio?.isEmpty === false &&
@@ -1548,149 +1275,7 @@ function priorityFromSeverity(severity: number): CoachProgrammingPriority["prior
   return "low";
 }
 
-type ProgrammingRecentAction = NonNullable<CoachProgrammingPriority["recentAction"]>;
-type LatestContribution = NonNullable<NonNullable<CoachExportMetrics["weeklyVolume"]>["latestSession"]>["contributions"][number];
 
-function displayExerciseName(value: string) {
-  return String(value ?? "")
-    .trim()
-    .split(/\s+/)
-    .map((part) =>
-      part
-        .split(/([/-])/)
-        .map((segment) => (segment === "/" || segment === "-" ? segment : segment.charAt(0).toUpperCase() + segment.slice(1)))
-        .join("")
-    )
-    .join(" ");
-}
-
-function pluralLabel(count: number, singular: string, plural = `${singular}s`) {
-  return `${count} ${count === 1 ? singular : plural}`;
-}
-
-function contributionEvidence(contributions: LatestContribution[], label: string) {
-  return contributions.map((entry) => `${displayExerciseName(entry.exerciseName)}: ${pluralLabel(entry.count, label)}`);
-}
-
-function latestContributionsFor(metrics: CoachExportMetrics, args: {
-  buckets: string[];
-  kinds: Array<LatestContribution["kind"]>;
-}) {
-  const bucketSet = new Set(args.buckets);
-  const kindSet = new Set(args.kinds);
-  return (metrics.weeklyVolume?.latestSession?.contributions ?? []).filter(
-    (entry) => bucketSet.has(entry.bucket) && kindSet.has(entry.kind)
-  );
-}
-
-function totalContributionCount(contributions: LatestContribution[]) {
-  return contributions.reduce((sum, entry) => sum + entry.count, 0);
-}
-
-function completedRecentAction(metrics: CoachExportMetrics, evidence: string[]): ProgrammingRecentAction {
-  return Object.freeze({
-    status: "completed_latest_session" as const,
-    completedAt: metrics.weeklyVolume?.latestSession?.completedAt,
-    evidence: Object.freeze(evidence),
-  });
-}
-
-function outstandingRecentAction(): ProgrammingRecentAction {
-  return Object.freeze({
-    status: "not_completed" as const,
-    evidence: Object.freeze([]),
-  });
-}
-
-function annotateRecentProgrammingAction(
-  priority: CoachProgrammingPriority,
-  concernKey: string,
-  metrics: CoachExportMetrics
-): CoachProgrammingPriority {
-  const complete = (evidence: string[], coachAction: string): CoachProgrammingPriority => ({
-    ...priority,
-    coachAction,
-    recentAction: completedRecentAction(metrics, evidence),
-  });
-  const outstanding = (): CoachProgrammingPriority => ({
-    ...priority,
-    recentAction: outstandingRecentAction(),
-  });
-
-  if (concernKey === "volume:push_pull" && priority.title === "Push Behind") {
-    const contributions = latestContributionsFor(metrics, {
-      buckets: ["chest_pressing", "upper_chest", "chest_isolation", "anterior_delts", "lateral_delts"],
-      kinds: ["prime"],
-    });
-    if (totalContributionCount(contributions) >= 2) {
-      return complete(
-        contributionEvidence(contributions, "direct push set"),
-        "Push work was completed in the latest session. Allow the rolling 7-day balance to update before adding more solely to correct this ratio."
-      );
-    }
-    return outstanding();
-  }
-
-  if (concernKey === "volume:quad_posterior_chain" && priority.title === "Posterior Chain Ahead") {
-    const contributions = latestContributionsFor(metrics, { buckets: ["quads"], kinds: ["prime"] });
-    if (totalContributionCount(contributions) >= 2) {
-      return complete(
-        contributionEvidence(contributions, "direct quad set"),
-        "Quad-focused work was completed in the latest session. No additional corrective volume is required immediately."
-      );
-    }
-    return outstanding();
-  }
-
-  if (
-    concernKey === "volume:glute_max_med_min" && priority.title === "Strong Hip-Extension Bias"
-  ) {
-    const setContributions = latestContributionsFor(metrics, { buckets: ["glute_med_min"], kinds: ["prime", "support"] });
-    const exposureContributions = latestContributionsFor(metrics, { buckets: ["glute_med_min"], kinds: ["exposure"] });
-    if (totalContributionCount(setContributions) >= 2) {
-      return complete(
-        contributionEvidence(setContributions, "direct/support set", "direct/support sets"),
-        "Hip-stability work was completed in the latest session. Continue normal programming and monitor the rolling balance."
-      );
-    }
-    if (totalContributionCount(exposureContributions) >= 4) {
-      return complete(
-        contributionEvidence(exposureContributions, "control exposure"),
-        "Hip-stability work was completed in the latest session. Continue normal programming and monitor the rolling balance."
-      );
-    }
-    return outstanding();
-  }
-
-  if (concernKey === "volume:arms" && priority.title === "Biceps Ahead") {
-    const contributions = latestContributionsFor(metrics, {
-      buckets: ["triceps_isolation", "triceps_overhead_long_head"],
-      kinds: ["prime"],
-    });
-    if (totalContributionCount(contributions) >= 2) {
-      return complete(
-        contributionEvidence(contributions, "direct triceps set"),
-        "Direct triceps work was completed in the latest session. Allow the rolling 7-day arm balance to update before adding more solely to correct this ratio."
-      );
-    }
-    return outstanding();
-  }
-
-  if (
-    concernKey === "volume:core_carry" && priority.title === "Core Ahead"
-  ) {
-    const contributions = latestContributionsFor(metrics, { buckets: ["carry_grip"], kinds: ["prime"] });
-    if (totalContributionCount(contributions) >= 2) {
-      return complete(
-        contributionEvidence(contributions, "direct carry set"),
-        "Carry exposure was completed in the latest session. Allow the rolling 7-day balance to update before adding more solely to correct this ratio."
-      );
-    }
-    return outstanding();
-  }
-
-  return priority;
-}
 
 function buildProgrammingIntelligence(metrics: CoachExportMetrics, coachState: CoachState): CoachProgrammingSummary {
   const candidates: ProgrammingPriorityCandidate[] = [];
@@ -1759,23 +1344,7 @@ function buildProgrammingIntelligence(metrics: CoachExportMetrics, coachState: C
     });
   }
 
-  for (const row of metrics.weeklyVolume?.balances ?? []) {
-    if (/balanced|not enough data/i.test(row.statusLabel) || row.status === "not_enough_data" || row.isContextuallyAcceptable) continue;
-    const isMajorImbalance =
-      row.status === "intervene" ||
-      /strong|major/i.test(row.statusLabel) ||
-      (typeof row.ratio === "number" && Number.isFinite(row.ratio) && (row.ratio < 0.5 || row.ratio > 2));
-    addPriority({
-      title: row.statusLabel,
-      priority: "medium",
-      category: "volume",
-      concernKey: `volume:${row.id}`,
-      severity: isMajorImbalance ? 80 : 40,
-      reason: row.summary,
-      evidence: [row.statusLabel, row.currentText],
-      coachAction: row.action,
-    });
-  }
+
 
   if (metrics.goalProgress?.status === "Watch" || metrics.goalProgress?.status === "Off Track") {
     addPriority({
@@ -1810,9 +1379,7 @@ function buildProgrammingIntelligence(metrics: CoachExportMetrics, coachState: C
       return a.order - b.order;
     })
     .slice(0, 5)
-    .map(({ severity: _severity, concernKey, order: _order, ...priority }) =>
-      annotateRecentProgrammingAction(priority, concernKey, metrics)
-    );
+    .map(({ severity: _severity, concernKey: _concernKey, order: _order, ...priority }) => priority);
 
   const topPriority = ranked[0]?.priority ?? "low";
   const overallStatus =
@@ -1863,16 +1430,7 @@ function transformProgrammingPriorityToAction(priority: CoachProgrammingPriority
     };
   }
 
-  if (/push behind|push volume/i.test(priority.title)) {
-    return {
-      ...fallback,
-      title: "Push Volume",
-      objective: "Restore push/pull balance.",
-      expectedBenefit: "Reduce weekly imbalance.",
-      constraints: hasEvidence(/shoulder/i) ? ["Stay within current shoulder tolerance."] : [],
-      confidence: "Medium",
-    };
-  }
+
 
   if (priority.title === "Performance Pressure") {
     return {
@@ -2139,7 +1697,6 @@ export function buildCoachReport({
     watchNow: coachState.learnings.watchItems.slice(0, 2),
   };
 
-  const weeklyVolume = formatWeeklyVolumeSection(coachState.trainingVolume ?? metrics.weeklyVolume);
   const waistToHeight = buildWaistToHeightReportSection(metrics);
   const summary = buildCoachSummaryReportSection(metrics);
   const hydration = buildHydrationReportSection(metrics);
@@ -2190,7 +1747,6 @@ export function buildCoachReport({
     readinessNotes,
     dataGaps,
     performance,
-    weeklyVolume,
     goals,
     learnings,
     cardio,

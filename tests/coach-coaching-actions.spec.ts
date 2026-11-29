@@ -155,7 +155,7 @@ test("trap-compensation context does not turn missing carry exposure into a targ
   expect(report.coachingActions?.actions).toEqual([]);
 });
 
-test("deferred weekly-volume action remains but covered hip stability creates no action", () => {
+test("retired weekly-volume and covered hip-stability inputs create no action", () => {
   const metrics = baseMetrics({
     strengthSignal: { current: 1.9, delta14d: 0.01, vs90dBestPct: -1, currentBodyweight: 190, bodyweightDaysUsed: 5 },
     movementCoverage: {
@@ -191,14 +191,9 @@ test("deferred weekly-volume action remains but covered hip stability creates no
   const { report } = reportFor(metrics);
   const actions = report.coachingActions?.actions ?? [];
 
-  expect(actions.map((action) => action.title)).toEqual(["Push Volume"]);
-  expect(actions[0]).toEqual(expect.objectContaining({
-    objective: "Restore push/pull balance.",
-    expectedBenefit: "Reduce weekly imbalance.",
-    confidence: "Medium",
-  }));
-  expect(actions[0].objective).not.toMatch(/\d|sets|reps/i);
-  expect(actions[0].constraints).toEqual([]);
+  // I.1.C retires the formerly deferred volume action as well.
+  expect(actions).toEqual([]);
+  expect(report.programming?.priorities).toEqual([]);
 });
 
 test("actions preserve programming order and remove duplicate transformed titles", () => {

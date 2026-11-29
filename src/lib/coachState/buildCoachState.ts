@@ -138,6 +138,7 @@ export function buildCoachStateFromExportMetrics(metrics: CoachExportMetrics | n
   const goalProgress = source.goalProgress ?? null;
   const coachingMemory = source.coachingMemory ?? null;
   const nextWorkoutFocus = source.nextWorkoutFocus ?? null;
+  // Transport older inputs only. No active assessment or presentation consumes it.
   const trainingVolume = source.weeklyVolume ?? undefined;
   const movementCoverage = source.movementCoverage
     ? {
