@@ -60,21 +60,6 @@ function buildProgrammingPriorities(report?: CoachReport | null): readonly Coach
         rationale: cleanText(priority.reason),
         direction: cleanText(priority.coachAction),
         evidence: readonlyStrings((priority.evidence ?? []).map((item) => cleanText(item)).filter((item): item is string => Boolean(item))),
-        ...(priority.recentAction
-          ? {
-              recentAction: Object.freeze({
-                status: priority.recentAction.status,
-                statusLabel:
-                  priority.recentAction.status === "completed_latest_session"
-                    ? "Addressed in latest session"
-                    : "Not completed",
-                completedAt: priority.recentAction.completedAt,
-                evidence: readonlyStrings(
-                  (priority.recentAction.evidence ?? []).map((item) => cleanText(item)).filter((item): item is string => Boolean(item))
-                ),
-              }),
-            }
-          : {}),
       })
     )
   );
@@ -142,11 +127,6 @@ export function buildCoachDashboardModel(report?: CoachReport | null): CoachDash
       priorities: firstThree(programmingDetailPriorities),
       detailPriorities: programmingDetailPriorities,
       emptyState: "No current coaching priorities identified.",
-    }),
-    weeklyVolume: Object.freeze({
-      // Inert compatibility shape; legacy volume is no longer user-facing.
-      rows: readonlyLines([]),
-      balanceRows: Object.freeze([]),
     }),
     goals: Object.freeze({
       trajectory: report?.goals?.trajectory ?? DASH,

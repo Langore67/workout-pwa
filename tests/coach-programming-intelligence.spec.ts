@@ -1,6 +1,4 @@
 import { expect, test } from "@playwright/test";
-import type { Exercise, Session, SetEntry, Track } from "../src/db";
-import { buildWeeklyVolume } from "../src/lib/coachExport/weeklyVolume";
 import type { CoachExportMetrics } from "../src/lib/coachExport/types";
 import { buildCoachReport } from "../src/lib/coachReport/buildCoachReport";
 import { formatCoachReportText } from "../src/lib/coachReport/formatCoachReportText";
@@ -102,7 +100,7 @@ function balance(overrides: Record<string, any>) {
   };
 }
 
-function metricsWithBalance(row: Record<string, any>, contributions: NonNullable<NonNullable<CoachExportMetrics["weeklyVolume"]>["latestSession"]>["contributions"] = []) {
+function metricsWithBalance(row: Record<string, any>, contributions: Array<{ exerciseName: string; bucket: string; kind: "prime" | "support" | "exposure"; count: number }> = []) {
   return baseMetrics({
     weeklyVolume: {
       ...baseMetrics().weeklyVolume!,
@@ -316,35 +314,6 @@ test("legacy push/pull balance creates no priority or completion annotation", ()
 
   // I.1.C: legacy credits, ratios and latest-session annotations are inert.
   const { report, text } = buildProgramming(metrics);
-  expect(report.programming?.priorities).toEqual([]);
-  expect(report.coachingActions?.actions).toEqual([]);
-  expect(report.weeklyVolume).toBeUndefined();
-  expect(text).not.toContain("Rolling 7-Day Volume");
-});
-
-test("warmups remain excluded from retired producer characterization and create no action", () => {
-  const sessions: Session[] = [{ id: "latest-session", startedAt: AS_OF - 3600000, endedAt: AS_OF }];
-  const tracks: Track[] = [
-    { id: "track-carry", exerciseId: "exercise-carry", displayName: "Farmer Carry", trackType: "strength", trackingMode: "weightedReps", warmupSetsDefault: 0, workingSetsDefault: 2, repMin: 1, repMax: 20, restSecondsDefault: 60, weightJumpDefault: 5, createdAt: AS_OF } as any,
-  ];
-  const exercises: Exercise[] = [{ id: "exercise-carry", name: "Farmer Carry", bodyPart: "Full Body", category: "Strength", createdAt: AS_OF } as any];
-  const sets: SetEntry[] = [
-    { id: "set-1", sessionId: "latest-session", trackId: "track-carry", setType: "warmup", reps: 20, weight: 50, createdAt: AS_OF - 1000, completedAt: AS_OF - 1000 },
-    { id: "set-2", sessionId: "latest-session", trackId: "track-carry", setType: "warmup", reps: 20, weight: 50, createdAt: AS_OF, completedAt: AS_OF },
-  ];
-  const weeklyVolume = buildWeeklyVolume({ sessions, sets, tracks, exercises, asOf: AS_OF });
-  const metrics = baseMetrics({
-    weeklyVolume: {
-      ...baseMetrics().weeklyVolume!,
-      ...weeklyVolume,
-      status: "watch",
-      balances: [balance({})],
-    },
-  });
-
-  // I.1.C: legacy credits, ratios and latest-session annotations are inert.
-  const { report, text } = buildProgramming(metrics);
-  expect(weeklyVolume?.latestSession?.contributions ?? []).toEqual([]);
   expect(report.programming?.priorities).toEqual([]);
   expect(report.coachingActions?.actions).toEqual([]);
   expect(report.weeklyVolume).toBeUndefined();

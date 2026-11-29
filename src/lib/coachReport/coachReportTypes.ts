@@ -8,8 +8,6 @@ import type {
   CoachExportAnchorRelationship,
   CoachExportAnchorStatus,
   CoachExportOverallStatus,
-  MovementCoverageRelationship,
-  MovementCoverageStatus,
   CoachProgrammingContext,
 } from "../coachExport/types";
 
@@ -119,92 +117,13 @@ export type CoachReportCardio = {
   isEmpty?: boolean;
 };
 
-export type CoachReportWeeklyVolume = {
-  title: "Rolling 7-Day Volume";
-  status?: string;
-  note?: string;
-  rows: CoachReportLine[];
-  balanceRows: CoachReportWeeklyVolumeBalance[];
-  detailRows?: CoachReportLine[];
-  unclassified?: string[];
-};
-
-export type CoachReportWeeklyVolumeBalance = {
-  id: "push_pull" | "pressing_scapular" | "quad_posterior_chain" | "glute_max_med_min" | "arms" | "core_carry";
-  label: string;
-  leftLabel: string;
-  rightLabel: string;
-  leftValue: number;
-  rightValue: number;
-  ratio: number | null;
-  status: string;
-  statusLabel: string;
-  direction: "balanced" | "left_ahead" | "right_ahead" | "not_enough_data";
-  summary: string;
-  currentText: string;
-  explanation: string;
-  action: string;
-  ratioText?: string;
-  isContextuallyAcceptable?: boolean;
-  note: string;
-};
-
-export type CoachReportMovementCoverageRow = {
-  label: string;
-  status: MovementCoverageStatus;
-  statusLabel: string;
-  current?: string;
-  anchor?: string;
-  volume?: string;
-  read: string;
-  relationship?: MovementCoverageRelationship;
-};
-
-export type CoachReportMovementCoverage = {
-  title: "Movement Coverage";
-  status?: string;
-  summary?: string;
-  rows: CoachReportMovementCoverageRow[];
-};
-
-export type CoachReportMovementIntelligenceEntry = {
-  family: string;
-  label: string;
-  benchmark?: {
-    exerciseName: string;
-    performanceText: string;
-    ageText?: string;
-    status: string;
-  };
-  anchorExerciseStatus?: string;
-  latestSameExercise?: string;
-  movementFamilyStatus: string;
-  latestFamilyMovement?: string;
-  coverageStatus: string;
-  recentWork?: string;
-  context?: string;
-  read: string;
-};
-
-export type CoachReportMovementIntelligence = {
-  title: "Movement Intelligence";
-  status?: string;
-  summary?: string;
-  entries: CoachReportMovementIntelligenceEntry[];
-};
-
 export type CoachProgrammingPriority = {
   title: string;
   priority: "critical" | "high" | "medium" | "low";
-  category: "movement" | "volume" | "performance" | "recovery" | "goals";
+  category: "performance" | "recovery" | "goals";
   reason: string;
   evidence: string[];
   coachAction: string;
-  recentAction?: Readonly<{
-    status: "not_completed" | "completed_latest_session";
-    completedAt?: string;
-    evidence: readonly string[];
-  }>;
 };
 
 export type CoachProgrammingSummary = {
@@ -242,7 +161,6 @@ export type CoachReport = {
   readinessNotes?: CoachReportSection;
   dataGaps?: CoachReportSection;
   performance?: CoachReportPerformance;
-  weeklyVolume?: CoachReportWeeklyVolume;
   goals?: CoachReportGoals;
   learnings?: CoachReportLearnings;
   cardio?: CoachReportCardio;
@@ -259,8 +177,6 @@ export type CoachReport = {
     phaseQuality?: CoachReportSection;
     comparableStrength?: CoachReportSection;
     strengthSignalDetails?: CoachReportSection;
-    movementIntelligence?: CoachReportMovementIntelligence;
-    movementCoverage?: CoachReportMovementCoverage;
     currentMovementFocus?: CoachReportSection;
     nextWorkoutFocus?: CoachReportSection;
     recentPatterns?: CoachReportSection;

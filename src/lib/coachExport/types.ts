@@ -220,189 +220,6 @@ export type CoachExportNextWorkoutFocus = {
 
 export type VolumeCreditKind = "prime" | "support" | "exposure";
 
-export type VolumeBucket =
-  | "chest_pressing"
-  | "upper_chest"
-  | "chest_isolation"
-  | "lats"
-  | "mid_back_rows"
-  | "rear_delts"
-  | "upper_traps"
-  | "lower_traps_scapular_control"
-  | "spinal_erectors"
-  | "serratus_scapular_control"
-  | "anterior_delts"
-  | "lateral_delts"
-  | "rotator_cuff_external_rotation"
-  | "biceps_pull_support"
-  | "biceps_curl_supinated"
-  | "biceps_hammer_brachialis"
-  | "triceps_press_support"
-  | "triceps_isolation"
-  | "triceps_overhead_long_head"
-  | "quads"
-  | "hamstrings"
-  | "glute_max"
-  | "glute_med_min"
-  | "adductors"
-  | "hip_flexors"
-  | "calves"
-  | "tibialis_anterior"
-  | "anterior_core"
-  | "lateral_core"
-  | "anti_rotation_core"
-  | "carry_grip";
-
-export type ExerciseVolumeContribution = {
-  prime?: VolumeBucket[];
-  support?: VolumeBucket[];
-  exposure?: VolumeBucket[];
-};
-
-export type CoachExportWeeklyVolumeGroup = {
-  bucket: VolumeBucket;
-  label: string;
-  primeCredit: number;
-  supportCredit: number;
-  exposureCount: number;
-  totalCredit: number;
-  status: CoachExportOverallStatus;
-  examples: string[];
-};
-
-export type CoachExportWeeklyVolumeRollupPart = {
-  bucket: VolumeBucket;
-  label: string;
-  credit: number;
-  exposureCount?: number;
-};
-
-export type CoachExportWeeklyVolumeRollup = {
-  id: string;
-  label: string;
-  totalCredit: number;
-  exposureCount?: number;
-  status: CoachExportOverallStatus;
-  parts: CoachExportWeeklyVolumeRollupPart[];
-  note?: string;
-};
-
-export type CoachExportWeeklyVolumeBalance = {
-  id: "push_pull" | "pressing_scapular" | "quad_posterior_chain" | "glute_max_med_min" | "arms" | "core_carry";
-  label: string;
-  leftLabel: string;
-  rightLabel: string;
-  leftValue: number;
-  rightValue: number;
-  ratio: number | null;
-  status: CoachExportOverallStatus;
-  statusLabel: string;
-  direction: "balanced" | "left_ahead" | "right_ahead" | "not_enough_data";
-  summary: string;
-  currentText: string;
-  explanation: string;
-  action: string;
-  ratioText?: string;
-  isContextuallyAcceptable?: boolean;
-  note: string;
-};
-
-export type CoachExportWeeklyVolumeLatestContribution = {
-  exerciseName: string;
-  bucket: VolumeBucket;
-  kind: "prime" | "support" | "exposure";
-  count: number;
-};
-
-export type CoachExportWeeklyVolume = {
-  windowDays: number;
-  asOf?: string;
-  groups: CoachExportWeeklyVolumeGroup[];
-  rollups: CoachExportWeeklyVolumeRollup[];
-  balances: CoachExportWeeklyVolumeBalance[];
-  unclassified?: Array<{
-    exerciseName: string;
-    setCount: number;
-  }>;
-  latestSession?: {
-    sessionId: string;
-    completedAt?: string;
-    contributions: CoachExportWeeklyVolumeLatestContribution[];
-  };
-  status: CoachExportOverallStatus;
-  summary: string;
-};
-
-export type MovementCoverageFamily = Exclude<AnchorMovementFamily, "unknown"> | "hip_stability";
-
-export type MovementCoverageStatus =
-  | "missing"
-  | "developing"
-  | "covered"
-  | "strong"
-  | "not_enough_data";
-
-export type MovementCoverageRelationship =
-  | "same_exercise"
-  | "same_family_different_exercise"
-  | "anchor_only"
-  | "current_only"
-  | "none"
-  | "unknown";
-
-export type MovementCoverageEntry = {
-  family: MovementCoverageFamily;
-  label: string;
-  status: MovementCoverageStatus;
-  lastPerformedDate?: string;
-  ageDays?: number;
-  currentMovement?: {
-    exerciseName: string;
-    performedAt?: string;
-    ageDays?: number;
-  };
-  performanceAnchor?: {
-    legacyCategory?: StrengthPattern;
-    exerciseName: string;
-    date?: string;
-    ageDays?: number;
-    status?: string;
-    e1rm?: number;
-  };
-  relationship: MovementCoverageRelationship;
-  effectiveSets7d: number;
-  directEffectiveSets7d?: number;
-  supportEffectiveSets7d?: number;
-  controlExposures7d: number;
-  sessionCount7d: number;
-  contributingExercises: Array<{
-    exerciseName: string;
-    effectiveSets: number;
-    controlExposures: number;
-    lastPerformedDate?: string;
-  }>;
-  summary: string;
-  interpretation: string;
-  context?: string;
-  isContextuallyAcceptable?: boolean;
-};
-
-export type MovementCoverageSummary = {
-  asOf?: string;
-  volumeWindowDays: number;
-  recencyWindowDays: number;
-  status: "solid" | "watch" | "intervene" | "not_enough_data";
-  entries: MovementCoverageEntry[];
-  missingFamilies: string[];
-  developingFamilies: string[];
-  coveredFamilies: string[];
-  summary: string;
-  source?: "training_exposure_rolling_14_days" | "legacy_raw";
-  compatibilityOnly?: boolean;
-  periodKind?: "rolling_14_days";
-  isCompleteCalendarPeriod?: boolean;
-};
-
 export type CoachProgrammingContext = {
   strength: {
     strengthSignal?: number;
@@ -414,18 +231,6 @@ export type CoachProgrammingContext = {
       benchmark?: string;
       ageDays?: number;
       freshness: "fresh" | "aging" | "stale" | "unknown";
-    }>;
-  };
-  coverage: {
-    windowDays: number;
-    movementPatterns: Array<{
-      family: MovementCoverageFamily;
-      label: string;
-      status: MovementCoverageStatus;
-      effectiveSets: number;
-      controlExposures: number;
-      sessions: number;
-      roleBreakdown: Partial<Record<TrainingRole | "untagged", number>>;
     }>;
   };
   trainingRoles: Array<{
@@ -506,7 +311,6 @@ export type CoachExportMetrics = {
   intendedWeeklySchedule?: IntendedWeeklyScheduleContext;
   trainingExposure?: TrainingExposureContext;
   currentMovementFocus?: CoachExportCurrentMovementFocus;
-  movementCoverage?: MovementCoverageSummary;
   programmingContext?: CoachProgrammingContext;
   exerciseVocabulary: string[];
   trainingSignals: CoachExportTrainingSignals;
@@ -514,7 +318,6 @@ export type CoachExportMetrics = {
   patternSummary: PatternSummary;
   nextWorkoutFocus: CoachExportNextWorkoutFocus;
   exportConfidence: CoachExportConfidence;
-  weeklyVolume?: CoachExportWeeklyVolume;
   readinessNotes: string[];
   dataNotes: string[];
 };

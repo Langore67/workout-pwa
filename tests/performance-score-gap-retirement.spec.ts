@@ -103,7 +103,12 @@ test('I.1.D frozen production exact invariance and before/after Performance card
   fs.mkdirSync(directory, { recursive: true });
   fs.writeFileSync(path.join(directory, `evidence-${info.project.name}.json`), JSON.stringify(result, null, 2));
   expect(result.recordsUnchanged).toBe(true);
-  for (const key of ['metrics', 'trend', 'current', 'prior', 'textAfter']) expect(result[key], key).toEqual(baseline[key]);
+  // I.1.E retires only transient compatibility fields from historical metrics.
+  const retained = structuredClone(baseline.metrics);
+  delete retained.weeklyVolume; delete retained.movementCoverage;
+  if (retained.programmingContext) delete retained.programmingContext.coverage;
+  expect(result.metrics).toEqual(retained);
+  for (const key of ['trend', 'current', 'prior', 'textAfter']) expect(result[key], key).toEqual(baseline[key]);
   expect(result.trend).toHaveLength(52);
   expect(result.current.normalizedIndex).toBe(5.328475006325869);
   expect(result.programming).toEqual(baseline.after.programming);

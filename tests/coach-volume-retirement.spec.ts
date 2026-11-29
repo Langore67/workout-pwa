@@ -23,7 +23,7 @@ for (const id of ['push_pull', 'pressing_scapular', 'quad_posterior_chain', 'glu
       expect(r.programming).toEqual(report(metrics()).programming);
       expect(r.coachingActions?.actions).toEqual([]);
       expect(r.weeklyVolume).toBeUndefined();
-      expect(buildCoachDashboardModel(r).weeklyVolume).toEqual({ rows: [], balanceRows: [] });
+      expect(buildCoachDashboardModel(r)).not.toHaveProperty("weeklyVolume");
       expect(formatCoachReportText(r)).not.toMatch(/Rolling 7-Day Volume|Strong Bias|Add more sets|below target|on target/);
       expect(m).toEqual(before);
     }

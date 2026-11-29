@@ -21,8 +21,6 @@ import type {
   CoachReportGoals,
   CoachReportLine,
   CoachReportLearnings,
-  CoachReportMovementCoverage,
-  CoachReportMovementIntelligence,
   CoachReportPerformance,
   CoachAction,
   CoachActionSummary,
@@ -407,7 +405,7 @@ function formatCardioSection(cardio: CoachState["cardio"]): CoachReportCardio {
 
 
 export function hasCoachReportDashboardContent(
-  report?: Pick<CoachReport, "body" | "performance" | "weeklyVolume" | "trainingExposure" | "goals" | "learnings" | "cardio"> | null
+  report?: Pick<CoachReport, "body" | "performance" | "trainingExposure" | "goals" | "learnings" | "cardio"> | null
 ) {
   if (!report) return false;
   const hasMeaningfulText = (value?: string | null) => {
@@ -646,10 +644,9 @@ function formatGoalTargetRow(row: CoachState["goals"]["targets"][number]): Coach
   };
 }
 
-function hasSectionContent(section?: (CoachReportSection | CoachReportMovementCoverage | CoachReportMovementIntelligence) | null) {
+function hasSectionContent(section?: CoachReportSection | null) {
   if (!section) return false;
   if ("rows" in section && Array.isArray(section.rows) && section.rows.length > 0) return true;
-  if ("entries" in section && Array.isArray(section.entries) && section.entries.length > 0) return true;
   return Boolean(
     section.status ||
       ("confidence" in section && section.confidence) ||
@@ -731,13 +728,6 @@ function formatMovementStatusLabel(status?: string) {
   return "Unknown";
 }
 
-function movementStatusFromAgeDays(ageDays?: number | null) {
-  if (typeof ageDays !== "number" || !Number.isFinite(ageDays)) return "Inactive";
-  if (ageDays <= 7) return "Current";
-  if (ageDays <= 28) return "Recent";
-  return "Inactive";
-}
-
 function formatAnchorMovementText(movement?: NonNullable<CoachExportMetrics["anchorLifts"]>[number]["currentMovement"] | null) {
   if (!movement) return null;
   const dateText =
@@ -795,147 +785,6 @@ function buildAnchorReportLines(lift: NonNullable<CoachExportMetrics["anchorLift
   lines.push(`Relationship: ${formatAnchorRelationshipLabel(lift.relationship)}`);
   lines.push(`Read: ${buildAnchorReadText(lift)}`);
   return { heading: familyLabel, items: lines };
-}
-
-function findAnchorForCoverageEntry(
-  metrics: CoachExportMetrics,
-  family: NonNullable<CoachExportMetrics["movementCoverage"]>["entries"][number]["family"]
-) {
-  if (family === "hip_stability") return undefined;
-  return metrics.anchorLifts.find((anchor) => anchor.movementFamily === family);
-}
-
-function formatIsoDateShort(value?: string) {
-  if (!value) return undefined;
-  const time = new Date(value).getTime();
-  if (!Number.isFinite(time)) return undefined;
-  return formatDate(time);
-}
-
-function formatCoverageMovementText(movement?: NonNullable<CoachExportMetrics["movementCoverage"]>["entries"][number]["currentMovement"]) {
-  if (!movement) return undefined;
-  return [
-    movement.exerciseName,
-    typeof movement.ageDays === "number" && Number.isFinite(movement.ageDays)
-      ? `${Math.max(0, Math.floor(movement.ageDays))}d old`
-      : formatIsoDateShort(movement.performedAt),
-  ].filter(Boolean).join(" | ");
-}
-
-function formatAnchorSameExerciseText(anchor?: NonNullable<CoachExportMetrics["anchorLifts"]>[number]) {
-  const same = formatAnchorMovementText(anchor?.latestSameExercise);
-  if (same) return same;
-  if (!anchor?.exerciseName) return undefined;
-  const fallbackDate =
-    typeof anchor.performedAt === "number" && Number.isFinite(anchor.performedAt)
-      ? `${formatDate(anchor.performedAt)}${typeof anchor.ageDays === "number" && Number.isFinite(anchor.ageDays) ? ` | ${Math.max(0, Math.floor(anchor.ageDays))}d old` : ""}`
-      : typeof anchor.ageDays === "number" && Number.isFinite(anchor.ageDays)
-        ? `${Math.max(0, Math.floor(anchor.ageDays))}d old`
-        : null;
-  return [anchor.exerciseName, fallbackDate].filter(Boolean).join(" | ");
-}
-
-function formatMovementWorkText(entry: NonNullable<CoachExportMetrics["movementCoverage"]>["entries"][number]) {
-  const directSets = entry.directEffectiveSets7d ?? entry.effectiveSets7d;
-  const parts = [
-    `${directSets} direct set${directSets === 1 ? "" : "s"}`,
-    (entry.supportEffectiveSets7d ?? 0) > 0 ? `${entry.supportEffectiveSets7d} support set${entry.supportEffectiveSets7d === 1 ? "" : "s"}` : null,
-    entry.sessionCount7d > 0 ? `across ${entry.sessionCount7d} session${entry.sessionCount7d === 1 ? "" : "s"}` : null,
-    entry.controlExposures7d > 0 ? `${entry.controlExposures7d} control exposure${entry.controlExposures7d === 1 ? "" : "s"}` : null,
-  ];
-  return parts.filter(Boolean).join(" | ");
-}
-
-function movementCoverageRead(entry: NonNullable<CoachExportMetrics["movementCoverage"]>["entries"][number]) {
-  const directSets = entry.directEffectiveSets7d ?? entry.effectiveSets7d;
-  const supportSets = entry.supportEffectiveSets7d ?? 0;
-  if (entry.family === "hip_stability") {
-    if (directSets > 0 && entry.controlExposures7d > 0) {
-      return "Hip stability is adequately covered through recent direct strength and control work.";
-    }
-    if (entry.controlExposures7d >= 2 && supportSets > 0) {
-      return "Hip stability is adequately covered through control work and supported by recent single-leg training.";
-    }
-    if (supportSets > 0 || entry.controlExposures7d > 0) {
-      return "Hip-stability support is present, but direct/control work remains limited.";
-    }
-  }
-  return entry.interpretation;
-}
-
-function buildMovementIntelligenceRead(args: {
-  entry: NonNullable<CoachExportMetrics["movementCoverage"]>["entries"][number];
-  anchor?: NonNullable<CoachExportMetrics["anchorLifts"]>[number];
-  latestFamilyText?: string;
-}) {
-  const base = movementCoverageRead(args.entry);
-  if (!args.anchor) return base;
-  const anchorName = args.anchor.exerciseName ?? args.anchor.trackDisplayName ?? "The benchmark exercise";
-  const benchmarkStatus = formatBenchmarkStatusLabel(args.anchor).toLowerCase();
-  const familyName = args.entry.label.toLowerCase();
-  const latestFamilyName = args.latestFamilyText?.split("|")[0]?.trim();
-  if (args.anchor.latestSameExercise && latestFamilyName && latestFamilyName !== anchorName) {
-    return `${args.entry.label} work is ${args.entry.status === "strong" ? "strongly covered" : args.entry.status === "covered" ? "covered" : "present"}. ${anchorName} remains ${formatMovementStatusLabel(args.anchor.movementStatus).toLowerCase()}, while ${latestFamilyName} is the latest ${familyName} variation. The benchmark is ${benchmarkStatus.toLowerCase()}.`;
-  }
-  if (latestFamilyName && latestFamilyName !== anchorName) {
-    return `${base} The ${benchmarkStatus.toLowerCase()} benchmark is ${anchorName}; latest ${familyName} work uses ${latestFamilyName}.`;
-  }
-  return `${base} The benchmark is ${benchmarkStatus.toLowerCase()}.`;
-}
-
-function buildMovementIntelligenceReportSection(metrics: CoachExportMetrics): CoachReportMovementIntelligence | undefined {
-  const coverage = metrics.movementCoverage;
-  if (!coverage?.entries?.length) return undefined;
-
-  return {
-    title: "Movement Intelligence",
-    status: formatMovementCoverageStatus(coverage.status),
-    summary: coverage.summary,
-    entries: coverage.entries.map((entry) => {
-      const anchor = findAnchorForCoverageEntry(metrics, entry.family);
-      const familyMovementText =
-        formatAnchorMovementText(anchor?.latestFamilyMovement ?? anchor?.currentMovement) ??
-        formatCoverageMovementText(entry.currentMovement);
-      const familyAge =
-        anchor?.latestFamilyMovement?.ageDays ??
-        anchor?.currentMovement?.ageDays ??
-        entry.currentMovement?.ageDays ??
-        null;
-      const sameExerciseText = formatAnchorSameExerciseText(anchor);
-      const benchmarkText = anchor
-        ? formatAssistedBodyweightBenchmark(anchor) ??
-          [
-              anchor.exerciseName ?? anchor.trackDisplayName ?? "",
-              anchor.effectiveWeightLb != null ? `${fmtNumber(anchor.effectiveWeightLb)} lb` : null,
-              anchor.reps != null ? `${fmtNumber(anchor.reps, 0)} reps` : null,
-              anchor.e1rm != null ? `e1RM ${fmtNumber(anchor.e1rm)} lb` : null,
-              typeof anchor.ageDays === "number" && Number.isFinite(anchor.ageDays)
-                ? `${Math.max(0, Math.floor(anchor.ageDays))}d old`
-                : null,
-            ].filter(Boolean).join(" | ")
-        : undefined;
-      return {
-        family: entry.family,
-        label: entry.label,
-        benchmark: anchor?.exerciseName
-          ? {
-              exerciseName: anchor.exerciseName,
-              performanceText: benchmarkText ?? anchor.exerciseName,
-              ageText: typeof anchor.ageDays === "number" && Number.isFinite(anchor.ageDays) ? `${Math.max(0, Math.floor(anchor.ageDays))}d old` : undefined,
-              status: formatBenchmarkStatusLabel(anchor),
-            }
-          : undefined,
-        anchorExerciseStatus: anchor ? formatMovementStatusLabel(anchor.movementStatus) : undefined,
-        latestSameExercise: sameExerciseText,
-        movementFamilyStatus: movementStatusFromAgeDays(familyAge),
-        latestFamilyMovement: familyMovementText,
-        coverageStatus: formatMovementCoverageStatus(entry.status),
-        recentWork: formatMovementWorkText(entry),
-        context: entry.context,
-        read: buildMovementIntelligenceRead({ entry, anchor, latestFamilyText: familyMovementText }),
-      };
-    }),
-  };
 }
 
 function buildLeanPreservationReportSection(metrics: CoachExportMetrics): CoachReportSection | undefined {
@@ -1053,7 +902,12 @@ function buildStrengthSignalReportSection(metrics: CoachExportMetrics): CoachRep
     },
   ];
 
-  const performanceAnchors = metrics.anchorLifts.length && !metrics.movementCoverage?.entries?.length
+  // Retain the older detailed fallback unless factual anchor context already
+  // carries the benchmarks alongside the selected Performance anchor.
+  // Exposure presence and retired coverage statuses are not anchor evidence.
+  const hasAnchorContext = (metrics.programmingContext?.strength?.anchors ?? [])
+    .some((anchor) => Boolean(anchor.exerciseName || anchor.benchmark));
+  const performanceAnchors = metrics.anchorLifts.length && !hasAnchorContext
     ? [
         {
           heading: "Performance Anchors",
@@ -1151,65 +1005,6 @@ function buildCurrentMovementFocusReportSection(metrics: CoachExportMetrics): Co
   };
 }
 
-function formatMovementCoverageStatus(status: string | undefined) {
-  if (!status) return "Unknown";
-  return status
-    .split("_")
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-    .join(" ");
-}
-
-function buildMovementCoverageReportSection(metrics: CoachExportMetrics): CoachReportMovementCoverage | undefined {
-  const coverage = metrics.movementCoverage;
-  if (!coverage?.entries?.length) return undefined;
-
-  return {
-    title: "Movement Coverage",
-    status: formatMovementCoverageStatus(coverage.status),
-    summary: coverage.summary,
-    rows: coverage.entries.map((entry) => {
-      const current = entry.currentMovement
-        ? [
-            entry.currentMovement.exerciseName,
-            typeof entry.currentMovement.ageDays === "number" && Number.isFinite(entry.currentMovement.ageDays)
-              ? `${Math.max(0, Math.floor(entry.currentMovement.ageDays))}d old`
-              : null,
-          ]
-            .filter(Boolean)
-            .join(" | ")
-        : "None";
-      const anchor = entry.performanceAnchor
-        ? [
-            entry.performanceAnchor.exerciseName,
-            typeof entry.performanceAnchor.ageDays === "number" && Number.isFinite(entry.performanceAnchor.ageDays)
-              ? `${Math.max(0, Math.floor(entry.performanceAnchor.ageDays))}d old`
-              : null,
-            entry.performanceAnchor.status,
-          ]
-            .filter(Boolean)
-            .join(" | ")
-        : undefined;
-      const volumeParts = [
-        `${entry.directEffectiveSets7d ?? entry.effectiveSets7d} direct set${(entry.directEffectiveSets7d ?? entry.effectiveSets7d) === 1 ? "" : "s"}`,
-        (entry.supportEffectiveSets7d ?? 0) > 0 ? `${entry.supportEffectiveSets7d} support set${entry.supportEffectiveSets7d === 1 ? "" : "s"}` : null,
-        entry.sessionCount7d > 0 ? `across ${entry.sessionCount7d} session${entry.sessionCount7d === 1 ? "" : "s"}` : null,
-        entry.controlExposures7d > 0 ? `${entry.controlExposures7d} control exposure${entry.controlExposures7d === 1 ? "" : "s"}` : null,
-      ].filter(Boolean);
-
-      return {
-        label: entry.label,
-        status: entry.status,
-        statusLabel: formatMovementCoverageStatus(entry.status),
-        current,
-        anchor,
-        volume: volumeParts.join(" | "),
-        read: entry.context ? `${entry.interpretation} Context: ${entry.context}` : entry.interpretation,
-        relationship: entry.relationship,
-      };
-    }),
-  };
-}
-
 function buildNextWorkoutFocusReportSection(metrics: CoachExportMetrics): CoachReportSection | undefined {
   const focus = metrics.nextWorkoutFocus;
   const hasContent =
@@ -1302,9 +1097,6 @@ function buildProgrammingIntelligence(metrics: CoachExportMetrics, coachState: C
       existing.coachAction = "Protect lean mass while reducing performance pressure.";
     }
   };
-
-  // Legacy Movement Coverage remains a compatibility projection, not a
-  // programming target. Its statuses must not generate priorities or actions.
 
   if (
     coachState.snapshot.overallStatus === "intervene" &&
@@ -1715,8 +1507,6 @@ export function buildCoachReport({
     phaseQuality: buildPhaseQualityReportSection(metrics),
     strengthSignalDetails: buildStrengthSignalReportSection(metrics),
     comparableStrength: buildComparableStrengthReportSection(metrics),
-    movementIntelligence: buildMovementIntelligenceReportSection(metrics),
-    movementCoverage: buildMovementCoverageReportSection(metrics),
     currentMovementFocus: buildCurrentMovementFocusReportSection(metrics),
     nextWorkoutFocus: buildNextWorkoutFocusReportSection(metrics),
     recentPatterns: buildRecentPatternsReportSection(metrics),

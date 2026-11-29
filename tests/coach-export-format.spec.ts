@@ -315,7 +315,6 @@ test("tightened canonical export removes repeated values and internal progressio
   } as any;
   metrics.programmingContext = {
     strength: { strengthSignal: 1.92, strengthSignalDelta14d: 0.04, anchors: [] },
-    coverage: { windowDays: 7, movementPatterns: [] },
     trainingRoles: [],
     strengthConsistency: { currentWeekToDateSessions: 1, previousCompleteWeekSessions: 2, rolling14DaySessions: 3 },
     goals: { targets: [{ label: "Weight", current: 198, target: 190, unit: "lb" }] },

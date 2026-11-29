@@ -4,7 +4,6 @@ import { buildCoachStateFromExportMetrics } from "../src/lib/coachState/buildCoa
 import { buildCoachReport } from "../src/lib/coachReport/buildCoachReport";
 import { formatCoachReportText } from "../src/lib/coachReport/formatCoachReportText";
 import { buildTrainingExposureContext } from "../src/domain/training/trainingExposureContext";
-import { buildMovementCoverage } from "../src/lib/coachExport/movementCoverage";
 
 const AS_OF = new Date(2026, 9, 21, 12).getTime();
 
@@ -115,23 +114,6 @@ test("Coach suppresses Training Roles when exposure is entirely untagged and sho
   const tagged = context();
   expect(format(tagged)).toContain("Training Roles — current week-to-date");
   expect(format(tagged)).toContain("Primary:");
-});
-
-test("legacy Movement Coverage does not promote broad-only exposure into a specific pattern", () => {
-  const trainingExposure = context();
-  const coverage = buildMovementCoverage({
-    sessions: [], sets: [], tracks: [], exercises: [], anchorIntelligence: [],
-    trainingExposure, asOf: AS_OF,
-  });
-  const push = coverage.entries.find((entry) => entry.family === "horizontal_push");
-  expect(coverage).toMatchObject({
-    source: "training_exposure_rolling_14_days",
-    compatibilityOnly: true,
-    periodKind: "rolling_14_days",
-    volumeWindowDays: 14,
-  });
-  expect(push).toMatchObject({ effectiveSets7d: 0, directEffectiveSets7d: 0, supportEffectiveSets7d: 0, sessionCount7d: 0 });
-  expect(trainingExposure.windows.rolling14Days.taxonomy.broadFamilyOnlyQualifying).toEqual({ push: 1 });
 });
 
 test("Coach text suppresses legacy movement/volume prescriptions when factual exposure exists", () => {

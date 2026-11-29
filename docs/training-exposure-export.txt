@@ -34,16 +34,13 @@ Accessories, broad-only evidence, individual classification limitations and
 controls remain distinct. No adequacy, severity, confidence, or programming
 assessment is added. Recorded session span does not establish complete logging.
 
-Remaining compatibility consumers (unchanged):
-movementCoverage.ts still projects canonical G.1 exposure into historical
-MovementCoverageEntry status/7d-named fields (using a rolling 14-day window).
-programmingContext.ts retains that projection in its coverage compatibility data
-and uses G.1 session counts for strengthConsistency. Coach State retains those
-fields. buildCoachReport.ts still builds compatibility movement coverage,
-movement intelligence, and coaching priorities from those statuses. The report
-formatter suppresses legacy movement/volume prescriptions when factual exposure
-is present. This slice does not change any of that decision logic or promote
-the new comparison evidence into Next Workout Focus.
+Compatibility retirement (I.1.B through I.1.E):
+The Movement Coverage projection, status/7d-named fields, weekly weighted credits,
+balance/target judgments, transport types, unmounted volume card and legacy
+report renderers have been removed. Programming Context uses canonical exposure
+for strengthConsistency and no longer carries a coverage projection. No exposure
+comparison is promoted into Next Workout Focus. Historical regression inputs
+with retired fields are negative tests, not supported in-memory report contracts.
 
 Private production inputs, full samples, comparisons, sizes and audit captures
 belong outside Git. Tests require explicit opt-in output paths. Backup restoration

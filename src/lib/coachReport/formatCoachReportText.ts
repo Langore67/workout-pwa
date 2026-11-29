@@ -1,5 +1,5 @@
 import type { CoachReport, CoachReportSection } from "./coachReportTypes";
-import { getTrainingRoleLabel, type TrainingRole } from "../../domain/trainingRole";
+import { getTrainingRoleLabel } from "../../domain/trainingRole";
 import { getCardioActivityTypeLabel, parseCardioActivityType } from "../cardio/cardioActivityType";
 import { getCardioIntentLabel, parseCardioIntent } from "../cardio/cardioIntent";
 import { getCardioFormatLabel, parseCardioFormat } from "../cardio/cardioFormat";
@@ -330,56 +330,6 @@ function renderSectionBlocks(section?: CoachReportSection) {
 
 
 
-function renderMovementCoverage(coverage: NonNullable<CoachReport["exportOnly"]>["movementCoverage"]) {
-  if (!coverage) return [] as string[];
-
-  const lines: string[] = [coverage.title];
-  if (coverage.status) lines.push(`- Status: ${coverage.status}`);
-  if (coverage.summary) lines.push(`- Summary: ${coverage.summary}`);
-  for (const row of coverage.rows) {
-    lines.push(`- ${row.label}: ${row.statusLabel}`);
-    lines.push(`  - Current: ${row.current ?? "None"}`);
-    if (row.anchor) lines.push(`  - Historical Anchor: ${row.anchor}`);
-    if (row.volume) lines.push(`  - Recent Work: ${row.volume}`);
-    lines.push(`  - Read: ${row.read}`);
-  }
-  lines.push("");
-  return lines;
-}
-
-function renderMovementIntelligence(intelligence: NonNullable<CoachReport["exportOnly"]>["movementIntelligence"]) {
-  if (!intelligence?.entries?.length) return [] as string[];
-
-  const lines: string[] = [intelligence.title];
-  if (intelligence.status) lines.push(`- Status: ${intelligence.status}`);
-  if (intelligence.summary) lines.push(`- Summary: ${intelligence.summary}`);
-  for (const entry of intelligence.entries) {
-    lines.push("", entry.label);
-    lines.push(`- Coverage: ${entry.coverageStatus}`);
-    lines.push(`- Movement Family Status: ${entry.movementFamilyStatus}`);
-    if (entry.anchorExerciseStatus) lines.push(`- Anchor Exercise Status: ${entry.anchorExerciseStatus}`);
-    if (entry.latestSameExercise && entry.latestSameExercise === entry.latestFamilyMovement) {
-      lines.push(`- Latest Exercise / Family Movement: ${entry.latestSameExercise}`);
-    } else {
-      lines.push(`- Latest ${entry.label} Movement: ${entry.latestFamilyMovement ?? "None"}`);
-    }
-    if (entry.latestSameExercise && entry.latestSameExercise !== entry.latestFamilyMovement) {
-      lines.push(`- Latest Same Exercise: ${entry.latestSameExercise}`);
-    }
-    lines.push(`- Benchmark Status: ${entry.benchmark?.status ?? "None"}`);
-    lines.push(`- Performance Benchmark: ${entry.benchmark?.performanceText ?? "None"}`);
-    if (entry.recentWork) lines.push(`- Recent Work: ${entry.recentWork}`);
-    lines.push(`- Read: ${entry.read}`);
-    if (entry.context) lines.push(`- Context: ${entry.context}`);
-  }
-  lines.push("");
-  return lines;
-}
-
-function formatPriorityLabel(priority: string) {
-  return priority.charAt(0).toUpperCase() + priority.slice(1);
-}
-
 function titleCase(value: string) {
   return value.charAt(0).toUpperCase() + value.slice(1);
 }
@@ -422,40 +372,6 @@ function renderExplanation(
     }
   }
   return [...lines, ""];
-}
-
-function renderProgrammingIntelligence(programming: CoachReport["programming"], suppressLegacyCoverage = false) {
-  if (!programming) return [] as string[];
-  const priorities = suppressLegacyCoverage
-    ? programming.priorities.filter((item) => item.category !== "movement" && item.category !== "volume")
-    : programming.priorities;
-  if (!priorities.length && suppressLegacyCoverage) return [] as string[];
-
-  const lines: string[] = [
-    "Programming Intelligence",
-  ];
-  priorities.forEach((priority, index) => {
-    lines.push("", `${index + 1}. ${priority.title}`);
-    lines.push(`- Priority: ${formatPriorityLabel(priority.priority)}`);
-    lines.push(`- Why: ${priority.reason}`);
-    if (priority.evidence.length) {
-      lines.push("- Evidence", ...priority.evidence.map((item) => `  - ${item}`));
-    }
-    if (priority.recentAction) {
-      lines.push(
-        `- Recent Action: ${
-          priority.recentAction.status === "completed_latest_session" ? "Completed in latest session" : "Not completed"
-        }`
-      );
-      if (priority.recentAction.completedAt) lines.push(`- Completed At: ${priority.recentAction.completedAt}`);
-      if (priority.recentAction.evidence.length) {
-        lines.push("- Recent Action Evidence", ...priority.recentAction.evidence.map((item) => `  - ${item}`));
-      }
-    }
-    lines.push(`- Coach Action: ${priority.coachAction}`);
-  });
-  lines.push("");
-  return lines;
 }
 
 function renderProgrammingContext(
@@ -504,17 +420,6 @@ function renderProgrammingContext(
     })
   );
   lines.push(...formatRecentExerciseProgressionForCoach(context.exerciseProgression, { omitLatestExerciseIds: duplicatedGoalExerciseIds }));
-
-  if (!context.trainingExposure && context.coverage.movementPatterns.length) {
-    lines.push("", `Movement Coverage (${context.coverage.windowDays}d)`);
-    for (const pattern of context.coverage.movementPatterns) {
-      lines.push(`- ${pattern.label}: ${pattern.status} | ${countLabel(pattern.effectiveSets, "effective set")} | ${countLabel(pattern.controlExposures, "control exposure")} | ${countLabel(pattern.sessions, "session")}`);
-      const breakdown = Object.entries(pattern.roleBreakdown)
-        .filter(([, count]) => typeof count === "number" && count > 0)
-        .map(([role, count]) => `${role === "untagged" ? "Untagged" : getTrainingRoleLabel(role as TrainingRole)} ${count}`);
-      if (breakdown.length) lines.push(`  - Role breakdown: ${breakdown.join(" | ")}`);
-    }
-  }
 
   if (context.trainingRoles.length) {
     lines.push("", "Training Priorities / Roles");
@@ -885,9 +790,7 @@ export function formatCoachReportText(
     ...renderProgrammingContext(report.programmingContext, { performanceAnchor: performance?.anchor, cardio }),
     ...(exportOnly
       ? [
-          ...(!hasFactualTrainingExposure ? renderMovementIntelligence(exportOnly.movementIntelligence) : []),
-          ...(!hasFactualTrainingExposure && !exportOnly.movementIntelligence?.entries?.length ? renderMovementCoverage(exportOnly.movementCoverage) : []),
-          ...(!hasFactualTrainingExposure && !exportOnly.movementIntelligence?.entries?.length ? renderSection(exportOnly.currentMovementFocus) : []),
+          ...(!hasFactualTrainingExposure ? renderSection(exportOnly.currentMovementFocus) : []),
           ...renderSection(exportOnly.nextWorkoutFocus),
           ...renderSection(exportOnly.recentPatterns),
         ]

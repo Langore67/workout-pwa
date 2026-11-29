@@ -5,7 +5,6 @@ import { buildCoachReport } from "../src/lib/coachReport/buildCoachReport";
 import { formatCoachReportText } from "../src/lib/coachReport/formatCoachReportText";
 import { buildCoachDashboardModel } from "../src/lib/coachDashboard/buildCoachDashboardModel";
 import { buildTrainingExposureContext } from "../src/domain/training/trainingExposureContext";
-import { buildMovementCoverage } from "../src/lib/coachExport/movementCoverage";
 
 const AS_OF = Date.UTC(2026, 6, 14, 9, 0, 0, 0);
 
@@ -233,7 +232,7 @@ for (const status of ["missing", "developing", "covered", "strong"]) {
     const dashboard = buildCoachDashboardModel(report);
     expect(report.programming?.priorities).toEqual([]);
     expect(report.coachingActions?.actions).toEqual([]);
-    expect(report.exportOnly?.movementCoverage?.rows).toHaveLength(11);
+    expect(report.exportOnly).not.toHaveProperty("movementCoverage");
     expect(dashboard.snapshot.programmingPriorities).toEqual([]);
     expect(dashboard.programming.detailPriorities).toEqual([]);
     expect(dashboard.actions?.primaryFocus).toBeUndefined();
@@ -254,10 +253,9 @@ for (const reviewed of [true, false]) {
       sets: [{ id: "set", sessionId: "session", trackId: "track", setType: "working", reps: 8, completedAt: asOf }],
     };
     const trainingExposure = buildTrainingExposureContext(input);
-    const movementCoverage = buildMovementCoverage({ ...input, trainingExposure, anchorIntelligence: [] });
-    const metrics = baseMetrics({ trainingExposure, movementCoverage });
+    const metrics = baseMetrics({ trainingExposure });
     const { report } = reportFor(metrics);
-    expect(movementCoverage.entries.find(e => e.family === "hip_stability")?.status).toBe("missing");
+    expect(report.exportOnly).not.toHaveProperty("movementCoverage");
     expect(trainingExposure.windows.rolling14Days.taxonomy.accounting[reviewed ? "pattern" : "missing"]).toBe(1);
     expect(report.programming?.priorities).toEqual([]);
     expect(report.coachingActions?.actions).toEqual([]);

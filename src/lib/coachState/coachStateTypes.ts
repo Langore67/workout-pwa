@@ -7,8 +7,6 @@ import type {
   CoachExportMetrics,
   CoachProgrammingContext,
   CoachExportWaistToHeight,
-  CoachExportWeeklyVolume,
-  MovementCoverageSummary,
 } from "../coachExport/types";
 import type { GoalProgressRow } from "../coachExport/goalEngine";
 
@@ -127,13 +125,6 @@ export type CoachStateLearnings = {
   resolved: string[];
 };
 
-export type CoachStateTrainingVolume = CoachExportWeeklyVolume;
-
-export type CoachStateMovementCoverage = Pick<
-  MovementCoverageSummary,
-  "status" | "summary" | "entries" | "missingFamilies" | "developingFamilies" | "coveredFamilies"
->;
-
 export type CoachStateExport = {
   available: boolean;
   sourceMetrics?: CoachExportMetrics;
@@ -147,8 +138,6 @@ export type CoachState = {
   cardio: CoachStateCardio;
   goals: CoachStateGoals;
   learnings: CoachStateLearnings;
-  trainingVolume?: CoachStateTrainingVolume;
-  movementCoverage?: CoachStateMovementCoverage;
   programmingContext?: CoachProgrammingContext;
   recentExerciseProgression?: CoachExportMetrics["recentExerciseProgression"];
   strengthGoalProgress?: CoachExportMetrics["strengthGoalProgress"];

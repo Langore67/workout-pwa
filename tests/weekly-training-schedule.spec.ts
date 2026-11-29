@@ -240,7 +240,6 @@ test("Coach export reads the persisted schedule without changing training metric
       schedule: metrics.programmingContext?.intendedWeeklySchedule,
       text: formatCoachExportText(metrics),
       strengthUnchanged: JSON.stringify(before.strengthSignal) === JSON.stringify(metrics.strengthSignal),
-      volumeUnchanged: JSON.stringify(before.weeklyVolume) === JSON.stringify(metrics.weeklyVolume),
     };
   });
   expect(result.schedule?.status).toBe("active");
@@ -248,5 +247,4 @@ test("Coach export reads the persisted schedule without changing training metric
   expect(result.text).toContain("Week: Mon Recovery");
   expect(result.text).toContain("Upper A");
   expect(result.strengthUnchanged).toBe(true);
-  expect(result.volumeUnchanged).toBe(true);
 });

@@ -6,7 +6,6 @@ import { GoalsCard } from "../src/components/coachDashboard/GoalsCard";
 import { LearningsCard } from "../src/components/coachDashboard/LearningsCard";
 import { PerformanceCard } from "../src/components/coachDashboard/PerformanceCard";
 import { ProgrammingIntelligenceCard } from "../src/components/coachDashboard/ProgrammingIntelligenceCard";
-import { WeeklyVolumeCard } from "../src/components/coachDashboard/WeeklyVolumeCard";
 import type {
   CoachDashboardActions,
   CoachDashboardBody,
@@ -16,7 +15,6 @@ import type {
   CoachDashboardPerformance,
   CoachDashboardProgramming,
   CoachDashboardSnapshot,
-  CoachDashboardWeeklyVolume,
 } from "../src/lib/coachDashboard/coachDashboardTypes";
 
 type JsxNode = {
@@ -193,40 +191,6 @@ test("CardioCard renders summaries and empty state", () => {
   expect(textFrom(CardioCard({ cardio: emptyCardio }))).toContain("Cardio summary not available yet.");
 });
 
-test("WeeklyVolumeCard renders rows and balance details", () => {
-  const weeklyVolume: CoachDashboardWeeklyVolume = {
-    note: "Recent pulling volume exceeds pressing volume.",
-    rows: [{ label: "Chest / Push", value: "4.5 effective sets | Watch" }],
-    balanceRows: [
-      {
-        id: "push_pull",
-        label: "Push / Pull",
-        leftLabel: "Push",
-        rightLabel: "Pull",
-        leftValue: 4.5,
-        rightValue: 6,
-        ratio: 0.75,
-        status: "solid",
-        statusLabel: "Push Behind",
-        direction: "right_ahead",
-        summary: "Pull volume is ahead of push volume.",
-        currentText: "Push: 4.5 effective sets | Pull: 6 effective sets",
-        explanation: "Pull volume is about 1.3x push volume.",
-        action: "Add 3-5 pushing sets.",
-        note: "Push is slightly behind pull.",
-      },
-    ],
-  };
-
-  const text = textFrom(WeeklyVolumeCard({ weeklyVolume }));
-
-  expect(text).toContain("Rolling 7-Day Volume");
-  expect(text).toContain("Chest / Push");
-  expect(text).toContain("Balance");
-  expect(text).toContain("Push Behind");
-  expect(text).toContain("What to change:");
-});
-
 test("ProgrammingIntelligenceCard renders status, summary, priority, rationale, and direction", () => {
   const programming: CoachDashboardProgramming = {
     status: "High Focus",
@@ -282,112 +246,57 @@ test("ProgrammingIntelligenceCard renders multiple priorities in model order", (
     emptyState: "No programming changes are currently recommended.",
     priorities: [
       {
-        id: "1-movement-medium-carry",
-        title: "Carry",
-        category: "movement",
-        categoryLabel: "Movement",
+        id: "1-goals-medium-goal-trajectory",
+        title: "Goal Trajectory",
+        category: "goals",
+        categoryLabel: "Goals",
         priority: "medium",
         priorityLabel: "Medium",
-        rationale: "Movement family missing.",
-        direction: "Add one loaded-carry exposure.",
-        evidence: ["Carry Missing"],
+        rationale: "Goal trajectory requires attention.",
+        direction: "Keep training aligned with the goal pressure.",
+        evidence: ["Goal Trajectory Watch"],
       },
       {
-        id: "2-volume-medium-push-behind",
-        title: "Push Behind",
-        category: "volume",
-        categoryLabel: "Volume",
+        id: "2-recovery-medium-recovery-pressure",
+        title: "Recovery Pressure",
+        category: "recovery",
+        categoryLabel: "Recovery",
         priority: "medium",
         priorityLabel: "Medium",
-        rationale: "Pull volume is ahead of push volume.",
-        direction: "Add 3-5 pushing sets this week.",
-        evidence: ["Push Behind"],
+        rationale: "Recovery evidence warrants monitoring.",
+        direction: "Hold progression conservative.",
+        evidence: ["Recovery Pressure"],
       },
     ],
     detailPriorities: [
       {
-        id: "1-movement-medium-carry",
-        title: "Carry",
-        category: "movement",
-        categoryLabel: "Movement",
+        id: "1-goals-medium-goal-trajectory",
+        title: "Goal Trajectory",
+        category: "goals",
+        categoryLabel: "Goals",
         priority: "medium",
         priorityLabel: "Medium",
-        rationale: "Movement family missing.",
-        direction: "Add one loaded-carry exposure.",
-        evidence: ["Carry Missing"],
+        rationale: "Goal trajectory requires attention.",
+        direction: "Keep training aligned with the goal pressure.",
+        evidence: ["Goal Trajectory Watch"],
       },
       {
-        id: "2-volume-medium-push-behind",
-        title: "Push Behind",
-        category: "volume",
-        categoryLabel: "Volume",
+        id: "2-recovery-medium-recovery-pressure",
+        title: "Recovery Pressure",
+        category: "recovery",
+        categoryLabel: "Recovery",
         priority: "medium",
         priorityLabel: "Medium",
-        rationale: "Pull volume is ahead of push volume.",
-        direction: "Add 3-5 pushing sets this week.",
-        evidence: ["Push Behind"],
+        rationale: "Recovery evidence warrants monitoring.",
+        direction: "Hold progression conservative.",
+        evidence: ["Recovery Pressure"],
       },
     ],
   };
 
   const text = textFrom(ProgrammingIntelligenceCard({ programming }));
 
-  expect(text.indexOf("Carry")).toBeLessThan(text.indexOf("Push Behind"));
-});
-
-test("ProgrammingIntelligenceCard renders recent-action acknowledgement and evidence", () => {
-  const programming: CoachDashboardProgramming = {
-    status: "Medium Focus",
-    summary: "Carry balance still needs monitoring.",
-    emptyState: "No programming changes are currently recommended.",
-    priorities: [
-      {
-        id: "1-volume-medium-core-ahead",
-        title: "Core Ahead",
-        category: "volume",
-        categoryLabel: "Volume",
-        priority: "medium",
-        priorityLabel: "Medium",
-        rationale: "Core work remains ahead of loaded carry exposure.",
-        direction:
-          "Carry exposure was completed in the latest session. Allow the rolling 7-day balance to update before adding more solely to correct this ratio.",
-        evidence: ["Core: 8 effective sets | Carry: 0 effective sets"],
-        recentAction: {
-          status: "completed_latest_session",
-          statusLabel: "Addressed in latest session",
-          completedAt: "2026-07-06T13:00:00.000Z",
-          evidence: ["Farmer Carry: 2 direct carry sets"],
-        },
-      },
-    ],
-    detailPriorities: [
-      {
-        id: "1-volume-medium-core-ahead",
-        title: "Core Ahead",
-        category: "volume",
-        categoryLabel: "Volume",
-        priority: "medium",
-        priorityLabel: "Medium",
-        rationale: "Core work remains ahead of loaded carry exposure.",
-        direction:
-          "Carry exposure was completed in the latest session. Allow the rolling 7-day balance to update before adding more solely to correct this ratio.",
-        evidence: ["Core: 8 effective sets | Carry: 0 effective sets"],
-        recentAction: {
-          status: "completed_latest_session",
-          statusLabel: "Addressed in latest session",
-          completedAt: "2026-07-06T13:00:00.000Z",
-          evidence: ["Farmer Carry: 2 direct carry sets"],
-        },
-      },
-    ],
-  };
-
-  const text = textFrom(ProgrammingIntelligenceCard({ programming }));
-
-  expect(text).toContain("Recent Action");
-  expect(text).toContain("Addressed in latest session");
-  expect(text).toContain("Recent Action Evidence");
-  expect(text).toContain("Farmer Carry: 2 direct carry sets");
+  expect(text.indexOf("Goal Trajectory")).toBeLessThan(text.indexOf("Recovery Pressure"));
 });
 
 test("ProgrammingIntelligenceCard renders empty and partial states cleanly", () => {

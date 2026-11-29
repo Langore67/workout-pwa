@@ -44,10 +44,6 @@ type CardioExportEvent = NonNullable<CoachExportMetrics["cardioSummary"]>["norma
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-function nameKey(value: string) {
-  return value.trim().toLowerCase().replace(/\s+/g, " ");
-}
-
 export function buildCoachProgrammingContext(args: {
   metrics: CoachExportMetrics;
   sessions: Session[];
@@ -74,23 +70,10 @@ export function buildCoachProgrammingContext(args: {
     ...(finite(anchor.ageDays) ? { ageDays: Math.max(0, Math.floor(anchor.ageDays)) } : {}),
     freshness: freshness(anchor),
   }));
-  const roleByExerciseName = new Map<string, TrainingRole>();
-  for (const exercise of args.exercises ?? []) {
-    const role = parseTrainingRole(exercise.trainingRole);
-    if (role) roleByExerciseName.set(nameKey(exercise.name), role);
-  }
-  const recentRoleNames = new Set(
-    (args.metrics.movementCoverage?.entries ?? []).flatMap((entry) =>
-      (entry.contributingExercises ?? []).map((exercise) => nameKey(exercise.exerciseName))
-    )
-  );
   const trainingRoles = TRAINING_ROLES.map((role) => {
     const exercises = (args.exercises ?? [])
       .filter((exercise) => !exercise.archivedAt && !(exercise as any).mergedIntoExerciseId && parseTrainingRole(exercise.trainingRole) === role)
-      .sort((a, b) => {
-        const recentDiff = Number(recentRoleNames.has(nameKey(b.name))) - Number(recentRoleNames.has(nameKey(a.name)));
-        return recentDiff || a.name.localeCompare(b.name);
-      });
+      .sort((a, b) => a.name.localeCompare(b.name));
     return { role, exercises: exercises.slice(0, 5).map((exercise) => exercise.name), totalExercises: exercises.length };
   }).filter((group) => group.totalExercises > 0);
   const constraints: string[] = [];
@@ -108,9 +91,6 @@ export function buildCoachProgrammingContext(args: {
   if (args.metrics.hydration?.note) {
     constraints.push(args.metrics.hydration.note);
   }
-  // Legacy Movement Coverage statuses are compatibility-only. Training
-  // Exposure carries the factual partial/complete-period context, so no
-  // deficiency constraint is generated from legacy status labels.
   const cardioEvents = args.metrics.cardioSummary?.normalizedWalks ?? [];
   const cardioWindowStart = args.asOf - CARDIO_PROGRESSION_LOOKBACK_DAYS * DAY_MS;
   const cardioContextEvents = cardioEvents.filter((event) =>
@@ -152,22 +132,6 @@ export function buildCoachProgrammingContext(args: {
         ? { performanceTrend: args.metrics.coachIntelligence.performanceTrendStatus }
         : {}),
       anchors,
-    },
-    coverage: {
-      windowDays: args.metrics.movementCoverage?.volumeWindowDays ?? 7,
-      movementPatterns: (args.metrics.movementCoverage?.entries ?? []).map((entry) => ({
-        family: entry.family,
-        label: entry.label,
-        status: entry.status,
-        effectiveSets: entry.effectiveSets7d,
-        controlExposures: entry.controlExposures7d,
-        sessions: entry.sessionCount7d,
-        roleBreakdown: (entry.contributingExercises ?? []).reduce<Partial<Record<TrainingRole | "untagged", number>>>((totals, exercise) => {
-          const role = roleByExerciseName.get(nameKey(exercise.exerciseName)) ?? "untagged";
-          totals[role] = Math.round(((totals[role] ?? 0) + exercise.effectiveSets) * 10) / 10;
-          return totals;
-        }, {}),
-      })),
     },
     trainingRoles,
     strengthConsistency: {
