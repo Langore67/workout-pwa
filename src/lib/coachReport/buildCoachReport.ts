@@ -1521,18 +1521,6 @@ function titleCaseStatus(value: string) {
     .join(" ");
 }
 
-function hasConstraintSignal(metrics: CoachExportMetrics, pattern: RegExp) {
-  const values = [
-    ...(metrics.patternSummary?.movementQuality ?? []),
-    ...(metrics.patternSummary?.constraints ?? []),
-    ...(metrics.patternSummary?.fatigue ?? []),
-    ...(metrics.trainingSignals?.movementQuality ?? []),
-    ...(metrics.trainingSignals?.fatigueReadiness ?? []),
-    ...(metrics.readinessNotes ?? []),
-  ];
-  return values.some((value) => pattern.test(value));
-}
-
 function normalizePriorityEvidence(value: string) {
   const normalized = value.trim().replace(/\s+/g, " ");
   if (/shoulder|overhead|behind-head/i.test(normalized)) return "Shoulder sensitivity remains active.";
@@ -1655,8 +1643,7 @@ function annotateRecentProgrammingAction(
   }
 
   if (
-    (concernKey === "volume:glute_max_med_min" && priority.title === "Strong Hip-Extension Bias") ||
-    concernKey === "movement:hip_stability"
+    concernKey === "volume:glute_max_med_min" && priority.title === "Strong Hip-Extension Bias"
   ) {
     const setContributions = latestContributionsFor(metrics, { buckets: ["glute_med_min"], kinds: ["prime", "support"] });
     const exposureContributions = latestContributionsFor(metrics, { buckets: ["glute_med_min"], kinds: ["exposure"] });
@@ -1690,8 +1677,7 @@ function annotateRecentProgrammingAction(
   }
 
   if (
-    (concernKey === "volume:core_carry" && priority.title === "Core Ahead") ||
-    concernKey === "movement:carry"
+    concernKey === "volume:core_carry" && priority.title === "Core Ahead"
   ) {
     const contributions = latestContributionsFor(metrics, { buckets: ["carry_grip"], kinds: ["prime"] });
     if (totalContributionCount(contributions) >= 2) {
@@ -1732,70 +1718,8 @@ function buildProgrammingIntelligence(metrics: CoachExportMetrics, coachState: C
     }
   };
 
-  const shoulderContext = hasConstraintSignal(metrics, /shoulder|overhead|behind-head|pressing pain|joint feedback/i);
-  const trapContext = hasConstraintSignal(metrics, /trap compensation/i);
-
-  for (const entry of metrics.movementCoverage?.entries ?? []) {
-    const statusLabel = titleCaseStatus(entry.status);
-    if (entry.status === "missing") {
-      const isVerticalPush = entry.family === "vertical_push";
-      const isCarry = entry.family === "carry";
-      addPriority({
-        title: entry.label,
-        priority: "medium",
-        category: "movement",
-        concernKey: `movement:${entry.family}`,
-        severity: isCarry ? 70 : 100,
-        reason: "Movement family missing.",
-        evidence: [
-          `${entry.label} ${statusLabel}`,
-          ...(entry.context ? [entry.context] : []),
-          ...(isVerticalPush && shoulderContext ? ["Shoulder sensitivity remains active."] : []),
-          ...(isCarry && trapContext ? ["Trap compensation remains active."] : []),
-        ],
-        coachAction: isVerticalPush && shoulderContext
-          ? "Resume vertical pressing only within pain-free range."
-          : isCarry
-            ? "Add one loaded-carry exposure."
-            : `Add direct ${entry.label.toLowerCase()} pattern exposure.`,
-      });
-    }
-
-    if (entry.status === "developing" && (entry.family === "glute_extension" || entry.family === "hip_stability")) {
-      addPriority({
-        title: entry.label,
-        priority: "medium",
-        category: "movement",
-        concernKey: `movement:${entry.family}`,
-        severity: 50,
-        reason: "Movement pattern is developing.",
-        evidence: [`${entry.label} ${statusLabel}`, entry.interpretation].filter(Boolean),
-        coachAction: `Add direct ${entry.label.toLowerCase()} work before calling it covered.`,
-      });
-    }
-
-    if (
-      entry.family === "hip_stability" &&
-      (entry.status === "covered" || entry.status === "developing") &&
-      (entry.directEffectiveSets7d ?? entry.effectiveSets7d) === 0 &&
-      ((entry.supportEffectiveSets7d ?? 0) > 0 || entry.controlExposures7d > 0)
-    ) {
-      addPriority({
-        title: "Hip Stability",
-        priority: "medium",
-        category: "movement",
-        concernKey: "movement:hip_stability",
-        severity: 50,
-        reason: "Coverage is driven by support or control exposure.",
-        evidence: [
-          `${entry.supportEffectiveSets7d ?? 0} support sets`,
-          `${entry.controlExposures7d} control exposures`,
-          "0 direct sets",
-        ],
-        coachAction: "Add direct hip-stability work.",
-      });
-    }
-  }
+  // Legacy Movement Coverage remains a compatibility projection, not a
+  // programming target. Its statuses must not generate priorities or actions.
 
   if (
     coachState.snapshot.overallStatus === "intervene" &&
@@ -1902,7 +1826,7 @@ function buildProgrammingIntelligence(metrics: CoachExportMetrics, coachState: C
     overallStatus,
     summary: actionCount
       ? `Coach identified the ${actionCount} highest-impact coaching priorit${actionCount === 1 ? "y" : "ies"} based on current training, recovery, and movement data.`
-      : "No urgent programming priorities were identified from current Coach signals.",
+      : "No current coaching priorities identified.",
     priorities: ranked,
   };
 }
@@ -1926,16 +1850,6 @@ function transformProgrammingPriorityToAction(priority: CoachProgrammingPriority
     confidence: actionConfidence(priority),
   };
 
-  if (priority.title === "Vertical Push") {
-    return {
-      ...fallback,
-      objective: "Reintroduce vertical pressing.",
-      expectedBenefit: "Restore balanced movement coverage.",
-      constraints: hasEvidence(/shoulder/i) ? ["Pain-free range of motion.", "Avoid aggravating shoulder sensitivity."] : [],
-      confidence: "High",
-    };
-  }
-
   if (priority.title === "Aggressive Cut" || priority.title === "Recovery & Performance Preservation") {
     return {
       ...fallback,
@@ -1949,16 +1863,6 @@ function transformProgrammingPriorityToAction(priority: CoachProgrammingPriority
     };
   }
 
-  if (priority.title === "Carry") {
-    return {
-      ...fallback,
-      objective: "Restore loaded carry exposure.",
-      expectedBenefit: "Improve grip, trunk, and scapular integration.",
-      constraints: hasEvidence(/trap compensation/i) ? ["Avoid trap compensation."] : [],
-      confidence: "High",
-    };
-  }
-
   if (/push behind|push volume/i.test(priority.title)) {
     return {
       ...fallback,
@@ -1966,26 +1870,6 @@ function transformProgrammingPriorityToAction(priority: CoachProgrammingPriority
       objective: "Restore push/pull balance.",
       expectedBenefit: "Reduce weekly imbalance.",
       constraints: hasEvidence(/shoulder/i) ? ["Stay within current shoulder tolerance."] : [],
-      confidence: "Medium",
-    };
-  }
-
-  if (priority.title === "Hip Stability") {
-    return {
-      ...fallback,
-      objective: "Increase direct stability work.",
-      expectedBenefit: "Improve frontal-plane control.",
-      constraints: [],
-      confidence: "Medium",
-    };
-  }
-
-  if (priority.title === "Glute Extension") {
-    return {
-      ...fallback,
-      objective: "Restore direct glute-extension coverage.",
-      expectedBenefit: "Improve posterior-chain movement balance.",
-      constraints: [],
       confidence: "Medium",
     };
   }
@@ -2026,6 +1910,8 @@ function transformProgrammingPriorityToAction(priority: CoachProgrammingPriority
 function buildCoachingActions(programming: CoachProgrammingSummary): CoachActionSummary {
   const seen = new Set<string>();
   const actions = programming.priorities
+    // A retained informational priority saying "No action" is not a target.
+    .filter((priority) => priority.coachAction !== "No action.")
     .map(transformProgrammingPriorityToAction)
     .filter((action) => {
       const key = `${action.category}:${action.title}`.toLowerCase();
@@ -2039,7 +1925,7 @@ function buildCoachingActions(programming: CoachProgrammingSummary): CoachAction
     status: programming.overallStatus,
     summary: nonLowCount
       ? `Coach converted ${nonLowCount} programming priorit${nonLowCount === 1 ? "y" : "ies"} into principle-based actions.`
-      : "No urgent coaching actions were identified from current priorities.",
+      : "No current coaching priorities identified.",
     actions,
   };
 }

@@ -169,7 +169,7 @@ test("maps programming section from CoachReport programming intelligence", () =>
 
   expect(model.programming.status).toBe("Watch");
   expect(model.programming.summary).toBe("Programming needs attention.");
-  expect(model.programming.emptyState).toBe("No programming changes are currently recommended.");
+  expect(model.programming.emptyState).toBe("No current coaching priorities identified.");
   expect(model.programming.priorities[0]).toEqual({
     id: "1-performance-high-strength-signal-down",
     title: "Strength Signal down",
@@ -301,7 +301,7 @@ test("missing programming intelligence returns a safe empty state", () => {
   expect(model.programming.summary).toBe("");
   expect(model.programming.priorities).toEqual([]);
   expect(model.programming.detailPriorities).toEqual([]);
-  expect(model.programming.emptyState).toBe("No programming changes are currently recommended.");
+  expect(model.programming.emptyState).toBe("No current coaching priorities identified.");
 });
 
 test("partial programming priorities omit unavailable rationale and direction", () => {

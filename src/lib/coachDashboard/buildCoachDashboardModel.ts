@@ -141,7 +141,7 @@ export function buildCoachDashboardModel(report?: CoachReport | null): CoachDash
       summary: cleanText(report?.programming?.summary) ?? "",
       priorities: firstThree(programmingDetailPriorities),
       detailPriorities: programmingDetailPriorities,
-      emptyState: "No programming changes are currently recommended.",
+      emptyState: "No current coaching priorities identified.",
     }),
     weeklyVolume: Object.freeze({
       note: report?.weeklyVolume?.note,

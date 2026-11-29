@@ -118,7 +118,8 @@ function metricsWithBalance(row: Record<string, any>, contributions: NonNullable
   });
 }
 
-test("missing vertical push with shoulder sensitivity becomes a high movement priority", () => {
+// I.1.B intentionally retires coverage-to-priority assertions, not volume/recovery rules.
+test("missing vertical push with shoulder sensitivity does not become a movement priority", () => {
   const metrics = baseMetrics({
     movementCoverage: {
       ...baseMetrics().movementCoverage!,
@@ -139,15 +140,11 @@ test("missing vertical push with shoulder sensitivity becomes a high movement pr
   const { report } = buildProgramming(metrics);
   const verticalPush = report.programming?.priorities.find((priority) => priority.title === "Vertical Push");
 
-  expect(verticalPush?.priority).toBe("high");
-  expect(verticalPush?.category).toBe("movement");
-  expect(verticalPush?.evidence).toContain("Vertical Push Missing");
-  expect(verticalPush?.evidence).toContain("Shoulder sensitivity remains active.");
-  expect(verticalPush?.evidence.filter((item) => /shoulder/i.test(item))).toHaveLength(1);
-  expect(verticalPush?.coachAction).toBe("Resume vertical pressing only within pain-free range.");
+  expect(verticalPush).toBeUndefined();
+  expect(report.programming?.priorities).toEqual([]);
 });
 
-test("missing carry is medium priority and does not choose a specific exercise", () => {
+test("missing carry does not create a programming prescription", () => {
   const metrics = baseMetrics({
     movementCoverage: {
       ...baseMetrics().movementCoverage!,
@@ -161,11 +158,8 @@ test("missing carry is medium priority and does not choose a specific exercise",
   const { report } = buildProgramming(metrics);
   const carry = report.programming?.priorities[0];
 
-  expect(carry?.title).toBe("Carry");
-  expect(carry?.priority).toBe("medium");
-  expect(carry?.coachAction).toBe("Add one loaded-carry exposure.");
-  expect(carry?.coachAction).not.toContain("Farmer");
-  expect(carry?.coachAction).not.toContain("Suitcase");
+  expect(carry).toBeUndefined();
+  expect(report.coachingActions?.actions).toEqual([]);
 });
 
 test("carry imbalance remains but latest workout carry work prevents immediate repeat instruction", () => {
@@ -360,6 +354,8 @@ test("warmups do not satisfy recent programming actions", () => {
 
 test("recovery and performance pressure merge while push-behind volume remains ranked", () => {
   const metrics = baseMetrics({
+    // The existing merge requires comparable decline, not aggregate decline alone.
+    comparableStrengthAssessment: { state: "declining" } as any,
     strengthSignal: { current: 1.9, delta14d: -0.04, vs90dBestPct: -4, currentBodyweight: 190, bodyweightDaysUsed: 5 },
     leanPreservation: {
       status: "Watch",
@@ -404,14 +400,15 @@ test("recovery and performance pressure merge while push-behind volume remains r
   expect(merged?.evidence).toEqual([
     "Coach Snapshot Intervene",
     "Lean Preservation Watch",
-    "Strength Signal down",
-    "14d Strength Signal -0.04",
+    "Comparable strength decline supported",
+    "Aggregate Strength Signal -0.04",
   ]);
   expect(report.programming?.priorities.find((priority) => priority.title === "Push Behind")?.coachAction).toBe("Add 3-5 pushing sets this week.");
 });
 
-test("priority list is deterministic, deduped, and capped at five", () => {
+test("ranking preserves independent recovery, volume and goals after coverage removal", () => {
   const metrics = baseMetrics({
+    comparableStrengthAssessment: { state: "declining" } as any,
     strengthSignal: { current: 1.9, delta14d: -0.09, vs90dBestPct: -6, currentBodyweight: 190, bodyweightDaysUsed: 5 },
     leanPreservation: {
       status: "Watch",
@@ -460,12 +457,10 @@ test("priority list is deterministic, deduped, and capped at five", () => {
 
   const { report } = buildProgramming(metrics, "intervene");
 
-  expect(report.programming?.priorities).toHaveLength(5);
+  expect(report.programming?.priorities).toHaveLength(3);
   expect(report.programming?.priorities.map((priority) => priority.title)).toEqual([
-    "Vertical Push",
     "Recovery & Performance Preservation",
     "Push Behind",
-    "Carry",
     "Goal Trajectory",
   ]);
   expect(report.programming?.priorities.map((priority) => priority.title)).not.toContain("Glute Extension");
@@ -491,7 +486,17 @@ test("balanced athlete produces low focus with no action", () => {
   ]);
 });
 
-test("export renders Programming Intelligence with evidence and coach action", () => {
+test("remaining priorities are deterministically deduped and still capped at five", () => {
+  const rows = ["push_pull", "pressing_scapular", "quad_posterior_chain", "glute_max_med_min", "arms", "core_carry"]
+    .map((id, index) => balance({ id, statusLabel: `Bias ${index}`, ratio: 3 }));
+  const metrics = baseMetrics({ weeklyVolume: { ...baseMetrics().weeklyVolume!, balances: [...rows, rows[0]] } });
+  const first = buildProgramming(metrics).report.programming;
+  expect(first?.priorities).toHaveLength(5);
+  expect(first?.priorities.map(p => p.title)).toEqual(["Bias 0", "Bias 1", "Bias 2", "Bias 3", "Bias 4"]);
+  expect(buildProgramming(metrics).report.programming).toEqual(first);
+});
+
+test("export never renders a prescription from missing carry compatibility input", () => {
   const metrics = baseMetrics({
     movementCoverage: {
       ...baseMetrics().movementCoverage!,
@@ -505,12 +510,8 @@ test("export renders Programming Intelligence with evidence and coach action", (
   const { text } = buildProgramming(metrics);
   const programmingIndex = text.indexOf("Programming Intelligence");
 
-  expect(programmingIndex).toBeGreaterThan(-1);
-  expect(text).toContain("Status: Medium Focus");
-  expect(text).toContain("Coach identified the 1 highest-impact coaching priority based on current training, recovery, and movement data.");
-  expect(text).toContain("1. Carry");
-  expect(text).toContain("Priority: Medium");
-  expect(text).toContain("Evidence");
-  expect(text).toContain("Coach Action: Add one loaded-carry exposure.");
+  expect(programmingIndex).toBe(-1);
+  expect(text).not.toContain("Add one loaded-carry exposure.");
+  expect(text).not.toContain("Restore loaded carry exposure.");
   expect(text).not.toContain("Generate workout");
 });
