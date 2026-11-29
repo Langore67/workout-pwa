@@ -1,0 +1,74 @@
+Training Exposure export integration — G.2.3
+
+The metrics builder adds trainingExposureEvidence without replacing the existing
+trainingExposure compatibility contract. Coach State and Coach Report pass the
+same evidence object through. formatTrainingExposureEvidence is formatting only.
+
+Canonical source:
+- buildTrainingExposureEventSource resolves completed sessions, canonical exercise
+  identity, performed intent, eligibility, taxonomy/provenance, and performed-side
+  flags. Export never interprets session notes or classifies an exercise itself.
+- buildTrainingExposureComparisons supplies all six windows and their comparisons.
+- Per-exercise evidence uses the same canonical comparison aggregator with a
+  subset of those resolved events, not a new eligibility or counting algorithm.
+  Only observed qualifying/control/side counts are projected; exercise session
+  counts are deliberately not asserted.
+- The dashboard and export share the catalog-level laterality selector. Catalog
+  laterality is explicitly separate from period-specific performed-set counts.
+
+Presentation:
+The new evidence replaces the old three-window text in current exports. Older
+metrics without comparison evidence retain their existing three-window fallback;
+no comparisons are fabricated. Schedule and training-role context are retained.
+Valid-classification completeness in Evidence Completeness uses canonical valid
+coverage, including accessory classification, not just movement-pattern rows.
+
+Boundaries and interpretation:
+UTC instants, local date keys, timezone, end inclusion, elapsed milliseconds, and
+history coverage are printed directly from the comparison model. Weeks remain
+Monday-start. Rolling comparisons preserve local final-day progress across DST.
+Unavailable comparisons remain distinct from observed zero counts. Numerators
+and denominators remain visible even when coverage is partial/unavailable.
+Specific patterns and alternate compound-family roll-ups must never be added.
+Accessories, broad-only evidence, individual classification limitations and
+controls remain distinct. No adequacy, severity, confidence, or programming
+assessment is added. Recorded session span does not establish complete logging.
+
+Remaining compatibility consumers (unchanged):
+movementCoverage.ts still projects canonical G.1 exposure into historical
+MovementCoverageEntry status/7d-named fields (using a rolling 14-day window).
+programmingContext.ts retains that projection in its coverage compatibility data
+and uses G.1 session counts for strengthConsistency. Coach State retains those
+fields. buildCoachReport.ts still builds compatibility movement coverage,
+movement intelligence, and coaching priorities from those statuses. The report
+formatter suppresses legacy movement/volume prescriptions when factual exposure
+is present. This slice does not change any of that decision logic or promote
+the new comparison evidence into Next Workout Focus.
+
+Private production inputs, full samples, comparisons, sizes and audit captures
+belong outside Git. Tests require explicit opt-in output paths. Backup restoration
+occurs only in a disposable Playwright IndexedDB context, not a user's live PWA.
+
+G.2.3.1 lossless presentation compaction
+The formatter now prints compact C/P/delta cells, with explicit ~ observed-but-
+unavailable markers and - absence/unavailability. Only measured 0/0/0 cells use
+a dot. Exact UTC intervals, local dates, elapsed milliseconds, nullable values,
+and history/availability states are retained; coverage definitions are shared.
+Explicit NofD fractions retain denominators; no delta is recalculated.
+
+Detailed exercise cells retain Q,K,SQ,SK observations and their supplied deltas
+for all six windows. Documented trailing-zero and zero-vector shorthand is never
+used to turn missing/partial history into measured zero. Classification and
+diagnostic dictionaries use exact string equality, not semantic text matching;
+unique exceptions and repeated issue occurrences remain recoverable. JSON string
+escaping preserves pipes, quotes, backslashes, and line breaks without mutation.
+Catalog entries can reference matching exercise ID/name/laterality by original
+catalog index. Different laterality is explicit; unmatched entries remain in the
+catalog-only table. Catalog scope remains independent from performed-side data.
+
+tests/helpers/decodeCompactTrainingExposure.ts is an independent test-only text
+reader. It imports no calculation model and reconstructs the complete JSON-
+serializable TrainingExposureEvidence for exact deep equality. Production data
+verification checks every field, all 287 exercise identities, all 34 catalog
+entries, fraction denominators, all diagnostic strings, comparisons and windows.
+All unrelated export text, including raw human observations, is byte-preserved.

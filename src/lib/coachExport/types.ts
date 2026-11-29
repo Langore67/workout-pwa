@@ -470,6 +470,7 @@ export type CoachProgrammingContext = {
 };
 
 export type CoachExportMetrics = {
+  trainingExposureEvidence?: import('../../domain/training/trainingExposureEvidence').TrainingExposureEvidence;
   generatedAt: number;
   currentPhase: CurrentPhase;
   bodyComp: {

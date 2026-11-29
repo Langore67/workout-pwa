@@ -154,6 +154,7 @@ export type CoachState = {
   strengthGoalProgress?: CoachExportMetrics["strengthGoalProgress"];
   cardioProgression?: CoachExportMetrics["cardioProgression"];
   trainingExposure?: CoachExportMetrics["trainingExposure"];
+  trainingExposureEvidence?: CoachExportMetrics['trainingExposureEvidence'];
   aerobicBase?: CoachExportMetrics["aerobicBase"];
   aerobicBaseGoalProgress?: CoachExportMetrics["aerobicBaseGoalProgress"];
   explanation: CoachExplanation;

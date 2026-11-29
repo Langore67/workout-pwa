@@ -2310,6 +2310,7 @@ export function buildCoachReport({
     cardio,
     programmingContext: coachState.programmingContext ?? metrics.programmingContext,
     trainingExposure: coachState.trainingExposure ?? metrics.trainingExposure,
+    trainingExposureEvidence: coachState.trainingExposureEvidence ?? metrics.trainingExposureEvidence,
     aerobicBase: coachState.aerobicBase ?? metrics.aerobicBase,
     aerobicBaseGoalProgress: coachState.aerobicBaseGoalProgress ?? metrics.aerobicBaseGoalProgress,
     programming,
