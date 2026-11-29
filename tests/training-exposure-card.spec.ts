@@ -69,6 +69,29 @@ test('defaults, all six windows, current/delta counts, zero patterns and family 
   await noOverflow(page);
 });
 
+test('native period select reserves its full text height for all six labels at mobile widths', async ({ page }, testInfo) => {
+  await boot(page); await mount(page);
+  const select = page.getByLabel('Training Exposure period');
+  const options = await select.locator('option').evaluateAll(options => options.map(option => ({ value: (option as HTMLOptionElement).value, text: option.textContent })));
+  expect(options).toHaveLength(6);
+  const originalViewport = page.viewportSize()!;
+  for (const width of [originalViewport.width, 390, 320]) {
+    await page.setViewportSize({ width, height: originalViewport.height });
+    for (const option of options) {
+      await select.selectOption(option.value);
+      await expect(select).toHaveValue(option.value);
+      const metrics = await select.evaluate(element => {
+        const style = getComputedStyle(element);
+        return { height: element.getBoundingClientRect().height, paddingTop: style.paddingTop, paddingBottom: style.paddingBottom, boxSizing: style.boxSizing, fontSize: style.fontSize, appearance: style.getPropertyValue('appearance'), selectedText: (element as HTMLSelectElement).selectedOptions[0].text };
+      });
+      expect(metrics).toMatchObject({ height: 44, paddingTop: '0px', paddingBottom: '0px', boxSizing: 'border-box', fontSize: '16px', selectedText: option.text });
+      expect(metrics.appearance).not.toBe('none'); // Keep the native picker and arrows.
+      await noOverflow(page);
+    }
+  }
+  await testInfo.attach('native-select-320px', { body: await select.screenshot(), contentType: 'image/png' });
+});
+
 test('classification, provenance, laterality, exact-boundary information and focus return', async ({ page }) => {
   await boot(page); await mount(page);
   await expect(page.getByRole('img', { name: /Distribution of 7 qualifying sets/ })).toBeVisible();
