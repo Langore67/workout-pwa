@@ -26,6 +26,8 @@ import React, { useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db, TemplateItem, SessionItem, Track, SetEntry } from "../db";
+import TrainingIntentControls from '../components/TrainingIntentControls';
+import { TECHNIQUE_RECORDING_ENABLED } from '../domain/sets/recordingIntentWorkflow';
 import {
   isBodyweightEffectiveLoadExerciseName,
 } from "../strength/Strength";
@@ -890,6 +892,7 @@ export default function SessionDetailPage() {
               </span>
             </div>
 
+            {TECHNIQUE_RECORDING_ENABLED && <TrainingIntentControls sessionId={sessionId!} trackId={track.id} historical />}
             {planned?.notes && (
               <div className="muted" style={{ marginTop: 6 }} data-testid={`exercise-notes:${track.id}`}>
                 {planned.notes}

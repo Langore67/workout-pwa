@@ -25,6 +25,8 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "../db";
+import TrainingIntentControls from '../components/TrainingIntentControls';
+import { addRecordingSetSafely, updateRecordingSetSafely, TECHNIQUE_RECORDING_ENABLED } from '../domain/sets/recordingIntentWorkflow';
 import type {
   Track,
   SetEntry,
@@ -1241,8 +1243,11 @@ export default function GymPage() {
     if (!ok) return;
 
     try {
-      await db.sets.where("sessionId").equals(sessionId).delete();
-      await db.sessions.delete(sessionId);
+      await db.transaction('rw', [db.sets, db.sessionItems, db.sessions], async () => {
+        await db.sets.where("sessionId").equals(sessionId).delete();
+        await db.sessionItems.where('sessionId').equals(sessionId!).delete();
+        await db.sessions.delete(sessionId);
+      });
       dispatchCoachDashboardRefresh("session:delete");
       nav("/history");
     } catch (err: any) {
@@ -1884,7 +1889,12 @@ function ExerciseCard({
       else patch.rir = Math.max(0, v) as any;
     }
 
-    await db.sets.update(id, patch as any);
+    const intentAware = TECHNIQUE_RECORDING_ENABLED || (item as any).trainingIntent !== undefined
+      || currentSets.some(s => (s as any).trainingIntent !== undefined);
+    try {
+      if (intentAware) await updateRecordingSetSafely(id, patch as any);
+      else await db.sets.update(id, patch as any); // preserve inactive legacy timing/behavior
+    } catch (e) { window.alert((e as Error).message); }
   }
 
   /* ------------------------------------------------------------------------
@@ -1917,7 +1927,12 @@ function ExerciseCard({
       else if (prefillWeight !== undefined) entry.weight = prefillWeight;
     }
 
-    await db.sets.add(entry as any);
+    const intentAware = TECHNIQUE_RECORDING_ENABLED || (item as any).trainingIntent !== undefined
+      || currentSets.some(s => (s as any).trainingIntent !== undefined);
+    try {
+      if (intentAware) await addRecordingSetSafely(entry as any);
+      else await db.sets.add(entry as any);
+    } catch (e) { window.alert((e as Error).message); }
   }
 
   /* ------------------------------------------------------------------------
@@ -2266,6 +2281,7 @@ function ExerciseCard({
 
         <hr />
 
+        {TECHNIQUE_RECORDING_ENABLED && <TrainingIntentControls sessionId={sessionId} trackId={track.id} />}
         <div className="set-table">
           <div className="set-head">
             <div>Set</div>

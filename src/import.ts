@@ -22,6 +22,8 @@
    ============================================================================ */
 
 import { db } from "./db";
+import { readTrainingIntentRecords } from './domain/sets/trainingIntentRepository';
+import { assertTrainingIntentExerciseReassignment, assertTrainingIntentTrackReassignment } from './domain/sets/persistedTrainingIntent';
 
 export type ImportResult = {
   kind:
@@ -102,7 +104,8 @@ export async function importExercises(csvText: string, opts: ImportOptions = {})
     return { kind: "exercises", rowsRead: rows.length, rowsImported: 0 };
   }
 
-  await db.transaction("rw", db.exercises, async () => {
+  await db.transaction("rw", [db.exercises, db.tracks, db.sessions, db.sessionItems, db.sets], async () => {
+    assertTrainingIntentExerciseReassignment(items.map(i => i.id), await readTrainingIntentRecords());
     // bulkPut = upsert; safe even if user forgot to wipe
     await (db.exercises as any).bulkPut(items);
   });
@@ -131,7 +134,8 @@ export async function importTracks(csvText: string, opts: ImportOptions = {}) {
 
   if (opts.dryRun) return { kind: "tracks", rowsRead: rows.length, rowsImported: 0 };
 
-  await db.transaction("rw", db.tracks, async () => {
+  await db.transaction("rw", [db.exercises, db.tracks, db.sessions, db.sessionItems, db.sets], async () => {
+    assertTrainingIntentTrackReassignment(items.map(i => i.id), await readTrainingIntentRecords());
     await (db.tracks as any).bulkPut(items);
   });
 
@@ -217,7 +221,12 @@ export async function importSets(csvText: string, opts: ImportOptions = {}) {
 
   if (opts.dryRun) return { kind: "sets", rowsRead: rows.length, rowsImported: 0 };
 
-  await db.transaction("rw", db.sets, async () => {
+  await db.transaction("rw", [db.sets, db.sessionItems], async () => {
+    for (const item of items) {
+      const prior = await db.sets.get(item.id);
+      const occurrences = await db.sessionItems.where('sessionId').equals(item.sessionId).toArray();
+      if (prior?.trainingIntent || occurrences.some(i => i.trackId === item.trackId && i.trainingIntent)) throw new Error('Legacy CSV cannot overwrite or append to intent-bearing work; use validated recording or backup restore.');
+    }
     await (db.sets as any).bulkPut(items);
   });
 

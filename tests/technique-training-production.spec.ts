@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 
 test.use({ timezoneId: 'America/New_York', trace: 'off', video: 'off', screenshot: 'off' });
 test('technique contract and storage preserve frozen production evidence and all records', async ({ page }, info) => {
-  const auditDirectory = process.env.IRONFORGE_I7C2_AUDIT ?? process.env.IRONFORGE_I7C1_AUDIT ?? process.env.IRONFORGE_I7B_AUDIT;
+  const auditDirectory = process.env.IRONFORGE_I7C3_AUDIT ?? process.env.IRONFORGE_I7C2_AUDIT ?? process.env.IRONFORGE_I7C1_AUDIT ?? process.env.IRONFORGE_I7B_AUDIT;
   test.skip(!auditDirectory, 'Opt-in private production-backup audit.');
   test.setTimeout(900000);
   const directory = path.resolve(auditDirectory!);
@@ -15,7 +15,9 @@ test('technique contract and storage preserve frozen production evidence and all
   const expectedHash = '2FD4B08B5A22A58D7A4924A7FBCF74F87E223044B38F84E154632CA813739B39';
   const raw = fs.readFileSync(file, 'utf8');
   expect(hash(raw)).toBe(expectedHash);
-  const baselineFile = process.env.IRONFORGE_I7C2_AUDIT
+  const baselineFile = process.env.IRONFORGE_I7C3_AUDIT
+    ? `C:/Users/jeffa/AppData/Local/Temp/ironforge-i7c2-review/invariance-${info.project.name}.json`
+    : process.env.IRONFORGE_I7C2_AUDIT
     ? `C:/Users/jeffa/AppData/Local/Temp/ironforge-i7c1-review/invariance-${info.project.name}.json`
     : process.env.IRONFORGE_I7C1_AUDIT
     ? `C:/Users/jeffa/AppData/Local/Temp/ironforge-i7b-review/invariance-${info.project.name}.json`

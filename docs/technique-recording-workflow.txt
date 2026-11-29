@@ -1,0 +1,143 @@
+I.7.C.3 — inactive technique recording and editing
+================================================
+C.2 committed baseline: 448917b. Technique contract 1.0.0, DB v19 and backup v2
+unchanged. No analytics, PR algorithms, parser grammar or handoff edits.
+
+Workflow
+--------
+TrainingIntentControls is mounted in the existing Gym exercise card and Session
+Detail exercise card. Its outer wrapper returns null unless DEV && VITE_E2E=1,
+the same capability as C.2. No preference/query/localStorage activation exists.
+The dedicated Playwright server is a disposable browser origin, not the PWA DB.
+There is no production control for creating intent-bearing work. Existing storage
+APIs are not an authentication boundary; arbitrary console/Dexie writes remain
+unsupported, as in C.1. Do not set the E2E flag for normal recording.
+
+One exercise objective selector: Ordinary training / Technique development. Legacy
+or explicitly unspecified objectives are displayed, never normalized on viewing.
+The user explicitly adopts new defaults through this selector. Both productive
+choices delegate to setOccurrenceTrainingIntent; completed work is frozen first.
+Reusable Exercise/Track records are untouched. Subsequent sets inherit these
+defaults. Raw measurements and stored warmup/working/drop/failure type remain
+independent. No load/RIR/prose inference is introduced.
+
+The collapsed set-details disclosure contains optional pending-set overrides:
+inherit; ordinary productive; technique productive; technique practice. Objective
+and exposure convenience choices preserve an existing execution-standard override.
+Removing those dimensions resumes inheritance without deleting an independent
+cohort override. No cohort-assignment or baseline-reset UI exists.
+
+Completed rows display their frozen effective context, including whether objective
+was inherited or overridden, legacy technique practice/control, and explicit cohort
+reference or unknown. Historical correction requires selecting exact completed
+sets, selecting a correction, and confirming the count/scope. The repository applies
+the entire selection atomically, tagging explicit_correction. Other completed sets
+are not changed. Inherit in this correction explicitly resolves against the current
+occurrence defaults; it is not an implicit restoration of an earlier snapshot.
+Historical records missing SessionItem get an occurrence only on an explicit write.
+Multiple same-track occurrences are rejected until explicit occurrence selection is
+available, not silently assigned to the first item.
+
+History's disclosure permits load/reps/RIR/raw observation edits through the existing
+measurement repository. Gym numeric-pad fields keep their existing UX and route
+intent-bearing writes through the recording adapter. Unrelated edits keep snapshots
+byte-equivalent. Ordinary completion captures context once. Undo retains it;
+recompletion reuses it. Changing the stored set type of previously completed
+intent-bearing work is rejected pending a separately approved type-correction path.
+
+Write-path inventory and safety disposition
+------------------------------------------
+* GymPage.updateSet/addSet: thin recording adapter, not another resolver. Metadata-
+  free work retains raw legacy behavior; intent-bearing work requires the gated
+  workflow and accepted repository validation. Related writes are transactional.
+  While the gate is off, metadata-free rendered rows use their original direct
+  Dexie write timing and the inactive control is not mounted. Intent-bearing rows
+  route to the guarded adapter even with the gate off and are refused. Once the
+  test capability is on, all recording calls use the validated adapter. This avoids
+  introducing a checkbox-completion timing regression into ordinary recording.
+* Gym finish / shared finalizeGymSessionWrites: metadata-free sessions use unchanged
+  PR calculation. Intent-bearing sessions are allowed only in the isolated gate;
+  finalize timestamps/notes without calling PR engines or awarding records. Existing
+  PR snapshots are retained, not removed or recomputed. SessionComplete is read-only.
+* GymPageLegacy (still routed): add/edit/finalize explicitly reject sessions with
+  structured intent. Deletion removes work rather than transferring/reclassifying
+  it. It is not an alternative recording bypass.
+* ExerciseCardBase is unmounted (no caller); direct legacy methods must be reviewed
+  before any future remount. This slice does not revive or refactor that component.
+* SessionDetail title/notes/cardio metadata: partial Session updates; no intent
+  owner fields live there. New set edits/corrections use accepted repository APIs.
+* History session deletion: existing transaction removes session, sets and items.
+  Gym cancellation now likewise removes all three atomically, including occurrence
+  metadata. Set deletion removes its own wrapper; no separate cohort registry exists.
+* Occurrence order / set order: metadata lives on the same records and no supported
+  order edit reconstructs intent. Changing timestamps does not rebuild snapshots.
+* Session creation (StartPage/template, ad-hoc, V1 import): fresh explicit field
+  literals, no performed-intent copy. Existing writers are not globally stamped.
+* First intent occurrence in a template-backed session: materialize its existing
+  entire template plan, preserving overrides/order/notes so Gym's switch away from
+  template fallback cannot lose other plan data. No objective is written to templates.
+* Template duplication: duplicates template structure, not SessionItem/Set metadata.
+  There is no supported full completed-session record duplication operation. Text
+  session snapshots are not DB clones. P.4 must define planned versus performed copy
+  semantics before introducing such duplication. Do not bulk-copy intent wrappers.
+* Exercise substitution/track reassignment: no new UI; existing C.1 guided resolver,
+  catalog merge and undo guards reject affected intent-bearing identities. No cohort
+  reassignment is invented. Archive retains canonical identity and metadata.
+* Maintenance UI real Dexie adapter: transaction includes identity/intent tables;
+  rejects track identity/type/mode changes affecting intent records, exercise merge
+  changes affecting canonical ownership, and set type/completion rewrites. Safe
+  partial metadata/measurement edits preserve wrappers. A dry run can show an
+  otherwise applicable operation; final transactional write guard rejects it with
+  a clear error and rolls back prior writes. Pure fake audit adapters have no live
+  records and remain generic. This slice executes no live maintenance.
+* Developer repairRomanianDeadliftHistory: transactional guard rejects affected
+  intent-bearing tracks/legacy embedded references before any reassignment.
+* import.ts table-CSV upserts: reject affected exercise/track identities and set
+  overlap/appends to intent-bearing occurrences, rather than overwrite wrappers or
+  append unclassified sets. Other legacy CSV behavior is unchanged.
+* Paste Workout/ImportCsvPage: fresh session/set IDs and fresh occurrence literals;
+  existing catalog/track updates spread existing records and do not repoint identity.
+  Master execution log creates fresh identities; no performed metadata is copied.
+  Legacy journal object API still rejects structured metadata. V2 stays isolated.
+* fixImportedSessions (and its forwarding aliases): spreads original Session records,
+  updates template links/completion timestamps only; no set/item metadata rewrite.
+* Backup/restore: C.1 validates complete incoming intent graph before replacement,
+  round-trips snapshots/overrides, and never populates missing historical metadata.
+  No automatic backfill/migration/recovery recomputation is introduced.
+
+Provenance and execution ownership
+---------------------------------
+Accepted contract resolver remains sole authority. Invalid combinations fail closed
+and display errors; convenience labels do not bypass track/cohort validation. A
+new technique objective does not create an execution cohort. Returning to ordinary
+does not assert comparability with any prior standard. Unknown remains unknown.
+Existing explicit exercise-scoped refs survive default changes and unrelated edits.
+
+Activation prerequisites / recommended I.7.D sequence
+---------------------------------------------------
+1. Keep these controls and V2 production imports inactive. Verify backup validation,
+   identity guards and population provenance before any live metadata is recorded.
+2. Integrate one accepted contract resolution into canonical exposure: productive
+   technique counts as qualifying work subject to ordinary eligibility, practice
+   remains outside; retain historical 89 legacy technique records unchanged.
+3. Integrate explicit comparison exclusions/cohort compatibility into Strength Signal,
+   progression, anchors/benchmarks and contributor details with exact legacy
+   invariance. Do not infer cohort compatibility or reset benchmarks automatically.
+4. Complete PR safety decisions (Q.2), including later recomputation and historical
+   corrections. Suppressing isolated finish awards is not an approved PR algorithm.
+5. Review malformed metadata policy, multi-occurrence selection, completed type edits
+   and cohort lifecycle. P.4 governs future planning/duplication semantics.
+6. Complete/approve V2 duration/distance/assisted-load and other legitimate V1 forms
+   before making it the default return format. No grammar expansion here.
+7. Only after acceptance, replace the development-only gate with an explicitly
+   approved rollout and update instructions. No production activation is authorized.
+
+Narrow-layout verification limitation
+------------------------------------
+At a 320px simulated iPhone viewport, the existing Gym page measures 358px wide
+on BOTH committed C.2 and this implementation. The new control is viewport-
+constrained (right edge 289px) and introduces no additional overflow. History
+passes the complete document-width check at 320px. The existing Gym grid/header
+overflow is not hidden, clipped or broadly redesigned here. It remains a separate
+layout limitation requiring approved scope; screenshots and baseline/current JSON
+measurements are retained outside the repository.

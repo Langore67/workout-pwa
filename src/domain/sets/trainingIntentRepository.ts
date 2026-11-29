@@ -8,7 +8,7 @@ import {
   type SetTrainingIntent, type TrainingIntentRecords,
 } from './persistedTrainingIntent';
 
-async function records(): Promise<TrainingIntentRecords> {
+export async function readTrainingIntentRecords(): Promise<TrainingIntentRecords> {
   const [exercises, tracks, sessions, sessionItems, sets] = await Promise.all([
     db.exercises.toArray(), db.tracks.toArray(), db.sessions.toArray(), db.sessionItems.toArray(), db.sets.toArray(),
   ]);
@@ -17,7 +17,7 @@ async function records(): Promise<TrainingIntentRecords> {
 async function write<T>(operation: () => Promise<T>): Promise<T> {
   return db.transaction('rw', [db.exercises, db.tracks, db.sessions, db.sessionItems, db.sets], async () => {
     const result = await operation();
-    assertTrainingIntentRecords(await records());
+    assertTrainingIntentRecords(await readTrainingIntentRecords());
     return result;
   });
 }
@@ -114,5 +114,36 @@ export async function patchTrainingSetMeasurements(setId: string, patch: Pick<Pa
   await db.transaction('rw', db.sets, async () => {
     if (!await db.sets.get(setId)) throw new Error('Set not found.');
     await db.sets.update(setId, patch);
+  });
+}
+
+/** Recording adapter only; completed context is never rebuilt during ordinary edits. */
+export async function patchTrainingIntentRecordingSet(setId: string, occurrenceId: string, patch: Partial<SetEntry>): Promise<void> {
+  const allowed = ['weight', 'reps', 'rir', 'notes', 'seconds', 'distance', 'distanceUnit', 'setType', 'completedAt'];
+  if (Object.keys(patch).some(k => !allowed.includes(k))) throw new Error('Unsupported recording field.');
+  if ('setType' in patch && !['warmup', 'working', 'drop', 'failure'].includes(String(patch.setType))) throw new Error('Unsupported recorded set type.');
+  await write(async () => {
+    const set = await db.sets.get(setId);
+    if (!set) throw new Error('Set not found.');
+    await context(occurrenceId, set);
+    if (set.trainingIntent?.snapshot && patch.setType !== undefined && patch.setType !== set.setType) throw new Error('Completed set type requires a separately approved historical correction; intent snapshot retained.');
+    const { completedAt, ...measurements } = patch;
+    await db.sets.update(setId, measurements);
+    if ('completedAt' in patch) {
+      if (completedAt === undefined) await db.sets.update(setId, { completedAt: undefined }); // retain snapshot on undo
+      else await completeTrainingIntentSet(setId, occurrenceId, completedAt);
+    }
+  });
+}
+
+export async function correctCompletedTrainingIntentSelection(occurrenceId: string, setIds: string[], overrides: (set: SetEntry) => TechniqueDesignation | undefined): Promise<void> {
+  if (!setIds.length || new Set(setIds).size !== setIds.length) throw new Error('Select distinct completed sets to correct.');
+  await write(async () => {
+    for (const id of setIds) {
+      const set = await db.sets.get(id);
+      if (!set || !set.completedAt) throw new Error('Correction scope contains missing or incomplete work.');
+      await context(occurrenceId, set);
+      await correctCompletedTrainingIntent(id, occurrenceId, overrides(set));
+    }
   });
 }
