@@ -1,9 +1,8 @@
 /**
- * Versioned movement taxonomy contract for future Training Exposure work.
+ * Versioned movement taxonomy contract for Training Exposure.
  *
  * This module is intentionally consumer-neutral. It does not read Exercise
- * records, infer from names, or participate in the legacy Strength Signal or
- * Training Exposure resolvers.
+ * records, infer from names, or participate in the legacy Strength Signal resolver.
  */
 
 export const MOVEMENT_TAXONOMY_VERSION = "1.1.0" as const;

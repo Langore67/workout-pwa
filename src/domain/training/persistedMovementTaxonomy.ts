@@ -1,4 +1,5 @@
 import { MOVEMENT_TAXONOMY_VERSION, resolveMovementTaxonomyClassification, isMovementTaxonomyLaterality, type MovementTaxonomyDisposition, type MovementTaxonomyPattern, type MovementTaxonomyFamily, type MovementTaxonomyLaterality } from './movementTaxonomyContract';
+import type { MovementTaxonomyResolution } from './movementTaxonomyContract';
 
 /** Optional non-indexed exercise metadata. Family is stored only for broad-only evidence. */
 export type PersistedMovementTaxonomy = {
@@ -25,6 +26,16 @@ export function validatePersistedMovementTaxonomy(value: unknown): string[] {
   if (row.family !== undefined && (row.pattern !== undefined || row.disposition !== undefined)) errors.push('Family is only persisted for broad-only evidence; specific families are derived.');
   if (row.disposition === 'pattern' && !row.pattern) errors.push('Pattern disposition requires a specific pattern.');
   return errors;
+}
+
+/** Resolve validated persisted evidence without repairing it or inferring from names. */
+export function resolvePersistedMovementTaxonomy(value: unknown, performedSetLaterality: MovementTaxonomyLaterality = 'unknown'): MovementTaxonomyResolution {
+  if (value === undefined) return resolveMovementTaxonomyClassification({ performedSetLaterality });
+  const errors = validatePersistedMovementTaxonomy(value);
+  const row = value && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, unknown> : {};
+  const result = resolveMovementTaxonomyClassification({ ...row, evidenceSource: row.provenance, performedSetLaterality });
+  if (!errors.length) return result;
+  return Object.freeze({ ...result, state: result.state === 'conflicting' ? 'conflicting' : 'invalid', provenance: result.state === 'conflicting' ? 'conflicting_classification' : 'invalid_classification', issues: Object.freeze(errors) });
 }
 
 /** Merging must not silently abandon a reviewed source classification. */

@@ -1,0 +1,60 @@
+G.2.1 calculation contract
+
+buildTrainingExposureComparisons returns a separate typed calculation model.
+It does not change TrainingExposureContext or any dashboard/export consumer.
+The source-based entry point allows reuse of an already resolved G.1 event
+population. Explicit period definitions delegate to the existing shared
+movement accounting aggregator; no comparator or exercise classifier is copied.
+
+Boundary semantics
+------------------
+Current windows are exactly G.1 windows. Monday-start weeks are the approved
+semantics (localWeekdayForDate maps Monday to 1, Sunday to 7).
+
+Week-to-date uses the previous week's matching local weekday and wall-clock
+time. The previous-full-week comparison uses the immediately preceding full
+week. Rolling comparisons shift both current boundaries backward by N local
+calendar days and preserve endpoint inclusion. They match the elapsed portion
+of the final calendar day. The unused remainder of the previous period's final
+day is intentionally excluded; periods do not overlap. For example, November
+14 00:00 through November 27 08:51 compares with October 31 00:00 through
+November 13 08:51, both inclusive. DST may change elapsed milliseconds; equal
+milliseconds are not forced. Boundaries, timezone and elapsedMilliseconds are
+explicit. All-history has no previous period or delta.
+
+Coverage and counts
+-------------------
+Coverage begins at the earliest available completed, nondeleted session's
+start time (or end time if start time is unavailable). It is a recorded-span
+proxy, not evidence of complete training capture or absence of logging gaps.
+The source-only API requires that history floor explicitly; unknown history
+does not infer zero exposure from an empty event array.
+
+Fully covered periods expose numbers, including genuine recorded zeros.
+Partial or unavailable coverage yields null comparison metrics/differences.
+observedCounts remains available for inspection without presenting partial
+observations as a complete comparison. All-history previous/difference values
+are null explicitly. No percentage change, scoring, target, or recommendation
+is introduced. Difference always means current minus previous in count units.
+
+QualifyingSets includes working/drop/failure events. WorkingSets retains only
+working events; those three set-type counts reconcile to qualifyingSets.
+Control exposure and control performed-side counts remain separate. Exercise
+laterality never fills performed-set laterality or changes counts.
+
+Completeness denominator is every qualifying set. Classified counts specific
+patterns, broad-only evidence, and valid accessory dispositions. Unsupported,
+missing, invalid, conflicting, unresolved, and unmapped evidence remains visible
+outside that numerator. MovementClassified excludes accessories; SpecificPattern
+is narrower again. ReviewedPersisted includes reviewed_catalog_mapping and
+explicit_metadata provenance. Controls retain their own completeness denominator.
+Complete broad-only classification does not imply complete specific-pattern
+comparability. Valid coverage, granularity, and reviewed provenance remain
+independent factual counts for both periods, without interpretation heuristics.
+Family rollups are alternative views of specific-pattern sets, never additional
+sets. Provenance and all accounting states have independent signed differences.
+
+Private production reports remain outside Git. The opt-in test reads a verified
+post-migration backup, compares exact G.1 outputs to the saved audit capture, and
+exports all current/previous/difference fields for six windows. Browser projects
+use America/New_York at the fixed November 27 baseline.

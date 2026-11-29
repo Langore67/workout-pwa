@@ -117,7 +117,7 @@ test("Coach suppresses Training Roles when exposure is entirely untagged and sho
   expect(format(tagged)).toContain("Primary:");
 });
 
-test("legacy Movement Coverage projects the shared rolling exposure without raw recounting", () => {
+test("legacy Movement Coverage does not promote broad-only exposure into a specific pattern", () => {
   const trainingExposure = context();
   const coverage = buildMovementCoverage({
     sessions: [], sets: [], tracks: [], exercises: [], anchorIntelligence: [],
@@ -130,7 +130,8 @@ test("legacy Movement Coverage projects the shared rolling exposure without raw 
     periodKind: "rolling_14_days",
     volumeWindowDays: 14,
   });
-  expect(push).toMatchObject({ effectiveSets7d: 1, directEffectiveSets7d: 1, supportEffectiveSets7d: 0, sessionCount7d: 1 });
+  expect(push).toMatchObject({ effectiveSets7d: 0, directEffectiveSets7d: 0, supportEffectiveSets7d: 0, sessionCount7d: 0 });
+  expect(trainingExposure.windows.rolling14Days.taxonomy.broadFamilyOnlyQualifying).toEqual({ push: 1 });
 });
 
 test("Coach text suppresses legacy movement/volume prescriptions when factual exposure exists", () => {

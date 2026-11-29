@@ -539,6 +539,24 @@ test.describe("Start Coach Dashboard", () => {
     await expect(todayActions.getByRole("button", { name: /Progress/i })).toBeVisible();
   });
 
+  test('renders primary Training Exposure from the canonical dashboard loader', async ({ page }) => {
+    await resetDexieDb(page);
+    await seedCoachDashboardData(page);
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await waitForCoachDashboardReady(page);
+    const exposure = page.getByTestId('coach-dashboard-training-exposure');
+    await expect(exposure).toBeVisible();
+    await expect(exposure.getByLabel('Training Exposure period')).toHaveValue('rolling_14_days');
+    const expected = await page.evaluate(async () => {
+      const { loadTrainingExposureCardModel } = await import('/src/lib/coachDashboard/trainingExposureCardModel.ts');
+      return (await loadTrainingExposureCardModel(Date.now())).comparisons.windows.rolling_14_days.current.observedCounts;
+    });
+    await expect(exposure.getByTestId('exposure-summary-sets').locator('strong')).toHaveText(String(expected.qualifyingSets));
+    await expect(exposure.getByTestId('exposure-summary-sessions').locator('strong')).toHaveText(String(expected.qualifyingStrengthSessions));
+    await expect(page.getByTestId('coach-dashboard-body')).toBeVisible();
+    await expect(page.getByTestId('coach-dashboard-performance')).toBeVisible();
+  });
+
   test("renders CoachState cards from live export metrics", async ({ page }) => {
     await resetDexieDb(page);
     await seedCoachDashboardData(page, { includeCardio: true });

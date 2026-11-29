@@ -53,6 +53,8 @@ import { PerformanceCard } from "../components/coachDashboard/PerformanceCard";
 import { ProgrammingIntelligenceCard } from "../components/coachDashboard/ProgrammingIntelligenceCard";
 import { AICoachingPromptCard } from "../components/AICoachingPromptCard";
 import { WeeklyVolumeCard } from "../components/coachDashboard/WeeklyVolumeCard";
+import { TrainingExposureCard } from '../components/coachDashboard/TrainingExposureCard';
+import { loadTrainingExposureCardModel, type TrainingExposureCardModel } from '../lib/coachDashboard/trainingExposureCardModel';
 import { buildCoachExportMetrics } from "../lib/coachExport/buildCoachExportMetrics";
 import { formatCoachExportText } from "../lib/coachExport/formatCoachExportText";
 import type { CoachExportMetrics } from "../lib/coachExport/types";
@@ -249,6 +251,9 @@ export default function StartPage() {
   const [coachReport, setCoachReport] = useState<CoachReport | null>(null);
   const [coachExportText, setCoachExportText] = useState("");
   const [coachLoading, setCoachLoading] = useState<boolean>(true);
+  const [exposureCard, setExposureCard] = useState<TrainingExposureCardModel | null>(null);
+  const [exposureLoading, setExposureLoading] = useState(true);
+  const [exposureError, setExposureError] = useState<string | null>(null);
   const [coachStateError, setCoachStateError] = useState<string | null>(null);
   const [hasLoadedCoachDashboard, setHasLoadedCoachDashboard] = useState(false);
   const coachStateRef = useRef<CoachState | null>(null);
@@ -297,6 +302,7 @@ export default function StartPage() {
     const preserveExisting = hasLoadedRef.current || coachStateRef.current != null;
     const startedAt = Date.now();
     const shouldShowLoading = reason === "initial" || !preserveExisting;
+    setExposureLoading(true);
 
     if (shouldShowLoading) {
       setCoachLoading(true);
@@ -348,6 +354,14 @@ export default function StartPage() {
       );
       setCoachStateError(null);
       setHasLoadedCoachDashboard(true);
+      try {
+        const exposure = await loadTrainingExposureCardModel(metrics.generatedAt);
+        if (!mountedRef.current || requestId !== refreshRequestIdRef.current) return;
+        setExposureCard(exposure);
+        setExposureError(null);
+      } catch {
+        if (mountedRef.current && requestId === refreshRequestIdRef.current) setExposureError('The recorded training data could not be loaded.');
+      }
       await savePersistedCoachComparisonSnapshot(buildPersistedCoachComparisonSnapshot(currentCoachState));
     } catch (err: any) {
       coachDashboardLog(`[${requestId}] refresh failed`, {
@@ -361,6 +375,7 @@ export default function StartPage() {
         setCoachReport(null);
         setCoachExportText("");
         setCoachStateError(err?.message || "Coach dashboard unavailable.");
+        setExposureError('The recorded training data could not be loaded.');
         setHasLoadedCoachDashboard(true);
       }
     } finally {
@@ -368,6 +383,7 @@ export default function StartPage() {
       if (shouldShowLoading) {
         setCoachLoading(false);
       }
+      setExposureLoading(false);
       coachDashboardLog(`[${requestId}] refresh complete`, {
         elapsedMs: Date.now() - startedAt,
       });
@@ -859,6 +875,7 @@ export default function StartPage() {
           </div>
         </div>
 
+        {!hasCoachDashboardContent ? <div style={{ marginTop: 12 }}><TrainingExposureCard model={exposureCard} loading={exposureLoading} error={exposureError} onRetry={() => void refreshCoachDashboard('background')} /></div> : null}
         {coachLoading && !hasLoadedCoachDashboard ? (
           <div className="card" data-testid="coach-dashboard-loading" style={{ marginTop: 12 }}>
             <div style={{ fontWeight: 800 }}>Building coach dashboard...</div>
@@ -889,6 +906,7 @@ export default function StartPage() {
             }}
           >
             <CoachSnapshotCard snapshot={coachDashboardModel.snapshot} actions={coachDashboardModel.actions} />
+            <TrainingExposureCard model={exposureCard} loading={exposureLoading} error={exposureError} onRetry={() => void refreshCoachDashboard('background')} />
             <div
               aria-label="Primary coach dashboard metrics"
               style={{
