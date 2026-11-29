@@ -9,110 +9,6 @@ import { buildCoachStateFromExportMetrics } from "../src/lib/coachState/buildCoa
 import { buildPersistedCoachComparisonSnapshot, withCoachStateComparison } from "../src/lib/coachState/coachExplainability";
 
 function buildFixture(overrides: any = {}) {
-  const weeklyVolume = {
-    windowDays: 7,
-    asOf: new Date("2026-07-06T09:00:00-04:00").toISOString(),
-    groups: [
-      {
-        bucket: "chest_pressing",
-        label: "Chest Pressing",
-        primeCredit: 3,
-        supportCredit: 1.5,
-        exposureCount: 0,
-        totalCredit: 4.5,
-        status: "watch",
-        examples: ["Bench Press"],
-      },
-      {
-        bucket: "lats",
-        label: "Lats",
-        primeCredit: 4,
-        supportCredit: 2,
-        exposureCount: 0,
-        totalCredit: 6,
-        status: "solid",
-        examples: ["Lat Pulldown"],
-      },
-      {
-        bucket: "glute_med_min",
-        label: "Glute Med/Min",
-        primeCredit: 0,
-        supportCredit: 0,
-        exposureCount: 2,
-        totalCredit: 0.5,
-        status: "watch",
-        examples: ["Locked Clams"],
-      },
-    ],
-    rollups: [
-      {
-        id: "chest_push",
-        label: "Chest / Push",
-        totalCredit: 4.5,
-        exposureCount: 0,
-        status: "watch",
-        parts: [{ bucket: "chest_pressing", label: "Chest Pressing", credit: 3, exposureCount: 0 }],
-      },
-      {
-        id: "back_pull",
-        label: "Back / Pull",
-        totalCredit: 6,
-        exposureCount: 0,
-        status: "solid",
-        parts: [{ bucket: "lats", label: "Lats", credit: 6, exposureCount: 0 }],
-      },
-      {
-        id: "lower_glutes",
-        label: "Lower / Glutes",
-        totalCredit: 0.5,
-        exposureCount: 2,
-        status: "watch",
-        parts: [{ bucket: "glute_med_min", label: "Glute Med/Min", credit: 0.5, exposureCount: 2 }],
-      },
-    ],
-    balances: [
-      {
-        id: "push_pull",
-        label: "Push / Pull",
-        leftLabel: "Push",
-        rightLabel: "Pull",
-        leftValue: 4.5,
-        rightValue: 6,
-        ratio: 0.75,
-        status: "solid",
-        statusLabel: "Push Behind",
-        direction: "right_ahead",
-        summary: "Pull volume is ahead of push volume.",
-        currentText: "Push: 4.5 effective sets | Pull: 6 effective sets",
-        explanation: "Pull volume is about 1.3× push volume over the recent 7-day window.",
-        action: "Add 3-5 pushing sets over the next 7 days, or hold pull volume steady.",
-        ratioText: "Internal ratio: 0.75",
-        isContextuallyAcceptable: false,
-        note: "Push is slightly behind pull.",
-      },
-      {
-        id: "glute_max_med_min",
-        label: "Glute Max / Med-Min",
-        leftLabel: "Glute Max",
-        rightLabel: "Glute Med/Min",
-        leftValue: 6,
-        rightValue: 0.5,
-        ratio: 12,
-        status: "intervene",
-        statusLabel: "Strong Hip-Extension Bias",
-        direction: "left_ahead",
-        summary: "Glute max volume is ahead of hip-stability work.",
-        currentText: "Glute Max: 6 effective sets | Glute Med/Min: 0.5 effective sets",
-        explanation: "Glute max volume is about 12× hip-stability volume.",
-        action: "Add 2-4 hip-stability sets or corrective exposures.",
-        ratioText: "Internal ratio: 12.00",
-        note: "Glute med/min exposure is far behind glute max.",
-      },
-    ],
-    unclassified: [{ exerciseName: "Mystery Row", setCount: 1 }],
-    status: "watch",
-    summary: "Weekly volume is mixed. Push is slightly behind pull.",
-  };
 
   return {
     coachState: {
@@ -213,7 +109,6 @@ function buildFixture(overrides: any = {}) {
         watchItems: ["Trap compensation remains a carry constraint", "Joint feedback appears under higher-fatigue conditions"],
         resolved: [],
       },
-      trainingVolume: weeklyVolume,
     },
     metrics: {
       generatedAt: Date.UTC(2026, 6, 6, 9, 0, 0, 0),
@@ -288,7 +183,6 @@ function buildFixture(overrides: any = {}) {
       trainingSignals: { movementQuality: [], stimulusCoverage: [], fatigueReadiness: [], nextWorkoutFocus: [], discussWithGaz: [] },
       patternSummary: { movementQuality: [], stimulus: [], fatigue: [], constraints: [], progression: [] },
       nextWorkoutFocus: { progressionGuardrails: [], executionPriorities: [], adjustmentTriggers: [] },
-      weeklyVolume,
       exportConfidence: { score: 80, label: "Strong", components: { waistReadiness: 80, weightDataReady: 80, strengthDataReady: 80, coherenceScore: 80 } },
       readinessNotes: [],
       dataNotes: [],
@@ -350,18 +244,7 @@ test("coach report maps snapshot, body, performance, goals, learnings, and cardi
   expect(report.learnings?.whatsWorking).toContain("Pull: strong lat stimulus");
   expect(report.learnings?.watchNow).toContain("Trap compensation remains a carry constraint");
 
-  expect(report.weeklyVolume?.title).toBe("Rolling 7-Day Volume");
-  expect(report.weeklyVolume?.note).toContain("Recent pulling volume exceeds pressing volume.");
-  expect(report.weeklyVolume?.rows.map((row) => row.value).join(" ")).toContain("effective sets");
-  expect(report.weeklyVolume?.rows.map((row) => row.value).join(" ")).toContain("control exposures");
-  expect(report.weeklyVolume?.rows.find((row) => row.label === "Arms")?.value).toContain("indirect support");
-  expect(report.weeklyVolume?.balanceRows.find((row) => row.label === "Push / Pull")?.statusLabel).toBe("Push Behind");
-  expect(report.weeklyVolume?.balanceRows.find((row) => row.label === "Push / Pull")?.currentText).toContain("Push:");
-  expect(report.weeklyVolume?.balanceRows.find((row) => row.label === "Push / Pull")?.currentText).toContain("Pull:");
-  expect(report.weeklyVolume?.balanceRows.find((row) => row.label === "Push / Pull")?.action).toContain("pushing sets");
-  expect(report.weeklyVolume?.detailRows?.find((row) => row.label === "Chest Pressing")?.value).toContain("Prime");
-  expect(report.weeklyVolume?.detailRows?.find((row) => row.label === "Glute Med/Min")?.value).toContain("Exposure");
-  expect(report.weeklyVolume?.unclassified).toContain("Mystery Row: 1 set");
+  expect(report.weeklyVolume).toBeUndefined();
 
   expect(report.cardio?.isEmpty).toBeFalsy();
   expect(report.cardio?.rows.map((line) => line.label)).toContain("Last 7 Days");
@@ -546,7 +429,7 @@ test("coach report includes structured export-only sections", async () => {
   );
 });
 
-test("coach report weekly volume balances use corrected direction labels and multipliers", async () => {
+test("coach report suppresses legacy volume judgments even in older report inputs", async () => {
   const report = {
     generatedAt: new Date(Date.UTC(2026, 6, 6, 9, 0, 0, 0)).toLocaleString(),
     snapshot: {
@@ -656,21 +539,10 @@ test("coach report weekly volume balances use corrected direction labels and mul
   } as any;
 
   const text = formatCoachReportText(report as any);
-  expect(text).toContain("Push / Pull: Push Behind");
-  expect(text).toContain("Pull volume is about 3.8× push volume over the recent 7-day window.");
-  expect(text).toContain("Pressing / Scapular: Scapular Support Ahead");
-  expect(text).toContain("Scapular-support volume is about 2.8× pressing volume over the recent 7-day window.");
-  expect(text).toContain("Quads / Posterior Chain: Posterior Chain Ahead");
-  expect(text).toContain("Posterior-chain volume is about 1.6× quad volume over the recent 7-day window.");
-  expect(text).toContain("Glute Max / Med-Min: Strong Hip-Extension Bias");
-  expect(text).toContain("Glute-max volume is about 21.3× hip-stability volume.");
-  expect(text).toContain("Core / Carry: Core Ahead");
-  expect(text).toContain("Core work is present, while no recent carry exposure was recorded.");
-  expect(text).toContain("No immediate change needed. Maintain the current emphasis for now.");
-  expect((text.match(/No immediate change needed\. Maintain the current emphasis for now\./g) ?? [])).toHaveLength(1);
-  expect(text).not.toContain("0.3x higher");
-  expect(text).not.toContain("0.4x higher");
-  expect(text).not.toContain("0.6x higher");
+  // I.1.C: older report inputs cannot reactivate retired volume analytics.
+  expect(text).not.toContain("Rolling 7-Day Volume");
+  expect(text).not.toContain("What to change:");
+  expect(text).not.toContain("Strong Hip-Extension Bias");
   expect(text).not.toContain("Infinity");
 });
 

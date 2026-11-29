@@ -1,6 +1,4 @@
 import { expect, test } from "@playwright/test";
-import type { Exercise, Session, SetEntry, Track } from "../src/db";
-import { buildWeeklyVolume } from "../src/lib/coachExport/weeklyVolume";
 import type { CoachExportMetrics } from "../src/lib/coachExport/types";
 import { buildCoachReport } from "../src/lib/coachReport/buildCoachReport";
 import { formatCoachReportText } from "../src/lib/coachReport/formatCoachReportText";
@@ -102,7 +100,7 @@ function balance(overrides: Record<string, any>) {
   };
 }
 
-function metricsWithBalance(row: Record<string, any>, contributions: NonNullable<NonNullable<CoachExportMetrics["weeklyVolume"]>["latestSession"]>["contributions"] = []) {
+function metricsWithBalance(row: Record<string, any>, contributions: Array<{ exerciseName: string; bucket: string; kind: "prime" | "support" | "exposure"; count: number }> = []) {
   return baseMetrics({
     weeklyVolume: {
       ...baseMetrics().weeklyVolume!,
@@ -118,7 +116,8 @@ function metricsWithBalance(row: Record<string, any>, contributions: NonNullable
   });
 }
 
-test("missing vertical push with shoulder sensitivity becomes a high movement priority", () => {
+// I.1.B intentionally retires coverage-to-priority assertions, not volume/recovery rules.
+test("missing vertical push with shoulder sensitivity does not become a movement priority", () => {
   const metrics = baseMetrics({
     movementCoverage: {
       ...baseMetrics().movementCoverage!,
@@ -139,15 +138,11 @@ test("missing vertical push with shoulder sensitivity becomes a high movement pr
   const { report } = buildProgramming(metrics);
   const verticalPush = report.programming?.priorities.find((priority) => priority.title === "Vertical Push");
 
-  expect(verticalPush?.priority).toBe("high");
-  expect(verticalPush?.category).toBe("movement");
-  expect(verticalPush?.evidence).toContain("Vertical Push Missing");
-  expect(verticalPush?.evidence).toContain("Shoulder sensitivity remains active.");
-  expect(verticalPush?.evidence.filter((item) => /shoulder/i.test(item))).toHaveLength(1);
-  expect(verticalPush?.coachAction).toBe("Resume vertical pressing only within pain-free range.");
+  expect(verticalPush).toBeUndefined();
+  expect(report.programming?.priorities).toEqual([]);
 });
 
-test("missing carry is medium priority and does not choose a specific exercise", () => {
+test("missing carry does not create a programming prescription", () => {
   const metrics = baseMetrics({
     movementCoverage: {
       ...baseMetrics().movementCoverage!,
@@ -161,42 +156,36 @@ test("missing carry is medium priority and does not choose a specific exercise",
   const { report } = buildProgramming(metrics);
   const carry = report.programming?.priorities[0];
 
-  expect(carry?.title).toBe("Carry");
-  expect(carry?.priority).toBe("medium");
-  expect(carry?.coachAction).toBe("Add one loaded-carry exposure.");
-  expect(carry?.coachAction).not.toContain("Farmer");
-  expect(carry?.coachAction).not.toContain("Suitcase");
+  expect(carry).toBeUndefined();
+  expect(report.coachingActions?.actions).toEqual([]);
 });
 
-test("carry imbalance remains but latest workout carry work prevents immediate repeat instruction", () => {
+test("legacy carry imbalance creates no priority even with latest-session carry work", () => {
   const metrics = metricsWithBalance(
     {},
     [{ exerciseName: "farmer carry", bucket: "carry_grip", kind: "prime", count: 2 }]
   );
 
+  // I.1.C: legacy credits, ratios and latest-session annotations are inert.
   const { report, text } = buildProgramming(metrics);
-  const carry = report.programming?.priorities.find((priority) => priority.title === "Core Ahead");
-
-  expect(carry?.recentAction?.status).toBe("completed_latest_session");
-  expect(carry?.recentAction?.evidence).toEqual(["Farmer Carry: 2 direct carry sets"]);
-  expect(carry?.coachAction).toContain("Carry exposure was completed in the latest session");
-  expect(carry?.coachAction).not.toContain("Add one carry exposure in the next session");
-  expect(report.programming?.priorities.map((priority) => priority.title)).toContain("Core Ahead");
-  expect(text).toContain("Recent Action: Completed in latest session");
-  expect(text).toContain("Farmer Carry: 2 direct carry sets");
+  expect(report.programming?.priorities).toEqual([]);
+  expect(report.coachingActions?.actions).toEqual([]);
+  expect(report.weeklyVolume).toBeUndefined();
+  expect(text).not.toContain("Rolling 7-Day Volume");
 });
 
-test("carry imbalance remains outstanding when latest workout contains no carry", () => {
+test("legacy carry imbalance creates no priority without latest-session carry work", () => {
   const metrics = metricsWithBalance({});
 
-  const { report } = buildProgramming(metrics);
-  const carry = report.programming?.priorities.find((priority) => priority.title === "Core Ahead");
-
-  expect(carry?.recentAction?.status).toBe("not_completed");
-  expect(carry?.coachAction).toBe("Add one carry exposure in the next session.");
+  // I.1.C: legacy credits, ratios and latest-session annotations are inert.
+  const { report, text } = buildProgramming(metrics);
+  expect(report.programming?.priorities).toEqual([]);
+  expect(report.coachingActions?.actions).toEqual([]);
+  expect(report.weeklyVolume).toBeUndefined();
+  expect(text).not.toContain("Rolling 7-Day Volume");
 });
 
-test("posterior-chain imbalance acknowledges latest quad-focused work", () => {
+test("legacy posterior-chain imbalance creates no completion annotation", () => {
   const metrics = metricsWithBalance(
     {
       id: "quad_posterior_chain",
@@ -215,15 +204,15 @@ test("posterior-chain imbalance acknowledges latest quad-focused work", () => {
     [{ exerciseName: "back squat", bucket: "quads", kind: "prime", count: 3 }]
   );
 
-  const { report } = buildProgramming(metrics);
-  const priority = report.programming?.priorities.find((item) => item.title === "Posterior Chain Ahead");
-
-  expect(priority?.recentAction?.status).toBe("completed_latest_session");
-  expect(priority?.recentAction?.evidence).toEqual(["Back Squat: 3 direct quad sets"]);
-  expect(priority?.coachAction).toBe("Quad-focused work was completed in the latest session. No additional corrective volume is required immediately.");
+  // I.1.C: legacy credits, ratios and latest-session annotations are inert.
+  const { report, text } = buildProgramming(metrics);
+  expect(report.programming?.priorities).toEqual([]);
+  expect(report.coachingActions?.actions).toEqual([]);
+  expect(report.weeklyVolume).toBeUndefined();
+  expect(text).not.toContain("Rolling 7-Day Volume");
 });
 
-test("hip-extension bias acknowledges sufficient latest control exposures", () => {
+test("legacy hip-extension bias is inert with multiple control exposures", () => {
   const metrics = metricsWithBalance(
     {
       id: "glute_max_med_min",
@@ -242,15 +231,15 @@ test("hip-extension bias acknowledges sufficient latest control exposures", () =
     [{ exerciseName: "heel tap left/right", bucket: "glute_med_min", kind: "exposure", count: 6 }]
   );
 
-  const { report } = buildProgramming(metrics);
-  const priority = report.programming?.priorities.find((item) => item.title === "Strong Hip-Extension Bias");
-
-  expect(priority?.recentAction?.status).toBe("completed_latest_session");
-  expect(priority?.recentAction?.evidence).toEqual(["Heel Tap Left/Right: 6 control exposures"]);
-  expect(priority?.coachAction).toContain("Hip-stability work was completed in the latest session");
+  // I.1.C: legacy credits, ratios and latest-session annotations are inert.
+  const { report, text } = buildProgramming(metrics);
+  expect(report.programming?.priorities).toEqual([]);
+  expect(report.coachingActions?.actions).toEqual([]);
+  expect(report.weeklyVolume).toBeUndefined();
+  expect(text).not.toContain("Rolling 7-Day Volume");
 });
 
-test("hip-extension bias remains outstanding with one qualifying exposure", () => {
+test("legacy hip-extension bias is inert with one exposure", () => {
   const metrics = metricsWithBalance(
     {
       id: "glute_max_med_min",
@@ -269,14 +258,15 @@ test("hip-extension bias remains outstanding with one qualifying exposure", () =
     [{ exerciseName: "heel tap", bucket: "glute_med_min", kind: "exposure", count: 1 }]
   );
 
-  const { report } = buildProgramming(metrics);
-  const priority = report.programming?.priorities.find((item) => item.title === "Strong Hip-Extension Bias");
-
-  expect(priority?.recentAction?.status).toBe("not_completed");
-  expect(priority?.coachAction).toBe("Add 2-4 hip-stability sets or corrective exposures.");
+  // I.1.C: legacy credits, ratios and latest-session annotations are inert.
+  const { report, text } = buildProgramming(metrics);
+  expect(report.programming?.priorities).toEqual([]);
+  expect(report.coachingActions?.actions).toEqual([]);
+  expect(report.weeklyVolume).toBeUndefined();
+  expect(text).not.toContain("Rolling 7-Day Volume");
 });
 
-test("biceps-ahead priority acknowledges latest direct triceps work", () => {
+test("legacy biceps/triceps balance creates no priority or completion annotation", () => {
   const metrics = metricsWithBalance(
     {
       id: "arms",
@@ -295,15 +285,15 @@ test("biceps-ahead priority acknowledges latest direct triceps work", () => {
     [{ exerciseName: "overhead cable triceps extension", bucket: "triceps_overhead_long_head", kind: "prime", count: 2 }]
   );
 
-  const { report } = buildProgramming(metrics);
-  const priority = report.programming?.priorities.find((item) => item.title === "Biceps Ahead");
-
-  expect(priority?.recentAction?.status).toBe("completed_latest_session");
-  expect(priority?.recentAction?.evidence).toEqual(["Overhead Cable Triceps Extension: 2 direct triceps sets"]);
-  expect(priority?.coachAction).toContain("Direct triceps work was completed in the latest session");
+  // I.1.C: legacy credits, ratios and latest-session annotations are inert.
+  const { report, text } = buildProgramming(metrics);
+  expect(report.programming?.priorities).toEqual([]);
+  expect(report.coachingActions?.actions).toEqual([]);
+  expect(report.weeklyVolume).toBeUndefined();
+  expect(text).not.toContain("Rolling 7-Day Volume");
 });
 
-test("push-behind priority acknowledges latest pressing work", () => {
+test("legacy push/pull balance creates no priority or completion annotation", () => {
   const metrics = metricsWithBalance(
     {
       id: "push_pull",
@@ -322,44 +312,18 @@ test("push-behind priority acknowledges latest pressing work", () => {
     [{ exerciseName: "bench press", bucket: "chest_pressing", kind: "prime", count: 2 }]
   );
 
-  const { report } = buildProgramming(metrics);
-  const priority = report.programming?.priorities.find((item) => item.title === "Push Behind");
-
-  expect(priority?.recentAction?.status).toBe("completed_latest_session");
-  expect(priority?.recentAction?.evidence).toEqual(["Bench Press: 2 direct push sets"]);
-  expect(priority?.coachAction).toContain("Push work was completed in the latest session");
+  // I.1.C: legacy credits, ratios and latest-session annotations are inert.
+  const { report, text } = buildProgramming(metrics);
+  expect(report.programming?.priorities).toEqual([]);
+  expect(report.coachingActions?.actions).toEqual([]);
+  expect(report.weeklyVolume).toBeUndefined();
+  expect(text).not.toContain("Rolling 7-Day Volume");
 });
 
-test("warmups do not satisfy recent programming actions", () => {
-  const sessions: Session[] = [{ id: "latest-session", startedAt: AS_OF - 3600000, endedAt: AS_OF }];
-  const tracks: Track[] = [
-    { id: "track-carry", exerciseId: "exercise-carry", displayName: "Farmer Carry", trackType: "strength", trackingMode: "weightedReps", warmupSetsDefault: 0, workingSetsDefault: 2, repMin: 1, repMax: 20, restSecondsDefault: 60, weightJumpDefault: 5, createdAt: AS_OF } as any,
-  ];
-  const exercises: Exercise[] = [{ id: "exercise-carry", name: "Farmer Carry", bodyPart: "Full Body", category: "Strength", createdAt: AS_OF } as any];
-  const sets: SetEntry[] = [
-    { id: "set-1", sessionId: "latest-session", trackId: "track-carry", setType: "warmup", reps: 20, weight: 50, createdAt: AS_OF - 1000, completedAt: AS_OF - 1000 },
-    { id: "set-2", sessionId: "latest-session", trackId: "track-carry", setType: "warmup", reps: 20, weight: 50, createdAt: AS_OF, completedAt: AS_OF },
-  ];
-  const weeklyVolume = buildWeeklyVolume({ sessions, sets, tracks, exercises, asOf: AS_OF });
+test("recovery and performance pressure still merge while legacy push-behind volume is ignored", () => {
   const metrics = baseMetrics({
-    weeklyVolume: {
-      ...baseMetrics().weeklyVolume!,
-      ...weeklyVolume,
-      status: "watch",
-      balances: [balance({})],
-    },
-  });
-
-  const { report } = buildProgramming(metrics);
-  const carry = report.programming?.priorities.find((priority) => priority.title === "Core Ahead");
-
-  expect(weeklyVolume?.latestSession?.contributions ?? []).toEqual([]);
-  expect(carry?.recentAction?.status).toBe("not_completed");
-  expect(carry?.coachAction).toBe("Add one carry exposure in the next session.");
-});
-
-test("recovery and performance pressure merge while push-behind volume remains ranked", () => {
-  const metrics = baseMetrics({
+    // The existing merge requires comparable decline, not aggregate decline alone.
+    comparableStrengthAssessment: { state: "declining" } as any,
     strengthSignal: { current: 1.9, delta14d: -0.04, vs90dBestPct: -4, currentBodyweight: 190, bodyweightDaysUsed: 5 },
     leanPreservation: {
       status: "Watch",
@@ -398,20 +362,21 @@ test("recovery and performance pressure merge while push-behind volume remains r
   const titles = report.programming?.priorities.map((priority) => priority.title);
 
   expect(report.programming?.overallStatus).toBe("High Focus");
-  expect(titles).toEqual(["Recovery & Performance Preservation", "Push Behind"]);
+  expect(titles).toEqual(["Recovery & Performance Preservation"]);
   const merged = report.programming?.priorities.find((priority) => priority.title === "Recovery & Performance Preservation");
   expect(merged?.priority).toBe("high");
   expect(merged?.evidence).toEqual([
     "Coach Snapshot Intervene",
     "Lean Preservation Watch",
-    "Strength Signal down",
-    "14d Strength Signal -0.04",
+    "Comparable strength decline supported",
+    "Aggregate Strength Signal -0.04",
   ]);
-  expect(report.programming?.priorities.find((priority) => priority.title === "Push Behind")?.coachAction).toBe("Add 3-5 pushing sets this week.");
+  expect(report.programming?.priorities.some((priority) => priority.category === "volume")).toBe(false);
 });
 
-test("priority list is deterministic, deduped, and capped at five", () => {
+test("ranking preserves independent recovery and goals after volume removal", () => {
   const metrics = baseMetrics({
+    comparableStrengthAssessment: { state: "declining" } as any,
     strengthSignal: { current: 1.9, delta14d: -0.09, vs90dBestPct: -6, currentBodyweight: 190, bodyweightDaysUsed: 5 },
     leanPreservation: {
       status: "Watch",
@@ -460,12 +425,9 @@ test("priority list is deterministic, deduped, and capped at five", () => {
 
   const { report } = buildProgramming(metrics, "intervene");
 
-  expect(report.programming?.priorities).toHaveLength(5);
+  expect(report.programming?.priorities).toHaveLength(2);
   expect(report.programming?.priorities.map((priority) => priority.title)).toEqual([
-    "Vertical Push",
     "Recovery & Performance Preservation",
-    "Push Behind",
-    "Carry",
     "Goal Trajectory",
   ]);
   expect(report.programming?.priorities.map((priority) => priority.title)).not.toContain("Glute Extension");
@@ -491,7 +453,19 @@ test("balanced athlete produces low focus with no action", () => {
   ]);
 });
 
-test("export renders Programming Intelligence with evidence and coach action", () => {
+test("duplicate and numerous legacy balance candidates cannot reenter priority ranking", () => {
+  const rows = ["push_pull", "pressing_scapular", "quad_posterior_chain", "glute_max_med_min", "arms", "core_carry"]
+    .map((id, index) => balance({ id, statusLabel: `Bias ${index}`, ratio: 3 }));
+  const metrics = baseMetrics({ weeklyVolume: { ...baseMetrics().weeklyVolume!, balances: [...rows, rows[0]] } });
+  // I.1.C: legacy credits, ratios and latest-session annotations are inert.
+  const { report, text } = buildProgramming(metrics);
+  expect(report.programming?.priorities).toEqual([]);
+  expect(report.coachingActions?.actions).toEqual([]);
+  expect(report.weeklyVolume).toBeUndefined();
+  expect(text).not.toContain("Rolling 7-Day Volume");
+});
+
+test("export never renders a prescription from missing carry compatibility input", () => {
   const metrics = baseMetrics({
     movementCoverage: {
       ...baseMetrics().movementCoverage!,
@@ -505,12 +479,8 @@ test("export renders Programming Intelligence with evidence and coach action", (
   const { text } = buildProgramming(metrics);
   const programmingIndex = text.indexOf("Programming Intelligence");
 
-  expect(programmingIndex).toBeGreaterThan(-1);
-  expect(text).toContain("Status: Medium Focus");
-  expect(text).toContain("Coach identified the 1 highest-impact coaching priority based on current training, recovery, and movement data.");
-  expect(text).toContain("1. Carry");
-  expect(text).toContain("Priority: Medium");
-  expect(text).toContain("Evidence");
-  expect(text).toContain("Coach Action: Add one loaded-carry exposure.");
+  expect(programmingIndex).toBe(-1);
+  expect(text).not.toContain("Add one loaded-carry exposure.");
+  expect(text).not.toContain("Restore loaded carry exposure.");
   expect(text).not.toContain("Generate workout");
 });

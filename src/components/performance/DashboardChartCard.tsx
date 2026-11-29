@@ -96,67 +96,6 @@ function StrengthTopMovers({
   );
 }
 
-function getMovementInsight(
-  items: Array<{ movement: string; score: number; exerciseCount: number }>
-): string {
-  if (!items.length) return "";
-
-  const sorted = [...items].sort((a, b) => b.score - a.score);
-
-  const top = sorted[0];
-  const bottom = sorted[sorted.length - 1];
-
-  if (!top || !bottom) return "";
-
-  const gap = top.score - bottom.score;
-
-  if (gap < 0.75) {
-    return "Movement balance is consistent across patterns.";
-  }
-
-  return `${capitalize(top.movement)} is leading while ${capitalize(bottom.movement)} is lagging.`;
-}
-
-function getMovementAction(
-  items: Array<{ movement: string; score: number; exerciseCount: number }>
-): string {
-  if (!items.length) {
-    return "Keep logging core lifts so the pattern signal can stabilize.";
-  }
-
-  const sorted = [...items].sort((a, b) => b.score - a.score);
-  const top = sorted[0];
-  const bottom = sorted[sorted.length - 1];
-
-  if (!top || !bottom) {
-    return "Keep progression steady this week.";
-  }
-
-  const gap = top.score - bottom.score;
-
-  if (gap < 0.75) {
-    return "Keep current balance and progression steady.";
-  }
-
-  if (bottom.movement === "pull") {
-    return "Add 1–2 pulling sets this week and keep load progression clean.";
-  }
-
-  if (bottom.movement === "push") {
-    return "Add 1–2 pressing sets this week and keep reps crisp.";
-  }
-
-  if (bottom.movement === "hinge") {
-    return "Give hinge work a little more attention this week.";
-  }
-
-  if (bottom.movement === "squat") {
-    return "Bring squat pattern volume or effort up slightly this week.";
-  }
-
-  return `Give ${bottom.movement} a little more attention this week.`;
-}
-
 function StrengthMovementBreakdown({
   items,
 }: {
@@ -311,18 +250,6 @@ function StrengthMovementBreakdown({
         );
       })}
 
-      <div style={{ marginTop: 10, display: "grid", gap: 6 }}>
-        <div className="muted" style={{ fontSize: 13, lineHeight: 1.4 }}>
-          {getMovementInsight(items)}
-        </div>
-
-        <div style={{ fontSize: 13, lineHeight: 1.4 }}>
-          <span className="muted">Action: </span>
-          <span style={{ color: "var(--text)", fontWeight: 600 }}>
-            {getMovementAction(items)}
-          </span>
-        </div>
-      </div>
     </div>
   );
 }

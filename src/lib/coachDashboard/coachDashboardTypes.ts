@@ -3,7 +3,6 @@ import type {
   CoachAction,
   CoachProgrammingPriority,
   CoachReportLine,
-  CoachReportWeeklyVolumeBalance,
 } from "../coachReport/coachReportTypes";
 
 export type CoachDashboardLine = Readonly<Pick<CoachReportLine, "label" | "value">>;
@@ -43,12 +42,6 @@ export type CoachDashboardPerformance = Readonly<{
   read?: string;
 }>;
 
-export type CoachDashboardWeeklyVolume = Readonly<{
-  note?: string;
-  rows: readonly CoachDashboardLine[];
-  balanceRows: readonly CoachReportWeeklyVolumeBalance[];
-}>;
-
 export type CoachDashboardGoals = Readonly<{
   trajectory: string;
   read?: string;
@@ -80,12 +73,6 @@ export type CoachDashboardProgrammingPriority = Readonly<{
   rationale?: string;
   direction?: string;
   evidence: readonly string[];
-  recentAction?: Readonly<{
-    status: "not_completed" | "completed_latest_session";
-    statusLabel: string;
-    completedAt?: string;
-    evidence: readonly string[];
-  }>;
 }>;
 
 export type CoachDashboardProgramming = Readonly<{
@@ -101,7 +88,6 @@ export type CoachDashboardModel = Readonly<{
   body: CoachDashboardBody;
   performance: CoachDashboardPerformance;
   programming: CoachDashboardProgramming;
-  weeklyVolume: CoachDashboardWeeklyVolume;
   goals: CoachDashboardGoals;
   learnings: CoachDashboardLearnings;
   cardio: CoachDashboardCardio;

@@ -261,7 +261,7 @@ async function seedCoachDashboardData(
   }, overrides);
 }
 
-async function seedCoachWeeklyVolumeData(page: Page) {
+async function seedMixedTrainingHistory(page: Page) {
   await page.evaluate(async () => {
     const db = (window as any).__db;
     if (!db) throw new Error("__db missing on window.");
@@ -573,7 +573,9 @@ test.describe("Start Coach Dashboard", () => {
     await expect(snapshot).toContainText("Why");
     await expect(snapshot).toContainText("Today");
     await expect(snapshot).toContainText("Programming Priorities");
-    await expect(snapshot).toContainText("Today's Coaching Focus");
+    // This fixture has only the informational Cardio priority after I.1.B/C;
+    // retired coverage/volume actions must not manufacture an actionable focus.
+    await expect(snapshot).not.toContainText("Today's Coaching Focus");
 
     const body = page.getByTestId("coach-dashboard-body");
     await expect(body).toContainText("Body Values");
@@ -632,13 +634,6 @@ test.describe("Start Coach Dashboard", () => {
       await expect(programmingDialog).toBeHidden();
       await expect(detailsTrigger).toBeFocused();
 
-      const volume = page.getByTestId("coach-dashboard-volume");
-      await expect(volume).toContainText("Rolling 7-Day Volume");
-      await expect(volume).toContainText("Back / Pull");
-      await expect(volume).toContainText("effective sets");
-      await expect(volume).toContainText("Scapular control work");
-      await expect(volume).toContainText("Balance");
-
       const goals = page.getByTestId("coach-dashboard-goals");
       await expect(goals).toContainText("Goal Trajectory");
       await expect(goals).toContainText("Goal Read");
@@ -668,7 +663,6 @@ test.describe("Start Coach Dashboard", () => {
               '[data-testid="coach-dashboard-body"]',
               '[data-testid="coach-dashboard-performance"]',
               '[data-testid="coach-dashboard-programming"]',
-              '[data-testid="coach-dashboard-volume"]',
             ].join(",")
           )
         ).map((node) => node.getAttribute("data-testid"))
@@ -678,53 +672,17 @@ test.describe("Start Coach Dashboard", () => {
         "coach-dashboard-body",
         "coach-dashboard-performance",
         "coach-dashboard-programming",
-        "coach-dashboard-volume",
       ]);
     });
 
-  test("renders the weekly volume card from recent strength sessions", async ({ page }) => {
+  test("recent strength and control work retain canonical exposure without retired volume analytics", async ({ page }) => {
     await resetDexieDb(page);
-    await seedCoachWeeklyVolumeData(page);
+    await seedMixedTrainingHistory(page);
     await page.goto("/", { waitUntil: "domcontentloaded" });
-
     await waitForCoachDashboardReady(page);
-    const volume = page.getByTestId("coach-dashboard-volume");
-    await expect(volume).toBeVisible();
-    await expect(volume).toContainText("Rolling 7-Day Volume");
-    await expect(volume).toContainText("Chest / Push");
-    await expect(volume).toContainText("Back / Pull");
-    await expect(volume).toContainText("Shoulders / Scapula");
-    await expect(volume).toContainText("Lower / Glutes");
-    await expect(volume).toContainText("effective sets");
-    await expect(volume).toContainText("control exposure");
-    await expect(volume).toContainText("Balance");
-
-    const pushPull = volume.getByTestId("coach-volume-balance-push_pull");
-    const gluteBalance = volume.getByTestId("coach-volume-balance-glute_max_med_min");
-
-    await expect(pushPull).toContainText("Push / Pull");
-    await expect(pushPull).toContainText(/Balanced|Push Behind|Pull Behind|Strong Push Bias|Strong Pull Bias/);
-    await expect(pushPull).not.toHaveAttribute("open", "");
-    await pushPull.locator("summary").click();
-    await expect(pushPull).toHaveAttribute("open", "");
-    await expect(pushPull.getByText("Current:")).toBeVisible();
-    await expect(pushPull.getByText("What it means:")).toBeVisible();
-    await expect(pushPull.getByText("What to change:")).toBeVisible();
-    await expect(pushPull).toContainText("×");
-    await expect(pushPull).not.toContainText(/ratio\s+\d/i);
-    await pushPull.locator("summary").click();
-    await expect(pushPull).not.toHaveAttribute("open", "");
-
-    await expect(gluteBalance).toContainText("Glute Max / Med-Min");
-    await expect(gluteBalance).not.toHaveAttribute("open", "");
-    await gluteBalance.locator("summary").click();
-    await expect(gluteBalance).toHaveAttribute("open", "");
-    await expect(gluteBalance.getByText("Current:")).toBeVisible();
-    await expect(gluteBalance.getByText("What it means:")).toBeVisible();
-    await expect(gluteBalance.getByText("What to change:")).toBeVisible();
-    await expect(gluteBalance).toContainText("no recent hip-stability work was recorded");
-    await gluteBalance.locator("summary").click();
-    await expect(gluteBalance).not.toHaveAttribute("open", "");
+    await expect(page.getByTestId("coach-dashboard-training-exposure")).toBeVisible();
+    await expect(page.getByTestId("coach-dashboard-volume")).toHaveCount(0);
+    await expect(page.getByText("Rolling 7-Day Volume", { exact: true })).toHaveCount(0);
   });
 
   test("renders a clean single-entry body card without duplicate coach average copy", async ({ page }) => {

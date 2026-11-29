@@ -315,7 +315,6 @@ test("tightened canonical export removes repeated values and internal progressio
   } as any;
   metrics.programmingContext = {
     strength: { strengthSignal: 1.92, strengthSignalDelta14d: 0.04, anchors: [] },
-    coverage: { windowDays: 7, movementPatterns: [] },
     trainingRoles: [],
     strengthConsistency: { currentWeekToDateSessions: 1, previousCompleteWeekSessions: 2, rolling14DaySessions: 3 },
     goals: { targets: [{ label: "Weight", current: 198, target: 190, unit: "lb" }] },
@@ -348,7 +347,7 @@ test("tightened canonical export removes repeated values and internal progressio
   expect(text).toContain("Body-change quadrant: IDEAL CUT");
 });
 
-test("coach export weekly volume balance wording uses the larger-over-smaller multiplier and corrected status label", async () => {
+test("coach export suppresses legacy volume ratios and prescriptions", async () => {
   const metrics = buildMetrics();
   metrics.weeklyVolume = {
     windowDays: 7,
@@ -403,10 +402,10 @@ test("coach export weekly volume balance wording uses the larger-over-smaller mu
   } as any;
 
   const text = formatCoachExportText(metrics as any);
-  expect(text).toContain("Push / Pull: Push Behind");
-  expect(text).toContain("Pull volume is about 3.8× push volume over the recent 7-day window.");
-  expect(text).not.toContain("0.3x higher");
-  expect(text).not.toContain("0.3× higher");
+  // I.1.C: legacy metrics must not reactivate volume output.
+  expect(text).not.toContain("Rolling 7-Day Volume");
+  expect(text).not.toContain("Push / Pull: Push Behind");
+  expect(text).not.toContain("What to change:");
   expect(text).not.toContain("Infinity");
 });
 

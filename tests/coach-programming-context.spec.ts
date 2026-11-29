@@ -22,16 +22,6 @@ function metrics(overrides: Record<string, unknown> = {}) {
       },
     ],
     coachIntelligence: { performanceTrendStatus: "Stable" },
-    movementCoverage: {
-      volumeWindowDays: 7,
-      entries: [
-        { family: "hinge", label: "Hinge", status: "covered", effectiveSets7d: 5, controlExposures7d: 0, sessionCount7d: 2, contributingExercises: [
-          { exerciseName: "Trap Bar Deadlift", effectiveSets: 3 },
-          { exerciseName: "Barbell RDL", effectiveSets: 2 },
-        ] },
-        { family: "carry", label: "Carry", status: "missing", effectiveSets7d: 0, controlExposures7d: 0, sessionCount7d: 0, contributingExercises: [] },
-      ],
-    },
     goalProgress: {
       status: "On Track",
       rows: [{ label: "Weight", current: 205, target: 195, remaining: 10, unit: "lb", status: "On Track" }],
@@ -97,10 +87,7 @@ test("programming context is source-backed, neutral, and split-independent", () 
       daysSinceLastCompletedStrengthSession: 2,
     });
     expect(context.strength.anchors[0]).toMatchObject({ exerciseName: "Trap Bar Deadlift", freshness: "stale", ageDays: 31 });
-    expect(context.coverage.movementPatterns).toEqual(expect.arrayContaining([
-      expect.objectContaining({ family: "hinge", effectiveSets: 5, sessions: 2, roleBreakdown: { primary: 3, accessory: 2 } }),
-      expect.objectContaining({ family: "carry", status: "missing", effectiveSets: 0 }),
-    ]));
+    expect(context).not.toHaveProperty("coverage");
     expect(context.goals.targets[0]).toMatchObject({ label: "Weight", current: 205, target: 195 });
     expect(context.cardio).toMatchObject({ activities7d: 2, activities28d: 7, activityTypes: ["walk"], intents: ["fitness"], formats: ["continuous"] });
     expect(context.constraints).toEqual(expect.arrayContaining([

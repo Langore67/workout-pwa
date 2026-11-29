@@ -55,30 +55,6 @@ function buildReport(overrides: Partial<CoachReport> = {}): CoachReport {
         relationshipText: "Same movement family",
       },
     },
-    weeklyVolume: {
-      title: "Rolling 7-Day Volume",
-      note: "Recent pulling volume exceeds pressing volume.",
-      rows: [line("Chest / Push", "4.5 effective sets | Watch"), line("Back / Pull", "6 effective sets | Target")],
-      balanceRows: [
-        {
-          id: "push_pull",
-          label: "Push / Pull",
-          leftLabel: "Push",
-          rightLabel: "Pull",
-          leftValue: 4.5,
-          rightValue: 6,
-          ratio: 0.75,
-          status: "solid",
-          statusLabel: "Push Behind",
-          direction: "right_ahead",
-          summary: "Pull volume is ahead of push volume.",
-          currentText: "Push: 4.5 effective sets | Pull: 6 effective sets",
-          explanation: "Pull volume is about 1.3x push volume.",
-          action: "Add 3-5 pushing sets.",
-          note: "Push is slightly behind pull.",
-        },
-      ],
-    },
     goals: {
       trajectory: "Watch",
       read: "Weight goal is close, but waist/body-fat goals need cleaner confirmation.",
@@ -169,7 +145,7 @@ test("maps programming section from CoachReport programming intelligence", () =>
 
   expect(model.programming.status).toBe("Watch");
   expect(model.programming.summary).toBe("Programming needs attention.");
-  expect(model.programming.emptyState).toBe("No programming changes are currently recommended.");
+  expect(model.programming.emptyState).toBe("No current coaching priorities identified.");
   expect(model.programming.priorities[0]).toEqual({
     id: "1-performance-high-strength-signal-down",
     title: "Strength Signal down",
@@ -193,7 +169,7 @@ test("programming preview priorities preserve report order and limit to three", 
         {
           title: "First",
           priority: "medium",
-          category: "movement",
+          category: "goals",
           reason: "First reason.",
           evidence: [],
           coachAction: "First action.",
@@ -217,7 +193,7 @@ test("programming preview priorities preserve report order and limit to three", 
         {
           title: "Fourth",
           priority: "high",
-          category: "volume",
+          category: "recovery",
           reason: "Fourth reason.",
           evidence: [],
           coachAction: "Fourth action.",
@@ -241,57 +217,20 @@ test("programming detail priorities include all evidence in source order", () =>
         summary: "Evidence included.",
         priorities: [
           {
-            title: "Carry",
+            title: "Goal Trajectory",
             priority: "medium",
-            category: "movement",
-            reason: "Movement family missing.",
-            evidence: ["Carry Missing", "Trap compensation remains active."],
-            coachAction: "Add one loaded-carry exposure.",
+            category: "goals",
+            reason: "Goal trajectory requires attention.",
+            evidence: ["Goal Trajectory Watch", "Explicit goal target."],
+            coachAction: "Keep training aligned with the goal pressure.",
           },
         ],
       },
     })
   );
 
-  expect(model.programming.detailPriorities[0].evidence).toEqual(["Carry Missing", "Trap compensation remains active."]);
+  expect(model.programming.detailPriorities[0].evidence).toEqual(["Goal Trajectory Watch", "Explicit goal target."]);
   expect(Object.isFrozen(model.programming.detailPriorities[0].evidence)).toBe(true);
-});
-
-test("programming priorities map recent action state and evidence", () => {
-  const model = buildCoachDashboardModel(
-    buildReport({
-      programming: {
-        overallStatus: "Watch",
-        summary: "Carry balance still needs monitoring.",
-        priorities: [
-          {
-            title: "Core Ahead",
-            priority: "medium",
-            category: "volume",
-            reason: "Core work remains ahead of loaded carry exposure.",
-            evidence: ["Core: 8 effective sets | Carry: 0 effective sets"],
-            coachAction:
-              "Carry exposure was completed in the latest session. Allow the rolling 7-day balance to update before adding more solely to correct this ratio.",
-            recentAction: {
-              status: "completed_latest_session",
-              completedAt: "2026-07-06T13:00:00.000Z",
-              evidence: ["Farmer Carry: 2 direct carry sets"],
-            },
-          },
-        ],
-      },
-    })
-  );
-
-  expect(model.programming.priorities[0].recentAction).toEqual({
-    status: "completed_latest_session",
-    statusLabel: "Addressed in latest session",
-    completedAt: "2026-07-06T13:00:00.000Z",
-    evidence: ["Farmer Carry: 2 direct carry sets"],
-  });
-  expect(Object.isFrozen(model.programming.priorities[0].recentAction)).toBe(true);
-  expect(Object.isFrozen(model.programming.priorities[0].recentAction?.evidence)).toBe(true);
-  expect(model.programming.detailPriorities[0].recentAction).toEqual(model.programming.priorities[0].recentAction);
 });
 
 test("missing programming intelligence returns a safe empty state", () => {
@@ -301,7 +240,7 @@ test("missing programming intelligence returns a safe empty state", () => {
   expect(model.programming.summary).toBe("");
   expect(model.programming.priorities).toEqual([]);
   expect(model.programming.detailPriorities).toEqual([]);
-  expect(model.programming.emptyState).toBe("No programming changes are currently recommended.");
+  expect(model.programming.emptyState).toBe("No current coaching priorities identified.");
 });
 
 test("partial programming priorities omit unavailable rationale and direction", () => {
@@ -314,7 +253,7 @@ test("partial programming priorities omit unavailable rationale and direction", 
           {
             title: "Partial",
             priority: "medium",
-            category: "movement",
+            category: "goals",
             reason: "",
             evidence: [],
             coachAction: "",
@@ -325,10 +264,10 @@ test("partial programming priorities omit unavailable rationale and direction", 
   );
 
   expect(model.programming.priorities[0]).toEqual({
-    id: "1-movement-medium-partial",
+    id: "1-goals-medium-partial",
     title: "Partial",
-    category: "movement",
-    categoryLabel: "Movement",
+    category: "goals",
+    categoryLabel: "Goals",
     priority: "medium",
     priorityLabel: "Medium",
     rationale: undefined,
@@ -453,7 +392,7 @@ test("missing sections return presentation-ready empty states", () => {
   expect(model.programming.status).toBeNull();
   expect(model.programming.priorities).toEqual([]);
   expect(model.programming.detailPriorities).toEqual([]);
-  expect(model.weeklyVolume.rows).toEqual([]);
+  expect(model).not.toHaveProperty("weeklyVolume");
   expect(model.goals.trajectory).toBe("—");
   expect(model.learnings.whatsWorkingEmptyText).toBe("No validated learnings yet.");
   expect(model.cardio.emptyText).toBe("Cardio summary not available yet.");

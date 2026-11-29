@@ -1,0 +1,98 @@
+I.1.E — Legacy compatibility and infrastructure retirement
+
+Baseline: committed I.1.D (7ddd0c6). This cleanup adds no analytical model.
+
+Final dependency inventory (performed before deletion)
+
+1. weeklyVolume.ts: disconnected from the production metrics builder in I.1.C;
+   exported buildWeeklyVolume and getWeeklyVolumeBalanceDirection served only
+   obsolete tests. All remaining attribution, 1/0.5/0.25 credits, name/body-part
+   fallbacks, ratios, implicit targets and prescribed actions were private to
+   this engine. Deleted rather than retained for fixture generation.
+2. movementCoverage.ts: still called by buildCoachExportMetrics; projected the
+   rolling-14-day canonical window into 7d-named direct/support fields and
+   Missing/Developing/Covered/Strong statuses. Its weeklyVolume and constraint
+   arguments were ignored. Both producer and projection were deleted.
+3. coachExport/types.ts: VolumeBucket, contribution/rollup/balance/weekly-volume
+   types, MovementCoverage types, metrics.weeklyVolume/movementCoverage and
+   Programming Context.coverage were transient derived contracts, now removed.
+4. programmingContext.ts: read projection entries for coverage and role ordering.
+   The production projection always emitted empty contributingExercises, so its
+   recent-role name set was always empty. Retaining alphabetical catalog-role
+   ordering is exact production invariance, not a new role-ranking heuristic.
+5. Coach State: trainingVolume/movementCoverage merely transported metrics;
+   no active assessment consumed them. Removed types and transport fields.
+6. Coach Report: built suppressed Movement Intelligence/Coverage sections and
+   gated anchor-detail fallback on projection presence. Removed the suppressed
+   builders and types. Anchor selection itself is unchanged. Detailed fallback
+   now applies to inputs lacking usable structured anchor context. Exposure
+   presence is not used as anchor evidence. Modern reports keep their selected
+   Performance anchor, with structured benchmarks in Programming Context,
+   without duplicate detail blocks. Older and exposure-only inputs retain the
+   detailed fallback.
+7. Text formatter: removed the obsolete coverage/intelligence renderers and
+   Programming Context coverage fallback. renderProgrammingIntelligence and
+   its priority-label helper had no callers and were removed. Factual current
+   movement focus remains a fallback when canonical exposure is absent.
+8. Dashboard: removed inert weeklyVolume shape and unmounted WeeklyVolumeCard.
+   Card styling was exclusively inline; shared MetricRow/header/panel styles
+   remain in use and were preserved. Completion annotations had no producer
+   after I.1.C: removed their fields, mapping and UI branches. Removed retired
+   movement/volume priority-category types; retained recovery/performance/goals.
+9. Availability: StartPage and report dashboard gates already used factual body,
+   cardio, strength, anchors, goals and canonical exposure. No legacy gate was
+   retained. New tests cover strength sessions, qualifying sets, controls only,
+   cardio only, body only, partial, empty and legacy-only payloads.
+
+Persistence and compatibility boundary
+
+db.ts, dbBackup.ts, exercise metadata, intents and all stored records are untouched.
+Backup v2 serializes live Dexie tables, not Coach Metrics/State/Report view models.
+coachComparisonPersistence.ts stores schema-v1 compact status, signal, freshness,
+body and cardio observations; none of the removed fields is persisted there.
+Stored preferences and comparison snapshots retain their existing parser/format.
+No legacy adapter or retired calculation engine is necessary for stored data.
+Older minimal report/anchor inputs still work without fabricated coverage data.
+
+Remaining reference audit: intentional references only
+
+- coach-coaching-actions.spec.ts and coach-programming-intelligence.spec.ts:
+  static adversarial coverage/volume payloads prove no prescription is produced.
+- coach-volume-retirement.spec.ts: all six former ratio categories and legacy
+  adequacy labels are inert; source availability ignores legacy-only payloads.
+- coach-report.spec.ts, coach-export-format.spec.ts, training-exposure-coach.spec.ts:
+  negative old-input formatting tests; no engine or legacy public type is used.
+- coach-state.spec.ts and coach-dashboard-model.spec.ts: fields must be absent.
+- coach-infrastructure-cleanup.spec.ts: absence checks and legacy-only gates.
+- coach-infrastructure-production.spec.ts: prunes only named retired fields from
+  frozen baseline comparisons. Committed baseline State/Report adapters are
+  transpiled in memory into an isolated browser; no old calculation engine runs.
+- performance-score-gap-retirement.spec.ts: the same narrowly named pruning
+  preserves its historical frozen regression after internal contract retirement.
+- This document and training-exposure-export.txt: architecture/history only.
+
+No production engine, field, component, completion annotation or recommendation
+reference remains. Generic coverage/volume terminology in canonical exposure,
+raw notes, cardio, training load and strength remains legitimate and unchanged.
+AnchorMovementFamily/StrengthPattern and historical single_leg anchor metadata
+are not the retired single_leg compatibility bucket and remain unchanged.
+
+Test expectation changes
+
+- Deleted engine-only weekly-volume and movement-coverage characterization tests.
+  Canonical classification, intent, accounting and invariance suites remain.
+- Replaced old private I.1.B/C producer audits with one I.1.E frozen audit against
+  the accepted I.1.D evidence. Reference records stay outside Git.
+- Removed volume-card and completion-annotation positive tests; retained negative
+  recommendation tests and unrelated priority ordering/immutability assertions.
+- Removed base-fixture credit/status projections and obsolete context coverage.
+- Start checks now require canonical exposure and absence of the retired card.
+  The fixture's informational Cardio/No action priority must not create Today's
+  Coaching Focus. Unrelated Learnings, PR and formatting expectations are not
+  weakened; failures are compared with the committed baseline separately.
+
+Private frozen inputs, comparison JSON, TypeScript diagnostics and screenshots
+are generated under an explicitly supplied external review directory. Audits
+verify the source backup hash before and after, restore only disposable browser
+databases, and require exact retained metrics/state/report/export/history/record
+equality. No production migration, schema operation or live write is performed.
