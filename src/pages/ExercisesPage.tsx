@@ -1,5 +1,6 @@
 // src/pages/ExercisesPage.tsx
 import { taxonomyMergeConflict } from '../domain/training/persistedMovementTaxonomy';
+import { assertTrainingIntentExerciseReassignment, assertTrainingIntentTrackReassignment } from '../domain/sets/persistedTrainingIntent';
 /* ========================================================================== */
 /*  ExercisesPage.tsx                                                         */
 /*  BUILD_ID: 2026-02-25-EX-07                                                */
@@ -1854,7 +1855,10 @@ export default function ExercisesPage() {
   }
 
   async function undoExerciseMerge(snapshot: ExerciseMergeRollbackSnapshot) {
-    await db.transaction("rw", db.exercises, db.tracks, async () => {
+    await db.transaction("rw", [db.exercises, db.tracks, db.sessionItems, db.sets], async () => {
+      assertTrainingIntentTrackReassignment(snapshot.tracksBefore.map(t => t.id), {
+        exercises: [], tracks: [], sessions: [], sessionItems: await db.sessionItems.toArray(), sets: await db.sets.toArray(),
+      });
       await db.exercises.put(snapshot.keepBefore);
 
       for (const source of snapshot.sourcesBefore) {
@@ -1883,7 +1887,7 @@ export default function ExercisesPage() {
 
     if (!keepExerciseId || !sourceIds.length) return;
 
-    await db.transaction("rw", db.exercises, db.tracks, async () => {
+    await db.transaction("rw", [db.exercises, db.tracks, db.sessionItems, db.sets], async () => {
       const keep = await db.exercises.get(keepExerciseId);
       if (!keep) throw new Error("Keep exercise not found.");
 
@@ -1892,6 +1896,10 @@ export default function ExercisesPage() {
       ) as Exercise[];
 
       if (!sourceExercises.length) throw new Error("No source exercises found.");
+      const [allExercises, allTracks, items, sets] = await Promise.all([
+        db.exercises.toArray(), db.tracks.toArray(), db.sessionItems.toArray(), db.sets.toArray(),
+      ]);
+      assertTrainingIntentExerciseReassignment(sourceIds, { exercises: allExercises, tracks: allTracks, sessionItems: items, sets, sessions: [] });
       for (const source of sourceExercises) {
         const taxonomyConflict = taxonomyMergeConflict(source, keep);
         if (taxonomyConflict) throw new Error(taxonomyConflict);

@@ -1,0 +1,172 @@
+I.7.C.1 — Technique intent persistence and data integrity
+Baseline: committed I.7.B b5bc5d0. Accepted decision contract1.0.0 is unchanged.
+Storage only: no recording controls, new import grammar or analytical integration.
+
+Ownership and exact fields
+SessionItem.trainingIntent?: OccurrenceTrainingIntent
+  {contractVersion:'1.0.0', exerciseId:<terminal canonical ID>,
+   designation:{objective?,exposure?,executionStandard?}}
+SetEntry.trainingIntent?: SetTrainingIntent
+  {contractVersion:'1.0.0', occurrenceId:<SessionItem.id>, override?:designation,
+   snapshot?:{capturedAt:<positive epoch milliseconds>,
+     operation:'completion'|'preserve_before_defaults_change'|'explicit_correction',
+     context:{exerciseId:<terminal canonical ID>,
+       set:{setType:<existing W/warmup/drop/failure>,notes?:<exact machine tokens>},
+       track:{trackType:<recorded track intent>},
+       performedExercise?:designation,setOverride?:designation}}}
+designation is the existing TechniqueDesignation, not a new classification engine.
+Objective: ordinary/technique_development/unspecified; exposure: productive/practice/
+control/conditioning/test; execution: unknown or explicit exerciseId+cohortId.
+
+SessionItem is an actual session-specific exercise occurrence, unlike reusable
+Exercise/Track or TemplateItem. SetEntry currently has sessionId+trackId but no
+unique occurrence reference; the optional wrapper's occurrenceId explicitly
+disambiguates repeated tracks. Existing identities and relationships are unchanged.
+No performed metadata is added to Exercise, Track, templates or preferences.
+All fields are optional and nonindexed; Dexie stays at version19 and backup format2.
+No stores/index declarations, upgrades, record rewrites or migrations were added.
+
+Completed-set strategy
+New opt-in completion stores resolver INPUT context, not duplicated eligibility,
+e1RM, measurements or a parallel classification result. The accepted resolver
+reconstructs effective objective, exposure, execution and per-dimension provenance.
+Legacy tokens come from I.7.B describeLegacyPerformedIntent; human observations are
+not copied into the context or interpreted. Original notes/measurements stay intact.
+Snapshots deliberately retain original track/token classification even if those
+current fields later change. They are not an event log: only current frozen context,
+capture time and operation kind are stored.
+
+Changing occurrence defaults is a single transaction. Before the change, already
+completed sets lacking a snapshot are frozen against the OLD defaults/legacy
+context. Existing snapshots are untouched. The default then changes for pending/
+future work. A legacy set pinned this way keeps objective unspecified and legacy
+provenance; it does not become explicitly ordinary or productive. This local
+preservation happens only during an explicit intent-default write, not as a read,
+restore, unrelated edit, batch backfill or global historical operation.
+Before any work is completed, defaults may change freely, subject to validity of
+remaining partial overrides. Once work was completed, ordinary override edits
+are refused; explicit corrections use a distinct API and operation marker.
+Undoing completion retains the snapshot. Recompletion reuses it, rather than
+silently inheriting newer defaults. Corrections can explicitly revise that context.
+No baseline/cohort is generated or changed from a technique designation.
+
+Inheritance/removal and new defaults
+Pending work resolves each dimension: set override > occurrence designation >
+legacy/unspecified fallback. Explicit unspecified objective and unknown execution
+are preserved; omitted properties inherit. Removing an override resumes inheritance.
+Completed work resolves from its snapshot, independent of subsequent defaults.
+The correction API can explicitly remove a completed override and capture current
+inheritance; ordinary prospective updates cannot do so accidentally.
+newRecordingTrainingDesignation() proposes ordinary+productive; passing explicit
+technique_development proposes technique+productive. These are opt-in future
+recording helpers, not defaults stamped by existing Gym/import/edit writers.
+Practice/control requires its own explicit exposure designation. No name, load,
+RIR, reps, prior-session or prose inference is added.
+
+Write boundaries and transactions
+trainingIntentRepository exports:
+setOccurrenceTrainingIntent, addTrainingIntentSet, completeTrainingIntentSet,
+setTrainingIntentOverride, correctCompletedTrainingIntent,
+patchTrainingSetMeasurements. New recording/UI code must use these APIs.
+Intent writes run inside one Dexie rw transaction over exercises/tracks/sessions/
+sessionItems/sets. Shape/version, effective resolution, canonical identity, parent
+links, snapshots and override consistency are checked before commit; any failure
+rolls back ALL related writes, including prior legacy pinning and changed defaults.
+There is no automatic name-based target repair. Ambiguous unlinked historical
+sets on duplicate same-track occurrences require explicit linkage, not guessing.
+
+The accepted validator/resolver is reused. Partial set overrides may inherit valid
+defaults; an incomplete effective classification fails closed. Unknown fields,
+unsupported versions, malformed snapshots, conflicting track semantics and wrong
+cohort scope are rejected. New completed intent-enabled sets require frozen context.
+Only plain metadata objects are accepted; no unknown-field normalization occurs.
+Low-level Dexie is not globally intercepted: this follows the app's repository/
+validated-import boundaries, not a new middleware or database-trigger framework.
+Direct raw metadata writes are unsupported outside validated restore/test setup.
+Unrelated load/reps/RIR/notes edits patch only those fields, preserving metadata,
+including old records without metadata. Such edits do not normalize or reclassify
+historical records. Editing source intent/set type after completion must be routed
+to an explicit correction in future workflow integration, not a numeric-edit API.
+
+Existing path audit
+- Start/Template session creation: constructs new session/set literals; no objective
+  metadata is copied or inferred. Existing template creation/duplication remains
+  reusable plan data only. No new automatic recording behavior was added.
+- Gym add/complete/edit and Paste/CSV/journal import: unchanged legacy writers;
+  they do NOT yet create snapshots or consume new classifications. Must adopt the
+  repository atomically before exposing new intent controls in C.2/C.3.
+- SessionDetail numeric/set editing delegates to existing Gym; measurements are
+  retained and optional nested fields survive partial updates. No new UI exists.
+- New-session duplication: no general persisted duplication feature was found;
+  session snapshots are text handoffs. omitPerformedTrainingIntent is an explicit
+  copy helper for future new-session creation; it is NOT wired to legacy writers.
+  Whole-record spreading of performed metadata into a new session is prohibited.
+- Exercise substitution/track reassignment: cannot inherit old cohort ownership.
+  Shared track/exercise reassignment guards refuse intent-bearing identities.
+  Graph validation rejects changed set/item/track exercise relationships. No
+  automatic ID remapping, cohort reassignment or substitution workflow is added.
+- Both active catalog merge paths are protected: guided resolver merge and
+  ExercisesPage merge. The latter's undo also refuses to repoint tracks that have
+  gained performed metadata. Checks and writes share a transaction. Legacy merges
+  without new metadata retain existing behavior. Target metadata is not overwritten.
+- Archive preserves the same canonical identity, so valid history stays readable.
+- Set deletion naturally removes its wrapper. History's session cascade removes
+  sets and occurrence rows together; no new registry or side-table orphans exist.
+- Completion undo retains snapshot context as described above. Existing backup
+  restore validates the complete incoming graph before destructive table clears.
+- Generic maintenance allowlists do not permit new intent fields. Existing
+  developer RDL repair and generic maintenance identity-repoint operations do not
+  adopt the new APIs in this slice; they MUST be reviewed/guarded before use on
+  intent-bearing data. No such operation was run. Explicit references are never
+  silently remapped: validation/resolution refuses mismatched ownership. A future
+  identity-reconciliation procedure remains unapproved.
+
+Backup policy
+Existing JSON generation serializes optional fields losslessly; no new projection
+or format version is needed. Export remains available for recovery, even for raw
+manually corrupted data. Restore rejects unsupported/malformed new metadata or
+inconsistent relationships BEFORE any clears/writes; no ordinary-work repair.
+Valid new metadata, snapshots, unknown/unspecified values and mixed old/new records
+round-trip into empty or existing databases under existing replacement semantics.
+Old backups and records stay absent, not hydrated. PRs, notes, measurements and
+identity relationships remain untouched; existing restore app-log entry behavior
+is unchanged and is not a historical metadata rewrite.
+
+Execution-cohort boundary
+Canonical ID is verified by exact-ID merge traversal, never alias/name guesses.
+Opaque cohort identity is scoped by that canonical ID; identical strings under
+different exercises are different references. Occurrence and set unknown values
+are explicit and survive serialization. Snapshot inputs retain assignment provenance
+through the existing resolver. No registry, creation authority, automatic baseline,
+PR/benchmark reset or historical reassignment is implemented. Merge/repoint requires
+an explicit future reconciliation decision rather than copying cohort IDs.
+
+Analytical isolation and rollout decisions
+Existing performedSetIntent, Training Exposure, Strength Signal, progression, PRs,
+anchors, goals, Coach State/Report/Export and recent-best algorithms are untouched.
+Storing new metadata does NOT make those analytics honor it. New metadata must not
+be used for production recording until the separately approved workflow/analytical
+rollout is ready. Existing89 technique records retain their accepted practice/control
+meaning. No actual production record was assigned any new field in this slice.
+
+C.2/C.3 must decide and implement: low-friction occurrence controls; repository
+adoption across add/complete/undo/edit/import paths; explicit correction wording;
+performed-set linkage for repeated occurrences; version-gated syntax; and adoption
+sequencing so users cannot record new semantics before analytical support.
+Low-level maintenance/developer repairs require identity guards before handling
+new data. Full cohort lifecycle/reconciliation and PR policy remain separately
+approved work. No general event-sourcing/audit-log framework is proposed.
+
+Verification
+Synthetic tests use RDL/Trap Bar plus accessory/unilateral/bodyweight identities.
+They cover ordinary/technique/practice, per-dimension override/removal, defaults
+before/after completion, legacy preservation, explicit corrections, unrelated edits,
+undo/recompletion, transaction rollback, identity/merge/archive protection,
+new-session/template metadata isolation, ambiguous/missing relationships, malformed
+and unsupported metadata, and real backup generation plus old/new roundtrips.
+Frozen production comparison uses committed I.7.B artifacts at November27 13:51Z,
+America/New_York. It verifies all retained analytics/export/history and raw records,
+5608 sets/89 technique/zero technique qualifying exposure, unchanged schema19,
+and zero new intent metadata on restored historical records. Private verification
+JSON remains outside the repository. No migration/maintenance/PR recomputation,
+commit, push or deployment is authorized. Stop after I.7.C.1.

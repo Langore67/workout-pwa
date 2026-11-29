@@ -1,6 +1,6 @@
 import { resolvePerformedSetIntent, type PerformedSetIntent } from './performedSetIntent';
 
-/** Isolated, prospective contract. No persisted fields or production callers. */
+/** Decision contract: persistence may validate it; analytical consumers remain legacy. */
 export const TECHNIQUE_TRAINING_CONTRACT_VERSION = '1.0.0' as const;
 export const TRAINING_OBJECTIVES = ['ordinary', 'technique_development', 'unspecified'] as const;
 export const TRAINING_EXPOSURE_CLASSES = ['productive', 'practice', 'control', 'conditioning', 'test'] as const;

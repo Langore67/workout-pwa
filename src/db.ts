@@ -270,6 +270,7 @@ export interface Session {
 }
 
 export interface SessionItem {
+  trainingIntent?: import('./domain/sets/persistedTrainingIntent').OccurrenceTrainingIntent;
   id: UUID;
   sessionId: UUID;
   orderIndex: number;
@@ -279,6 +280,7 @@ export interface SessionItem {
 }
 
 export interface SetEntry {
+  trainingIntent?: import('./domain/sets/persistedTrainingIntent').SetTrainingIntent;
   id: UUID;
   sessionId: UUID;
   trackId: UUID;
