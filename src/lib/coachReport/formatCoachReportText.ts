@@ -11,6 +11,8 @@ import type {
 import type { StrengthGoalProgressContext } from "../../domain/goals/strengthGoalProgress";
 import type { IntendedWeeklyScheduleContext } from "../../domain/schedule/weeklyTrainingSchedule";
 import type { TrainingExposureContext, TrainingExposureWindow } from "../../domain/training/trainingExposureContext";
+import { formatTrainingExposureEvidence } from './formatTrainingExposureEvidence';
+import type { TrainingExposureEvidence } from '../../domain/training/trainingExposureEvidence';
 import type { AerobicBaseContext, AerobicBaseWindow } from "../cardio/aerobicBaseContext";
 import type { AerobicBaseGoalProgress } from "../cardio/aerobicBaseGoalProgress";
 
@@ -179,10 +181,11 @@ function renderEvidenceCompleteness(report: CoachReport) {
 
   const currentExposure = exposure?.windows.currentWeekToDate;
   if (currentExposure) {
-    const classified = currentExposure.movementPatterns.reduce((sum, row) => sum + row.qualifyingSets, 0);
+    const canonical = report.trainingExposureEvidence?.comparisons.windows.week_to_date.current.observedCounts;
+    const classified = canonical?.completeness.classified ?? currentExposure.movementPatterns.reduce((sum, row) => sum + row.qualifyingSets, 0);
     const unclassified = currentExposure.unclassifiedSetCount ?? 0;
-    const relevant = classified + unclassified;
-    if (relevant > 0) add(`Movement classification: ${classified} of ${relevant} relevant sets classified`);
+    const relevant = canonical?.qualifyingSets ?? classified + unclassified;
+    if (relevant > 0) add(canonical ? `Valid Training Exposure classification (current week-to-date): ${classified} of ${relevant} qualifying sets; specific-pattern and provenance coverage are reported separately below` : `Movement classification: ${classified} of ${relevant} relevant sets classified`);
 
     const roleRows = currentExposure.trainingRoles;
     const roleTotal = roleRows.reduce((sum, row) => sum + row.qualifyingSets, 0);
@@ -242,8 +245,8 @@ function compactWeeklySchedule(schedule?: IntendedWeeklyScheduleContext) {
   ];
 }
 
-function renderTrainingExposure(context?: TrainingExposureContext, intendedSchedule?: IntendedWeeklyScheduleContext) {
-  if (!context) return [] as string[];
+function renderTrainingExposure(context?: TrainingExposureContext, intendedSchedule?: IntendedWeeklyScheduleContext, evidence?: TrainingExposureEvidence) {
+  if (!context) return evidence ? formatTrainingExposureEvidence(evidence) : [] as string[];
   const calendar = context.calendar;
   const schedule = calendar.schedule;
   const lines = [
@@ -252,7 +255,8 @@ function renderTrainingExposure(context?: TrainingExposureContext, intendedSched
     `- Current week: ${formatLocalDateKey(calendar.weekStartLocalDate)}–${formatLocalDateKey(calendar.weekEndLocalDate)} · day ${calendar.calendarDaysStarted} of 7`,
     ...compactWeeklySchedule(intendedSchedule),
   ];
-  lines.push(
+  if (evidence) lines.push('', ...formatTrainingExposureEvidence(evidence));
+  else lines.push(
     "",
     "Training Exposure",
     ...formatExposureWindow(context.windows.currentWeekToDate, "Current week-to-date"),
@@ -838,7 +842,7 @@ export function formatCoachReportText(
   const learnings = report.learnings;
   const cardio = report.cardio;
   const exportOnly = report.exportOnly;
-  const hasFactualTrainingExposure = Boolean(report.trainingExposure ?? report.programmingContext?.trainingExposure);
+  const hasFactualTrainingExposure = Boolean(report.trainingExposureEvidence ?? report.trainingExposure ?? report.programmingContext?.trainingExposure);
   const evidenceCompleteness = renderEvidenceCompleteness(report);
   const bodyConfidenceSummarized = evidenceCompleteness.some((line) => line.startsWith("- Body composition:"));
   const bodyHeading = options.bodyHeadingOverride ?? report.body?.heading ?? "Body Values";
@@ -906,7 +910,7 @@ export function formatCoachReportText(
             "",
           ]
       : []),
-    ...renderTrainingExposure(report.trainingExposure ?? report.programmingContext?.trainingExposure, report.programmingContext?.intendedWeeklySchedule),
+    ...renderTrainingExposure(report.trainingExposure ?? report.programmingContext?.trainingExposure, report.programmingContext?.intendedWeeklySchedule, report.trainingExposureEvidence),
     ...renderAerobicBaseContext(report.aerobicBase ?? report.programmingContext?.aerobicBase),
     ...renderProgrammingContext(report.programmingContext, { performanceAnchor: performance?.anchor, cardio }),
     ...(exportOnly

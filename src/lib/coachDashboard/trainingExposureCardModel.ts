@@ -1,6 +1,6 @@
-import { db, type Exercise } from '../../db';
+import { db } from '../../db';
 import { buildTrainingExposureComparisons, type ExposurePeriodCounts, type TrainingExposureComparisons } from '../../domain/training/trainingExposureComparisons';
-import { resolvePersistedMovementTaxonomy } from '../../domain/training/persistedMovementTaxonomy';
+import { buildTrainingExposureCatalogLaterality } from '../../domain/training/trainingExposureEvidence';
 import type { MovementTaxonomyLaterality } from '../../domain/training/movementTaxonomyContract';
 
 export type TrainingExposureCardModel = {
@@ -26,12 +26,7 @@ export function legacyClassificationCount(counts?: ExposurePeriodCounts) {
 export function buildTrainingExposureCardModel(args: Parameters<typeof buildTrainingExposureComparisons>[0]): TrainingExposureCardModel {
   return {
     comparisons: buildTrainingExposureComparisons(args),
-    catalogLaterality: args.exercises.flatMap((exercise: Exercise) => {
-      if (exercise.mergedIntoExerciseId || exercise.archivedAt || exercise.movementTaxonomy === undefined) return [];
-      const resolved = resolvePersistedMovementTaxonomy(exercise.movementTaxonomy);
-      if (resolved.state === 'invalid' || resolved.state === 'conflicting') return [];
-      return [{ id: exercise.id, name: exercise.name, laterality: resolved.laterality.exercise }];
-    }).sort((a, b) => a.name.localeCompare(b.name)),
+    catalogLaterality: buildTrainingExposureCatalogLaterality(args.exercises),
   };
 }
 

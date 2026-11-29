@@ -248,6 +248,7 @@ export type CoachReport = {
   cardio?: CoachReportCardio;
   programmingContext?: CoachProgrammingContext;
   trainingExposure?: TrainingExposureContext;
+  trainingExposureEvidence?: import('../../domain/training/trainingExposureEvidence').TrainingExposureEvidence;
   aerobicBase?: AerobicBaseContext;
   aerobicBaseGoalProgress?: AerobicBaseGoalProgress;
   programming?: CoachProgrammingSummary;
