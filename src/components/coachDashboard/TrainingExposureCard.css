@@ -5,7 +5,9 @@
 .exposure-heading .muted{font-size:12px}
 .exposure-info button{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--muted);font-size:16px;cursor:pointer}
 .exposure-period{display:block;font-size:12px;font-weight:700;margin-top:12px}
-.exposure-period select{display:block;width:100%;min-width:0;padding:10px 12px;margin-top:5px;min-height:44px;border:1px solid var(--line2);border-radius:10px;background:var(--card);color:var(--text);font:inherit;font-size:16px}
+/* Native iOS selects center their own text. Override the global mobile 30px
+   height and avoid vertical padding shrinking the native text viewport. */
+.exposure-period select{display:block;width:100%;min-width:0;box-sizing:border-box;height:44px;min-height:44px;padding:0 12px;margin-top:5px;border:1px solid var(--line2);border-radius:10px;background:var(--card);color:var(--text);font:inherit;font-size:16px;line-height:normal}
 .exposure-dates{font-size:12px;color:var(--muted);margin-top:8px;display:grid;gap:2px}
 .exposure-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
 .exposure-metric-label{display:block;font-size:12px;color:var(--muted);min-height:2.8em;line-height:1.4}
