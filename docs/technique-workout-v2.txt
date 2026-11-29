@@ -1,0 +1,146 @@
+I.7.C.2 — inactive IF Workout Format Version 2 import
+
+Scope and safety
+---------------
+I.7.C.1 is committed at 344d768. Contract remains 1.0.0; DB stays v19.
+No existing analytical consumer reads the new metadata. Consequently NO public
+import UI accepts V2. PasteWorkoutPage.parseWorkoutText and
+importers/importSession.parseIfJournalText continue using inspectIfWorkoutContract,
+which accepts only V1 or unversioned legacy input. Their preview/import paths
+therefore reject V2 before writes. Current deployed C.1 clients do so too.
+Older clients predating the version validator cannot be guaranteed safe: never
+distribute V2 workouts as compatible with such clients. Version headers alone are
+not a security boundary across unknown older installations.
+
+Only domain/import/ifWorkoutV2.ts implements the new internal parser, read-only
+preview and atomic isolated-test importer. Writes require a development build,
+VITE_E2E=1 and the explicit isolatedTest:true call capability. Production builds
+cannot activate it even if the E2E environment flag is accidentally supplied. There is no UI,
+localStorage, query-string or preference activation. No production module imports
+this integration. Production builds must never set VITE_E2E=1. Dedicated
+playwright.technique-import.config.ts avoids reusing a non-E2E development server.
+The test-build flag is an integration isolation boundary, not an authentication
+mechanism or permission to use this path on live records.
+
+Entry-point audit
+-----------------
+* Paste Workout: local parseWorkoutText -> buildPreview -> existing identity and
+  reusable-track matching -> Session/SessionItem/set writes -> existing PR path.
+  V1 unchanged, V2 explicitly unsupported before preview. No help changes.
+* parseIfJournalText -> importSessionFromJournal: different flattened parser;
+  existing timestamp normalization/reusable track creation, transaction for
+  session/items/sets, then computeAndStorePRsForSession. V1 unchanged; V2 rejected.
+* importSessionFromJournal object input is not a text-format parser. It remains
+  legacy and now explicitly rejects V2 or structured intent before any identity,
+  session, set or PR writes, preventing a bypass of the inactive text path.
+* ImportCsvPage/import.ts implement table CSV, not IF Workout text. Master
+  execution log importer is also a different format, not a V2 entry point.
+  No claim of V2 support for these formats; no parser consolidation performed.
+* Internal V2 parse -> preview -> isolated importer uses an ordered step model,
+  retaining all directives, source lines, set measurements/notes and overrides.
+  Its bindings require one explicit existing canonical exercise ID + track ID
+  per exercise index. No catalog/track creation and no name fallback occurs.
+
+Grammar (internal, not advertised)
+---------------------------------
+IF Workout
+Format Version: 2
+Session: Lower B
+Date: 2026-12-04
+Start: 08:00
+End: 09:15
+
+Romanian Deadlift
+Objective: Technique
+warmup 45x10
+warmup 95x10
+work 115x12 @3
+work 125x12 @2
+work 125x12 @2 | Kept hamstring tension.
+
+Session Notes:
+- Human observations remain raw text. Everything after this header is notes.
+
+Each bare exercise heading creates an independent session occurrence. Explicit
+bindings resolve its actual identity in preview; headings are descriptive, not
+canonical identifiers. Repeated identical headings are rejected: directives
+support mixed work without creating duplicate identities.
+Session/Date required; optional Start/End use local calendar clocks as legacy.
+Absent clocks use local midday; absent End uses Start. End before Start rejected.
+One version header only; session metadata must precede exercises. Calendar/clock
+validation delegates to the existing contract with only the version substituted.
+All sets are completed observations; planned syntax is rejected.
+
+Each exercise begins with V2's documented explicit defaults:
+  objective ordinary; exposure productive; executionStandard unknown.
+Objective: Ordinary / Technique / Unspecified (or exact domain values) changes
+only the objective prospectively. Exposure: productive / practice / control /
+conditioning / test changes exposure prospectively. Each dimension is independent.
+Execution: unknown clears a cohort reference prospectively.
+Execution: {"kind":"cohort","exerciseId":"CANONICAL-ID","cohortId":"OPAQUE-ID"}
+uses an explicitly supplied exercise-scoped reference. No labels, generation,
+baseline reset or registry lookup. Existing contract has no registry; import does
+not assert that a cohort has been reviewed elsewhere. Ownership must match binding.
+
+Mixed ordinary and technique work:
+Romanian Deadlift
+Objective: Ordinary
+work 135x12 @3
+work 135x10 @2
+Objective: Technique
+work 115x12 @3
+work 115x12 @2
+
+Single-set override, followed by inherited defaults:
+Romanian Deadlift
+Objective: Technique
+work 125x12 @2 ; Intent: {"objective":"ordinary"}
+work 125x12 @2
+work 45x10 ; Intent: {"exposure":"practice"} | Raw observation
+
+Override JSON uses the accepted TechniqueDesignation validator and exact domain
+values. Missing dimensions inherit; explicit unspecified/unknown remain explicit.
+No directive is inferred from raw notes. Metadata precedes the | note delimiter.
+Unknown fields, suffixes, malformed JSON/directives and conflicting prefix versus
+override values are errors, not silently discarded text.
+
+Set grammar: PREFIX LOADxREPS [@RIR] [; Intent: JSON] [| RAW NOTES]
+LOAD is a nonnegative numeric load or BW; REPS a positive integer; RIR optional
+nonnegative number. warmup/work/drop/failure preserve stored SetType independently.
+practice (and V2 technique) explicitly overrides objective to technique_development
+and exposure to practice for that set, never productive. corrective/mobility use
+control exposure; conditioning/test use their named exposure. These V2 prefixes
+remain stored working sets, with classification in new metadata. V1 technique
+remains its unchanged exact-token/control implementation; V1 gains no new fields.
+This first internal grammar supports reps-based sets only. Legacy duration,
+distance, assisted-load, /side and diagnostic/rehab spellings are not claimed as V2
+support and are rejected. Existing V1 parsers retain their existing support.
+
+Validation and persistence
+--------------------------
+Preview parses the complete input, validates every binding and each effective
+default/override with the accepted resolver. Invalid metadata fails closed with
+source line and exercise where available. No alternative intent resolver exists.
+Importer repeats preview inside a single transaction spanning exercises/tracks/
+sessions/sessionItems/sets. It invokes setOccurrenceTrainingIntent in source order
+and addTrainingIntentSet for completed records; accepted snapshots preserve prior
+work across later directives. All writes roll back on any validation/storage error.
+New sessions sharing the same nondeleted session name + startedAt are conservatively
+rejected as duplicates, even if their set text differs. Legacy duplicate protection
+is untouched. Track/catalog records are never created or changed by this importer.
+No PR functions run; no trackPRs writes or prsJson awards are made. Suppressing
+awards here does not make later legacy PR recomputation safe: that is why this is
+strictly isolated-test-only until analytical integration is approved.
+
+Future activation dependencies
+------------------------------
+C.3: adopt the same repository for recording/editing, not another resolver; keep
+prospective changes separate from explicit historical corrections.
+I.7.D: integrate intent into exposure, strength comparison, anchors/benchmarks and
+progression with historical invariance and explicit exclusion provenance.
+Q.2 / PR safety decision: govern imported and later recomputed PR populations before
+any live intent-bearing import is enabled. No algorithm change in C.2.
+I.7.E: approve user workflow, preview identity binding and errors, then consciously
+replace the E2E-only boundary with an accepted production capability. Validate
+older-client compatibility and backup round-trips. Only then advertise V2 or alter
+handoff instructions. This slice does not authorize activation.

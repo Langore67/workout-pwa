@@ -474,6 +474,13 @@ export async function importSessionFromJournal(
         sets: ImportedSet[];
       }
 ) {
+  // The legacy object API must not bypass the inactive V2 text capability gate
+  // or bulk-write new intent metadata without its validated repository/snapshots.
+  if (!('text' in args) && (
+    ('formatVersion' in args && args.formatVersion !== undefined && args.formatVersion !== 1)
+    || ('trainingIntent' in args && args.trainingIntent !== undefined)
+    || args.sets.some(set => set.trainingIntent !== undefined)
+  )) throw new Error('Structured technique intent / Format Version 2 is unsupported by the legacy journal importer.');
   const parsed = "text" in args
     ? parseIfJournalText(args.text)
     : {
