@@ -53,6 +53,8 @@ export type DualClassificationPeriod = Readonly<{
   specificPatternQualifying: Readonly<Partial<Record<MovementTaxonomyPattern, number>>>;
   specificPatternControls: Readonly<Partial<Record<MovementTaxonomyPattern, number>>>;
   compoundFamilyRollups: Readonly<Partial<Record<MovementTaxonomyFamily, number>>>;
+  broadFamilyOnlyQualifying: Readonly<Partial<Record<MovementTaxonomyFamily, number>>>;
+  qualifyingProvenance: Readonly<Record<string, number>>;
   accounting: Readonly<Record<ProposedExposureAccountingState, number>>;
   controlAccounting: Readonly<Record<ProposedExposureAccountingState, number>>;
   mappedCanonicalExerciseCount: number;
@@ -68,6 +70,13 @@ export type DualMovementClassificationDiagnostic = Readonly<{
   asOf: number;
   periods: readonly DualClassificationPeriod[];
 }>;
+
+export type MovementClassificationPeriodDefinition = {
+  kind: DualClassificationPeriodKind;
+  startAt?: number;
+  endAt: number;
+  endExclusive?: boolean;
+};
 
 const ACCOUNTING_STATES: readonly ProposedExposureAccountingState[] = [
   "pattern", "accessory", "broad_only", "unsupported", "missing", "unmapped",
@@ -97,18 +106,21 @@ function accountingState(event: TrainingExposureEvent, resolution?: MovementTaxo
 }
 
 /**
- * Isolated diagnostic only: it consumes already-qualified production exposure
- * events and never participates in Training Exposure or coaching consumers.
+ * Shared accounting over already-qualified events. Candidate mode retains the
+ * isolated audit; resolved-event mode aggregates production classification.
  */
 export function buildDualMovementClassificationDiagnostic(args: {
   events: readonly TrainingExposureEvent[];
   candidateMappings: readonly CandidateMovementTaxonomyMapping[];
   asOf: number;
+  classificationMode?: 'candidate' | 'resolved_events';
+  /** Explicit windows reuse the same aggregation for period comparisons. */
+  periodDefinitions?: readonly MovementClassificationPeriodDefinition[];
 }): DualMovementClassificationDiagnostic {
   const asOf = Number.isFinite(args.asOf) ? args.asOf : Date.now();
   const boundaries = buildTrainingCalendarBoundaries(asOf);
   const firstAt = args.events.length ? Math.min(...args.events.map((event) => event.at)) : undefined;
-  const definitions: Array<{ kind: DualClassificationPeriodKind; startAt?: number; endAt: number; endExclusive?: boolean }> = [
+  const definitions: readonly MovementClassificationPeriodDefinition[] = args.periodDefinitions ?? [
     { kind: "current_week_to_date", startAt: boundaries.currentWeekStartAt, endAt: asOf },
     { kind: "previous_complete_week", startAt: boundaries.previousWeekStartAt, endAt: boundaries.currentWeekStartAt, endExclusive: true },
     { kind: "rolling_14_days", startAt: boundaries.rolling14DaysStartAt, endAt: asOf },
@@ -129,6 +141,8 @@ export function buildDualMovementClassificationDiagnostic(args: {
     const specificPatternQualifying: Record<string, number> = {};
     const specificPatternControls: Record<string, number> = {};
     const compoundFamilyRollups: Record<string, number> = {};
+    const broadFamilyOnlyQualifying: Record<string, number> = {};
+    const qualifyingProvenance: Record<string, number> = {};
     const accounting = emptyAccounting();
     const controlAccounting = emptyAccounting();
     const observedIds = new Set(rows.map((event) => event.canonicalExerciseId).filter((id): id is string => !!id));
@@ -143,8 +157,9 @@ export function buildDualMovementClassificationDiagnostic(args: {
     for (const event of rows) {
       increment(event.kind === "control" ? legacyControlBuckets : legacyQualifyingBuckets, event.movementPattern);
       const mapping = event.canonicalExerciseId ? mappingById.get(event.canonicalExerciseId) : undefined;
-      if (mapping) mappedIds.add(mapping.canonicalExerciseId);
-      const resolution = mapping ? resolveMovementTaxonomyClassification({
+      const mapped = args.classificationMode === 'resolved_events' ? event.classificationOrigin === 'persisted' : !!mapping;
+      if (mapped && event.canonicalExerciseId) mappedIds.add(event.canonicalExerciseId);
+      const resolution = args.classificationMode === 'resolved_events' ? event.movementClassification : mapping ? resolveMovementTaxonomyClassification({
         family: mapping.family,
         pattern: mapping.pattern,
         disposition: mapping.disposition,
@@ -154,6 +169,8 @@ export function buildDualMovementClassificationDiagnostic(args: {
       }) : undefined;
       const state = accountingState(event, resolution);
       if (event.kind !== 'control') {
+        increment(qualifyingProvenance, resolution?.provenance ?? 'missing_classification');
+        if (resolution?.state === 'broad_only') increment(broadFamilyOnlyQualifying, resolution.family);
         const category = !event.canonicalExerciseId ? 'unresolved_identity' : event.movementPattern ? 'classified' : event.movementPatternExempt ? 'accessory_residual' : 'unclassified';
         legacyAccounting[category] += 1;
         if (category !== 'classified') legacyResidualSets.push({ setId: event.setId, canonicalExerciseId: event.canonicalExerciseId, category });
@@ -166,7 +183,7 @@ export function buildDualMovementClassificationDiagnostic(args: {
       const targetAccounting = event.kind === "control" ? controlAccounting : accounting;
       targetAccounting[state] += 1;
       if (state === "unresolved_identity") unresolvedSetCount += 1;
-      if (event.kind !== "control" && mapping) mappedQualifyingSetCount += 1;
+      if (event.kind !== "control" && mapped) mappedQualifyingSetCount += 1;
       if (resolution?.state === "classified" && resolution.pattern) {
         increment(event.kind === "control" ? specificPatternControls : specificPatternQualifying, resolution.pattern);
         const family = getMovementTaxonomyFamily(resolution.pattern);
@@ -186,6 +203,8 @@ export function buildDualMovementClassificationDiagnostic(args: {
       specificPatternQualifying: Object.freeze(specificPatternQualifying),
       specificPatternControls: Object.freeze(specificPatternControls),
       compoundFamilyRollups: Object.freeze(compoundFamilyRollups),
+      broadFamilyOnlyQualifying: Object.freeze(broadFamilyOnlyQualifying),
+      qualifyingProvenance: Object.freeze(qualifyingProvenance),
       accounting: Object.freeze(accounting),
       controlAccounting: Object.freeze(controlAccounting),
       mappedCanonicalExerciseCount: mappedIds.size,

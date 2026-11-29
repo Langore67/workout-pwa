@@ -1,0 +1,47 @@
+Training Exposure G.1
+
+Canonical path: completed sessions and performed-set intent -> existing shared
+event population -> terminal canonical exercise -> validated persisted taxonomy,
+or explicitly identified legacy evidence -> shared six-window accounting.
+
+Persisted metadata takes precedence. Invalid/conflicting/unsupported persisted
+metadata is retained as such; a legacy fallback does not repair it. Without new
+metadata, valid legacy movementPattern supplies broad-family-only evidence.
+Existing name-derived fallback and accessory exemptions retain legacy provenance.
+No new names, aliases, intent interpretation, or taxonomy mappings are introduced.
+
+Window.taxonomy holds mutually exclusive qualifying and control accounting,
+specific-pattern counts, broad-only counts and provenance. Compound family
+rollups are derived only from specific patterns and are alternate views. They
+are never added to the primary total. Existing movementPatterns is a compatibility
+projection of disjoint specific and broad-only buckets, with classificationLevel
+and provenance on each row; it excludes accessories and family rollups.
+
+Six windows reuse diagnostic boundaries: local week-to-date, previous complete
+week with exclusive end, local 14/28/90-day inclusive calendar windows, and all
+available history through asOf. Event membership and performed-side counts are
+unchanged. Exercise laterality never supplies performed-set laterality.
+
+The compatibility Movement Coverage adapter excludes broad-only evidence rather
+than asserting a specific horizontal or vertical pattern from push/pull metadata.
+It does not drive canonical strength or body-composition assessment rules.
+
+G.2 presentation follow-up:
+- Render specific patterns, broad-only evidence, accessories and limitations in
+  separate labeled sections instead of relying on movementPatterns alone.
+- Expose family rollups only as an alternate view; never sum them with patterns.
+- Show reviewed versus legacy provenance and missing/invalid/unsupported counts.
+- Derive Evidence Completeness denominators from the canonical accounting rather
+  than its existing sum of movementPatterns and unclassified rows; explicitly
+  state how accessory and unsupported dispositions participate.
+- Surface all six windows where useful; current text still selects three.
+- Review the deprecated Movement Coverage vocabulary/status projection and its
+  legacy lunge-to-single_leg compatibility label before displaying it again.
+No dashboard or export formatter was redesigned in G.1.
+
+Private opt-in audit: IRONFORGE_AUDIT_MIGRATED=1 compares the actual migrated
+backup at the fixed original asOf against saved E.2 captures before integration.
+IRONFORGE_AUDIT_INTEGRATED=1 compares the integrated calculation against those
+saved migration gate captures, including exact historical/coaching invariance,
+unchanged eligibility totals, reviewed-mapping diagnostic parity, and complete
+six-window accounting. Audit files remain outside Git.

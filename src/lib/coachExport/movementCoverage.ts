@@ -31,10 +31,12 @@ export function buildMovementCoverage(args: {
   const window = exposure.windows.rolling14Days;
   const rows = new Map<MovementCoverageFamily, MovementExposure>();
   for (const item of window.movementPatterns) {
+    // Broad-only evidence cannot establish a specific horizontal/vertical pattern.
+    if (item.classificationLevel === 'broad_only') continue;
     const family = compatibleFamily(item.movementPattern);
     if (!family) continue;
     const old = rows.get(family);
-    rows.set(family, old ? { movementPattern: family, qualifyingSets: old.qualifyingSets + item.qualifyingSets, workingSets: old.workingSets + item.workingSets, dropSets: old.dropSets + item.dropSets, failureSets: old.failureSets + item.failureSets, controlExposures: old.controlExposures + item.controlExposures, sessionCount: Math.max(old.sessionCount, item.sessionCount), distinctCanonicalExerciseCount: old.distinctCanonicalExerciseCount + item.distinctCanonicalExerciseCount, latestExposureAt: Math.max(old.latestExposureAt ?? 0, item.latestExposureAt ?? 0), limitations: [...new Set([...old.limitations, ...item.limitations])] } : item);
+    rows.set(family, old ? { movementPattern: family, qualifyingSets: old.qualifyingSets + item.qualifyingSets, workingSets: old.workingSets + item.workingSets, dropSets: old.dropSets + item.dropSets, failureSets: old.failureSets + item.failureSets, controlExposures: old.controlExposures + item.controlExposures, unilateralSideSets: old.unilateralSideSets + item.unilateralSideSets, sessionCount: Math.max(old.sessionCount, item.sessionCount), distinctCanonicalExerciseCount: old.distinctCanonicalExerciseCount + item.distinctCanonicalExerciseCount, latestExposureAt: Math.max(old.latestExposureAt ?? 0, item.latestExposureAt ?? 0), limitations: [...new Set([...old.limitations, ...item.limitations])] } : item);
   }
   const entries: MovementCoverageEntry[] = FAMILIES.map((family) => {
     const row = rows.get(family); const anchor = args.anchorIntelligence.find((item) => item.movementFamily === family && item.exerciseName);
