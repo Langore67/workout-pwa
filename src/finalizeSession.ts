@@ -3,6 +3,7 @@ import { computeAndStorePRsForSession } from "./prs";
 import type { PRHit } from "./prs";
 import { computeSessionTotalLifted } from "./lib/sessionTotalLifted";
 import { dispatchCoachDashboardRefresh } from "./lib/coachDashboardEvents";
+import { requireTechniqueRecording, sessionHasTrainingIntent } from './domain/sets/recordingIntentWorkflow';
 
 /**
  * Shared helper for Gym's current live finalize write contract.
@@ -21,6 +22,15 @@ export async function finalizeGymSessionWrites(
 ): Promise<{ endedAt: number; prsJson: string; prHits: PRHit[] }> {
   const sess = await db.sessions.get(sessionId);
   if (!sess) throw new Error("finalizeGymSessionWrites: session not found");
+
+  if (await sessionHasTrainingIntent(sessionId)) {
+    requireTechniqueRecording();
+    // Isolated intent workflow only: never call legacy PR engines on these sets.
+    const endedAt = Date.now(), prsJson = sess.prsJson ?? '[]';
+    await db.sessions.update(sessionId, { endedAt, notes: (opts?.notes ?? sess.notes ?? '').trim() || undefined });
+    dispatchCoachDashboardRefresh('session:update');
+    return { endedAt, prsJson, prHits: [] };
+  }
 
   const endedAt = Date.now();
   const notes = (opts?.notes ?? sess.notes ?? "").trim() || undefined;

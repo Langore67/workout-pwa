@@ -1,4 +1,4 @@
-import type { Exercise, Session, SetEntry, Track } from "../../db";
+import type { Exercise, Session, SessionItem, SetEntry, Track } from "../../db";
 import { TRAINING_ROLES, parseTrainingRole, type TrainingRole } from "../../domain/trainingRole";
 import { buildCardioProgressionContext, CARDIO_PROGRESSION_LOOKBACK_DAYS } from "../cardio/cardioProgressionContext";
 import { parseCardioActivityType } from "../cardio/cardioActivityType";
@@ -45,6 +45,7 @@ type CardioExportEvent = NonNullable<CoachExportMetrics["cardioSummary"]>["norma
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 export function buildCoachProgrammingContext(args: {
+  sessionItems?: readonly SessionItem[];
   metrics: CoachExportMetrics;
   sessions: Session[];
   sets: SetEntry[];
@@ -56,6 +57,7 @@ export function buildCoachProgrammingContext(args: {
   // callers are upgraded through the shared factual builder rather than a
   // separate Programming Context session counter.
   const trainingExposure = args.metrics.trainingExposure ?? buildTrainingExposureContext({
+    sessionItems: args.sessionItems,
     sessions: args.sessions,
     sets: args.sets,
     tracks: args.tracks,
@@ -113,6 +115,7 @@ export function buildCoachProgrammingContext(args: {
         // older cardio summary shape.
         progression: args.metrics.cardioProgression ?? buildCardioProgressionContext(cardioEvents, { asOf: args.asOf }),
         strengthProximity: buildCardioStrengthInterferenceContext({
+          sessionItems: args.sessionItems,
           sessions: args.sessions,
           sets: args.sets,
           tracks: args.tracks,

@@ -1,4 +1,5 @@
-import { db, type Exercise, type SetEntry, type Track } from "../../db";
+import { db, type Exercise, type SessionItem, type SetEntry, type Track } from "../../db";
+import { comparableTrainingCandidate, strengthComparisonCompatibility, type StrengthComparisonIdentity } from '../../domain/strength/comparableTrainingContext';
 import { getCurrentPhase, getStrengthSignalConfig, type CurrentPhase } from "../../config/appConfig";
 import { isSetEligibleForStrengthSignal } from "../../domain/strength/strengthSignalFilter";
 import { isStrengthTrackType } from "../../domain/trackingMode";
@@ -55,6 +56,7 @@ export type StrengthSignalV2AnchorMeasurement = {
 };
 
 export type StrengthSignalV2AnchorResult = {
+  comparisonEvidence?: { identity: StrengthComparisonIdentity; incompatibleSetIds: string[]; historicalBestSetId: string | null; executionEquivalence: 'recorded_cohort' | 'unverified'; ambiguousLatest?: boolean };
   anchorId: string | null;
   exerciseId: string | null;
   exerciseName: string | null;
@@ -88,6 +90,7 @@ type ComputeStrengthSignalV2Options = {
 };
 
 type CandidateSet = {
+  comparisonIdentity?: StrengthComparisonIdentity;
   set: SetEntry;
   track: Track;
   exercise: Exercise;
@@ -98,6 +101,21 @@ type CandidateSet = {
   assistedBodyweight?: AssistedBodyweightLoadSemantics | null;
   matchRank: number;
 };
+
+function candidateIdentity(candidate: CandidateSet): StrengthComparisonIdentity {
+  return candidate.comparisonIdentity ?? { exerciseId: candidate.exercise.id, structured: false, executionStandard: { kind: 'unknown' } };
+}
+
+function compatibleAnchorCandidates(candidates: CandidateSet[], latest: CandidateSet): CandidateSet[] {
+  return candidates.filter(candidate => strengthComparisonCompatibility(candidateIdentity(latest), candidateIdentity(candidate)).comparable);
+}
+
+function anchorComparisonEvidence(all: CandidateSet[], compatible: CandidateSet[], latest: CandidateSet): Pick<StrengthSignalV2AnchorResult, 'comparisonEvidence'> {
+  if (!all.some(candidate => candidate.comparisonIdentity)) return {};
+  return { comparisonEvidence: { identity: candidateIdentity(latest), incompatibleSetIds: all.filter(candidate => !compatible.includes(candidate)).map(candidate => candidate.set.id),
+    executionEquivalence: candidateIdentity(latest).executionStandard.kind === 'cohort' ? 'recorded_cohort' : 'unverified',
+    historicalBestSetId: all.slice().sort((a, b) => (b.e1RM ?? 0) - (a.e1RM ?? 0))[0]?.set.id ?? null } };
+}
 
 export type SelectedAnchorCandidate = {
   anchorId: string;
@@ -328,19 +346,22 @@ function buildScoredAnchorResult(
   trackById: Map<string, Track>,
   exerciseById: Map<string, Exercise>,
   bodyRows: any[],
-  now: number
+  now: number,
+  sessionItems: SessionItem[]
 ): StrengthSignalV2AnchorResult {
   const candidates: CandidateSet[] = [];
 
   for (const set of sets) {
     const track = trackById.get(set.trackId);
-    if (!track || !isStrengthTrackType(track.trackType)) continue;
+    if (!track) continue;
 
     const exercise = exerciseById.get(track.exerciseId);
     if (!exercise) continue;
     const matchRank = anchorMatchRank(definition, exercise, track);
     if (matchRank == null) continue;
-    if (!isSetEligibleForStrengthSignal({ set, track, exercise })) continue;
+    const intent = comparableTrainingCandidate({ set, track, exerciseId: exercise.id, exercises: [...exerciseById.values()], sessionItems },
+      (candidate, candidateTrack) => isSetEligibleForStrengthSignal({ set: candidate, track: candidateTrack, exercise }));
+    if (!intent.eligible) continue;
 
     const at = setTime(set);
     const reps = finiteNumber(set.reps);
@@ -362,7 +383,7 @@ function buildScoredAnchorResult(
     if (supportsE1RM && (!Number.isFinite(e1RM) || (e1RM ?? 0) <= 0)) continue;
     if (!supportsE1RM && (!Number.isFinite(effectiveWeightLb) || reps <= 0)) continue;
 
-    candidates.push({ set, track, exercise, at, effectiveWeightLb, e1RM, supportsE1RM, assistedBodyweight, matchRank });
+    candidates.push({ set, track, exercise, at, effectiveWeightLb, e1RM, supportsE1RM, assistedBodyweight, matchRank, ...(intent.identity.structured ? { comparisonIdentity: intent.identity } : {}) });
   }
 
   if (!candidates.length) return emptyAnchorResult();
@@ -382,7 +403,12 @@ function buildScoredAnchorResult(
   if (!latest) return emptyAnchorResult();
 
   const selectionSource = latest.matchRank === 1 ? "CONFIGURED" : "AUTO_SELECTED";
-  const selectedExerciseCandidates = candidates.filter((candidate) => sameSelectedExercise(candidate, latest));
+  const historicalCandidates = candidates.filter((candidate) => sameSelectedExercise(candidate, latest));
+  const selectedExerciseCandidates = compatibleAnchorCandidates(historicalCandidates, latest);
+  if (historicalCandidates.some(candidate => candidate.at === latest.at && !selectedExerciseCandidates.includes(candidate))) return {
+    ...emptyAnchorResult(), ...anchorComparisonEvidence(historicalCandidates, selectedExerciseCandidates, latest),
+    comparisonEvidence: { ...anchorComparisonEvidence(historicalCandidates, selectedExerciseCandidates, latest).comparisonEvidence!, ambiguousLatest: true },
+  };
   const selectedSupportsE1RM = selectedExerciseCandidates.some((candidate) => candidate.supportsE1RM);
   // Slice 5A separates long-memory capacity (90d) from short-memory current state (28d)
   // while leaving the existing slot-level fields wired to capacity for compatibility.
@@ -408,6 +434,7 @@ function buildScoredAnchorResult(
       : null;
 
   return {
+    ...anchorComparisonEvidence(historicalCandidates, selectedExerciseCandidates, latest),
     anchorId: selected.anchorId,
     exerciseId: latest.exercise.id,
     exerciseName: latest.exercise.name,
@@ -431,16 +458,20 @@ function buildCarryAnchorResult(
   sets: SetEntry[],
   trackById: Map<string, Track>,
   exerciseById: Map<string, Exercise>,
-  now: number
+  now: number,
+  sessionItems: SessionItem[]
 ): StrengthSignalV2AnchorResult {
   const candidates: CandidateSet[] = [];
 
   for (const set of sets) {
     const track = trackById.get(set.trackId);
-    if (!track || !isStrengthTrackType(track.trackType) || !isCarrySetTypeEligible(set)) continue;
+    if (!track) continue;
 
     const exercise = exerciseById.get(track.exerciseId);
     if (!exercise) continue;
+    const intent = comparableTrainingCandidate({ set, track, exerciseId: exercise.id, exercises: [...exerciseById.values()], sessionItems },
+      (candidate, candidateTrack) => isStrengthTrackType(candidateTrack.trackType) && isCarrySetTypeEligible(candidate));
+    if (!intent.eligible) continue;
     const matchRank = anchorMatchRank(definition, exercise, track);
     if (matchRank == null) continue;
 
@@ -449,6 +480,7 @@ function buildCarryAnchorResult(
     if (!Number.isFinite(at) || weight == null) continue;
 
     candidates.push({
+      ...(intent.identity.structured ? { comparisonIdentity: intent.identity } : {}),
       set,
       track,
       exercise,
@@ -478,10 +510,16 @@ function buildCarryAnchorResult(
 
   const rankedCandidates = candidates.filter((candidate) => candidate.matchRank === latest.matchRank);
   const selectionSource = latest.matchRank === 1 ? "CONFIGURED" : "AUTO_SELECTED";
-  const selectedExerciseCandidates = rankedCandidates.filter((candidate) => sameSelectedExercise(candidate, latest));
+  const historicalCandidates = rankedCandidates.filter((candidate) => sameSelectedExercise(candidate, latest));
+  const selectedExerciseCandidates = compatibleAnchorCandidates(historicalCandidates, latest);
+  if (historicalCandidates.some(candidate => candidate.at === latest.at && !selectedExerciseCandidates.includes(candidate))) return {
+    ...emptyAnchorResult(), ...anchorComparisonEvidence(historicalCandidates, selectedExerciseCandidates, latest),
+    comparisonEvidence: { ...anchorComparisonEvidence(historicalCandidates, selectedExerciseCandidates, latest).comparisonEvidence!, ambiguousLatest: true },
+  };
   const capacity = buildAnchorMeasurement(selectedExerciseCandidates, now, CAPACITY_WINDOW_DAYS, false);
   const state = buildAnchorMeasurement(selectedExerciseCandidates, now, STATE_WINDOW_DAYS, false);
   return {
+    ...anchorComparisonEvidence(historicalCandidates, selectedExerciseCandidates, latest),
     anchorId: selected.anchorId,
     exerciseId: latest.exercise.id,
     exerciseName: latest.exercise.name,
@@ -531,13 +569,14 @@ export async function computeStrengthSignalV2(
   options: ComputeStrengthSignalV2Options = {}
 ): Promise<StrengthSignalV2Result> {
   const now = finiteNumber(options.now) ?? Date.now();
-  const [phase, config, sets, tracks, exercises, bodyRows] = await Promise.all([
+  const [phase, config, sets, tracks, exercises, bodyRows, sessionItems] = await Promise.all([
     getCurrentPhase(),
     getStrengthSignalConfig(),
     db.sets.toArray(),
     db.tracks.toArray(),
     db.exercises.toArray(),
     db.bodyMetrics.toArray(),
+    db.sessionItems.toArray(),
   ]);
 
   const trackById = new Map((tracks ?? []).map((track) => [track.id, track]));
@@ -548,8 +587,8 @@ export async function computeStrengthSignalV2(
   for (const definition of anchorDefinitions) {
     anchors[definition.pattern] =
       definition.pattern === "carry"
-        ? buildCarryAnchorResult(definition, sets, trackById, exerciseById, now)
-        : buildScoredAnchorResult(definition, sets, trackById, exerciseById, bodyRows, now);
+        ? buildCarryAnchorResult(definition, sets, trackById, exerciseById, now, sessionItems)
+        : buildScoredAnchorResult(definition, sets, trackById, exerciseById, bodyRows, now, sessionItems);
   }
 
   return {

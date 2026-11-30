@@ -1,0 +1,1250 @@
+{
+  "slice": "I.7.D.2",
+  "baselineCommit": "e335db1",
+  "initialTreeClean": true,
+  "committed": false,
+  "pushed": false,
+  "deployed": false,
+  "formulaChanged": false,
+  "capabilitiesActivated": false,
+  "contractVersion": "1.0.0",
+  "backupSha256": "2FD4B08B5A22A58D7A4924A7FBCF74F87E223044B38F84E154632CA813739B39",
+  "asOf": "2026-11-27T13:51:00.000Z",
+  "timezone": "America/New_York",
+  "frozen": {
+    "chromium": {
+      "exactPublic": {
+        "metrics": true,
+        "state": true,
+        "report": true,
+        "trend": true,
+        "current": true,
+        "prior": true,
+        "text": true
+      },
+      "exactScoring": {
+        "trend": true,
+        "current": true,
+        "prior": true,
+        "calculationInputs": true
+      },
+      "legacyEventShapeUnchanged": true,
+      "intentStats": {
+        "storedSets": 5608,
+        "historicalTechnique": 89,
+        "historicalTechniqueQualifyingCandidates": 0,
+        "historicalTechniqueQualifyingEvents": 0,
+        "legacyIntentsEqual": true,
+        "eventSourceEqual": true,
+        "inputUnchanged": true
+      },
+      "intentMetadataCount": 0,
+      "recordsUnchanged": true,
+      "schemaVersion": 19,
+      "qualifyingSets": [
+        18,
+        134,
+        152,
+        358,
+        1213,
+        3120
+      ],
+      "controls": 563,
+      "strength": 5.328475006325869,
+      "prior": 9.764967901141615,
+      "delta": -4.436492894815746,
+      "coach": {
+        "status": "Watch",
+        "confidence": "Moderate",
+        "why": "The export is on watch. Muscle-preservation risk is still a watch item, not confirmed loss. Recent performance evidence is mixed enough to keep progression conservative.",
+        "today": "Continue current approach and monitor the next 1-2 check-ins.",
+        "biggestWin": "Body weight is decreasing",
+        "biggestRisk": "Lean-preservation risk remains elevated until performance and hydration stabilize.",
+        "explanation": {
+          "why": [
+            "The export is on watch. Muscle-preservation risk is still a watch item, not confirmed loss. Recent performance evidence is mixed enough to keep progression conservative.",
+            "Biggest win: Body weight is decreasing",
+            "Attention: Lean-preservation risk remains elevated until performance and hydration stabilize.",
+            "Today: Continue current approach and monitor the next 1-2 check-ins."
+          ],
+          "whatChanged": [],
+          "evidence": [
+            {
+              "id": "strength-benchmark",
+              "label": "Strength benchmark",
+              "value": "Trap Bar Deadlift · 29d old",
+              "freshness": "stale",
+              "confidence": "low",
+              "note": "The stale benchmark is Trap Bar Deadlift. Current hinge work uses Romanian Deadlift. This is not direct evidence of Trap Bar Deadlift regression; same-exercise comparison confidence is low until that movement is performed again. No newer comparable benchmark available."
+            },
+            {
+              "id": "strength-signal",
+              "label": "Strength signal",
+              "value": "5.33",
+              "direction": "down",
+              "confidence": "low"
+            },
+            {
+              "id": "cardio",
+              "label": "Cardio",
+              "value": "0 activities in 7d",
+              "freshness": "aging",
+              "confidence": "low",
+              "note": "5 walks in the last 28 days."
+            },
+            {
+              "id": "body-composition",
+              "label": "Body composition",
+              "value": "173.0 lb",
+              "freshness": "unknown",
+              "confidence": "high",
+              "note": "Visceral fat is an estimate; use trend only."
+            },
+            {
+              "id": "goal-trajectory",
+              "label": "Goal trajectory",
+              "value": "Watch",
+              "freshness": "unknown",
+              "confidence": "high"
+            }
+          ],
+          "comparisonAvailable": false
+        }
+      },
+      "exportCharacters": 102275,
+      "exportSha256": "c6daab75786181b81f59b8355ee627ca340d8615daed6ff2068226060404d5e9",
+      "contributorDisplayUnchanged": true,
+      "currentContributorPopulation": {
+        "actual": 170,
+        "displayed": 193,
+        "extra": 23,
+        "missing": 0,
+        "techniqueExtra": 12,
+        "setTimestampExtra": 11
+      },
+      "priorContributorPopulation": {
+        "actual": 183,
+        "displayed": 195,
+        "extra": 12,
+        "missing": 0
+      },
+      "historicalTechniqueScored": 0,
+      "uniqueTechniqueRowsDisplayedAcrossAudited28dWindows": 43,
+      "weeklyViewsWithPopulationMismatch": 47,
+      "displayedExerciseCounts": {
+        "squat": 1,
+        "hinge": 2,
+        "push": 16,
+        "pull": 21
+      },
+      "actualExerciseCounts": {
+        "squat": 1,
+        "hinge": 2,
+        "push": 12,
+        "pull": 20
+      },
+      "currentAffectedExercises": [
+        {
+          "name": "Cable Tricep Pushdown",
+          "actualSetCount": 7,
+          "displayedSetCount": 8,
+          "extra": 1,
+          "missing": 0,
+          "displayedFields": {
+            "label": "Cable Tricep Pushdown",
+            "score": 1.61
+          },
+          "proposedAlignedScore": 1.61,
+          "affectedFields": [
+            "movementBreakdown.includedExercises",
+            "movementBreakdown.includedExercises.score"
+          ]
+        },
+        {
+          "name": "Romanian Deadlift",
+          "actualSetCount": 5,
+          "displayedSetCount": 7,
+          "extra": 2,
+          "missing": 0,
+          "displayedFields": {
+            "label": "Romanian Deadlift",
+            "score": 5.93
+          },
+          "proposedAlignedScore": 5.59,
+          "affectedFields": [
+            "movementBreakdown.includedExercises",
+            "movementBreakdown.includedExercises.score"
+          ]
+        },
+        {
+          "name": "Single Arm DB Overhead Press Left",
+          "actualSetCount": 3,
+          "displayedSetCount": 4,
+          "extra": 1,
+          "missing": 0,
+          "displayedFields": {
+            "label": "Single Arm DB Overhead Press Left",
+            "score": 1.08
+          },
+          "proposedAlignedScore": 0.89,
+          "affectedFields": [
+            "movementBreakdown.includedExercises",
+            "movementBreakdown.includedExercises.score"
+          ]
+        },
+        {
+          "name": "Single-Arm Landmine Press Right",
+          "actualSetCount": 0,
+          "displayedSetCount": 3,
+          "extra": 3,
+          "missing": 0,
+          "displayedFields": {
+            "label": "Single-Arm Landmine Press Right",
+            "score": 0.8
+          },
+          "proposedAlignedScore": 0,
+          "affectedFields": [
+            "movementBreakdown.includedExercises",
+            "movementBreakdown.includedExercises.score",
+            "composites.exerciseCount",
+            "debugComposites.exerciseCount"
+          ]
+        },
+        {
+          "name": "Matrix Chest Press",
+          "actualSetCount": 0,
+          "displayedSetCount": 2,
+          "extra": 2,
+          "missing": 0,
+          "displayedFields": {
+            "label": "Matrix Chest Press",
+            "score": 1.99
+          },
+          "proposedAlignedScore": 0,
+          "affectedFields": [
+            "movementBreakdown.includedExercises",
+            "movementBreakdown.includedExercises.score",
+            "composites.exerciseCount",
+            "debugComposites.exerciseCount"
+          ]
+        },
+        {
+          "name": "Single Arm DB Overhead Press Right",
+          "actualSetCount": 4,
+          "displayedSetCount": 5,
+          "extra": 1,
+          "missing": 0,
+          "displayedFields": {
+            "label": "Single Arm DB Overhead Press Right",
+            "score": 1.06
+          },
+          "proposedAlignedScore": 0.91,
+          "affectedFields": [
+            "movementBreakdown.includedExercises",
+            "movementBreakdown.includedExercises.score"
+          ]
+        },
+        {
+          "name": "Incline DB Bench Press",
+          "actualSetCount": 1,
+          "displayedSetCount": 4,
+          "extra": 3,
+          "missing": 0,
+          "displayedFields": {
+            "label": "Incline DB Bench Press",
+            "score": 2.1
+          },
+          "proposedAlignedScore": 1.84,
+          "affectedFields": [
+            "movementBreakdown.includedExercises",
+            "movementBreakdown.includedExercises.score"
+          ]
+        },
+        {
+          "name": "Overhead Cable Tricep Extension",
+          "actualSetCount": 7,
+          "displayedSetCount": 8,
+          "extra": 1,
+          "missing": 0,
+          "displayedFields": {
+            "label": "Overhead Cable Tricep Extension",
+            "score": 1.29
+          },
+          "proposedAlignedScore": 1.29,
+          "affectedFields": [
+            "movementBreakdown.includedExercises",
+            "movementBreakdown.includedExercises.score"
+          ]
+        },
+        {
+          "name": "Cable Biceps Curl",
+          "actualSetCount": 1,
+          "displayedSetCount": 3,
+          "extra": 2,
+          "missing": 0,
+          "displayedFields": {
+            "label": "Cable Biceps Curl",
+            "score": 1.45
+          },
+          "proposedAlignedScore": 1.45,
+          "affectedFields": [
+            "movementBreakdown.includedExercises",
+            "movementBreakdown.includedExercises.score"
+          ]
+        },
+        {
+          "name": "Single-Arm Landmine Press Left",
+          "actualSetCount": 0,
+          "displayedSetCount": 3,
+          "extra": 3,
+          "missing": 0,
+          "displayedFields": {
+            "label": "Single-Arm Landmine Press Left",
+            "score": 0.8
+          },
+          "proposedAlignedScore": 0,
+          "affectedFields": [
+            "movementBreakdown.includedExercises",
+            "movementBreakdown.includedExercises.score",
+            "composites.exerciseCount",
+            "debugComposites.exerciseCount"
+          ]
+        },
+        {
+          "name": "Smith Machine Bench Press",
+          "actualSetCount": 0,
+          "displayedSetCount": 3,
+          "extra": 3,
+          "missing": 0,
+          "displayedFields": {
+            "label": "Smith Machine Bench Press",
+            "score": 2.18
+          },
+          "proposedAlignedScore": 0,
+          "affectedFields": [
+            "movementBreakdown.includedExercises",
+            "movementBreakdown.includedExercises.score",
+            "composites.exerciseCount",
+            "debugComposites.exerciseCount"
+          ]
+        },
+        {
+          "name": "Seated Cable Row",
+          "actualSetCount": 0,
+          "displayedSetCount": 1,
+          "extra": 1,
+          "missing": 0,
+          "displayedFields": {
+            "label": "Seated Cable Row",
+            "score": 3.29
+          },
+          "proposedAlignedScore": 0,
+          "affectedFields": [
+            "movementBreakdown.includedExercises",
+            "movementBreakdown.includedExercises.score",
+            "composites.exerciseCount",
+            "debugComposites.exerciseCount"
+          ]
+        }
+      ],
+      "priorAffectedExercises": [
+        {
+          "name": "Barbell Romanian Deadlift",
+          "actualSetCount": 5,
+          "displayedSetCount": 7,
+          "extra": 2,
+          "missing": 0,
+          "displayedFields": {
+            "label": "Barbell Romanian Deadlift",
+            "score": 6.45
+          },
+          "proposedAlignedScore": 6.29
+        },
+        {
+          "name": "Parallel Bar Dip",
+          "actualSetCount": 2,
+          "displayedSetCount": 2,
+          "extra": 0,
+          "missing": 0,
+          "displayedFields": {
+            "label": "Parallel Bar Dip",
+            "score": 5
+          },
+          "proposedAlignedScore": 4.84
+        },
+        {
+          "name": "Single-Arm Landmine Press Right",
+          "actualSetCount": 0,
+          "displayedSetCount": 3,
+          "extra": 3,
+          "missing": 0,
+          "displayedFields": {
+            "label": "Single-Arm Landmine Press Right",
+            "score": 0.79
+          },
+          "proposedAlignedScore": 0
+        },
+        {
+          "name": "Single-Arm Landmine Press Left",
+          "actualSetCount": 0,
+          "displayedSetCount": 3,
+          "extra": 3,
+          "missing": 0,
+          "displayedFields": {
+            "label": "Single-Arm Landmine Press Left",
+            "score": 0.79
+          },
+          "proposedAlignedScore": 0
+        },
+        {
+          "name": "Smith Machine Bench Press",
+          "actualSetCount": 0,
+          "displayedSetCount": 3,
+          "extra": 3,
+          "missing": 0,
+          "displayedFields": {
+            "label": "Smith Machine Bench Press",
+            "score": 2.17
+          },
+          "proposedAlignedScore": 0
+        },
+        {
+          "name": "Seated Cable Row",
+          "actualSetCount": 0,
+          "displayedSetCount": 1,
+          "extra": 1,
+          "missing": 0,
+          "displayedFields": {
+            "label": "Seated Cable Row",
+            "score": 3.28
+          },
+          "proposedAlignedScore": 0
+        }
+      ],
+      "allHistoryInventory": {
+        "windowDays": 331,
+        "actualScoredSetCount": 1571,
+        "comparablePublicDisplayExists": false,
+        "reason": "Public contributors always use 28 days; an all-history versus current-display difference is not a discrepancy."
+      },
+      "auditedCalculationWindows": 55
+    },
+    "iphone": {
+      "exactPublic": {
+        "metrics": true,
+        "state": true,
+        "report": true,
+        "trend": true,
+        "current": true,
+        "prior": true,
+        "text": true
+      },
+      "exactScoring": {
+        "trend": true,
+        "current": true,
+        "prior": true,
+        "calculationInputs": true
+      },
+      "legacyEventShapeUnchanged": true,
+      "intentStats": {
+        "storedSets": 5608,
+        "historicalTechnique": 89,
+        "historicalTechniqueQualifyingCandidates": 0,
+        "historicalTechniqueQualifyingEvents": 0,
+        "legacyIntentsEqual": true,
+        "eventSourceEqual": true,
+        "inputUnchanged": true
+      },
+      "intentMetadataCount": 0,
+      "recordsUnchanged": true,
+      "schemaVersion": 19,
+      "qualifyingSets": [
+        18,
+        134,
+        152,
+        358,
+        1213,
+        3120
+      ],
+      "controls": 563,
+      "strength": 5.328475006325869,
+      "prior": 9.764967901141615,
+      "delta": -4.436492894815746,
+      "coach": {
+        "status": "Watch",
+        "confidence": "Moderate",
+        "why": "The export is on watch. Muscle-preservation risk is still a watch item, not confirmed loss. Recent performance evidence is mixed enough to keep progression conservative.",
+        "today": "Continue current approach and monitor the next 1-2 check-ins.",
+        "biggestWin": "Body weight is decreasing",
+        "biggestRisk": "Lean-preservation risk remains elevated until performance and hydration stabilize.",
+        "explanation": {
+          "why": [
+            "The export is on watch. Muscle-preservation risk is still a watch item, not confirmed loss. Recent performance evidence is mixed enough to keep progression conservative.",
+            "Biggest win: Body weight is decreasing",
+            "Attention: Lean-preservation risk remains elevated until performance and hydration stabilize.",
+            "Today: Continue current approach and monitor the next 1-2 check-ins."
+          ],
+          "whatChanged": [],
+          "evidence": [
+            {
+              "id": "strength-benchmark",
+              "label": "Strength benchmark",
+              "value": "Trap Bar Deadlift · 29d old",
+              "freshness": "stale",
+              "confidence": "low",
+              "note": "The stale benchmark is Trap Bar Deadlift. Current hinge work uses Romanian Deadlift. This is not direct evidence of Trap Bar Deadlift regression; same-exercise comparison confidence is low until that movement is performed again. No newer comparable benchmark available."
+            },
+            {
+              "id": "strength-signal",
+              "label": "Strength signal",
+              "value": "5.33",
+              "direction": "down",
+              "confidence": "low"
+            },
+            {
+              "id": "cardio",
+              "label": "Cardio",
+              "value": "0 activities in 7d",
+              "freshness": "aging",
+              "confidence": "low",
+              "note": "5 walks in the last 28 days."
+            },
+            {
+              "id": "body-composition",
+              "label": "Body composition",
+              "value": "173.0 lb",
+              "freshness": "unknown",
+              "confidence": "high",
+              "note": "Visceral fat is an estimate; use trend only."
+            },
+            {
+              "id": "goal-trajectory",
+              "label": "Goal trajectory",
+              "value": "Watch",
+              "freshness": "unknown",
+              "confidence": "high"
+            }
+          ],
+          "comparisonAvailable": false
+        }
+      },
+      "exportCharacters": 102275,
+      "exportSha256": "c6daab75786181b81f59b8355ee627ca340d8615daed6ff2068226060404d5e9",
+      "contributorDisplayUnchanged": true,
+      "currentContributorPopulation": {
+        "actual": 170,
+        "displayed": 193,
+        "extra": 23,
+        "missing": 0,
+        "techniqueExtra": 12,
+        "setTimestampExtra": 11
+      },
+      "priorContributorPopulation": {
+        "actual": 183,
+        "displayed": 195,
+        "extra": 12,
+        "missing": 0
+      },
+      "historicalTechniqueScored": 0,
+      "uniqueTechniqueRowsDisplayedAcrossAudited28dWindows": 43,
+      "weeklyViewsWithPopulationMismatch": 47,
+      "displayedExerciseCounts": {
+        "squat": 1,
+        "hinge": 2,
+        "push": 16,
+        "pull": 21
+      },
+      "actualExerciseCounts": {
+        "squat": 1,
+        "hinge": 2,
+        "push": 12,
+        "pull": 20
+      },
+      "currentAffectedExercises": [
+        {
+          "name": "Cable Tricep Pushdown",
+          "actualSetCount": 7,
+          "displayedSetCount": 8,
+          "extra": 1,
+          "missing": 0,
+          "displayedFields": {
+            "label": "Cable Tricep Pushdown",
+            "score": 1.61
+          },
+          "proposedAlignedScore": 1.61,
+          "affectedFields": [
+            "movementBreakdown.includedExercises",
+            "movementBreakdown.includedExercises.score"
+          ]
+        },
+        {
+          "name": "Romanian Deadlift",
+          "actualSetCount": 5,
+          "displayedSetCount": 7,
+          "extra": 2,
+          "missing": 0,
+          "displayedFields": {
+            "label": "Romanian Deadlift",
+            "score": 5.93
+          },
+          "proposedAlignedScore": 5.59,
+          "affectedFields": [
+            "movementBreakdown.includedExercises",
+            "movementBreakdown.includedExercises.score"
+          ]
+        },
+        {
+          "name": "Single Arm DB Overhead Press Left",
+          "actualSetCount": 3,
+          "displayedSetCount": 4,
+          "extra": 1,
+          "missing": 0,
+          "displayedFields": {
+            "label": "Single Arm DB Overhead Press Left",
+            "score": 1.08
+          },
+          "proposedAlignedScore": 0.89,
+          "affectedFields": [
+            "movementBreakdown.includedExercises",
+            "movementBreakdown.includedExercises.score"
+          ]
+        },
+        {
+          "name": "Single-Arm Landmine Press Right",
+          "actualSetCount": 0,
+          "displayedSetCount": 3,
+          "extra": 3,
+          "missing": 0,
+          "displayedFields": {
+            "label": "Single-Arm Landmine Press Right",
+            "score": 0.8
+          },
+          "proposedAlignedScore": 0,
+          "affectedFields": [
+            "movementBreakdown.includedExercises",
+            "movementBreakdown.includedExercises.score",
+            "composites.exerciseCount",
+            "debugComposites.exerciseCount"
+          ]
+        },
+        {
+          "name": "Matrix Chest Press",
+          "actualSetCount": 0,
+          "displayedSetCount": 2,
+          "extra": 2,
+          "missing": 0,
+          "displayedFields": {
+            "label": "Matrix Chest Press",
+            "score": 1.99
+          },
+          "proposedAlignedScore": 0,
+          "affectedFields": [
+            "movementBreakdown.includedExercises",
+            "movementBreakdown.includedExercises.score",
+            "composites.exerciseCount",
+            "debugComposites.exerciseCount"
+          ]
+        },
+        {
+          "name": "Single Arm DB Overhead Press Right",
+          "actualSetCount": 4,
+          "displayedSetCount": 5,
+          "extra": 1,
+          "missing": 0,
+          "displayedFields": {
+            "label": "Single Arm DB Overhead Press Right",
+            "score": 1.06
+          },
+          "proposedAlignedScore": 0.91,
+          "affectedFields": [
+            "movementBreakdown.includedExercises",
+            "movementBreakdown.includedExercises.score"
+          ]
+        },
+        {
+          "name": "Incline DB Bench Press",
+          "actualSetCount": 1,
+          "displayedSetCount": 4,
+          "extra": 3,
+          "missing": 0,
+          "displayedFields": {
+            "label": "Incline DB Bench Press",
+            "score": 2.1
+          },
+          "proposedAlignedScore": 1.84,
+          "affectedFields": [
+            "movementBreakdown.includedExercises",
+            "movementBreakdown.includedExercises.score"
+          ]
+        },
+        {
+          "name": "Overhead Cable Tricep Extension",
+          "actualSetCount": 7,
+          "displayedSetCount": 8,
+          "extra": 1,
+          "missing": 0,
+          "displayedFields": {
+            "label": "Overhead Cable Tricep Extension",
+            "score": 1.29
+          },
+          "proposedAlignedScore": 1.29,
+          "affectedFields": [
+            "movementBreakdown.includedExercises",
+            "movementBreakdown.includedExercises.score"
+          ]
+        },
+        {
+          "name": "Cable Biceps Curl",
+          "actualSetCount": 1,
+          "displayedSetCount": 3,
+          "extra": 2,
+          "missing": 0,
+          "displayedFields": {
+            "label": "Cable Biceps Curl",
+            "score": 1.45
+          },
+          "proposedAlignedScore": 1.45,
+          "affectedFields": [
+            "movementBreakdown.includedExercises",
+            "movementBreakdown.includedExercises.score"
+          ]
+        },
+        {
+          "name": "Single-Arm Landmine Press Left",
+          "actualSetCount": 0,
+          "displayedSetCount": 3,
+          "extra": 3,
+          "missing": 0,
+          "displayedFields": {
+            "label": "Single-Arm Landmine Press Left",
+            "score": 0.8
+          },
+          "proposedAlignedScore": 0,
+          "affectedFields": [
+            "movementBreakdown.includedExercises",
+            "movementBreakdown.includedExercises.score",
+            "composites.exerciseCount",
+            "debugComposites.exerciseCount"
+          ]
+        },
+        {
+          "name": "Smith Machine Bench Press",
+          "actualSetCount": 0,
+          "displayedSetCount": 3,
+          "extra": 3,
+          "missing": 0,
+          "displayedFields": {
+            "label": "Smith Machine Bench Press",
+            "score": 2.18
+          },
+          "proposedAlignedScore": 0,
+          "affectedFields": [
+            "movementBreakdown.includedExercises",
+            "movementBreakdown.includedExercises.score",
+            "composites.exerciseCount",
+            "debugComposites.exerciseCount"
+          ]
+        },
+        {
+          "name": "Seated Cable Row",
+          "actualSetCount": 0,
+          "displayedSetCount": 1,
+          "extra": 1,
+          "missing": 0,
+          "displayedFields": {
+            "label": "Seated Cable Row",
+            "score": 3.29
+          },
+          "proposedAlignedScore": 0,
+          "affectedFields": [
+            "movementBreakdown.includedExercises",
+            "movementBreakdown.includedExercises.score",
+            "composites.exerciseCount",
+            "debugComposites.exerciseCount"
+          ]
+        }
+      ],
+      "priorAffectedExercises": [
+        {
+          "name": "Barbell Romanian Deadlift",
+          "actualSetCount": 5,
+          "displayedSetCount": 7,
+          "extra": 2,
+          "missing": 0,
+          "displayedFields": {
+            "label": "Barbell Romanian Deadlift",
+            "score": 6.45
+          },
+          "proposedAlignedScore": 6.29
+        },
+        {
+          "name": "Parallel Bar Dip",
+          "actualSetCount": 2,
+          "displayedSetCount": 2,
+          "extra": 0,
+          "missing": 0,
+          "displayedFields": {
+            "label": "Parallel Bar Dip",
+            "score": 5
+          },
+          "proposedAlignedScore": 4.84
+        },
+        {
+          "name": "Single-Arm Landmine Press Right",
+          "actualSetCount": 0,
+          "displayedSetCount": 3,
+          "extra": 3,
+          "missing": 0,
+          "displayedFields": {
+            "label": "Single-Arm Landmine Press Right",
+            "score": 0.79
+          },
+          "proposedAlignedScore": 0
+        },
+        {
+          "name": "Single-Arm Landmine Press Left",
+          "actualSetCount": 0,
+          "displayedSetCount": 3,
+          "extra": 3,
+          "missing": 0,
+          "displayedFields": {
+            "label": "Single-Arm Landmine Press Left",
+            "score": 0.79
+          },
+          "proposedAlignedScore": 0
+        },
+        {
+          "name": "Smith Machine Bench Press",
+          "actualSetCount": 0,
+          "displayedSetCount": 3,
+          "extra": 3,
+          "missing": 0,
+          "displayedFields": {
+            "label": "Smith Machine Bench Press",
+            "score": 2.17
+          },
+          "proposedAlignedScore": 0
+        },
+        {
+          "name": "Seated Cable Row",
+          "actualSetCount": 0,
+          "displayedSetCount": 1,
+          "extra": 1,
+          "missing": 0,
+          "displayedFields": {
+            "label": "Seated Cable Row",
+            "score": 3.28
+          },
+          "proposedAlignedScore": 0
+        }
+      ],
+      "allHistoryInventory": {
+        "windowDays": 331,
+        "actualScoredSetCount": 1571,
+        "comparablePublicDisplayExists": false,
+        "reason": "Public contributors always use 28 days; an all-history versus current-display difference is not a discrepancy."
+      },
+      "auditedCalculationWindows": 55
+    }
+  },
+  "tests": {
+    "strength-synthetic": {
+      "file": "strength-synthetic-i7d2.json",
+      "stats": {
+        "startTime": "2026-11-30T18:17:57.142Z",
+        "duration": 27708.818,
+        "expected": 122,
+        "skipped": 0,
+        "unexpected": 8,
+        "flaky": 0
+      },
+      "failures": [
+        {
+          "title": "ordinary/technique/practice, identical measurements, high technique and low ordinary cannot leak into components",
+          "project": "chromium",
+          "message": "Error: page.evaluate: TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5185/src/db.ts"
+        },
+        {
+          "title": "mixed occurrence, prospective objective switch and per-set overrides retain two scoring candidates",
+          "project": "chromium",
+          "message": "Error: page.evaluate: TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5185/src/db.ts"
+        },
+        {
+          "title": "rolling population loss is missing evidence, not a zero technique observation or capability judgment",
+          "project": "chromium",
+          "message": "Error: page.evaluate: TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5185/src/db.ts"
+        },
+        {
+          "title": "all movements keep existing pattern, bodyweight, role and metric gates independent of objective",
+          "project": "chromium",
+          "message": "Error: page.evaluate: TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5185/src/db.ts"
+        },
+        {
+          "title": "ordinary/technique/practice, identical measurements, high technique and low ordinary cannot leak into components",
+          "project": "iphone",
+          "message": "Error: page.evaluate: TypeError: Importing a module script failed."
+        },
+        {
+          "title": "mixed occurrence, prospective objective switch and per-set overrides retain two scoring candidates",
+          "project": "iphone",
+          "message": "Error: page.evaluate: TypeError: Importing a module script failed."
+        },
+        {
+          "title": "rolling population loss is missing evidence, not a zero technique observation or capability judgment",
+          "project": "iphone",
+          "message": "Error: page.evaluate: TypeError: Importing a module script failed."
+        },
+        {
+          "title": "all movements keep existing pattern, bodyweight, role and metric gates independent of objective",
+          "project": "iphone",
+          "message": "Error: page.evaluate: TypeError: Importing a module script failed."
+        }
+      ],
+      "skips": []
+    },
+    "strength-synthetic-i7d2-retry": {
+      "file": "strength-synthetic-i7d2-retry.json",
+      "stats": {
+        "startTime": "2026-11-30T18:20:10.167Z",
+        "duration": 34767.678,
+        "expected": 130,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "failures": [],
+      "skips": []
+    },
+    "strength-final": {
+      "file": "strength-final-i7d2.json",
+      "stats": {
+        "startTime": "2026-11-30T18:29:45.639Z",
+        "duration": 68744.583,
+        "expected": 140,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "failures": [],
+      "skips": []
+    },
+    "regressions": {
+      "file": "regressions-i7d2.json",
+      "stats": {
+        "startTime": "2026-11-30T18:21:47.675Z",
+        "duration": 214985.54200000002,
+        "expected": 472,
+        "skipped": 2,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "failures": [],
+      "skips": [
+        {
+          "title": "private production comparisons reconcile and preserve the exact G.1 context",
+          "project": "chromium",
+          "annotations": [
+            {
+              "type": "skip",
+              "description": "Requires explicit private production audit paths.",
+              "location": {
+                "file": "C:\\Users\\jeffa\\Documents\\workout_pwa\\workout-pwa_v2_prs\\tests\\training-exposure-comparisons.spec.ts",
+                "line": 163,
+                "column": 8
+              }
+            }
+          ]
+        },
+        {
+          "title": "private production comparisons reconcile and preserve the exact G.1 context",
+          "project": "iphone",
+          "annotations": [
+            {
+              "type": "skip",
+              "description": "Requires explicit private production audit paths.",
+              "location": {
+                "file": "C:\\Users\\jeffa\\Documents\\workout_pwa\\workout-pwa_v2_prs\\tests\\training-exposure-comparisons.spec.ts",
+                "line": 163,
+                "column": 8
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "gated-final": {
+      "file": "gated-final-i7d2.json",
+      "stats": {
+        "startTime": "2026-11-30T18:32:12.781Z",
+        "duration": 169035.056,
+        "expected": 310,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "failures": [],
+      "skips": []
+    },
+    "boundary-regressions": {
+      "file": "boundary-regressions-i7d2.json",
+      "stats": {
+        "startTime": "2026-11-30T18:32:12.827Z",
+        "duration": 106121.667,
+        "expected": 47,
+        "skipped": 9,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "failures": [],
+      "skips": [
+        {
+          "title": "I.1.D frozen production exact invariance and before/after Performance card",
+          "project": "chromium",
+          "annotations": [
+            {
+              "type": "skip",
+              "description": "Opt-in private production audit.",
+              "location": {
+                "file": "C:\\Users\\jeffa\\Documents\\workout_pwa\\workout-pwa_v2_prs\\tests\\performance-score-gap-retirement.spec.ts",
+                "line": 35,
+                "column": 8
+              }
+            }
+          ]
+        },
+        {
+          "title": "I.1.D frozen production exact invariance and before/after Performance card",
+          "project": "iphone",
+          "annotations": [
+            {
+              "type": "skip",
+              "description": "Opt-in private production audit.",
+              "location": {
+                "file": "C:\\Users\\jeffa\\Documents\\workout_pwa\\workout-pwa_v2_prs\\tests\\performance-score-gap-retirement.spec.ts",
+                "line": 35,
+                "column": 8
+              }
+            }
+          ]
+        },
+        {
+          "title": "Strength Signal keeps touch selection and omits the retired slider on iPhone",
+          "project": "chromium",
+          "annotations": [
+            {
+              "type": "skip",
+              "description": "Mobile touch path only",
+              "location": {
+                "file": "C:\\Users\\jeffa\\Documents\\workout_pwa\\workout-pwa_v2_prs\\tests\\strength-viewport-slider.spec.ts",
+                "line": 125,
+                "column": 10
+              }
+            }
+          ]
+        },
+        {
+          "title": "private production lossless compaction and section savings",
+          "project": "chromium",
+          "annotations": [
+            {
+              "type": "skip",
+              "description": "Requires explicit private output path and existing G.2.3 review artifacts.",
+              "location": {
+                "file": "C:\\Users\\jeffa\\Documents\\workout_pwa\\workout-pwa_v2_prs\\tests\\training-exposure-compact.spec.ts",
+                "line": 57,
+                "column": 8
+              }
+            }
+          ]
+        },
+        {
+          "title": "private production lossless compaction and section savings",
+          "project": "iphone",
+          "annotations": [
+            {
+              "type": "skip",
+              "description": "Requires explicit private output path and existing G.2.3 review artifacts.",
+              "location": {
+                "file": "C:\\Users\\jeffa\\Documents\\workout_pwa\\workout-pwa_v2_prs\\tests\\training-exposure-compact.spec.ts",
+                "line": 57,
+                "column": 8
+              }
+            }
+          ]
+        },
+        {
+          "title": "private production export: six windows, full historical invariance and review artifacts",
+          "project": "chromium",
+          "annotations": [
+            {
+              "type": "skip",
+              "description": "Requires explicit private production audit output directory.",
+              "location": {
+                "file": "C:\\Users\\jeffa\\Documents\\workout_pwa\\workout-pwa_v2_prs\\tests\\training-exposure-export.spec.ts",
+                "line": 108,
+                "column": 8
+              }
+            }
+          ]
+        },
+        {
+          "title": "private frozen production report formatting preserves unrelated sections and raw observations",
+          "project": "chromium",
+          "annotations": [
+            {
+              "type": "skip",
+              "description": "Requires private frozen baseline and output paths.",
+              "location": {
+                "file": "C:\\Users\\jeffa\\Documents\\workout_pwa\\workout-pwa_v2_prs\\tests\\training-exposure-export.spec.ts",
+                "line": 201,
+                "column": 8
+              }
+            }
+          ]
+        },
+        {
+          "title": "private production export: six windows, full historical invariance and review artifacts",
+          "project": "iphone",
+          "annotations": [
+            {
+              "type": "skip",
+              "description": "Requires explicit private production audit output directory.",
+              "location": {
+                "file": "C:\\Users\\jeffa\\Documents\\workout_pwa\\workout-pwa_v2_prs\\tests\\training-exposure-export.spec.ts",
+                "line": 108,
+                "column": 8
+              }
+            }
+          ]
+        },
+        {
+          "title": "private frozen production report formatting preserves unrelated sections and raw observations",
+          "project": "iphone",
+          "annotations": [
+            {
+              "type": "skip",
+              "description": "Requires private frozen baseline and output paths.",
+              "location": {
+                "file": "C:\\Users\\jeffa\\Documents\\workout_pwa\\workout-pwa_v2_prs\\tests\\training-exposure-export.spec.ts",
+                "line": 201,
+                "column": 8
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "disabled-final": {
+      "file": "disabled-final-i7d2.json",
+      "stats": {
+        "startTime": "2026-11-30T18:35:04.306Z",
+        "duration": 20804.787,
+        "expected": 4,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "failures": [],
+      "skips": []
+    },
+    "rolling-final": {
+      "file": "rolling-final-i7d2.json",
+      "stats": {
+        "startTime": "2026-11-30T18:36:26.450Z",
+        "duration": 11835.03,
+        "expected": 2,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "failures": [],
+      "skips": []
+    },
+    "frozen-final": {
+      "file": "frozen-final-i7d2.json",
+      "stats": {
+        "startTime": "2026-11-30T18:30:28.271Z",
+        "duration": 533720.313,
+        "expected": 2,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "failures": [],
+      "skips": []
+    }
+  },
+  "typescript": {
+    "baseline": 230,
+    "current": 230,
+    "introduced": [],
+    "resolved": [],
+    "comparison": "Normalized full-message/file/code multiset; whitespace and line offsets only"
+  },
+  "build": {
+    "passed": true,
+    "warnings": [
+      "Existing large-chunk warning",
+      "Existing aged Browserslist dataset"
+    ]
+  },
+  "whitespace": {
+    "tracked": "git diff --check passed",
+    "untracked": "git diff --no-index --check against NUL passed for all seven new deliverables"
+  },
+  "files": {
+    "added": [
+      "src/domain/strength/strengthSignalIntentEligibility.ts",
+      "tests/strength-signal-intent.spec.ts",
+      "tests/helpers/strengthSignalAudit.ts",
+      "scripts/prepare-i7d2-baseline.mjs",
+      "playwright.technique-strength.config.ts",
+      "docs/technique-strength-signal.txt",
+      "docs/verification/i7d2-summary.json"
+    ],
+    "modified": [
+      "src/strength/Strength.ts",
+      "src/strength/strengthContributors.ts",
+      "src/pages/PerformanceDashboardPage.tsx",
+      "tests/technique-training-production.spec.ts"
+    ]
+  },
+  "dispositions": {
+    "initialSandbox": "122 pure checks passed; 8 browser cases failed before imports because Vite dependency scanning could not read parent directories. Approved escalation rerun passed 130/130.",
+    "initialLifecycleFixture": "Two failures in an unfinished 136-case run compared different explicit unknown-execution and practice-override provenance. Fixture recording defaults were made equivalent; comparisons were not weakened. Final 140 and 310 case runs passed.",
+    "initialFrozenTrace": "Stopped after Chromium evidence to eliminate a newly introduced O(sets*occurrences) legacy metadata scan and correct an audit-only all-history versus fixed-28-day contributor comparison. Final audit passed both engines.",
+    "introducedFailures": "None remaining in final runs.",
+    "baselineFailures": "230 pre-existing TypeScript diagnostics; no other baseline assertion failures encountered in selected final suites.",
+    "intermittentFailures": "None observed in final D.2 suites; unrelated known History/template failures and Gym narrow overflow not altered."
+  },
+  "activationLimitations": [
+    "Historical contributor presentation remains deliberately inconsistent; proposed correction requires separate approval.",
+    "Different execution cohorts may be pooled arithmetically; D.3 must define comparison policy. No cohort equivalence is asserted.",
+    "Missing eligible strength observations do not establish reduced capability. Existing Coach/hero interpretation logic was not changed.",
+    "Anchors, benchmarks, exercise progression/preservation, goals, PRs, Gym recent best and independent coaching consumers remain legacy and block production activation.",
+    "Structured contributor groups require actual calculation evidence; standalone callers without it fail closed."
+  ],
+  "artifactsDirectory": "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7d2-review",
+  "screenshots": [
+    "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7d2-review/structured-contributors-chromium.png",
+    "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7d2-review/structured-contributors-iphone.png",
+    "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7d2-review/performance-contributors-chromium.png",
+    "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7d2-review/performance-contributors-iphone.png"
+  ],
+  "formula": {
+    "maxScoringReps": 12,
+    "bestWorkingCount": 3,
+    "hardSetTarget": 6,
+    "weights": {
+      "top": 0.55,
+      "working": 0.3,
+      "exposure": 0.15
+    },
+    "secondaryWorkingMultiplier": 0.6,
+    "bodyweightExponent": 0.67,
+    "aggregatePatternDenominator": 4,
+    "windowDays": 28
+  },
+  "historicalContributorCorrectionApplied": false,
+  "activationGate": "DEV && VITE_E2E=1; unchanged"
+}

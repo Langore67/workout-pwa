@@ -1,0 +1,217 @@
+﻿I.7.D.1 — Canonical performed context and Training Exposure
+
+1. Executive summary
+Baseline: efd8d6b, committed I.7.C.3, verified before editing; initial tree clean.
+Only Training Exposure adopts structured context. Production import, recording,
+correction and return instructions remain gated. No commit, push, deployment,
+migration, backfill, taxonomy maintenance or PR recomputation is performed.
+
+2. Files
+Added src/domain/sets/canonicalPerformedTrainingContext.ts: consumer adapter.
+Modified src/domain/training/trainingExposureContext.ts: shared eligibility.
+Modified src/lib/coachExport/buildCoachExportMetrics.ts: supply sessionItems.
+Added tests/technique-training-exposure.spec.ts: matrix, integrity, taxonomy,
+period parity, legacy behavior, importer/repository/restore lifecycle.
+Modified tests/technique-training-production.spec.ts: D.1 baseline selection and
+explicit legacy event-shape check. This document records the architecture and
+review evidence; verification JSON is delivered separately.
+
+3. Canonical architecture
+resolveCanonicalPerformedTrainingContext delegates to the existing 1.0.0
+resolveStoredTrainingIntent and resolvePerformedTrainingContract. It does not
+replace their inheritance, designation validation or eligibility contract.
+It distinguishes structured, legacy, unspecified_historical, invalid_structured.
+The full accepted resolution retains objective, exposure, execution standard,
+per-dimension provenance, legacy token evidence and validation diagnostics.
+Explicit ordinary remains different from unspecified. Completed intent-bearing
+sets require their effective frozen snapshot. Incomplete sets can resolve current
+occurrence defaults and set overrides but cannot emit structured exposure events.
+Current occurrence metadata is validated without replacing the completed context.
+
+C.1 can freeze unspecified historical context before adopting new defaults.
+A valid preserve_before_defaults_change snapshot retains its historical objective
+and legacy exposure semantics, including original exact tokens and track type.
+Other structured records without an effective classification fail closed.
+
+4. Compatibility and validation
+The existing performedSetIntent.ts and techniqueTrainingContract.ts are unchanged.
+Metadata-free exposure uses the original gates and retains the exact event shape.
+The adapter does not add metadata, normalize prose, infer from metrics or rewrite
+historical records. Persistence/ownership/version/snapshot/cohort errors produce
+invalid_structured with a diagnostic; they never fall through to ordinary work.
+Historical technique remains control. Legacy unknown track intent remains
+historically unspecified; the old exposure track gate still excludes unknown tracks.
+A new structured event requires an exact-ID exercise source and validated terminal
+canonical identity; legacy name fallback cannot repair malformed structured work.
+
+5. Shared Training Exposure boundary
+buildTrainingExposureEventSource remains the single source for context, comparisons,
+taxonomy diagnostics and compact exercise evidence. Coach metrics supplies
+sessionItems to both context and evidence builders. Missing occurrence linkage
+fails closed for intent-bearing sets. No second exposure model was introduced.
+The existing session completion/deletion, payload, warmup, track, exercise-category,
+identity and timestamp gates remain. Existing metric support is unchanged.
+
+6. Prospective eligibility matrix
+Classification                              Qualifying       Control
+ordinary productive working                 working          no
+technique productive working                working          no
+ordinary/technique productive drop          drop             no
+ordinary/technique productive failure       failure          no
+ordinary/technique practice work/drop/fail   no               yes
+ordinary/technique control work/drop/fail    no               yes
+warmup (any objective/exposure)              no               existing exclusion
+conditioning or test                        no               no new control credit
+invalid/incomplete/conflicting context      no               no fabricated credit
+historical technique                        existing no      existing yes
+other historical records                    unchanged        unchanged
+All entries remain candidates subject to the shared gates. A single event has
+one kind only. Productive credit is not a strength comparison eligibility claim.
+
+7. Movement and laterality
+No taxonomy resolver, mapping, persistence, identity merge, family roll-up or
+laterality logic changed. Technique objective never enters movement resolution.
+Synthetic reviewed classifications cover hinge (RDL, trap bar), squat, horizontal
+push, horizontal pull, vertical push, vertical pull, accessory and unilateral
+lunge. A left-side exercise retains performed-side evidence. Taxonomy contract
+remains 1.1.0, independent of intent contract 1.0.0. The legacy Bulgarian split
+squat name fallback is single_leg; explicit reviewed taxonomy supplies lunge.
+
+8. Accounting and reporting
+All six existing windows and current/prior comparison construction are reused.
+No calendar, Monday-start, equivalent-final-day, DST, coverage, unavailable-value,
+denominator or period logic changed. Objective-parity tests exercise historical
+plus structured sets, future exclusion, boundaries and spring/fall DST timestamps.
+Existing canonical tests exercise partial history, availability and accounting.
+Specific + broad + accessory + missing + unmapped + invalid + unsupported +
+conflicting + unresolved identity remains qualifying. Working + drop + failure
+remains qualifying. Controls are disjoint; family roll-ups are alternate views.
+Frozen evidence equality includes completeness, provenance, per-exercise totals,
+qualifying/control side counts, periods and all compact evidence.
+
+9. Synthetic scenarios
+40 objective/exposure/type combinations verify exclusive populations. Tests cover
+snapshot preservation, inheritance, malformed version, wrong occurrence, missing
+snapshot, incomplete effective classification, invalid exposure, wrong cohort
+ownership, invalid measurements and identity conflicts. Legacy exact technique,
+corrective and conditioning tokens, unknown tracks and ordinary human prose are
+isolated from structured intent. Existing C.1/C.3 tests cover prospective defaults,
+per-set override/removal, explicit historical correction and PR side-effect guards.
+
+10. End-to-end lifecycle
+The requested six-set V2 example is imported through the gated isolated importer.
+Equivalent recording is created with validated repository APIs, including a
+mid-occurrence prospective objective change, one ordinary override and practice.
+The assertion compares full canonical exposure context and exercise evidence,
+not merely totals: six recorded, four working hinge, one practice control,
+one excluded warmup. Changed defaults cannot alter completed exposure.
+Backup JSON is validated and restored through restoreDbFromJsonText; exposure
+evidence must match. Existing C.1 suite additionally tests actual download and
+empty/existing database restoration. No cohorts are generated; PR tables remain
+empty and import reports prsComputed=false.
+
+11. Strength/PR isolation and remaining consumers
+No existing Strength resolver imports the new adapter. Strength Signal, comparable
+progression, benchmarks, anchors, goals, contributor details, PR detection and Gym
+recent-best recommendations retain their current behavior. I.7.D.2/D.3 must adopt
+the canonical context explicitly at each consumer's candidate boundary; do not
+change the legacy resolver globally. Ordinary strength comparisons must consider
+objective plus exposure and explicit execution cohort independently of stored type.
+PR eligibility remains deferred by the accepted contract, not inferred from
+qualifying Training Exposure. Production gates must remain closed until those
+consumers and PR side-effect policy are accepted.
+
+12. Frozen production invariance
+Backup: C:/Users/jeffa/Downloads/workoutapp_backup_2026-11-28_090027.json
+SHA256: 2FD4B08B5A22A58D7A4924A7FBCF74F87E223044B38F84E154632CA813739B39
+As-of: 2026-11-27T13:51:00.000Z, America/New_York.
+Compared directly against committed C.3 audit artifacts in both browser engines.
+5608 sets, 89 historical technique, zero historical technique qualifying,
+zero restored historical intent metadata, unchanged database records and schema.
+Six qualifying counts: 18 / 134 / 152 / 358 / 1213 / 3120.
+Historical controls: 563. Strength Signal: 5.328475006325869.
+Coach: Watch / Moderate. Complete export: 102275 characters.
+Exact JSON equality: metrics, state, report, 52-week trend, current/prior strength.
+Exact text equality: complete Gym Coach Export. These include anchor/benchmark,
+comparability, coaching priorities, guardrails and compact exposure evidence.
+Database equality separately covers every restored table and raw observations.
+Hash is verified before and after each frozen run. Private full artifacts are
+retained outside the repository; no production database is opened or modified.
+
+13–15. Verification
+See completion-summary JSON for final Chromium/iPhone results, suite inventories,
+failures and reruns, production build, TypeScript diagnostic comparison and whitespace
+checks. TypeScript baseline is 230. Diagnostic comparisons normalize whitespace
+and distinguish a pre-existing case-conflict compiler-origin suffix difference.
+No unrelated assertions are weakened.
+
+16. Production activation
+Unchanged DEV && VITE_E2E=1 gates; production build cannot activate either capability.
+No public V2 import, recording/correction controls, return instructions, dashboard
+card, History change, backup format change or database version change.
+
+17. Limitations and findings
+The adapter is an analytical validation boundary, not a new persistence format.
+Consumers must supply occurrence records; invalid new records never gain legacy
+credit. Existing legacy payload and name/laterality interpretation is intentionally
+preserved. No new performed-side storage or taxonomy repair is introduced.
+The test config must be the dedicated gated configuration for V2/UI positive tests;
+ordinary-server rejection is expected. Known unrelated History/template failures
+and Gym narrow-screen overflow remain outside this slice.
+
+18. Recommended I.7.D.2 approach
+Reuse this adapter over the stored contract at explicit strength candidate gates.
+Retain existing formulas, normalization and historical snapshots. Compare recorded
+execution standards only within the accepted exercise-scoped cohort policy; unknown
+is not evidence of matching execution. Use the additive trainingContext on existing
+exposure events to expose a technique-productive subset later: filter qualifying
+events, never add another total or count them again. Keep export format unchanged
+until its separately accepted slice. Stop D.1 here for review.
+
+Final verification and delivery notes
+-------------------------------------
+Added dedicated playwright.technique-exposure.config.ts for the three positive
+intent/exposure/import/recording suites on isolated port 5183, with video/trace
+off. A session-only runner reused only that known E2E origin while the owned
+server teardown was investigated; it is removed from the deliverable.
+Also modified trainingExposureCardModel.ts to read occurrence records within its
+existing read transaction, and programmingContext.ts to forward optional occurrence
+records in its direct-builder fallback. No presentation or public output changed.
+
+Final runs, both browser projects unless stated:
+- Focused canonical/intent/exposure: 106 passed.
+- Full positive gated exposure/V2/recording suite: 170 passed.
+- Dashboard-loader importer/restore/repository lifecycle: 2 passed.
+- Structured classification/control-laterality accounting: 2 passed.
+- Card and programming context regressions: 22 passed, 2 private audit skips.
+- Ordinary-server negative capabilities and export/V1 format: 178 passed.
+- Frozen C.3 production comparison: 2 passed, complete exact evidence equality.
+- General contract/storage/exposure/period/taxonomy/strength/PR regression run:
+  356 passed, 8 private audit skips; 22 V2 tests rejected the ordinary server's
+  inactive gate. All positive V2 cases passed on the dedicated server.
+- One earlier video-enabled concurrent run: 167 passed, one iPhone History
+  observation-field timeout after RIR editing. No assertion or production UI was
+  changed. Complete rerun passed 170/170. Matched isolated repeats of that case:
+  current 3/3; committed C.3 3/3. This is an intermittent observation, not a claim
+  that the timeout was reproduced on baseline.
+- Two dedicated-server attempts without usable finalized reports were interrupted;
+  they are not counted as passing evidence. Video/trace-off final run completed.
+- Build passed, including service worker generation. Existing chunk-size and aged
+  Browserslist-data warnings remain.
+- Fresh compiler comparison against extracted committed C.3: 230 versus 230,
+  zero introduced, zero resolved diagnostics. Only whitespace and checkout-root
+  differences normalized; no diagnostic suppressed or source assertion weakened.
+- Tracked and new-file whitespace checks passed (see JSON completion artifact).
+
+Full private frozen artifacts and raw Playwright/compiler JSON reside at:
+C:/Users/jeffa/AppData/Local/Temp/ironforge-i7d1-review
+Sanitized review summary: docs/verification/i7d1-summary.json.
+The frozen hash was verified again after all testing and remains exact.
+
+Concrete strength consumers still intentionally legacy:
+src/domain/strength/strengthSignalFilter.ts
+src/domain/progression/exerciseProgressionContext.ts
+src/lib/coachExport/strengthBuildingSessions.ts
+Their downstream anchor/benchmark/goal/contributor consumers and independent PR/
+Gym recent-best paths require selective D.2/D.3 integration; none was activated
+through a global resolver change in D.1.

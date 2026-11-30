@@ -1,10 +1,12 @@
-import type { Exercise, Session, SetEntry, Track } from "../../db";
+import type { Exercise, Session, SessionItem, SetEntry, Track } from "../../db";
+import { comparableTrainingCandidate, strengthComparisonCompatibility, strengthComparisonGroup, type StrengthComparisonIdentity } from '../../domain/strength/comparableTrainingContext';
 import { buildExerciseResolverIndex, resolveExerciseFromIndex } from "../../domain/exercises/exerciseResolver";
 import { classifyStrengthPattern } from "../../domain/exercises/strengthPatternClassifier";
 import { isSetEligibleForStrengthSignal } from "../../domain/strength/strengthSignalFilter";
 import { calcEffectiveStrengthWeightLb, computeScoredE1RM } from "../../strength/Strength";
 import type { CardioWalkEvent } from "../cardio/cardioTypes";
 import { isStrengthBuildingSession } from "./strengthBuildingSessions";
+import { buildTrainingExposureEventSource } from '../../domain/training/trainingExposureContext';
 
 const HOUR_MS = 60 * 60 * 1000;
 export const CARDIO_STRENGTH_PAIRING_WINDOW_HOURS = 24;
@@ -36,6 +38,8 @@ export type CardioStrengthInterferenceObservation = {
   };
   gapHours: number;
   comparison: {
+    executionEquivalence?: 'recorded_cohort' | 'unverified';
+    structuredExcludedSetIds?: string[];
     baselineAvailable: boolean;
     exerciseName?: string;
     currentValue?: number;
@@ -54,7 +58,7 @@ export type CardioStrengthInterferenceContext = {
   };
 };
 
-type ExercisePerformance = { exerciseId: string; exerciseName: string; value: number };
+type ExercisePerformance = { exerciseId: string; exerciseName: string; value: number; identity: StrengthComparisonIdentity };
 
 function finite(value: unknown): value is number {
   return typeof value === "number" && Number.isFinite(value);
@@ -74,6 +78,7 @@ function performanceSignal(interpretation: StrengthPerformanceInterpretation) {
 }
 
 export function buildCardioStrengthInterferenceContext(args: {
+  sessionItems?: readonly SessionItem[];
   sessions: Session[];
   sets: SetEntry[];
   tracks: Track[];
@@ -93,12 +98,14 @@ export function buildCardioStrengthInterferenceContext(args: {
     setsBySession.set(set.sessionId, bucket);
   }
 
+  const structuredActivity = new Set(buildTrainingExposureEventSource(args).events.filter(event => event.trainingContext && event.kind !== 'control').map(event => event.sessionId));
   const sessionRows = (args.sessions ?? []).filter((session) => {
     const at = Number(session.startedAt);
-    return !session.deletedAt && finite(at) && at <= args.asOf && isStrengthBuildingSession({ session, sets: args.sets, tracksById });
+    return !session.deletedAt && finite(at) && at <= args.asOf && (structuredActivity.has(session.id) || isStrengthBuildingSession({ session, sets: args.sets, tracksById }));
   }).map((session) => {
     const at = Number(session.startedAt);
     const patterns = new Set<string>();
+    const structuredExcludedSetIds: string[] = [];
     const byExercise = new Map<string, ExercisePerformance>();
     for (const set of setsBySession.get(session.id) ?? []) {
       const track = tracksById.get(set.trackId);
@@ -108,20 +115,23 @@ export function buildCardioStrengthInterferenceContext(args: {
       const canonical = resolved.canonicalExercise ?? resolved.exercise ?? exercise;
       const pattern = canonical.movementPattern ?? classifyStrengthPattern({ exerciseId: canonical.id, exercise: canonical, exerciseName: canonical.name, trackDisplayName: track.displayName });
       if (pattern) patterns.add(pattern);
-      if (!isSetEligibleForStrengthSignal({ set, track, exercise: canonical })) continue;
+      const intent = comparableTrainingCandidate({ set, track, exerciseId: canonical.id, exercises: args.exercises, sessionItems: args.sessionItems },
+        (candidate, candidateTrack) => isSetEligibleForStrengthSignal({ set: candidate, track: candidateTrack, exercise: canonical }));
+      if (!intent.eligible) { if (intent.context) structuredExcludedSetIds.push(set.id); continue; }
       const effectiveWeight = calcEffectiveStrengthWeightLb(Number(set.weight), canonical.name, Number(args.bodyweightLb ?? 0));
       const value = computeScoredE1RM(effectiveWeight, Number(set.reps));
       if (!(value > 0)) continue;
-      const current = byExercise.get(canonical.id);
-      if (!current || value > current.value) byExercise.set(canonical.id, { exerciseId: canonical.id, exerciseName: canonical.name, value });
+      const key = `${canonical.id}:${strengthComparisonGroup(intent.identity)}`;
+      const current = byExercise.get(key);
+      if (!current || value > current.value) byExercise.set(key, { exerciseId: canonical.id, exerciseName: canonical.name, value, identity: intent.identity });
     }
     const upper = ["push", "pull"].filter((pattern) => patterns.has(pattern));
     const lower = ["squat", "hinge", "lunge"].filter((pattern) => patterns.has(pattern));
     const classification: StrengthSessionEmphasis = upper.length && lower.length ? "mixed/full-body" : lower.length ? "lower-body dominant" : upper.length ? "upper-body dominant" : "unclassified";
-    return { session, at, patterns: [...patterns].sort(), classification, performances: [...byExercise.values()] };
+    return { session, at, patterns: [...patterns].sort(), classification, performances: [...byExercise.values()], structuredExcludedSetIds };
   }).sort((a, b) => a.at - b.at);
 
-  const historyByExercise = new Map<string, Array<{ at: number; value: number }>>();
+  const historyByExercise = new Map<string, Array<{ at: number; value: number; identity: StrengthComparisonIdentity }>>();
   const observations: CardioStrengthInterferenceObservation[] = [];
   const cardio = (args.cardioEvents ?? []).filter((event) => finite(event.endedAt ?? event.startedAt)).slice().sort((a, b) => b.startedAt - a.startedAt);
 
@@ -135,7 +145,7 @@ export function buildCardioStrengthInterferenceContext(args: {
     let selected: ExercisePerformance | undefined;
     let baseline: number | undefined;
     for (const current of row.performances) {
-      const prior = (historyByExercise.get(current.exerciseId) ?? []).slice(-MAX_BASELINE_OBSERVATIONS);
+      const prior = (historyByExercise.get(current.exerciseId) ?? []).filter(item => strengthComparisonCompatibility(current.identity, item.identity).comparable).slice(-MAX_BASELINE_OBSERVATIONS);
       if (prior.length < MIN_BASELINE_OBSERVATIONS) continue;
       if (!selected || prior.length > (historyByExercise.get(selected.exerciseId)?.length ?? 0) || current.value > selected.value) {
         selected = current;
@@ -171,6 +181,8 @@ export function buildCardioStrengthInterferenceContext(args: {
         },
         gapHours: (row.at - priorCardio.at) / HOUR_MS,
         comparison: {
+          ...(row.structuredExcludedSetIds.length ? { structuredExcludedSetIds: row.structuredExcludedSetIds } : {}),
+          ...(selected?.identity.structured ? { executionEquivalence: selected.identity.executionStandard.kind === 'cohort' ? 'recorded_cohort' as const : 'unverified' as const } : {}),
           baselineAvailable: interpretation !== "insufficient_context",
           ...(selected ? { exerciseName: selected.exerciseName, currentValue: selected.value } : {}),
           ...(finite(baseline) ? { baselineValue: baseline } : {}),
@@ -182,7 +194,7 @@ export function buildCardioStrengthInterferenceContext(args: {
 
     for (const current of row.performances) {
       const history = historyByExercise.get(current.exerciseId) ?? [];
-      history.push({ at: row.at, value: current.value });
+      history.push({ at: row.at, value: current.value, identity: current.identity });
       historyByExercise.set(current.exerciseId, history);
     }
   }

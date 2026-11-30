@@ -1,4 +1,5 @@
-import type { Exercise, MetricMode, Session, SetEntry, Track } from "../../db";
+import type { Exercise, MetricMode, Session, SessionItem, SetEntry, Track } from "../../db";
+import { comparableTrainingCandidate, strengthComparisonCompatibility, strengthComparisonGroup, type StrengthComparisonIdentity } from '../strength/comparableTrainingContext';
 import {
   buildExerciseResolverIndex,
   resolveExerciseFromIndex,
@@ -30,6 +31,7 @@ export type ExerciseProgressionBestSet = {
 };
 
 export type ExerciseProgressionObservation = {
+  comparisonIdentity?: StrengthComparisonIdentity;
   sessionId: string;
   observedAt: number;
   bestWorkingSet?: ExerciseProgressionBestSet;
@@ -46,6 +48,8 @@ export type ExerciseProgressionObservation = {
 };
 
 export type ExerciseProgressionContext = {
+  historicalEligibleObservations?: ExerciseProgressionObservation[];
+  structuredEvidence?: { latestPerformedAt?: number; productiveTechniqueSetCount: number; excludedSetIds: string[]; incompatibleObservationCount: number; executionEquivalence: 'recorded_cohort' | 'unverified' };
   exerciseId: string;
   exerciseName: string;
   metricMode: MetricMode;
@@ -58,6 +62,7 @@ export type ExerciseProgressionContext = {
 };
 
 export type BuildExerciseProgressionContextInput = {
+  sessionItems?: readonly SessionItem[];
   exerciseId: string;
   exercises: readonly Exercise[];
   tracks: readonly Track[];
@@ -196,6 +201,11 @@ function getDirection(rows: readonly ExerciseProgressionObservation[], mode: Met
   return difference > 0 ? "higher" : "lower";
 }
 
+export function compatibleProgressionObservations(rows: readonly ExerciseProgressionObservation[], exerciseId: string): ExerciseProgressionObservation[] {
+  const identity = (row: ExerciseProgressionObservation): StrengthComparisonIdentity => row.comparisonIdentity ?? { exerciseId, structured: false, executionStandard: { kind: 'unknown' } };
+  return rows.length ? rows.filter(row => strengthComparisonCompatibility(identity(rows[0]), identity(row)).comparable) : [];
+}
+
 function bestObservation(rows: readonly ExerciseProgressionObservation[], mode: MetricMode) {
   return rows
     .filter((row) => positive(comparisonValue(row, mode)))
@@ -232,10 +242,17 @@ export function buildExerciseProgressionContext(
     .filter((row): row is { session: Session; at: number } => positive(row.at) && row.at >= cutoff && row.at <= asOf)
     .sort((a, b) => b.at - a.at);
   const setsBySession = new Map<string, SetEntry[]>();
+  const identities = new Map<string, StrengthComparisonIdentity>();
+  const structuredSets: Array<{ set: SetEntry; candidate: ReturnType<typeof comparableTrainingCandidate> }> = [];
   const excludedUnloadedSets: SetEntry[] = [];
   for (const set of input.sets ?? []) {
-    if (!canonicalTrackIds.has(set.trackId) || !completedWorkingSet(set, tracksById.get(set.trackId))) continue;
+    if (!canonicalTrackIds.has(set.trackId)) continue;
     const track = tracksById.get(set.trackId);
+    if (!track) continue;
+    const candidate = comparableTrainingCandidate({ set, track, exerciseId: canonical.id, exercises, sessionItems: input.sessionItems }, completedWorkingSet);
+    if (candidate.context) structuredSets.push({ set, candidate });
+    if (!candidate.eligible) continue;
+    identities.set(set.id, candidate.identity);
     if (mode === "reps") {
       if (!positive(set.reps)) continue;
       const canCompareWithoutPositiveLoad = canonical.category === "Bodyweight" || track?.trackingMode === "repsOnly";
@@ -245,22 +262,38 @@ export function buildExerciseProgressionContext(
         continue;
       }
     }
-    const group = setsBySession.get(set.sessionId) ?? [];
+    const key = `${set.sessionId}:${strengthComparisonGroup(candidate.identity)}`;
+    const group = setsBySession.get(key) ?? [];
     group.push(set);
-    setsBySession.set(set.sessionId, group);
+    setsBySession.set(key, group);
   }
   const allObservations = sessions
-    .filter(({ session }) => setsBySession.has(session.id))
-    .map(({ session, at }) => observation(session.id, at, setsBySession.get(session.id)!, mode, tracksById, canonical))
+    .flatMap(({ session, at }) => [...setsBySession.values()].filter(group => group[0].sessionId === session.id).map(group => {
+      const row = observation(session.id, at, group, mode, tracksById, canonical);
+      // Preserve historical object shape; mixed known/unknown cohorts never pool volume.
+      const identity = identities.get(group.find(set => identities.get(set.id)?.structured)?.id ?? group[0].id)!;
+      if (identity.structured) row.comparisonIdentity = identity;
+      return row;
+    }))
     .filter((row) => positive(comparisonValue(row, mode)));
   const maxObservations = positive(input.maxObservations)
     ? Math.floor(input.maxObservations)
     : MAX_EXERCISE_PROGRESSION_OBSERVATIONS;
-  const recentObservations = allObservations.slice(0, maxObservations);
+  const compatible = compatibleProgressionObservations(allObservations, canonical.id);
+  const ambiguousLatest = allObservations.some(row => row.observedAt === allObservations[0]?.observedAt && !compatible.includes(row));
+  const comparableObservations = ambiguousLatest ? [] : compatible;
+  const recentObservations = comparableObservations.slice(0, maxObservations);
   const limitations: string[] = [];
+  if (ambiguousLatest) limitations.push('The latest session contains incompatible execution cohorts; no single current execution standard or direct trend can be selected.');
   if (!recentObservations.length) limitations.push("No comparable completed working-set observations in the recent window.");
   else if (recentObservations.length < 2) limitations.push("Fewer than two comparable observations in the recent window.");
   const recentSessionIds = new Set(sessions.map(({ session }) => session.id));
+  const recentStructured = structuredSets.filter(row => recentSessionIds.has(row.set.sessionId));
+  const incompatibleCount = allObservations.length - comparableObservations.length;
+  if (recentStructured.length && incompatibleCount) limitations.push(`${incompatibleCount} observation(s) have incompatible or unverified execution-cohort relationships and are excluded from direct comparison.`);
+  if (recentStructured.length && recentObservations[0]?.comparisonIdentity?.executionStandard.kind !== 'cohort') limitations.push('Execution-standard equivalence is unverified; ordinary unknown-standard observations retain practical comparability.');
+  const techniqueCount = recentStructured.filter(row => row.candidate.context?.source === 'structured' && row.candidate.context.resolution.objective === 'technique_development' && row.candidate.context.resolution.exposure === 'productive' && row.candidate.context.resolution.setType !== 'warmup' && positive(row.set.completedAt) && !row.set.deletedAt).length;
+  if (techniqueCount) limitations.push(`${techniqueCount} productive technique set(s) record training activity, not ordinary comparable strength evidence.`);
   const excludedUnloadedCount = excludedUnloadedSets.filter((set) => recentSessionIds.has(set.sessionId)).length;
   if (excludedUnloadedCount) limitations.push(`${excludedUnloadedCount} weighted-rep working set${excludedUnloadedCount === 1 ? " had" : "s had"} missing or zero load and were excluded from progression comparison.`);
   if (mode === "reps" && recentObservations.length && !recentObservations.some((row) => positive(row.e1RM))) {
@@ -268,11 +301,19 @@ export function buildExerciseProgressionContext(
   }
 
   return {
+    ...(structuredSets.length ? { historicalEligibleObservations: allObservations } : {}),
+    ...(recentStructured.length ? { structuredEvidence: {
+      latestPerformedAt: recentStructured.filter(row => positive(row.set.completedAt) && !row.set.deletedAt).map(row => row.set.completedAt as number).sort((a, b) => b - a)[0],
+      productiveTechniqueSetCount: techniqueCount,
+      excludedSetIds: recentStructured.filter(row => !row.candidate.eligible).map(row => row.set.id),
+      incompatibleObservationCount: incompatibleCount,
+      executionEquivalence: (recentObservations[0]?.comparisonIdentity?.executionStandard.kind === 'cohort' ? 'recorded_cohort' : 'unverified') as 'recorded_cohort' | 'unverified',
+    } } : {}),
     exerciseId: canonical.id,
     exerciseName: canonical.name,
     metricMode: mode,
-    latestObservationAt: recentObservations[0]?.observedAt,
-    observationCount: allObservations.length,
+    latestObservationAt: ambiguousLatest ? allObservations[0]?.observedAt : recentObservations[0]?.observedAt,
+    observationCount: ambiguousLatest ? allObservations.length : comparableObservations.length,
     recentObservations,
     bestRecentObservation: bestObservation(recentObservations, mode),
     direction: getDirection(recentObservations, mode),

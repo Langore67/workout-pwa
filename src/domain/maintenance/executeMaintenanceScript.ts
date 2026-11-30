@@ -2,6 +2,7 @@ import { dryRunMaintenanceScript, jsonDeepEqual, taxonomyRecordMatches, taxonomy
 import { parseMaintenanceScript } from "./parseMaintenanceScript";
 import { validateMaintenanceScript } from "./validateMaintenanceScript";
 import { taxonomyMergeConflict } from '../training/persistedMovementTaxonomy';
+import { assertTrainingIntentExerciseReassignment, assertTrainingIntentTrackReassignment } from '../sets/persistedTrainingIntent';
 import type {
   JsonValue, MaintenanceExecutionError, MaintenanceExecutionOperationResult, MaintenanceExecutionResult,
   MaintenanceScriptV1, SupportedMaintenanceTable,
@@ -20,7 +21,7 @@ export type MaintenanceExecutionDatabase = Omit<ReadonlyMaintenanceDatabase, "ta
 type DexieLikeMaintenanceDatabase = {
   name: string;
   verno: number;
-  table(name: string): { get(key: string): Promise<unknown>; count(): Promise<number>; update(key: string, changes: Record<string, JsonValue>): Promise<number>; where?(index: string): { equals(value: unknown): { toArray(): Promise<unknown[]> } } };
+  table(name: string): { get(key: string): Promise<unknown>; count(): Promise<number>; toArray(): Promise<any[]>; update(key: string, changes: Record<string, JsonValue>): Promise<number>; where?(index: string): { equals(value: unknown): { toArray(): Promise<unknown[]> } } };
   transaction<T>(mode: "rw", ...tablesAndCallback: unknown[]): Promise<T>;
 };
 export type ExecuteMaintenanceOptions = {
@@ -38,10 +39,24 @@ export function createDexieMaintenanceExecutionDatabase(database: DexieLikeMaint
     table: (name) => ({
       get: (key) => database.table(name).get(key),
       count: () => database.table(name).count(),
-      update: (key, changes) => database.table(name).update(key, changes),
+      update: async (key, changes) => {
+        // Real Dexie adapter only: fail closed for operations which could move a
+        // cohort or rewrite recorded completion/type semantics. Fake audit stores
+        // remain generic; no maintenance run is performed by this integration.
+        const rows = (table: string) => database.table(table).toArray();
+        const records = async () => ({ exercises: await rows('exercises'), tracks: await rows('tracks'), sessions: [], sessionItems: await rows('sessionItems'), sets: await rows('sets') });
+        if (name === 'tracks' && ['exerciseId', 'trackType', 'trackingMode'].some(f => f in changes)) assertTrainingIntentTrackReassignment([key], await records());
+        if (name === 'exercises' && 'mergedIntoExerciseId' in changes) assertTrainingIntentExerciseReassignment([key], await records());
+        if (name === 'sets' && ['setType', 'completedAt'].some(f => f in changes)) {
+          const set = await database.table(name).get(key) as any;
+          const data = await records();
+          if (set?.trainingIntent || data.sessionItems.some((i: any) => i.sessionId === set?.sessionId && i.trackId === set?.trackId && i.trainingIntent)) throw new Error('Maintenance cannot rewrite structured training intent; use explicit recording/correction operations.');
+        }
+        return database.table(name).update(key, changes);
+      },
       ...(name === "tracks" ? { tracksForExercise: async (exerciseId: string) => database.table(name).where?.("exerciseId").equals(exerciseId).toArray() ?? Promise.resolve([]) } : {}),
     }),
-    runReadWriteTransaction: (tables, callback) => database.transaction("rw", ...tables.map((table) => database.table(table)), callback),
+    runReadWriteTransaction: (tables, callback) => database.transaction("rw", ...[...new Set([...tables, 'exercises', 'tracks', 'sets', 'sessionItems'])].map(table => database.table(table)), callback),
   };
 }
 

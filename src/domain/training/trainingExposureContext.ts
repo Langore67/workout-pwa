@@ -1,4 +1,6 @@
-import type { Exercise, Session, SetEntry, Track } from "../../db";
+import type { Exercise, Session, SessionItem, SetEntry, Track } from "../../db";
+import { resolveCanonicalPerformedTrainingContext, type CanonicalPerformedTrainingContext } from '../sets/canonicalPerformedTrainingContext';
+import { decideTrainingEligibility } from '../sets/techniqueTrainingContract';
 import type { CardioWalkEvent } from "../../lib/cardio/cardioTypes";
 import { classifyAnchorMovementFamily } from "../../lib/coachExport/anchorIntelligence";
 import { buildExerciseResolverIndex, resolveExerciseFromIndex } from "../exercises/exerciseResolver";
@@ -70,6 +72,7 @@ export type TrainingExposureContext = {
 };
 
 export type TrainingExposureEvent = {
+  trainingContext?: CanonicalPerformedTrainingContext;
   at: number;
   setId: string;
   sessionId: string;
@@ -119,7 +122,7 @@ function exactCompoundMovementFallback(exercise?: Exercise) {
   return undefined;
 }
 
-function trackKind(track?: Track): "work" | "control" | undefined {
+function trackKind(track?: { trackType?: unknown }): "work" | "control" | undefined {
   const value = String(track?.trackType ?? "").trim().toLowerCase();
   if (value === "strength" || value === "hypertrophy") return "work";
   if (value === "technique" || value === "corrective" || value === "mobility") return "control";
@@ -237,6 +240,7 @@ function buildWindow(args: {
 }
 
 export function buildTrainingExposureContext(args: {
+  sessionItems?: readonly SessionItem[];
   sessions: readonly Session[];
   sets: readonly SetEntry[];
   tracks: readonly Track[];
@@ -282,6 +286,7 @@ export function buildTrainingExposureContext(args: {
  * Keeping eligibility and identity resolution here prevents diagnostic drift.
  */
 export function buildTrainingExposureEventSource(args: {
+  sessionItems?: readonly SessionItem[];
   sessions: readonly Session[];
   sets: readonly SetEntry[];
   tracks: readonly Track[];
@@ -302,11 +307,13 @@ export function buildTrainingExposureEventSource(args: {
     const session = sessionsById.get(set.sessionId);
     if (!session || set.deletedAt || set.setType === "warmup" || !meaningfulPayload(set)) continue;
     const track = tracksById.get(set.trackId);
-    const kind = trackKind(track);
-    if (!track || !kind) continue;
+    if (!track) continue;
+    let kind = trackKind(track);
     const performedIntent = resolvePerformedSetIntent(set, track);
-    const isControlIntent = performedIntent === "technique" || performedIntent === "control";
-    if (kind === "work" && !isControlIntent && performedIntent !== "working" && performedIntent !== "drop" && performedIntent !== "failure") continue;
+    let isControlIntent = performedIntent === "technique" || performedIntent === "control";
+    const hasStructured = set.trainingIntent !== undefined || args.sessionItems?.some(i => i.sessionId === set.sessionId && i.trackId === set.trackId && i.trainingIntent !== undefined);
+    if (!kind && !hasStructured) continue;
+    if (!hasStructured && kind === "work" && !isControlIntent && performedIntent !== "working" && performedIntent !== "drop" && performedIntent !== "failure") continue;
     const source = track.exerciseId ? exercisesById.get(track.exerciseId) : undefined;
     let resolved = terminalExercise(source, exercisesById);
     if (!source && track.displayName) {
@@ -314,6 +321,23 @@ export function buildTrainingExposureEventSource(args: {
       resolved = { exercise: byName.canonicalExercise ?? byName.exercise, limitation: byName.warnings[0] };
     }
     const canonical = resolved.exercise;
+    const context = hasStructured ? resolveCanonicalPerformedTrainingContext({ set, track, exerciseId: canonical?.id ?? '', sessionItems: args.sessionItems }) : undefined;
+    if (context) {
+      // New metadata requires exact-ID exercise ownership; the legacy name
+      // fallback above remains available only to historical records.
+      if (!set.completedAt || !source || !canonical || context.source !== 'structured') continue;
+      kind = trackKind(set.trainingIntent?.snapshot?.context.track ?? track);
+      if (!kind) continue;
+      if (context.resolution.state === 'legacy') {
+        const intent = context.resolution.legacy.intent;
+        isControlIntent = intent === 'technique' || intent === 'control';
+        if (kind === 'work' && !isControlIntent && !['working', 'drop', 'failure'].includes(intent)) continue;
+      } else {
+        isControlIntent = context.resolution.exposure === 'practice' || context.resolution.exposure === 'control';
+        if (!isControlIntent && decideTrainingEligibility(context.resolution).qualifyingExposure !== 'potentially_eligible') continue;
+        kind = isControlIntent ? 'control' : 'work';
+      }
+    }
     if (kind === "work" && (
       canonical?.category === "Mobility"
       || canonical?.category === "Warmup"
@@ -335,6 +359,7 @@ export function buildTrainingExposureEventSource(args: {
     const at = Number(set.completedAt ?? session.endedAt);
     if (!Number.isFinite(at) || at > asOf) continue;
     events.push({
+      ...(context ? { trainingContext: context } : {}),
       at,
       setId: set.id,
       sessionId: session.id,
@@ -344,7 +369,7 @@ export function buildTrainingExposureEventSource(args: {
       movementClassification,
       classificationOrigin: !canonical ? 'unresolved' : hasPersisted ? 'persisted' : 'legacy',
       trainingRole: role,
-      kind: kind === "control" || isControlIntent ? "control" : performedIntent as "working" | "drop" | "failure",
+      kind: kind === "control" || isControlIntent ? "control" : (context ? set.setType : performedIntent) as "working" | "drop" | "failure",
       unilateralSide: isSideSpecificExercise(canonical),
       movementPatternExempt,
       limitation: resolved.limitation ?? (hasPersisted ? movementClassification?.issues.join(' ') || undefined : !movementPattern && !movementPatternExempt && kind === "work" ? `Movement pattern is unavailable for ${canonical?.name ?? track.displayName ?? "an unresolved exercise"}.` : undefined),

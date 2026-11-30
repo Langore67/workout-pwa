@@ -1,0 +1,215 @@
+I.7.B — Isolated technique-training contract 1.0.0
+
+Status: domain foundation only. Not persistence metadata, an import format,
+database migration, baseline manager, or production eligibility implementation.
+The version is independent of movement taxonomy 1.1.0 and IF Workout Format1.
+No existing consumer imports this module; only tests exercise it.
+
+Sources and APIs
+src/domain/sets/techniqueTrainingContract.ts:
+validateTechniqueDesignation, describeLegacyPerformedIntent,
+resolvePerformedTrainingContract, decideTrainingEligibility,
+compareExecutionStandards. The unchanged performedSetIntent resolver supplies
+historical meaning; the new module never supplies its results to current analytics.
+
+Independent dimensions
+- Existing SetType is retained verbatim, not replaced: warmup/working/drop/failure.
+- TrainingObjective: ordinary | technique_development | unspecified.
+  unspecified is not explicitly ordinary and does not prove historical objective.
+- TrainingExposureClass: productive | practice | control | conditioning | test.
+  These are recorded classifications, not load/RIR-derived judgments. Productive
+  means a candidate for qualifying strength work, not verified muscle stimulus.
+- ExecutionStandard: {kind:unknown} or {kind:cohort,exerciseId,cohortId}.
+- Personal record eligibility is explicitly deferred_to_Q2, not inferred from
+  standard-comparison eligibility. There is no set-termination field or inference.
+- Existing track labels (including strength vs hypertrophy), metric modes,
+  exercise role, movement taxonomy, measurements and human observations are not
+  replaced by this small objective contract.
+
+Input and inheritance
+The caller supplies canonical exerciseId, the legacy set/track, an optional
+performedExercise designation and optional setOverride. Designations may contain
+objective, exposure and/or executionStandard, all independently inherited.
+For each property: explicit set override > performed-exercise designation >
+legacy/unspecified fallback. An omitted property inherits; explicit unspecified
+objective or unknown execution clears that dimension without deleting other data.
+No reusable Exercise, Track or Template is mutated. A future workflow can apply
+one occurrence-level Technique objective/productive designation to consecutive
+ordinary working sets, retaining actual load/reps/RIR; an individual practice or
+ordinary override remains possible. Returning to ordinary uses an explicit
+objective, not an exercise identity change.
+
+Validation and resolution states
+undefined metadata is missing; an empty object adds no designation. Null, arrays,
+unsupported fields/values, explicit undefined properties and malformed execution
+references are invalid. Strings are not repaired or case-normalized. Cohort IDs
+must be nonempty strings. Wrong-exercise cohort references are conflicts.
+New objective/exposure classifications must have BOTH effective dimensions,
+possibly split between occurrence and set override. Otherwise incomplete; a
+Technique objective alone never implies productive or practice exposure.
+An execution-only designation does not classify objective/exposure.
+Productive strength exposure on corrective/mobility/conditioning tracks conflicts
+with their legitimate non-strength semantics. There is no automatic track repair.
+An invalid parent is not silently hidden by a valid set override. Invalid,
+incomplete and conflicting NEW metadata all exclude candidate eligibility and
+retain field paths, stable issue codes and human-readable reasons.
+Other combinations of independent objectives and nonproductive exposure are
+allowed: the objective does not convert control/test/conditioning into strength.
+Stored warmup and unsupported stored set types cannot be promoted by new fields.
+
+Provenance
+performed_exercise | set_override | legacy_track | legacy_exact_token |
+historical_fallback | legacy_set_type | not_recorded.
+The first three effective dimensions each carry their own provenance. A separate
+legacy evidence object preserves the unchanged resolver result, all recognized
+exact note fragments and historical diagnostics. Legacy strength/hypertrophy
+track origin does not promote objective from unspecified to explicitly ordinary.
+
+Legacy compatibility
+Legacy technique track or exact token -> legacy practice/control meaning, NEVER
+implicitly productive. All89 frozen technique records remain excluded from
+qualifying exposure and standard strength comparison. Ordinary historical work
+retains legacy_rules rather than an invented explicit objective. Drop/failure,
+warmup and control semantics remain delegated/preserved. Strict current track
+eligibility and historical lift/cardio fallback are still downstream concerns.
+The adapter identifies exact tokens by probing the unchanged production resolver
+with a working set/individual fragment. It adds no independent token vocabulary,
+exercise-name heuristic, prose matching or natural-language intent inference.
+Multiple incompatible exact legacy tokens retain the historical first-token
+result with legacy_token_conflict diagnostics, not a retrospective new exclusion.
+Warmup/drop/failure still shadow tokens; diagnostic reports this precedence.
+This differs deliberately from invalid NEW structured metadata, which fails closed.
+New explicit recorded designations can prospectively supersede legacy defaults;
+there is no backfill, assignment to old records or automatic reinterpretation.
+
+Complete candidate eligibility matrix
+Each cell concerns potential eligibility, not actual downstream inclusion.
+Completion, payload, track, exercise, metric, score, time window and identity
+requirements remain owned by existing consumers. PRs are deferred in EVERY row.
+
+Effective classification / SetType           Exposure            Standard compare
+ordinary + productive / working             potentially eligible potentially eligible
+technique_development + productive / working potentially eligible excluded
+unspecified + productive / working          potentially eligible legacy rules
+any objective + practice / working         excluded             excluded
+any objective + control / working          excluded             excluded
+any objective + conditioning / working     excluded             excluded
+any objective + test / working             excluded             excluded
+any objective/exposure / warmup             existing exclusion   excluded
+productive / drop or failure               potentially eligible excluded
+nonproductive / drop or failure            excluded             excluded
+no new classification, legacy working      legacy rules         legacy rules
+no new classification, legacy technique    excluded             excluded
+no new classification, legacy control      excluded             excluded
+no new classification, legacy warmup       existing exclusion   excluded
+no new classification, legacy drop/failure legacy rules         excluded
+no new classification, conditioning/test   legacy rules         excluded
+unknown legacy set type                    excluded             excluded
+invalid/incomplete/conflicting new input   excluded             excluded
+
+Legacy_rules is intentional rather than a second eligibility engine. For example,
+the current event source applies track-kind rules to conditioning/test/drop/failure
+on control tracks. The contract must not erase those metric-specific historical
+rules. It also does not change the inconsistent legacy PR population found in
+I.7.A; that decision belongs to Q.2. Bodyweight, accessory and unilateral identities
+cannot influence this contract's decisions because no identity-based classifier,
+laterality conversion or load/reps/RIR thresholds exist here.
+
+Execution cohorts and future baselines
+exerciseId is the terminal canonical identity supplied by the caller. cohortId
+is an opaque stable identity for an explicitly assigned execution standard within
+that exercise. Same text under another exercise does not identify the same cohort.
+Assignment describes the performed exercise occurrence; set overrides can record
+an explicitly different or unknown cohort without changing the occurrence default.
+There is no cohort inferred from objective, load, RIR, notes, date or exercise name.
+The pair function returns same_recorded_cohort, different_cohorts,
+different_exercises or unknown. A recorded match is not verified execution quality.
+
+Single-observation standard-comparison candidacy is distinct from pairwise
+execution comparability. Technique work stays excluded even with a known matching
+cohort. Ordinary resumption without a cohort yields unknown, not restored
+comparability. Explicitly different cohorts must be separately identifiable and
+not compared as equivalent execution in future integration. Unknown historical
+standards remain unknown, with accepted legacy comparisons preserved.
+
+No separate performance-baseline ID is necessary in this foundation: a cohort
+groups observations; a future baseline manager can explicitly select a reference
+observation within it. Establishing a cohort does not select a numerical benchmark
+or reset a PR. Old performances stay under their earlier/unknown cohort and remain
+historical evidence. The future policy for new unknown-cohort comparisons versus
+legacy fallback requires approval before integration. No persistence, reassignment,
+management UI or automatic reset is implemented.
+
+Future IF Workout representation — DESIGN PROPOSAL ONLY
+Existing Format Version1 remains unchanged: technique95x10@2 means legacy practice;
+ordinary work and all supported old import syntax retain accepted meaning.
+Do NOT start using new tokens with current importers. Current V1 keyed note
+extensions can silently remain ordinary work, making a required version/capability
+gate safer than an apparently backward-compatible unrecognized annotation.
+
+Candidate gated next-format syntax, requiring separate approval, could express:
+  Exercise Objective: technique_development
+  Exercise Exposure: productive
+  Execution Cohort: <opaque exercise-scoped ID, only when explicitly established>
+  work125x12@2
+  work125x12@2
+  work95x10@2 [exposure=practice]
+  work125x12@2 [objective=ordinary]
+Whitespace above is illustrative, not grammar. Proposed names, syntax, version
+number and cohort creation authority are NOT approved. Format1 importers should
+continue reading old files; new semantics must reject unsupported versions rather
+than quietly become comparable work. No parser or export format changed here.
+
+Synthetic verification
+RDL135x12@3 ordinary,125x12@2 productive technique and45x10 practice;
+mixed occurrence and individual-set overrides; Trap Bar285 historical ordinary,
+reduced technique, resumption with original/different/unknown cohorts; squat depth,
+bench execution, row mechanics, OHP path, accessory, unilateral and bodyweight
+scenarios. Tests also cover warmup/drop/failure, control/test/conditioning,
+missing and malformed values, partial inheritance, wrong-exercise cohorts,
+non-strength conflicts, exact-token conflicts, deterministic results and input
+immutability. These fixtures do not describe or relabel production records.
+The adapter exhaustively compares current resolver behavior across9 track values,
+6 set-type values and18 note cases (972 combinations per project).
+
+Frozen verification strategy
+The opt-in production test reuses the accepted I.1.E frozen evidence at the same
+as-of and timezone. It restores only a disposable browser database, exercises
+the isolated contract against all5608 backup sets, compares event sources before
+and after, then compares full current Metrics/State/Report/export/52-week trend/
+current+prior snapshots exactly with the accepted baseline. All database records,
+including PRs and observations, must be byte-equivalent JSON before/after the
+calculation; no PR engine is executed. Backup hashes are checked before and after.
+Private inputs/outputs stay outside Git. Pure contract tests run in both project
+configurations; the production audit also imports the contract inside Chromium
+and iPhone WebKit, not only the Node test runner. Not physical iOS verification.
+
+Proposed I.7.C–E sequence
+C: separately approve optional performed-occurrence/default and set-override
+  persistence, stable completion-time provenance, version-gated import, RIR entry,
+  and low-friction Gym designation. No catalog mutation or historical backfill.
+  Test old/new roundtrips, missing metadata, editing, conflicting overrides and
+  completed-history immutability. Optional nonindexed fields alone do not justify
+  a schema migration; inspect all validators/backup paths before implementation.
+D: integrate explicit new exposure and comparability policy via shared event and
+  progression gates, including execution-pair handling. Preserve legacy52-week
+  Signal, six windows, benchmarks, coaching and export for equivalent legacy input.
+  Quantify only intentionally changed NEW populations; no retroactive inference.
+E: structured factual handoff/individual analytics and workflow acceptance;
+  verify productive versus practice, excluded comparison observations, cohort
+  limitations, raw notes, complete export and desktop/iPhone flows. Coordinate
+  with individual exercise analytics. PR integration is blocked on Q.2 decisions,
+  not smuggled into ordinary comparison eligibility or recomputed historically.
+
+Outstanding decisions
+- Approval of exact future persistence shape, completion/edit history semantics.
+- Scope/authority for explicitly establishing cohorts and choosing reference sets.
+- New unknown-cohort pair policy, without rewriting accepted historical behavior.
+- Future format syntax/version/capability gate and UI wording.
+- Q.2 PR policy and any future Signal eligibility changes for new classifications.
+- Termination remains independent and reserved for its own initiative.
+
+Scope assurance
+Only the isolated domain module, tests and this documentation are added. No schema,
+database writes to production, parser/export/UI changes, production consumer imports,
+taxonomy changes, migration, backfill or PR recomputation. Stop after I.7.B.

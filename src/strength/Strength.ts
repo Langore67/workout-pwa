@@ -26,7 +26,10 @@
 /* ========================================================================== */
 
 import { db } from "../db";
-import { isSetEligibleForStrengthSignal } from "../domain/strength/strengthSignalFilter";
+import { hasStructuredStrengthIntent, resolveStrengthSignalIntentEligibility } from '../domain/strength/strengthSignalIntentEligibility';
+import { isSetEligibleForStrengthSignal } from '../domain/strength/strengthSignalFilter';
+import { canonicalTrainingExerciseId } from '../domain/sets/persistedTrainingIntent';
+import type { CanonicalPerformedTrainingContext } from '../domain/sets/canonicalPerformedTrainingContext';
 import {
   buildExerciseResolverIndex,
   resolveExerciseFromIndex,
@@ -63,6 +66,8 @@ export interface PatternScore {
 }
 
 export interface StrengthIndexResult {
+  /** Internal prospective evidence only; absent from metadata-free snapshots. */
+  intentEvidence?: StrengthSignalCalculationEvidence;
   snapshotAt: number;
   windowStartAt: number;
   windowDays: number;
@@ -74,7 +79,27 @@ export interface StrengthIndexResult {
   bodyweightDaysUsed: number; // distinct days used (<= 5). 0 means fallback.
 }
 
+export type StrengthSignalScoredObservation = {
+  setId: string; trackId: string; exerciseId: string; at: number;
+  pattern: StrengthPattern; effectiveWeight: number; scoredE1RM: number;
+  workingValue: number; hardSet: boolean;
+  trainingContext?: CanonicalPerformedTrainingContext;
+};
+export type StrengthSignalCalculationEvidence = {
+  snapshotAt: number; windowStartAt: number; windowDays: number;
+  bodyweight: number; bodyweightDaysUsed: number;
+  observations: StrengthSignalScoredObservation[];
+  structuredExerciseIds: string[];
+  excludedStructured: { setId: string; exerciseId?: string; at: number;
+    reasons: string[]; context?: CanonicalPerformedTrainingContext }[];
+};
+export type StrengthSignalCalculationOptions = {
+  /** Audit observation of the real calculation, never another calculation. */
+  onEvidence?: (evidence: StrengthSignalCalculationEvidence) => void;
+};
+
 export type StrengthTrendRow = {
+  intentEvidence?: StrengthSignalCalculationEvidence;
   weekEndMs: number; // snapshot timestamp (week end anchor)
   label: string; // e.g., "Feb 26"
   bodyweight: number;
@@ -484,6 +509,19 @@ function buildPatternScore(pattern: StrengthPattern, acc: PatternAccumulator, bo
   };
 }
 
+/** Structured contributor groups reuse the aggregate's unchanged formula. */
+export function scoreStrengthSignalObservations(pattern: StrengthPattern, observations: readonly StrengthSignalScoredObservation[], bodyweight: number): PatternScore {
+  const acc = makeAccumulator()[pattern];
+  for (const observation of observations) {
+    acc.top = Math.max(acc.top, observation.scoredE1RM);
+    acc.working.push(observation.workingValue);
+    acc.completedWorkingSets += 1;
+    if (observation.hardSet) acc.hardSets += 1;
+    acc.exerciseIds.add(observation.exerciseId);
+  }
+  return buildPatternScore(pattern, acc, bodyweight);
+}
+
 /* -------------------------------------------------------------------------- */
 /* Breadcrumb 7 — Core computation at timestamp                               */
 /* -------------------------------------------------------------------------- */
@@ -491,6 +529,7 @@ function buildPatternScore(pattern: StrengthPattern, acc: PatternAccumulator, bo
 export async function computeStrengthIndexAt(
   endAtMs: number,
   windowDays = 28,
+  options?: StrengthSignalCalculationOptions,
 ): Promise<StrengthIndexResult> {
   const safeEndAtMs = Number.isFinite(Number(endAtMs)) ? Number(endAtMs) : Date.now();
   const safeWindowDays = Math.max(1, Math.floor(Number(windowDays) || 28));
@@ -532,6 +571,28 @@ export async function computeStrengthIndexAt(
     }
     
     const allSets: any[] = await setTable.toArray();
+    const sessionItems = await db.sessionItems.toArray();
+    const designatedItems = sessionItems.filter(item => item.trainingIntent !== undefined);
+    const isStructured = (set: any) => hasStructuredStrengthIntent(set, designatedItems);
+    const hasStructured = allSets.some(isStructured);
+    const intentExercises = hasStructured ? await db.exercises.toArray() : [];
+    const intentTracks = hasStructured ? new Map((await db.tracks.toArray()).map(track => [track.id, track])) : new Map();
+    const evidence: StrengthSignalCalculationEvidence = {
+      snapshotAt: safeEndAtMs, windowStartAt: windowStartMs, windowDays: safeWindowDays,
+      bodyweight, bodyweightDaysUsed: bw.daysUsed, observations: [],
+      structuredExerciseIds: [], excludedStructured: [],
+    };
+    const structuredExerciseIds = new Set<string>();
+    const structuredInWindow = allSets.some(s => {
+      const at = Number(s.completedAt ?? s.performedAt ?? s.loggedAt ?? s.createdAt ?? s.updatedAt ?? s.date ?? s.timestamp);
+      return isStructured(s) && Number.isFinite(at) && at >= windowStartMs && at <= safeEndAtMs;
+    });
+    if (structuredInWindow) for (const s of allSets) {
+      const at = Number(s.completedAt ?? s.createdAt);
+      if (!isStructured(s) || !Number.isFinite(at) || at < windowStartMs || at > safeEndAtMs) continue;
+      const t = intentTracks.get(s.trackId);
+      if (t) try { structuredExerciseIds.add(canonicalTrainingExerciseId(t, intentExercises)); } catch { /* Invalid identity never grants eligibility. */ }
+    }
   
     const working = (allSets ?? []).filter((s: any) => {
       const reps = Number(s?.reps);
@@ -673,16 +734,26 @@ export async function computeStrengthIndexAt(
    for (const s of working) {
      const track = trackById.get(s.trackId);
      if (!track) continue;
-    const canonicalExercise = getCanonicalExerciseForTrack(track);
+    const structured = isStructured(s);
+    let canonicalExercise = getCanonicalExerciseForTrack(track);
+    if (structured) {
+      try {
+        const id = canonicalTrainingExerciseId(track, intentExercises);
+        canonicalExercise = intentExercises.find(e => e.id === id);
+        structuredExerciseIds.add(id);
+      } catch {
+        evidence.excludedStructured.push({ setId: s.id, at: Number(s.completedAt), reasons: ['unresolved_canonical_identity'] });
+        continue;
+      }
+    }
     if (!canonicalExercise) continue;
     
-        if (
-          !isSetEligibleForStrengthSignal({
-            set: s,
-            track,
-            exercise: canonicalExercise,
-          })
-        ) {
+        const eligibility = structured ? resolveStrengthSignalIntentEligibility({
+          set: s, track, exercise: canonicalExercise, sessionItems, exercises: intentExercises,
+        }) : { eligible: isSetEligibleForStrengthSignal({ set: s, track, exercise: canonicalExercise }), reasons: [], context: undefined };
+        if (!eligibility.eligible) {
+          if (structured) evidence.excludedStructured.push({ setId: s.id, exerciseId: canonicalExercise.id,
+            at: Number(s.completedAt), reasons: eligibility.reasons, context: eligibility.context });
           continue;
         }
     
@@ -725,6 +796,13 @@ export async function computeStrengthIndexAt(
 }
  
      if (isHardSet(s)) bucket.hardSets += 1;
+     if (structuredInWindow || hasStructured || options?.onEvidence) evidence.observations.push({
+       setId: s.id, trackId: s.trackId, exerciseId: canonicalExerciseId,
+       at: Number(s.completedAt ?? s.performedAt ?? s.loggedAt ?? s.createdAt ?? s.updatedAt ?? s.date ?? s.timestamp),
+       pattern, effectiveWeight, scoredE1RM: scored,
+       workingValue: role === 'secondary' ? scored * 0.6 : scored, hardSet: isHardSet(s),
+       ...(eligibility.context ? { trainingContext: eligibility.context } : {}),
+     });
   }
   
  
@@ -739,8 +817,11 @@ export async function computeStrengthIndexAt(
   const absoluteIndex = patterns.reduce((sum, p) => sum + p.absolute, 0) / patterns.length;
   const relativeIndex = patterns.reduce((sum, p) => sum + p.relative, 0) / patterns.length;
   const normalizedIndex = patterns.reduce((sum, p) => sum + p.normalized, 0) / patterns.length;
+  evidence.structuredExerciseIds = [...structuredExerciseIds].sort();
+  options?.onEvidence?.(evidence);
 
   return {
+    ...(structuredInWindow ? { intentEvidence: evidence } : {}),
     snapshotAt: safeEndAtMs,
     windowStartAt: windowStartMs,
     windowDays: safeWindowDays,
@@ -757,8 +838,8 @@ export async function computeStrengthIndexAt(
 /* Breadcrumb 8 — Default: "now" computation (existing API)                   */
 /* -------------------------------------------------------------------------- */
 
-export async function computeStrengthIndex(windowDays = 28): Promise<StrengthIndexResult> {
-  return computeStrengthIndexAt(Date.now(), windowDays);
+export async function computeStrengthIndex(windowDays = 28, options?: StrengthSignalCalculationOptions): Promise<StrengthIndexResult> {
+  return computeStrengthIndexAt(Date.now(), windowDays, options);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -776,7 +857,7 @@ function startOfDay(ms: number): number {
   return d.getTime();
 }
 
-export async function computeStrengthTrend(weeks = 12, windowDays = 28): Promise<StrengthTrendRow[]> {
+export async function computeStrengthTrend(weeks = 12, windowDays = 28, options?: StrengthSignalCalculationOptions): Promise<StrengthTrendRow[]> {
   const n = Math.max(1, Math.min(52, Math.floor(Number(weeks) || 12)));
   const end0 = startOfDay(Date.now()) + 23 * 60 * 60 * 1000 + 59 * 60 * 1000 + 59 * 1000;
 
@@ -784,9 +865,10 @@ export async function computeStrengthTrend(weeks = 12, windowDays = 28): Promise
 
   for (let i = 0; i < n; i++) {
     const endAt = end0 - i * 7 * 24 * 60 * 60 * 1000;
-    const r = await computeStrengthIndexAt(endAt, windowDays);
+    const r = await computeStrengthIndexAt(endAt, windowDays, options);
 
     rows.push({
+      ...(r.intentEvidence ? { intentEvidence: r.intentEvidence } : {}),
       weekEndMs: endAt,
       label: fmtWeekLabel(endAt),
       bodyweight: r.bodyweight,

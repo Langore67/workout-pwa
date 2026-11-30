@@ -1,4 +1,5 @@
 import { db, normalizeName, type Exercise } from "../../db";
+import { assertTrainingIntentExerciseReassignment } from '../sets/persistedTrainingIntent';
 import { taxonomyMergeConflict } from '../training/persistedMovementTaxonomy';
 import {
   getCanonicalExerciseNormalizedName,
@@ -232,7 +233,7 @@ export async function resolveExerciseToCanonicalAlias(params: {
     throw new Error("Choose a source exercise and a different canonical exercise.");
   }
 
-  await db.transaction("rw", db.exercises, async () => {
+  await db.transaction("rw", [db.exercises, db.tracks, db.sessionItems, db.sets], async () => {
     const [canonical, source] = await Promise.all([
       db.exercises.get(canonicalExerciseId),
       db.exercises.get(sourceExerciseId),
@@ -243,6 +244,12 @@ export async function resolveExerciseToCanonicalAlias(params: {
     if (canonical.archivedAt) throw new Error("Canonical exercise must be active, not archived.");
     if (canonical.mergedIntoExerciseId) throw new Error("Canonical exercise must not already redirect to another exercise.");
     if (source.mergedIntoExerciseId) throw new Error("Source exercise is already merged.");
+    // Execution/occurrence ownership is explicit. Never silently move recorded
+    // intent or a cohort to another canonical identity as a side effect of merge.
+    const [allExercises, tracks, items, sets] = await Promise.all([
+      db.exercises.toArray(), db.tracks.toArray(), db.sessionItems.toArray(), db.sets.toArray(),
+    ]);
+    assertTrainingIntentExerciseReassignment([source.id], { exercises: allExercises, tracks, sessionItems: items, sets, sessions: [] });
     const taxonomyConflict = taxonomyMergeConflict(source, canonical);
     if (taxonomyConflict) throw new Error(taxonomyConflict);
 

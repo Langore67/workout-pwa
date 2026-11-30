@@ -7,6 +7,7 @@ import type { TemplateItem, Track, SetEntry } from "../db";
 import { uuid } from "../utils";
 import { getBestSessionLastNDays, suggestionFromBest } from "../progression";
 import { computeAndStorePRsForSession } from "../prs";
+import { rejectIntentInLegacySession } from '../domain/sets/recordingIntentWorkflow';
 import { dispatchCoachDashboardRefresh } from "../lib/coachDashboardEvents";
 
 // --- Breadcrumb 1 -----------------------------------------------------------
@@ -138,6 +139,7 @@ export default function GymPageLegacy() {
 
   // --- Breadcrumb 8 (Finish pipeline) ---------------------------------------
   async function finish() {
+    await rejectIntentInLegacySession(sessionId!);
     const endedAt = Date.now();
 
     await db.sessions.update(sessionId, {
@@ -300,6 +302,7 @@ function ExerciseCard({
 
   // --- Breadcrumb 10a (DB writes with guardrails) ----------------------------
   async function updateSet(id: string, patch: Partial<SetEntryX>) {
+    await rejectIntentInLegacySession(sessionId);
     // Reject obvious fat-finger values rather than silently clamping.
     if ("weight" in patch) {
       const w = patch.weight as any;
@@ -334,6 +337,7 @@ function ExerciseCard({
   }
 
   async function addSet() {
+    await rejectIntentInLegacySession(sessionId);
     const id = uuid();
     const createdAt = Date.now();
 

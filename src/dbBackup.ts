@@ -9,6 +9,7 @@
 
 import { db } from "./db";
 import { addAppLog } from "./appLog";
+import { assertTrainingIntentRecords } from './domain/sets/persistedTrainingIntent';
 
 type BackupMeta = {
   app: string;
@@ -105,6 +106,12 @@ function validateBackupPayload(payload: any): asserts payload is BackupPayload {
   if (!hasAnyCoreTable) {
     throw new Error("Backup JSON does not contain expected core tables.");
   }
+  // Validate before clearing any table. Old backups without these optional fields
+  // remain untouched; malformed new metadata is rejected, never repaired.
+  assertTrainingIntentRecords({
+    exercises: payload.tables.exercises ?? [], tracks: payload.tables.tracks ?? [],
+    sessions: payload.tables.sessions ?? [], sessionItems: payload.tables.sessionItems ?? [], sets: payload.tables.sets ?? [],
+  });
 }
 
 function buildRestoreOrder(payloadTableNames: string[]): string[] {
