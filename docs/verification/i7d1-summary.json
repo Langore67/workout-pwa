@@ -1,0 +1,524 @@
+{
+  "slice": "I.7.D.1",
+  "baselineCommit": "efd8d6b",
+  "initialTreeClean": true,
+  "committed": false,
+  "pushed": false,
+  "deployed": false,
+  "contracts": {
+    "intent": "1.0.0",
+    "taxonomy": "1.1.0"
+  },
+  "backupSha256": "2FD4B08B5A22A58D7A4924A7FBCF74F87E223044B38F84E154632CA813739B39",
+  "asOf": "2026-11-27T13:51:00.000Z",
+  "timezone": "America/New_York",
+  "frozen": {
+    "chromium": {
+      "exact": {
+        "metrics": true,
+        "state": true,
+        "report": true,
+        "trend": true,
+        "current": true,
+        "prior": true,
+        "text": true
+      },
+      "intentStats": {
+        "storedSets": 5608,
+        "historicalTechnique": 89,
+        "historicalTechniqueQualifyingCandidates": 0,
+        "historicalTechniqueQualifyingEvents": 0,
+        "legacyIntentsEqual": true,
+        "eventSourceEqual": true,
+        "inputUnchanged": true
+      },
+      "legacyEventShapeUnchanged": true,
+      "recordsUnchanged": true,
+      "intentMetadataCount": 0,
+      "schemaVersion": 19,
+      "exportCharacters": 102275,
+      "qualifyingSets": [
+        18,
+        134,
+        152,
+        358,
+        1213,
+        3120
+      ],
+      "controls": 563,
+      "strengthSignal": 5.328475006325869,
+      "coach": {
+        "status": "Watch",
+        "confidence": "Moderate",
+        "why": "The export is on watch. Muscle-preservation risk is still a watch item, not confirmed loss. Recent performance evidence is mixed enough to keep progression conservative.",
+        "today": "Continue current approach and monitor the next 1-2 check-ins.",
+        "biggestWin": "Body weight is decreasing",
+        "biggestRisk": "Lean-preservation risk remains elevated until performance and hydration stabilize.",
+        "explanation": {
+          "why": [
+            "The export is on watch. Muscle-preservation risk is still a watch item, not confirmed loss. Recent performance evidence is mixed enough to keep progression conservative.",
+            "Biggest win: Body weight is decreasing",
+            "Attention: Lean-preservation risk remains elevated until performance and hydration stabilize.",
+            "Today: Continue current approach and monitor the next 1-2 check-ins."
+          ],
+          "whatChanged": [],
+          "evidence": [
+            {
+              "id": "strength-benchmark",
+              "label": "Strength benchmark",
+              "value": "Trap Bar Deadlift · 29d old",
+              "freshness": "stale",
+              "confidence": "low",
+              "note": "The stale benchmark is Trap Bar Deadlift. Current hinge work uses Romanian Deadlift. This is not direct evidence of Trap Bar Deadlift regression; same-exercise comparison confidence is low until that movement is performed again. No newer comparable benchmark available."
+            },
+            {
+              "id": "strength-signal",
+              "label": "Strength signal",
+              "value": "5.33",
+              "direction": "down",
+              "confidence": "low"
+            },
+            {
+              "id": "cardio",
+              "label": "Cardio",
+              "value": "0 activities in 7d",
+              "freshness": "aging",
+              "confidence": "low",
+              "note": "5 walks in the last 28 days."
+            },
+            {
+              "id": "body-composition",
+              "label": "Body composition",
+              "value": "173.0 lb",
+              "freshness": "unknown",
+              "confidence": "high",
+              "note": "Visceral fat is an estimate; use trend only."
+            },
+            {
+              "id": "goal-trajectory",
+              "label": "Goal trajectory",
+              "value": "Watch",
+              "freshness": "unknown",
+              "confidence": "high"
+            }
+          ],
+          "comparisonAvailable": false
+        }
+      }
+    },
+    "iphone": {
+      "exact": {
+        "metrics": true,
+        "state": true,
+        "report": true,
+        "trend": true,
+        "current": true,
+        "prior": true,
+        "text": true
+      },
+      "intentStats": {
+        "storedSets": 5608,
+        "historicalTechnique": 89,
+        "historicalTechniqueQualifyingCandidates": 0,
+        "historicalTechniqueQualifyingEvents": 0,
+        "legacyIntentsEqual": true,
+        "eventSourceEqual": true,
+        "inputUnchanged": true
+      },
+      "legacyEventShapeUnchanged": true,
+      "recordsUnchanged": true,
+      "intentMetadataCount": 0,
+      "schemaVersion": 19,
+      "exportCharacters": 102275,
+      "qualifyingSets": [
+        18,
+        134,
+        152,
+        358,
+        1213,
+        3120
+      ],
+      "controls": 563,
+      "strengthSignal": 5.328475006325869,
+      "coach": {
+        "status": "Watch",
+        "confidence": "Moderate",
+        "why": "The export is on watch. Muscle-preservation risk is still a watch item, not confirmed loss. Recent performance evidence is mixed enough to keep progression conservative.",
+        "today": "Continue current approach and monitor the next 1-2 check-ins.",
+        "biggestWin": "Body weight is decreasing",
+        "biggestRisk": "Lean-preservation risk remains elevated until performance and hydration stabilize.",
+        "explanation": {
+          "why": [
+            "The export is on watch. Muscle-preservation risk is still a watch item, not confirmed loss. Recent performance evidence is mixed enough to keep progression conservative.",
+            "Biggest win: Body weight is decreasing",
+            "Attention: Lean-preservation risk remains elevated until performance and hydration stabilize.",
+            "Today: Continue current approach and monitor the next 1-2 check-ins."
+          ],
+          "whatChanged": [],
+          "evidence": [
+            {
+              "id": "strength-benchmark",
+              "label": "Strength benchmark",
+              "value": "Trap Bar Deadlift · 29d old",
+              "freshness": "stale",
+              "confidence": "low",
+              "note": "The stale benchmark is Trap Bar Deadlift. Current hinge work uses Romanian Deadlift. This is not direct evidence of Trap Bar Deadlift regression; same-exercise comparison confidence is low until that movement is performed again. No newer comparable benchmark available."
+            },
+            {
+              "id": "strength-signal",
+              "label": "Strength signal",
+              "value": "5.33",
+              "direction": "down",
+              "confidence": "low"
+            },
+            {
+              "id": "cardio",
+              "label": "Cardio",
+              "value": "0 activities in 7d",
+              "freshness": "aging",
+              "confidence": "low",
+              "note": "5 walks in the last 28 days."
+            },
+            {
+              "id": "body-composition",
+              "label": "Body composition",
+              "value": "173.0 lb",
+              "freshness": "unknown",
+              "confidence": "high",
+              "note": "Visceral fat is an estimate; use trend only."
+            },
+            {
+              "id": "goal-trajectory",
+              "label": "Goal trajectory",
+              "value": "Watch",
+              "freshness": "unknown",
+              "confidence": "high"
+            }
+          ],
+          "comparisonAvailable": false
+        }
+      }
+    }
+  },
+  "tests": {
+    "verification": {
+      "startTime": "2026-11-30T17:19:07.854Z",
+      "duration": 487305.926,
+      "expected": 356,
+      "skipped": 8,
+      "unexpected": 22,
+      "flaky": 0,
+      "failures": [
+        {
+          "title": "V2 ordinary parse-preview-persist snapshot",
+          "project": "chromium",
+          "error": "Error: page.evaluate: V2ImportError: Line 1: Version 2 import is inactive pending analytical and PR safety integration.\n    at Module.importIfWorkoutV2ForIsolatedTest (http://127.0.0.1:5173/src/domain/import/ifWorkoutV2.ts:148:79)\n    at eval (eval at evaluate (:290:30), <anonymous>:5:35)\n    at async <anonymous>:316:30"
+        },
+        {
+          "title": "V2 technique inheritance parse-preview-persist snapshot",
+          "project": "chromium",
+          "error": "Error: page.evaluate: V2ImportError: Line 1: Version 2 import is inactive pending analytical and PR safety integration.\n    at Module.importIfWorkoutV2ForIsolatedTest (http://127.0.0.1:5173/src/domain/import/ifWorkoutV2.ts:148:79)\n    at eval (eval at evaluate (:290:30), <anonymous>:5:35)\n    at async <anonymous>:316:30"
+        },
+        {
+          "title": "V2 practice and legacy prefix parse-preview-persist snapshot",
+          "project": "chromium",
+          "error": "Error: page.evaluate: V2ImportError: Line 1: Version 2 import is inactive pending analytical and PR safety integration.\n    at Module.importIfWorkoutV2ForIsolatedTest (http://127.0.0.1:5173/src/domain/import/ifWorkoutV2.ts:148:79)\n    at eval (eval at evaluate (:290:30), <anonymous>:5:35)\n    at async <anonymous>:316:30"
+        },
+        {
+          "title": "V2 mixed prospective parse-preview-persist snapshot",
+          "project": "chromium",
+          "error": "Error: page.evaluate: V2ImportError: Line 1: Version 2 import is inactive pending analytical and PR safety integration.\n    at Module.importIfWorkoutV2ForIsolatedTest (http://127.0.0.1:5173/src/domain/import/ifWorkoutV2.ts:148:79)\n    at eval (eval at evaluate (:290:30), <anonymous>:5:35)\n    at async <anonymous>:316:30"
+        },
+        {
+          "title": "V2 one-set override parse-preview-persist snapshot",
+          "project": "chromium",
+          "error": "Error: page.evaluate: V2ImportError: Line 1: Version 2 import is inactive pending analytical and PR safety integration.\n    at Module.importIfWorkoutV2ForIsolatedTest (http://127.0.0.1:5173/src/domain/import/ifWorkoutV2.ts:148:79)\n    at eval (eval at evaluate (:290:30), <anonymous>:5:35)\n    at async <anonymous>:316:30"
+        },
+        {
+          "title": "V2 drop failure and controls parse-preview-persist snapshot",
+          "project": "chromium",
+          "error": "Error: page.evaluate: V2ImportError: Line 1: Version 2 import is inactive pending analytical and PR safety integration.\n    at Module.importIfWorkoutV2ForIsolatedTest (http://127.0.0.1:5173/src/domain/import/ifWorkoutV2.ts:148:79)\n    at eval (eval at evaluate (:290:30), <anonymous>:5:35)\n    at async <anonymous>:316:30"
+        },
+        {
+          "title": "multiple independent identities, raw observations and optional RIR",
+          "project": "chromium",
+          "error": "Error: page.evaluate: V2ImportError: Line 1: Version 2 import is inactive pending analytical and PR safety integration.\n    at Module.importIfWorkoutV2ForIsolatedTest (http://127.0.0.1:5173/src/domain/import/ifWorkoutV2.ts:148:79)\n    at eval (eval at evaluate (:290:30), <anonymous>:3:16)\n    at UtilityScript.evaluate (<anonymous>:292:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+        },
+        {
+          "title": "cohorts are explicit exercise-scoped references; no automatic generation",
+          "project": "chromium",
+          "error": "Error: page.evaluate: V2ImportError: Line 1: Version 2 import is inactive pending analytical and PR safety integration.\n    at Module.importIfWorkoutV2ForIsolatedTest (http://127.0.0.1:5173/src/domain/import/ifWorkoutV2.ts:148:79)\n    at eval (eval at evaluate (:290:30), <anonymous>:3:16)\n    at UtilityScript.evaluate (<anonymous>:292:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+        },
+        {
+          "title": "non-strength tracks require explicit compatible exposure; initial directives are prospective defaults",
+          "project": "chromium",
+          "error": "Error: page.evaluate: V2ImportError: Line 1: Version 2 import is inactive pending analytical and PR safety integration.\n    at Module.importIfWorkoutV2ForIsolatedTest (http://127.0.0.1:5173/src/domain/import/ifWorkoutV2.ts:148:79)\n    at eval (eval at evaluate (:290:30), <anonymous>:11:16)\n    at async <anonymous>:316:30"
+        },
+        {
+          "title": "duplicate protection and failure after writes roll back all records and PRs",
+          "project": "chromium",
+          "error": "Error: page.evaluate: V2ImportError: Line 1: Version 2 import is inactive pending analytical and PR safety integration.\n    at Module.importIfWorkoutV2ForIsolatedTest (http://127.0.0.1:5173/src/domain/import/ifWorkoutV2.ts:148:79)\n    at eval (eval at evaluate (:290:30), <anonymous>:15:16)\n    at async <anonymous>:316:30"
+        },
+        {
+          "title": "imported snapshots, raw notes and measurements survive backup restore",
+          "project": "chromium",
+          "error": "Error: page.evaluate: V2ImportError: Line 1: Version 2 import is inactive pending analytical and PR safety integration.\n    at Module.importIfWorkoutV2ForIsolatedTest (http://127.0.0.1:5173/src/domain/import/ifWorkoutV2.ts:148:79)\n    at eval (eval at evaluate (:290:30), <anonymous>:6:16)\n    at async <anonymous>:316:30"
+        },
+        {
+          "title": "V2 ordinary parse-preview-persist snapshot",
+          "project": "iphone",
+          "error": "Error: page.evaluate: V2ImportError: Line 1: Version 2 import is inactive pending analytical and PR safety integration."
+        },
+        {
+          "title": "V2 technique inheritance parse-preview-persist snapshot",
+          "project": "iphone",
+          "error": "Error: page.evaluate: V2ImportError: Line 1: Version 2 import is inactive pending analytical and PR safety integration."
+        },
+        {
+          "title": "V2 practice and legacy prefix parse-preview-persist snapshot",
+          "project": "iphone",
+          "error": "Error: page.evaluate: V2ImportError: Line 1: Version 2 import is inactive pending analytical and PR safety integration."
+        },
+        {
+          "title": "V2 mixed prospective parse-preview-persist snapshot",
+          "project": "iphone",
+          "error": "Error: page.evaluate: V2ImportError: Line 1: Version 2 import is inactive pending analytical and PR safety integration."
+        },
+        {
+          "title": "V2 one-set override parse-preview-persist snapshot",
+          "project": "iphone",
+          "error": "Error: page.evaluate: V2ImportError: Line 1: Version 2 import is inactive pending analytical and PR safety integration."
+        },
+        {
+          "title": "V2 drop failure and controls parse-preview-persist snapshot",
+          "project": "iphone",
+          "error": "Error: page.evaluate: V2ImportError: Line 1: Version 2 import is inactive pending analytical and PR safety integration."
+        },
+        {
+          "title": "multiple independent identities, raw observations and optional RIR",
+          "project": "iphone",
+          "error": "Error: page.evaluate: V2ImportError: Line 1: Version 2 import is inactive pending analytical and PR safety integration."
+        },
+        {
+          "title": "cohorts are explicit exercise-scoped references; no automatic generation",
+          "project": "iphone",
+          "error": "Error: page.evaluate: V2ImportError: Line 1: Version 2 import is inactive pending analytical and PR safety integration."
+        },
+        {
+          "title": "non-strength tracks require explicit compatible exposure; initial directives are prospective defaults",
+          "project": "iphone",
+          "error": "Error: page.evaluate: V2ImportError: Line 1: Version 2 import is inactive pending analytical and PR safety integration."
+        },
+        {
+          "title": "duplicate protection and failure after writes roll back all records and PRs",
+          "project": "iphone",
+          "error": "Error: page.evaluate: V2ImportError: Line 1: Version 2 import is inactive pending analytical and PR safety integration."
+        },
+        {
+          "title": "imported snapshots, raw notes and measurements survive backup restore",
+          "project": "iphone",
+          "error": "Error: page.evaluate: V2ImportError: Line 1: Version 2 import is inactive pending analytical and PR safety integration."
+        }
+      ],
+      "files": [
+        "movement-taxonomy-contract.spec.ts",
+        "movement-taxonomy-diagnostic.spec.ts",
+        "pr-detection.spec.ts",
+        "strength-comparability-evidence.spec.ts",
+        "strength-effective-load.spec.ts",
+        "taxonomy-persistence.spec.ts",
+        "technique-intent-persistence.spec.ts",
+        "technique-training-contract.spec.ts",
+        "technique-training-exposure.spec.ts",
+        "technique-workout-v2.spec.ts",
+        "training-exposure-compact.spec.ts",
+        "training-exposure-comparisons.spec.ts",
+        "training-exposure-context.spec.ts",
+        "training-exposure-export.spec.ts",
+        "training-exposure-persisted.spec.ts"
+      ]
+    },
+    "focused-latest": {
+      "startTime": "2026-11-30T17:34:33.630Z",
+      "duration": 13006.445,
+      "expected": 106,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": [],
+      "files": [
+        "technique-training-exposure.spec.ts"
+      ]
+    },
+    "disabled-export": {
+      "startTime": "2026-11-30T17:27:10.384Z",
+      "duration": 196350.421,
+      "expected": 178,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": [],
+      "files": [
+        "coach-export-format.spec.ts",
+        "paste-workout-format-help.spec.ts",
+        "technique-recording-disabled.spec.ts",
+        "technique-workout-v2-disabled.spec.ts"
+      ]
+    },
+    "gated-reviewed": {
+      "startTime": "2026-11-30T17:38:06.448Z",
+      "duration": 197480.776,
+      "expected": 167,
+      "skipped": 0,
+      "unexpected": 1,
+      "flaky": 0,
+      "failures": [
+        {
+          "title": "History explicit single/bulk correction, measurement preservation and responsive screenshots",
+          "project": "iphone",
+          "error": "Test timeout of 30000ms exceeded."
+        }
+      ],
+      "files": [
+        "technique-recording-workflow.spec.ts",
+        "technique-training-exposure.spec.ts",
+        "technique-workout-v2.spec.ts"
+      ]
+    },
+    "gated-no-video": {
+      "startTime": "2026-11-30T17:41:51.657Z",
+      "duration": 121669.418,
+      "expected": 170,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": [],
+      "files": [
+        "technique-recording-workflow.spec.ts",
+        "technique-training-exposure.spec.ts",
+        "technique-workout-v2.spec.ts"
+      ]
+    },
+    "loader-lifecycle": {
+      "startTime": "2026-11-30T17:38:55.864Z",
+      "duration": 80306.11,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": [],
+      "files": [
+        "technique-training-exposure.spec.ts"
+      ]
+    },
+    "taxonomy-structured": {
+      "startTime": "2026-11-30T17:41:16.375Z",
+      "duration": 14148.595999999998,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": [],
+      "files": [
+        "technique-training-exposure.spec.ts"
+      ]
+    },
+    "frozen-final": {
+      "startTime": "2026-11-30T17:33:11.041Z",
+      "duration": 360052.933,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": [],
+      "files": [
+        "technique-training-production.spec.ts"
+      ]
+    },
+    "card-coach": {
+      "startTime": "2026-11-30T17:45:06.132Z",
+      "duration": 31244.553000000004,
+      "expected": 22,
+      "skipped": 2,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": [],
+      "files": [
+        "training-exposure-card.spec.ts",
+        "training-exposure-coach.spec.ts"
+      ]
+    },
+    "baseline-history": {
+      "startTime": "2026-11-30T17:44:03.087Z",
+      "duration": 53536.426,
+      "expected": 3,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": [],
+      "files": [
+        "technique-recording-workflow.spec.ts"
+      ]
+    },
+    "current-history": {
+      "startTime": "2026-11-30T17:44:28.391Z",
+      "duration": 55499.46000000001,
+      "expected": 3,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": [],
+      "files": [
+        "technique-recording-workflow.spec.ts"
+      ]
+    }
+  },
+  "typescript": {
+    "baseline": 230,
+    "current": 230,
+    "introduced": [],
+    "resolved": []
+  },
+  "build": "passed; existing chunk-size and Browserslist-age warnings",
+  "whitespace": {
+    "tracked": "git diff --check passed",
+    "newFiles": "git diff --no-index --check against NUL passed for every untracked deliverable"
+  },
+  "productionCapabilities": "disabled: DEV && VITE_E2E=1 remains required; production build excludes capability",
+  "limitations": [
+    "22 initial V2 failures were the expected inactive gate on the ordinary server; dedicated rerun passed.",
+    "One iPhone History field timeout in a video-enabled concurrent run. Full video-disabled suite passed 170/170; matched isolated current and C.3 repetitions each passed 3/3. Classified intermittent; not claimed reproduced baseline failure.",
+    "Two dedicated-server report/teardown attempts were interrupted without usable final reports; final test suite reused only the known isolated E2E origin, video/trace off.",
+    "Opt-in private audits skipped in general suites are separately covered by the frozen audit; card-specific production screenshot audit was not requested/activated.",
+    "Known unrelated History/template assertions and existing Gym narrow overflow were not changed."
+  ],
+  "prospectiveLifecycle": {
+    "recorded": 6,
+    "qualifyingWorking": 4,
+    "hinge": 4,
+    "practiceControl": 1,
+    "warmupExcluded": 1,
+    "backupRestoreExact": true,
+    "recordingEquivalent": true,
+    "dashboardLoaderEquivalent": true,
+    "prsComputed": false,
+    "automaticCohorts": false
+  },
+  "artifactsDirectory": "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7d1-review",
+  "files": {
+    "added": [
+      "src/domain/sets/canonicalPerformedTrainingContext.ts",
+      "tests/technique-training-exposure.spec.ts",
+      "playwright.technique-exposure.config.ts",
+      "docs/technique-training-exposure.txt",
+      "docs/verification/i7d1-summary.json"
+    ],
+    "modified": [
+      "src/domain/training/trainingExposureContext.ts",
+      "src/lib/coachDashboard/trainingExposureCardModel.ts",
+      "src/lib/coachExport/buildCoachExportMetrics.ts",
+      "src/lib/coachExport/programmingContext.ts",
+      "tests/technique-training-production.spec.ts"
+    ]
+  }
+}

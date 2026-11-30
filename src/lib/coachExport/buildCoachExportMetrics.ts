@@ -529,7 +529,7 @@ export async function buildCoachExportMetrics(): Promise<CoachExportMetrics> {
   });
   const strengthSignalBuild = await buildStrengthSignal(generatedAt);
   const strengthSignal = strengthSignalBuild.value;
-  const [sessions, sets, tracks, exercises, strengthGoals, weeklySchedule, templates, aerobicBaseGoal] = await Promise.all([
+  const [sessions, sets, tracks, exercises, strengthGoals, weeklySchedule, templates, aerobicBaseGoal, sessionItems] = await Promise.all([
     db.sessions.toArray(),
     db.sets.toArray(),
     db.tracks.toArray(),
@@ -538,6 +538,7 @@ export async function buildCoachExportMetrics(): Promise<CoachExportMetrics> {
     getWeeklyTrainingSchedule(),
     db.templates.toArray(),
     getAerobicBaseGoal(),
+    db.sessionItems.toArray(),
   ]);
   const intendedWeeklySchedule = resolveIntendedWeeklySchedule(weeklySchedule, templates ?? []);
   const cardioSummary = buildCardioWalkSummary({
@@ -551,6 +552,7 @@ export async function buildCoachExportMetrics(): Promise<CoachExportMetrics> {
   const aerobicBase = buildAerobicBaseContext(cardioSummary.normalizedWalks, { asOf: generatedAt });
   const aerobicBaseGoalProgress = buildAerobicBaseGoalProgress(aerobicBaseGoal, aerobicBase);
   const trainingExposure = buildTrainingExposureContext({
+    sessionItems,
     sessions: sessions ?? [], sets: sets ?? [], tracks: tracks ?? [], exercises: exercises ?? [],
     dedicatedCardioObservations: cardioSummary.normalizedWalks,
     intendedWeeklySchedule,
@@ -698,7 +700,7 @@ export async function buildCoachExportMetrics(): Promise<CoachExportMetrics> {
   });
 
   const metrics: CoachExportMetrics = {
-    trainingExposureEvidence: buildTrainingExposureEvidence({ sessions, sets, tracks, exercises, asOf: generatedAt }),
+    trainingExposureEvidence: buildTrainingExposureEvidence({ sessions, sets, tracks, exercises, sessionItems, asOf: generatedAt }),
     generatedAt,
     currentPhase,
     bodyComp,

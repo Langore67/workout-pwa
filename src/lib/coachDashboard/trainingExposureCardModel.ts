@@ -32,7 +32,7 @@ export function buildTrainingExposureCardModel(args: Parameters<typeof buildTrai
 
 /** Dashboard-only read: does not add fields to Coach Export or change its formatting. */
 export async function loadTrainingExposureCardModel(asOf: number): Promise<TrainingExposureCardModel> {
-  const [sessions, sets, tracks, exercises] = await db.transaction('r', [db.sessions, db.sets, db.tracks, db.exercises], () =>
-    Promise.all([db.sessions.toArray(), db.sets.toArray(), db.tracks.toArray(), db.exercises.toArray()]));
-  return buildTrainingExposureCardModel({ sessions, sets, tracks, exercises, asOf });
+  const [sessions, sets, tracks, exercises, sessionItems] = await db.transaction('r', [db.sessions, db.sets, db.tracks, db.exercises, db.sessionItems], () =>
+    Promise.all([db.sessions.toArray(), db.sets.toArray(), db.tracks.toArray(), db.exercises.toArray(), db.sessionItems.toArray()]));
+  return buildTrainingExposureCardModel({ sessions, sets, tracks, exercises, sessionItems, asOf });
 }
