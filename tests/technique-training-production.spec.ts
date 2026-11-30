@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 
 test.use({ timezoneId: 'America/New_York', trace: 'off', video: 'off', screenshot: 'off' });
 test('technique contract and storage preserve frozen production evidence and all records', async ({ page }, info) => {
-  const auditDirectory = process.env.IRONFORGE_I7D1_AUDIT ?? process.env.IRONFORGE_I7C3_AUDIT ?? process.env.IRONFORGE_I7C2_AUDIT ?? process.env.IRONFORGE_I7C1_AUDIT ?? process.env.IRONFORGE_I7B_AUDIT;
+  const auditDirectory = process.env.IRONFORGE_I7D2_AUDIT ?? process.env.IRONFORGE_I7D1_AUDIT ?? process.env.IRONFORGE_I7C3_AUDIT ?? process.env.IRONFORGE_I7C2_AUDIT ?? process.env.IRONFORGE_I7C1_AUDIT ?? process.env.IRONFORGE_I7B_AUDIT;
   test.skip(!auditDirectory, 'Opt-in private production-backup audit.');
   test.setTimeout(900000);
   const directory = path.resolve(auditDirectory!);
@@ -15,7 +15,9 @@ test('technique contract and storage preserve frozen production evidence and all
   const expectedHash = '2FD4B08B5A22A58D7A4924A7FBCF74F87E223044B38F84E154632CA813739B39';
   const raw = fs.readFileSync(file, 'utf8');
   expect(hash(raw)).toBe(expectedHash);
-  const baselineFile = process.env.IRONFORGE_I7D1_AUDIT
+  const baselineFile = process.env.IRONFORGE_I7D2_AUDIT
+    ? `C:/Users/jeffa/AppData/Local/Temp/ironforge-i7d1-review/invariance-${info.project.name}.json`
+    : process.env.IRONFORGE_I7D1_AUDIT
     ? `C:/Users/jeffa/AppData/Local/Temp/ironforge-i7c3-review/invariance-${info.project.name}.json`
     : process.env.IRONFORGE_I7C3_AUDIT
     ? `C:/Users/jeffa/AppData/Local/Temp/ironforge-i7c2-review/invariance-${info.project.name}.json`
@@ -82,17 +84,26 @@ test('technique contract and storage preserve frozen production evidence and all
       const state = buildCoachStateFromExportMetrics(metrics);
       const report = buildCoachReport({ metrics, coachState: state, generatedAt: input.asOf });
       console.log('I7B 52-week strength trend');
-      return { legacyEventShapeUnchanged: sourceAfter.events.every(e => !('trainingContext' in e)), intentStats, intentMetadataCount, schemaVersion: db.verno, metrics, state, report, text: formatCoachReportText(report),
-        trend: await computeStrengthTrend(52, 28), current: await computeStrengthIndexAt(input.asOf, 28),
-        prior: await computeStrengthIndexAt(input.asOf - 14 * 86400000, 28),
+      const strengthAudit = backup.__strengthAudit
+        ? await (await import('/tests/helpers/strengthSignalAudit.ts')).auditFrozenStrengthSignal(input)
+        : undefined;
+      return { strengthAudit, legacyEventShapeUnchanged: sourceAfter.events.every(e => !('trainingContext' in e)), intentStats, intentMetadataCount, schemaVersion: db.verno, metrics, state, report, text: formatCoachReportText(report),
+        trend: strengthAudit?.trend ?? await computeStrengthTrend(52, 28), current: strengthAudit?.current ?? await computeStrengthIndexAt(input.asOf, 28),
+        prior: strengthAudit?.prior ?? await computeStrengthIndexAt(input.asOf - 14 * 86400000, 28),
         recordsUnchanged: JSON.stringify(await records()) === originalRecords };
     } finally { Date.now = now; }
-  }, JSON.parse(raw));
+  }, { ...JSON.parse(raw), __strengthAudit: !!process.env.IRONFORGE_I7D2_AUDIT });
   for (const key of ['metrics', 'state', 'report', 'trend', 'current', 'prior'] as const) expect(JSON.stringify(result[key]), key).toBe(JSON.stringify(baseline[key]));
   expect(result.text).toBe(baseline.text);
   expect(result.text).toHaveLength(102275);
   expect(result.trend).toHaveLength(52);
   expect(result.current.normalizedIndex).toBe(5.328475006325869);
+  if (process.env.IRONFORGE_I7D2_AUDIT) {
+    expect(result.prior.normalizedIndex).toBe(9.764967901141615);
+    expect(result.current.normalizedIndex - result.prior.normalizedIndex).toBe(-4.436492894815746);
+    expect(result.strengthAudit!.exact).toEqual({ trend: true, current: true, prior: true, calculationInputs: true });
+    expect(result.strengthAudit!.preservedHistoricalPresentation).toBe(true);
+  }
   expect(result.report.snapshot).toMatchObject({ status: 'Watch', confidence: 'Moderate' });
   expect(result.legacyEventShapeUnchanged).toBe(true);
   expect(result.recordsUnchanged).toBe(true);

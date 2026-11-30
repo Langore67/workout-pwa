@@ -85,6 +85,7 @@ import {
   type Exercise,
   type BodyMetricEntry,
   type Session,
+  type SessionItem,
   type SetEntry,
   type Track,
 } from "../db";
@@ -209,6 +210,7 @@ type StrengthSignalResult = {
 };
 
 type DbStrengthSource = {
+  sessionItems: SessionItem[];
   sessions: Session[];
   sets: SetEntry[];
   bodyMetrics: BodyMetricEntry[];
@@ -882,15 +884,16 @@ function buildStrengthSignalTimelineTrend(
    ============================================================================ */
 
 async function loadStrengthSource(): Promise<DbStrengthSource> {
-  const [sessions, sets, bodyMetrics, tracks, exercises] = await Promise.all([
+  const [sessions, sets, bodyMetrics, tracks, exercises, sessionItems] = await Promise.all([
     db.sessions.toArray(),
     db.sets.toArray(),
     db.bodyMetrics.toArray(),
     db.tracks.toArray(),
     db.exercises.toArray(),
+    db.sessionItems.toArray(),
   ]);
 
-  return { sessions, sets, bodyMetrics, tracks, exercises };
+  return { sessions, sets, bodyMetrics, tracks, exercises, sessionItems };
 }
 
 function analyzeStrengthChart(points: Array<{ week: string; value: number }>) {
@@ -968,7 +971,7 @@ function buildStrengthSignalFromShared(
     const patternContributors = buildStrengthPatternContributors(
       source,
       Number(result?.bodyweight ?? 0),
-      { formatLabel: normalizeExerciseDisplayLabel }
+      { formatLabel: normalizeExerciseDisplayLabel, scoringEvidence: result?.intentEvidence }
   );
   const selectedAnchorLabelsByPattern = getSelectedAnchorLabelsByPattern(
     source,

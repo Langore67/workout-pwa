@@ -1,0 +1,326 @@
+﻿I.7.D.2 — pre-implementation dependency inventory
+Baseline: e335db1 (accepted and committed D.1), initially clean tree.
+
+Strength.ts computeStrengthIndexAt is the canonical aggregate. Its permissive
+legacy prefilter accepts numeric reps/load and historical timestamp fallbacks,
+then canonical exercise resolution, strengthSignalFilter, pattern classification,
+assisted-bodyweight exclusion and scored Epley gate run before accumulation.
+computeStrengthIndex, computeStrengthTrend (up to 52 weekly end-of-day snapshots)
+and computeStrengthSnapshot all delegate here. Coach Export current/prior and
+best-90-day weekly comparisons use this same path. PatternScore feeds Metrics,
+comparability snapshot evidence, State/Report, the Strength page and Performance.
+
+Verified model: Epley weight*(1+reps/30); scoring rejects reps>12; average of top 3
+working scores; secondary role multiplies working values by 0.6 but not top.
+Exposure prefers hard counts (numeric RIR <=3), otherwise completed scored count,
+divided by 6 and clamped 0..1. Absolute = .55*top + .30*working + .15*top*exposure.
+Relative divides by BW; normalized divides by BW^0.67. Five distinct most recent
+bodyweight days (not a newly imposed calendar interval), fallback 200. Four pattern
+scores including missing patterns are averaged. Window remains 28 elapsed days.
+
+strengthSignalFilter.ts currently uses resolved legacy performed intent; it is
+ALSO used by v2/computeStrengthSignalV2.ts for anchors/benchmarks. That shared
+filter must remain unchanged in D.2. New integration must be explicitly scoped
+to Strength.ts and directly associated structured contributor evidence.
+
+strengthContributors.ts independently uses stored working type, completed set,
+completed session, numeric measurements, exercise role and movement classification.
+It does not resolve historical intent or require a strength track. Its exposure
+uses completed count even when RIR exists. Its resolver, time/session population,
+assisted-bodyweight handling and exercise-level score differ from the aggregate.
+PerformanceDashboardPage builds movement exercise counts and includedExercises
+from it; DashboardChartCard expands those rows. StrengthSignalDetailsCard shows
+pattern counts and top pattern drivers from that same presentation model.
+Volume charts and factual History are separate; leave them unchanged.
+
+Plan: retain historical contributor outputs exactly. Use the accepted D.1 adapter
+and contract decision only at a new aggregate-strength boundary. Capture actual
+scored observations and exclusions from the same accumulation path; expose only
+additive internal context for new metadata. For affected structured exercise
+contributors, use captured admitted observations, not stored working type, and
+reuse the existing pattern-score formula. Audit frozen actual/display populations
+and fields independently without correcting historical display in this slice.
+
+Other unchanged consumers: comparable exercise progression/preservation,
+Performance Anchor/benchmark V2 selection, goals, PR engines, Gym recent best,
+strengthBuildingSessions, cardio proximity, guardrails and independent priorities.
+D.3 must address execution-cohort comparability before production activation.
+
+I.7.D.2 completion report
+========================
+1. Executive summary
+Only aggregate Strength Signal and its directly associated structured contributor
+population adopt intent. Productive technique work remains canonical Training
+Exposure, but never enters top/average/hard/fallback/exercise counts for standard
+Strength Signal. Contract 1.0.0, D.1 adapter and completed snapshots are reused.
+Historical calculation and historical contributor presentation are retained.
+
+2. Files added/modified
+Added: domain/strength/strengthSignalIntentEligibility.ts; tests/strength-signal-
+intent.spec.ts; tests/helpers/strengthSignalAudit.ts; scripts/prepare-i7d2-baseline.mjs;
+playwright.technique-strength.config.ts; this document and verification summary.
+Modified: Strength.ts, strengthContributors.ts, PerformanceDashboardPage.tsx,
+and the existing opt-in technique-training-production.spec.ts audit.
+All paths are under src unless prefixed tests/scripts/docs/playwright.
+
+3. Dependency inventory
+The pre-implementation inventory above is part of this report. Current, prior,
+weekly history, historical-best selection and all aggregate components delegate
+to computeStrengthIndexAt. PatternScore exposes counts and eligible exercise IDs.
+Bodyweight helpers, Strength hero metadata and transport already consume these
+results. Coach Metrics selects numeric score fields; State/Report transport stays
+unchanged. StrengthPage renders the shared snapshot/trend; Performance renders
+shared pattern values plus strengthContributors' expanded exercise rows.
+The V2 anchor/benchmark implementation also imports strengthSignalFilter, so the
+original shared filter is deliberately unchanged. Volume/History are not score
+contributors and retain their factual populations.
+
+4. Canonical eligibility
+resolveStrengthSignalIntentEligibility delegates all new objective/exposure
+policy to resolveCanonicalPerformedTrainingContext and decideTrainingEligibility.
+Only validated completed context is eligible. It verifies exact canonical
+exercise ownership, completion/deletion, and the unchanged legacy non-intent
+track/payload/role gates using the frozen track and stored working semantics.
+It does not infer intent from weight, reps, RIR, names, prose or taxonomy.
+Metadata-free observations take the original filter directly; the legacy resolver
+and anchor eligibility engine are unchanged. No new persistence or resolver exists.
+Occurrence reads are indexed by filtering only designated items for metadata
+presence; 2051 historical occurrence rows are not rescanned for every legacy set.
+
+5. Prospective strength-eligibility matrix
+ordinary + productive + working       potentially eligible
+technique + productive + working      excluded (Training Exposure still qualifies)
+technique practice                   excluded (separate control exposure)
+control/corrective                   excluded
+warmup                               excluded
+conditioning/test                    excluded
+productive drop/failure              excluded
+invalid/incomplete/conflicting       excluded, diagnostic retained
+unspecified + explicit productive    legacy-compatible: stored working AND the
+                                     frozen legacy intent must be working;
+                                     legacy exclusions are not made ordinary
+historical no structured metadata    exactly the original path
+All candidates still need existing numeric measurement, effective load, repetition
+cap, exercise role, pattern, track and window gates. Ordinary is not auto-inclusion.
+A snapshot pinned before defaults change retains unspecified historical meaning.
+
+6. Formula/component invariance
+The verified source formulas/constants in the inventory are unchanged. Additional
+observation capture happens after successful scoring and before output. The
+structured contributor helper calls the SAME existing buildPatternScore formula.
+No constants, caps, relative/normalized divisors, missing-pattern denominator,
+bodyweight selection, rolling-window or weekly timestamp construction changed.
+Historical rep/flag/date fallbacks remain permissive exactly as before. Strict
+completed-snapshot validation is applied only to new intent-bearing observations.
+
+7. Strength-specific exposure
+hardSets/completedWorkingSets increment only after intent, identity, role, pattern,
+effective load, assisted-bodyweight and scored Epley gates. Technique/practice
+cannot influence the hard-set preference or completed fallback, top/working
+selection, exercise IDs or any denominator. TARGET_HARD_SETS_PER_PATTERN stays 6.
+Training Exposure totals are never substituted. Productive training exposure and
+strength-scoring evidence answer different questions; neither is a muscle credit.
+
+8. Contributor consistency
+Optional internal intentEvidence on new snapshots/trend rows retains the actual
+admitted observations, effective/scored/secondary-weighted values, hard flags,
+exercise identity, timestamps, structured context/provenance/cohorts and exclusions.
+Metadata-free results do not gain this field. An optional onEvidence callback can
+observe that SAME computation for audits without changing the public result.
+The Performance source loads occurrence rows and supplies result.intentEvidence
+to the contributor builder. Groups affected by structured work use captured
+admitted observations; they never reconstruct eligibility from stored working type.
+Missing calculation evidence fails closed for such groups. A group can contain
+legacy and new records: its displayed rows then reflect the actual aggregate
+population. Unaffected legacy-only groups retain the old display algorithm.
+Per-exercise scores are rescored from admitted observations; they are not additive
+shares of the aggregate, which chooses its components across the whole pattern.
+Factual sets and History are never removed or rewritten.
+
+9. Pre-existing historical display discrepancies (not corrected)
+The frozen current window scores 170 observations; details display 193.
+23 display-only rows = 12 legacy technique + 11 set/session-boundary mismatches.
+No actual scoring rows are omitted in this current window.
+Technique extras: Romanian Deadlift 2; Single-Arm Landmine Press Left 3 and Right 3;
+Smith Machine Bench Press 3; Seated Cable Row 1.
+The 11 other extras have set timestamps 2026-10-30T13:22:01.xxxZ, before the
+13:51Z cutoff, but their session ended at 14:50Z inside the display window:
+Cable Tricep Pushdown 1; Single Arm DB Overhead Press Left 1 and Right 1;
+Matrix Chest Press 2; Incline DB Bench Press 3; Overhead Cable Tricep Extension 1;
+Cable Biceps Curl 2.
+
+Current exercise affected counts: actual/display (proposal score is NOT applied):
+Cable Tricep Pushdown 7/8, displayed 1.61; aligned proposal 1.61
+Romanian Deadlift 5/7, 5.93 -> 5.59
+Single Arm DB Overhead Press Left 3/4, 1.08 -> 0.89
+Single-Arm Landmine Press Right 0/3, 0.80 -> absent
+Matrix Chest Press 0/2, 1.99 -> absent
+Single Arm DB Overhead Press Right 4/5, 1.06 -> 0.91
+Incline DB Bench Press 1/4, 2.10 -> 1.84
+Overhead Cable Tricep Extension 7/8, 1.29 -> 1.29
+Cable Biceps Curl 1/3, 1.45 -> 1.45
+Single-Arm Landmine Press Left 0/3, 0.80 -> absent
+Smith Machine Bench Press 0/3, 2.18 -> absent
+Seated Cable Row 0/1, 3.29 -> absent
+
+Prior-14-day window: actual 183, displayed 195, 12 technique extras, no missing.
+Barbell Romanian Deadlift 5/7, 6.45 -> 6.29; the Landmine Left/Right 0/3 each,
+Smith Bench 0/3 and Seated Cable Row 0/1 account for the remaining 10 extras.
+Parallel Bar Dip has the same 2 admitted/displayed sets but display-only completed
+exposure gives 5.00 versus an aligned hard-set-aware 4.84.
+
+Affected fields: movementBreakdown.includedExercises membership and score;
+composites/debugComposites exerciseCount where an exercise would enter/leave.
+These values are NOT corrected in D.2. All 54 matched 28-day current/prior/weekly
+views are audited and their exact exercise IDs, set IDs, counts, components and
+fields are in contributor JSON. The audit's all-history inventory is not compared
+to the public fixed-28-day view as if they were the same window.
+Separate proposed follow-up: align legacy display intent, timestamp/session,
+assisted-load, resolver and hard-set populations using admitted score observations.
+That would change historical output and requires its own approval. D.2 preserves
+frozen presentation exactly, so no historical-output exception is needed here.
+
+10. Rolling-window evidence availability
+Synthetic Trap Bar work spans three ordinary weeks (43,36,29 days ago), then four
+productive technique weeks (21,14,7,1 days ago). Earlier eligible ordinary strength
+is present; current eligible population is empty after the 28-day cutoff. Technique
+exposure continues, no technique observation becomes a zero-strength row, no stale
+ordinary benchmark is carried forward and no capability claim is generated.
+The existing four-pattern missing-evidence arithmetic is retained. The model can
+still describe aggregate decline using existing presentation language; that is
+not proof of strength loss. Existing counts, IDs, recency and missing patterns,
+plus additive technique exclusion context, provide the factual inputs for D.3/D.4.
+Interpretation of evidence absence versus capability remains an activation blocker.
+
+11. Execution cohorts
+Validated exercise-scoped recorded cohort references remain in eligible observation
+context and weekly evidence. Unknown stays unknown; no cohort is generated/reset,
+no historical assignment changes, and no comparison/equivalence policy is added.
+The unchanged aggregate can pool eligible ordinary observations from different
+recorded cohorts; that arithmetic is not evidence of compatible execution. Tests
+retain A/B separately. D.3 must establish permissible comparisons before activation.
+
+12. Focused synthetic results
+The full policy grid covers ordinary/technique/unspecified, five exposure classes,
+and working/drop/failure/warmup. Scenarios verify equal measurements/different
+objectives, high technique load, low ordinary load, mixed prospective defaults,
+overrides, frozen defaults, invalid/missing/conflicting metadata and wrong cohort
+ownership, raw human prose, old tokens, incomplete sets and metric/role exclusions.
+RDL 135x12@3 scores; 125x12@2 technique only exposes; 45x10 practice is control.
+Mixed 135x12@3,135x10@2 then 115x12@3,115x12@2 gives four Training Exposure and
+two scoring candidates. A no-RIR two-set baseline retains fallback exposure 2/6
+and hardSets=0 after six hard high-load technique sets are added.
+Trap Bar, squat, bench, row, OHP, bodyweight Pull Up, accessory, unilateral and
+excluded role fixtures retain existing movement/effective-load/role behavior.
+
+13. End-to-end gated verification
+The six-set V2 fixture gives four qualifying hinge sets, one practice control,
+one excluded warmup, but only two ordinary Strength Signal observations.
+Gated recording add/update functions plus validated repository overrides produce
+identical resolved snapshots INCLUDING provenance. Both paths explicitly record
+unknown execution standard; importer practice prefix records objective+exposure.
+Real backup validation/restore preserves score, actual population, contributors,
+exposure and structured context exactly. PR tables stay empty, prsComputed=false,
+no execution cohort is automatically created. Existing gated UI tests also run.
+
+14. Frozen invariance
+Backup SHA256 2FD4B08B5A22A58D7A4924A7FBCF74F87E223044B38F84E154632CA813739B39.
+As-of 2026-11-27T13:51:00.000Z; America/New_York. Immediate baseline e335db1.
+Assertions require 5608 sets, 89 technique records, zero historical technique
+qualifying exposure, zero new historical metadata and every restored record
+unchanged. Six exposure counts 18/134/152/358/1213/3120; controls 563.
+Current 5.328475006325869; prior 9.764967901141615; delta -4.436492894815746.
+Coach Watch/Moderate. Complete export 102275 characters.
+Full JSON equality covers Metrics/State/Report/current/prior/52-week series and
+full text export against committed D.1 evidence. This includes Phase Quality,
+Lean Preservation, benchmarks/anchors, comparability, coaching priorities,
+guardrails, compact exposure and raw observations. Full database before/after
+comparison covers all restored tables, including PRs and human notes.
+
+A generated read-only baseline module comes from git show e335db1, with only
+observation pushes added. It independently verifies all 52 weekly, current/prior
+and all-history inventory scoring inputs: IDs, effective/scored loads, working
+values, hard flags, bodyweight and days used. Its unmodified formula and filters
+must exactly match current calculations. Full contributor outputs and display row
+IDs also match baseline for every matched 28-day view. Source hashes are retained
+in the generated manifest. The baseline copies are audit fixtures, never a second
+production engine. Backup hashes are checked before/after each audit and at end.
+
+15–17. Browser, build, diagnostic and whitespace verification
+Final exact run counts and failure dispositions are in docs/verification/i7d2-
+summary.json. Both Chromium and iPhone WebKit execute the domain and lifecycle
+scenarios. Relevant screenshots are real Performance contributor expansion and
+expanded Strength Signal Details, inspected in both viewport sizes.
+Production build passes; existing chunk-size/Browserslist warnings remain.
+TypeScript baseline/current are 230/230, zero introduced/resolved diagnostics,
+compared by normalized full message/file/code MULTISET rather than rounded counts.
+Tracked and untracked whitespace checks are included. No unrelated assertion is
+weakened. Raw reports remain in the private review artifact directory.
+
+18. Remaining consumer dependencies
+strengthSignalFilter remains legacy for computeStrengthSignalV2 anchors/benchmarks.
+exerciseProgressionContext and strengthComparabilityEvidence's independent
+exercise-preservation logic still require intent/cohort integration. Performance
+Anchor selection, strength-goal progress, PR algorithms, Gym recent best,
+strengthBuildingSessions, cardio proximity, independent priorities/guardrails
+are untouched. They must not receive newly activated production work yet.
+
+19. Production boundary
+DEV && VITE_E2E=1 gates remain unchanged. No public V2 import, recording/correction
+controls, execution-cohort management, handoff instructions or production
+capability is activated. No DB/backup version change, migration, backfill,
+maintenance, PR recomputation, commit, push or deployment is performed.
+
+20. Findings/limitations
+Historical contributor inconsistencies are deliberately visible and quantified,
+not silently fixed. New affected groups require actual calculation evidence;
+standalone callers without it fail closed rather than inventing contributor sets.
+Execution-cohort comparability and evidence-availability interpretations are
+unresolved by design. Unrelated History/template assertions and existing Gym
+narrow-screen overflow remain out of scope. Initial dependency-scan failures were
+sandbox access errors; the escalated rerun is recorded separately. Initial lifecycle
+fixtures omitted explicit unknown-execution provenance and part of the practice
+prefix; they were corrected without weakening comparisons. One initial broad
+trace run was stopped to remove the expensive legacy occurrence scan and to fix
+the audit's misleading all-history versus fixed-28-day comparison. Final evidence
+uses matched windows and the optimized unchanged legacy calculation path.
+
+21. Recommended D.3 approach
+Reuse the D.1 context and D.2 admitted observations; define explicit comparison
+policy for recorded/unknown/different execution cohorts before touching exercise
+progression, preservation or benchmarks. Keep aggregate arithmetic separate from
+within-exercise/cohort capability evidence. Missing eligible observations cannot
+establish deterioration or preservation; expose factual counts/recency/exclusion
+reasons first. Do not reset baselines, backfill cohorts or carry stale benchmarks.
+Keep PR policy separately approved and production gates closed through review.
+Any historical contributor display correction must be a separately reviewed slice.
+Stop after D.2 and await review.
+
+Final frozen display census: 47 of 52 weekly views have at least one population
+mismatch; 43 distinct legacy technique rows appear somewhere among the 54 audited
+current/prior/weekly views, versus zero admitted to actual strength scoring.
+Current displayed exercise counts squat/hinge/push/pull = 1/2/16/21; actual scoring
+exercise counts = 1/2/12/20. These existing public counts remain unchanged.
+The audit-only 331-day inventory has 1571 scored observations; it is NOT a public
+all-history Strength Signal or an all-history contributor comparison.
+
+Reproduce the detailed frozen audit by first running:
+node scripts/prepare-i7d2-baseline.mjs
+Then set IRONFORGE_I7D2_AUDIT to an external private review directory and run
+playwright tests/technique-training-production.spec.ts in America/New_York.
+The generated baseline lives under ignored coverage/i7d2-baseline and is not
+shipped. Run positive synthetic/UI tests with playwright.technique-strength.config.ts;
+recording/import tests require its isolated E2E server. Ordinary-server negative
+capability tests must use a separate server with VITE_E2E unset.
+
+Additional audited callers and boundaries
+----------------------------------------
+BodyCompositionPage.tsx and MpsPage.tsx also load computeStrengthTrend; they
+receive the same canonical aggregate series, not a separate eligibility path.
+Their Phase Quality/Lean Preservation/coaching interpretation code is untouched.
+The direct independent comparable-exercise evidence remains legacy. Any future
+interpretation of technique-related absence in those views is deferred to D.3/D.4.
+cardioStrengthInterferenceContext.ts also imports the legacy shared filter; it
+retains that boundary alongside the V2 anchor/benchmark consumer. Strength goals
+use exerciseProgressionContext rather than this new Strength Signal boundary.
+These independent consumers remain a reason to keep capability activation closed.

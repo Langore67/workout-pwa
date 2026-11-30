@@ -19,6 +19,8 @@
 import {
   calcEffectiveStrengthWeightLb,
   computeScoredE1RM,
+  scoreStrengthSignalObservations,
+  type StrengthSignalCalculationEvidence,
 } from "./Strength";
 import { classifyStrengthPattern } from "../domain/exercises/strengthPatternClassifier";
 import {
@@ -28,9 +30,11 @@ import {
 import {
   type Exercise,
   type Session,
+  type SessionItem,
   type SetEntry,
   type Track,
 } from "../db";
+import { hasStructuredStrengthIntent } from '../domain/strength/strengthSignalIntentEligibility';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const SECONDARY_STRENGTH_WORKING_MULTIPLIER = 0.6;
@@ -48,6 +52,7 @@ export type StrengthContributorMap = Record<
 >;
 
 export type StrengthContributorSource = {
+  sessionItems?: SessionItem[];
   sessions: Session[];
   sets: SetEntry[];
   tracks: Track[];
@@ -83,6 +88,9 @@ export function buildStrengthPatternContributors(
   options?: {
     nowMs?: number;
     formatLabel?: (value: string) => string;
+    scoringEvidence?: StrengthSignalCalculationEvidence;
+    /** Read-only audit of admitted display rows, including legacy discrepancies. */
+    onIncludedSet?: (setId: string) => void;
   }
 ): StrengthContributorMap {
   const empty: StrengthContributorMap = {
@@ -107,13 +115,24 @@ export function buildStrengthPatternContributors(
       .map((session) => session.id)
   );
 
-  if (!sessionIds.size) return empty;
+  if (!sessionIds.size && !options?.scoringEvidence) return empty;
 
   const trackById = new Map((source.tracks ?? []).map((track) => [track.id, track]));
   const exerciseById = new Map(
     (source.exercises ?? []).map((exercise) => [exercise.id, exercise])
   );
   const resolverIndex = buildExerciseResolverIndex(source.exercises ?? []);
+  const scoringEvidence = options?.scoringEvidence;
+  const designatedItems = (source.sessionItems ?? []).filter(item => item.trainingIntent !== undefined);
+  const structuredTracks = new Set(source.sets.filter(set =>
+    hasStructuredStrengthIntent(set, designatedItems)
+    && Number(set.completedAt ?? set.createdAt) >= cutoff && Number(set.completedAt ?? set.createdAt) <= now
+  ).map(set => set.trackId));
+  const affectedExercises = new Set(scoringEvidence?.structuredExerciseIds ?? []);
+  for (const id of structuredTracks) {
+    const exerciseId = trackById.get(id)?.exerciseId;
+    if (exerciseId) affectedExercises.add(exerciseId);
+  }
 
   const contributors = new Map<
     string,
@@ -159,6 +178,9 @@ export function buildStrengthPatternContributors(
         track.displayName ??
         "Unknown Exercise"
     ).trim();
+    // Frozen legacy-only presentation is intentional. A group touched by new
+    // metadata instead uses the observations admitted by the real score below.
+    if (structuredTracks.has(set.trackId) || affectedExercises.has(canonicalExercise?.id ?? track.exerciseId)) continue;
 
     const strengthSignalRole = String((canonicalExercise as any)?.strengthSignalRole ?? "")
       .trim()
@@ -208,6 +230,7 @@ export function buildStrengthPatternContributors(
     );
     current.completedWorkingSets += 1;
     contributors.set(contributorKey, current);
+    options?.onIncludedSet?.(set.id);
   }
 
   for (const movement of Object.keys(empty) as StrengthContributorMovement[]) {
@@ -234,6 +257,21 @@ export function buildStrengthPatternContributors(
       .filter((item) => Number.isFinite(item.score) && item.score > 0)
       .sort((a, b) => b.score - a.score || a.label.localeCompare(b.label));
   }
+
+  // No independent eligibility reconstruction: missing calculation evidence
+  // fails closed for structured groups. Factual History is unaffected.
+  if (scoringEvidence) for (const exerciseId of affectedExercises) {
+    const observations = scoringEvidence.observations.filter(row => row.exerciseId === exerciseId);
+    if (!observations.length) continue;
+    const exercise = exerciseById.get(exerciseId);
+    const pattern = observations[0].pattern;
+    const score = scoreStrengthSignalObservations(pattern, observations, scoringEvidence.bodyweight);
+    const value = round2(score.normalized);
+    if (value > 0) empty[pattern].push({ label: formatLabel(exercise?.name ?? exerciseId), score: value });
+    for (const observation of observations) options?.onIncludedSet?.(observation.setId);
+  }
+  for (const rows of Object.values(empty)) rows.sort((a, b) => b.score - a.score || a.label.localeCompare(b.label));
+
 
   return empty;
 }
