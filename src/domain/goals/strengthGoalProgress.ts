@@ -1,4 +1,4 @@
-import type { Exercise, Session, SetEntry, Track } from "../../db";
+import type { Exercise, Session, SessionItem, SetEntry, Track } from "../../db";
 import {
   buildExerciseProgressionContext,
   type ExerciseProgressionContext,
@@ -64,6 +64,7 @@ function directlyComparableObservations(
 }
 
 export function buildStrengthGoalProgressContexts(args: {
+  sessionItems?: readonly SessionItem[];
   goals: readonly StrengthGoal[];
   exercises: readonly Exercise[];
   tracks: readonly Track[];
@@ -99,12 +100,15 @@ export function buildStrengthGoalProgressContexts(args: {
         || b.observedAt - a.observedAt
       )[0];
     const currentComparableObservation = (isBodyweightRepGoal ? bestRecentComparable : recentComparable[0]) ?? allComparable[0];
-    const bestComparableObservation = allComparable
+    const historicalEligible = allHistory?.historicalEligibleObservations ?? allComparable;
+    const bestComparableObservation = historicalEligible
+      .filter(observation => finite(valueFor(goal, observation)) && (!isBodyweightRepGoal || observation.load == null || observation.load === 0))
       .slice()
       .sort((a, b) => (valueFor(goal, b) as number) - (valueFor(goal, a) as number))[0];
     const currentValue = currentComparableObservation ? valueFor(goal, currentComparableObservation) : undefined;
     const bestValue = bestComparableObservation ? valueFor(goal, bestComparableObservation) : undefined;
     const limitations = [...recent.limitations];
+    if (allHistory?.historicalEligibleObservations) limitations.push('Historical best spans recorded execution standards; it does not establish achievement in the current cohort. Goal distance uses the latest eligible ordinary evidence at its original age.');
     if (goal.targetMetric === "reps" && canonicalExercise.equipment === "Bodyweight" && recent.recentObservations.length > recentComparable.length) {
       limitations.push("Loaded or assisted observations are not comparable to this bodyweight rep goal.");
     }

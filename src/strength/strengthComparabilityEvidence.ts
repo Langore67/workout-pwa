@@ -1,4 +1,4 @@
-import type { Exercise, Session, SetEntry, Track } from "../db";
+import type { Exercise, Session, SessionItem, SetEntry, Track } from "../db";
 import {
   buildExerciseProgressionContext,
   EXERCISE_PROGRESSION_LOOKBACK_DAYS,
@@ -41,6 +41,7 @@ export type StrengthExerciseEvidenceStatus =
   | "missing";
 
 export type StrengthExerciseComparabilityEvidence = {
+  structuredEvidence?: ExerciseProgressionContext['structuredEvidence'];
   status: StrengthExerciseEvidenceStatus;
   canonicalExerciseId: string;
   canonicalExerciseName: string;
@@ -153,6 +154,7 @@ function allExerciseIds(snapshot: StrengthSnapshotPopulationEvidence): Set<strin
 }
 
 function deriveExerciseEvidence(args: {
+  sessionItems?: readonly SessionItem[];
   exerciseId: string;
   exercises: readonly Exercise[];
   tracks: readonly Track[];
@@ -197,7 +199,7 @@ function deriveExerciseEvidence(args: {
       status = "stale";
       freshness = "stale";
       latestObservationAt = historical.latestObservationAt;
-      limitations = historical.limitations.slice();
+      limitations = current.structuredEvidence ? [...current.limitations, ...historical.limitations] : historical.limitations.slice();
       limitations.unshift("No comparable observation is present in the current 28-day progression window.");
     } else {
       status = "missing";
@@ -211,6 +213,7 @@ function deriveExerciseEvidence(args: {
   }
 
   return {
+    ...(current.structuredEvidence ? { structuredEvidence: current.structuredEvidence } : {}),
     status,
     canonicalExerciseId: current.exerciseId,
     canonicalExerciseName: current.exerciseName,
@@ -229,6 +232,7 @@ function deriveExerciseEvidence(args: {
  * canonical exercise progression comparator. It never calculates or changes a score.
  */
 export function buildStrengthComparabilityEvidence(args: {
+  sessionItems?: readonly SessionItem[];
   trend: readonly StrengthTrendRow[];
   exercises: readonly Exercise[];
   tracks: readonly Track[];
@@ -288,6 +292,8 @@ export function buildStrengthComparabilityEvidence(args: {
     : null;
 
   const relevantIds = new Set([
+    ...(args.sessionItems ?? []).filter(item => item.trainingIntent !== undefined).map(item => args.tracks.find(track => track.id === item.trackId)?.exerciseId).filter((id): id is string => !!id),
+    ...args.sets.filter(set => set.trainingIntent !== undefined).map(set => args.tracks.find(track => track.id === set.trackId)?.exerciseId).filter((id): id is string => !!id),
     ...(baseline ? Array.from(allExerciseIds(baseline)) : []),
     ...(recent ? Array.from(allExerciseIds(recent)) : []),
     ...(args.anchors ?? []).map((anchor) => String(anchor.exerciseId ?? "").trim()).filter(Boolean),

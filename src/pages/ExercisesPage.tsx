@@ -794,13 +794,15 @@ function useExercisePerformance(exerciseId?: string) {
       return { sessionCount: 0, rows: [] as any[], progression: null };
     }
 
-    const [allExercises, allTracks, allSessions, allSets] = await Promise.all([
+    const [allExercises, allTracks, allSessions, allSets, sessionItems] = await Promise.all([
       db.exercises.toArray(),
       tracksTable.toArray(),
       sessionsTable.toArray(),
       setsTable.toArray(),
+      db.sessionItems.toArray(),
     ]);
     const progression = buildExerciseProgressionContext({
+      sessionItems,
       exerciseId,
       exercises: allExercises,
       tracks: allTracks,

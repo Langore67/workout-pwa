@@ -561,6 +561,7 @@ export async function buildCoachExportMetrics(): Promise<CoachExportMetrics> {
   const sharedStrengthTrend = await computeStrengthTrend(12, 28);
   const anchorLifts = await buildAnchorLifts(generatedAt);
   const anchorIntelligence = buildAnchorIntelligence({
+    sessionItems,
     anchors: anchorLifts,
     sessions: sessions ?? [],
     sets: sets ?? [],
@@ -569,6 +570,7 @@ export async function buildCoachExportMetrics(): Promise<CoachExportMetrics> {
     asOf: generatedAt,
   });
   const strengthComparabilityEvidence = buildStrengthComparabilityEvidence({
+    sessionItems,
     trend: sharedStrengthTrend,
     exercises: exercises ?? [],
     tracks: tracks ?? [],
@@ -593,6 +595,7 @@ export async function buildCoachExportMetrics(): Promise<CoachExportMetrics> {
   const phaseQuality =
     (phaseQualityInputs.sampleCount ?? 0) > 0 ? evaluatePhaseQuality(currentPhase, phaseQualityInputs) : null;
   const recentExerciseProgression = buildRecentExerciseProgressionPacket({
+    sessionItems,
     sessions: sessions ?? [],
     sets: sets ?? [],
     tracks: tracks ?? [],
@@ -610,6 +613,7 @@ export async function buildCoachExportMetrics(): Promise<CoachExportMetrics> {
     { now: generatedAt }
   );
   const strengthGoalProgress = buildStrengthGoalProgressContexts({
+    sessionItems,
     goals: strengthGoals,
     sessions: sessions ?? [],
     sets: sets ?? [],
@@ -739,6 +743,7 @@ export async function buildCoachExportMetrics(): Promise<CoachExportMetrics> {
     bodyComp: coachBodyComp,
   });
   metrics.programmingContext = buildCoachProgrammingContext({
+    sessionItems,
     metrics,
     sessions: sessions ?? [],
     sets: sets ?? [],

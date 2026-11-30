@@ -1,0 +1,579 @@
+{
+  "slice": "I.7.D.3",
+  "baselineCommit": "462eaa3",
+  "head": "462eaa3b1e0b4d3aea59944a9ff87451d730daf1",
+  "asOf": "2026-11-27T13:51:00.000Z",
+  "timezone": "America/New_York",
+  "reports": {
+    "focused-final": {
+      "startTime": "2026-11-30T19:27:08.133Z",
+      "duration": 23582.675,
+      "expected": 42,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": []
+    },
+    "snapshot-lifecycle-final": {
+      "startTime": "2026-11-30T19:28:34.468Z",
+      "duration": 13050.613,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": []
+    },
+    "frozen-initial": {
+      "startTime": "2026-11-30T19:07:44.498Z",
+      "duration": 560770.998,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": []
+    },
+    "regressions": {
+      "startTime": "2026-11-30T19:11:51.903Z",
+      "duration": 493430.916,
+      "expected": 820,
+      "skipped": 0,
+      "unexpected": 2,
+      "flaky": 0,
+      "failures": [
+        {
+          "title": "one-off insufficient context and reps, time, and distance evidence survive Coach formatting",
+          "project": "chromium",
+          "status": "unexpected",
+          "errors": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"Push Up [push-up]\"\u001b[39m\nReceived string:    \u001b[31m\"\u001b[39m\n\u001b[31mRecent Exercise Progression\u001b[39m\n\u001b[31m- Carry — insufficient context · 1 recent observation · latest 2026-10-17\u001b[39m\n\u001b[31m  - Latest: 2026-10-17 | 80 m\u001b[39m\n\u001b[31m- Plank — insufficient context · 1 recent observation · latest 2026-10-17\u001b[39m\n\u001b[31m  - Latest: 2026-10-17 | 75 sec\u001b[39m\n\u001b[31m- Push Up — insufficient context · 1 recent observation · latest 2026-10-17\u001b[39m\n\u001b[31m  - Latest: 2026-10-17 | -30x15 | @2 RIR\u001b[39m\n\u001b[31m  - Limitation: No valid capped e1RM is available; direction uses directly comparable max reps.\u001b[39m\n\u001b[31m- Shared limitation (Carry, Plank, Push Up): Fewer than two comparable observations in the recent window.\"\u001b[39m\n\n   96 |\n   97 |   expect(contexts.every((row) => row.direction === \"insufficient_context\")).toBe(true);\n>  98 |   expect(text).toContain(\"Push Up [push-up]\");\n      |                ^\n   99 |   expect(text).toContain(\"-30x15 | RIR 2\");\n  100 |   expect(text).not.toContain(\"scored e1RM\");\n  101 |   expect(text).toContain(\"75 sec\");\n    at C:\\Users\\jeffa\\Documents\\workout_pwa\\workout-pwa_v2_prs\\tests\\coach-exercise-progression.spec.ts:98:16"
+          ]
+        },
+        {
+          "title": "one-off insufficient context and reps, time, and distance evidence survive Coach formatting",
+          "project": "iphone",
+          "status": "unexpected",
+          "errors": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"Push Up [push-up]\"\u001b[39m\nReceived string:    \u001b[31m\"\u001b[39m\n\u001b[31mRecent Exercise Progression\u001b[39m\n\u001b[31m- Carry — insufficient context · 1 recent observation · latest 2026-10-17\u001b[39m\n\u001b[31m  - Latest: 2026-10-17 | 80 m\u001b[39m\n\u001b[31m- Plank — insufficient context · 1 recent observation · latest 2026-10-17\u001b[39m\n\u001b[31m  - Latest: 2026-10-17 | 75 sec\u001b[39m\n\u001b[31m- Push Up — insufficient context · 1 recent observation · latest 2026-10-17\u001b[39m\n\u001b[31m  - Latest: 2026-10-17 | -30x15 | @2 RIR\u001b[39m\n\u001b[31m  - Limitation: No valid capped e1RM is available; direction uses directly comparable max reps.\u001b[39m\n\u001b[31m- Shared limitation (Carry, Plank, Push Up): Fewer than two comparable observations in the recent window.\"\u001b[39m\n\n   96 |\n   97 |   expect(contexts.every((row) => row.direction === \"insufficient_context\")).toBe(true);\n>  98 |   expect(text).toContain(\"Push Up [push-up]\");\n      |                ^\n   99 |   expect(text).toContain(\"-30x15 | RIR 2\");\n  100 |   expect(text).not.toContain(\"scored e1RM\");\n  101 |   expect(text).toContain(\"75 sec\");\n    at C:\\Users\\jeffa\\Documents\\workout_pwa\\workout-pwa_v2_prs\\tests\\coach-exercise-progression.spec.ts:98:16"
+          ]
+        }
+      ]
+    },
+    "boundaries": {
+      "startTime": "2026-11-30T19:16:02.524Z",
+      "duration": 67709.155,
+      "expected": 74,
+      "skipped": 4,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": []
+    },
+    "taxonomy-period-import-pr": {
+      "startTime": "2026-11-30T19:18:37.188Z",
+      "duration": 574688.8049999999,
+      "expected": 183,
+      "skipped": 4,
+      "unexpected": 3,
+      "flaky": 0,
+      "failures": [
+        {
+          "title": "Paste Workout reuses an existing alias match without replacing canonical exercise metadata",
+          "project": "chromium",
+          "status": "unexpected",
+          "errors": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m1\u001b[39m\nReceived length: \u001b[31m2\u001b[39m\nReceived array:  \u001b[31m[{\"createdAt\": 1796066351444, \"equipmentTags\": [\"barbell\"], \"id\": \"4e3dd2d5-255e-4644-9fba-e5825460d968\", \"name\": \"Test Exercise\"}, {\"aliases\": [\"Cable Row Alias\"], \"category\": \"Strength\", \"createdAt\": 1796066351383, \"equipmentTags\": [\"cable\"], \"id\": \"canonical-cable-row\", \"movementPattern\": \"pull\", \"name\": \"Seated Cable Row\", \"normalizedName\": \"seated cable row\", \"strengthSignalRole\": \"included\", \"updatedAt\": 1796066351383}]\u001b[39m\n\n  405 |     return db.exercises.toArray();\n  406 |   });\n> 407 |   expect(catalog).toHaveLength(1);\n      |                   ^\n  408 |   expect(catalog[0]).toMatchObject({\n  409 |     id: \"canonical-cable-row\",\n  410 |     movementPattern: \"pull\",\n    at C:\\Users\\jeffa\\Documents\\workout_pwa\\workout-pwa_v2_prs\\tests\\pasteworkout-duplicate-preview.spec.ts:407:19"
+          ]
+        },
+        {
+          "title": "Paste Workout reuses an existing alias match without replacing canonical exercise metadata",
+          "project": "iphone",
+          "status": "unexpected",
+          "errors": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m1\u001b[39m\nReceived length: \u001b[31m2\u001b[39m\nReceived array:  \u001b[31m[{\"createdAt\": 1796066570168, \"equipmentTags\": [\"barbell\"], \"id\": \"37db4046-e7e0-4944-ada4-abe8ce092fd4\", \"name\": \"Test Exercise\"}, {\"aliases\": [\"Cable Row Alias\"], \"category\": \"Strength\", \"createdAt\": 1796066569938, \"equipmentTags\": [\"cable\"], \"id\": \"canonical-cable-row\", \"movementPattern\": \"pull\", \"name\": \"Seated Cable Row\", \"normalizedName\": \"seated cable row\", \"strengthSignalRole\": \"included\", \"updatedAt\": 1796066569938}]\u001b[39m\n\n  405 |     return db.exercises.toArray();\n  406 |   });\n> 407 |   expect(catalog).toHaveLength(1);\n      |                   ^\n  408 |   expect(catalog[0]).toMatchObject({\n  409 |     id: \"canonical-cable-row\",\n  410 |     movementPattern: \"pull\",\n    at C:\\Users\\jeffa\\Documents\\workout_pwa\\workout-pwa_v2_prs\\tests\\pasteworkout-duplicate-preview.spec.ts:407:19"
+          ]
+        },
+        {
+          "title": "Paste Workout accepts non-strength intents without false no-parsed-set warnings and stores their track types",
+          "project": "iphone",
+          "status": "unexpected",
+          "errors": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText(/Imported/i)\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText(/Imported/i)\u001b[22m\n\u001b[2m    - waiting for\" http://127.0.0.1:5189/paste-workout\" navigation to finish...\u001b[22m\n\u001b[2m    - navigated to \"http://127.0.0.1:5189/paste-workout\"\u001b[22m\n\n\n  965 |   await page.getByLabel(/Dry run/i).uncheck();\n  966 |   await page.getByRole(\"button\", { name: \"Import Now\" }).click();\n> 967 |   await expect(page.getByText(/Imported/i)).toBeVisible();\n      |                                             ^\n  968 |\n  969 |   const dbState = await page.evaluate(async () => {\n  970 |     // @ts-ignore\n    at C:\\Users\\jeffa\\Documents\\workout_pwa\\workout-pwa_v2_prs\\tests\\pasteworkout-duplicate-preview.spec.ts:967:45"
+          ]
+        }
+      ]
+    },
+    "disabled": {
+      "startTime": "2026-11-30T19:20:37.666Z",
+      "duration": 52952.937000000005,
+      "expected": 4,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": []
+    },
+    "baseline-format-reproduction": {
+      "startTime": "2026-11-30T19:22:34.372Z",
+      "duration": 9150.103000000001,
+      "expected": 0,
+      "skipped": 0,
+      "unexpected": 2,
+      "flaky": 0,
+      "failures": [
+        {
+          "title": "one-off insufficient context and reps, time, and distance evidence survive Coach formatting",
+          "project": "chromium",
+          "status": "unexpected",
+          "errors": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"Push Up [push-up]\"\u001b[39m\nReceived string:    \u001b[31m\"\u001b[39m\n\u001b[31mRecent Exercise Progression\u001b[39m\n\u001b[31m- Carry — insufficient context · 1 recent observation · latest 2026-10-17\u001b[39m\n\u001b[31m  - Latest: 2026-10-17 | 80 m\u001b[39m\n\u001b[31m- Plank — insufficient context · 1 recent observation · latest 2026-10-17\u001b[39m\n\u001b[31m  - Latest: 2026-10-17 | 75 sec\u001b[39m\n\u001b[31m- Push Up — insufficient context · 1 recent observation · latest 2026-10-17\u001b[39m\n\u001b[31m  - Latest: 2026-10-17 | -30x15 | @2 RIR\u001b[39m\n\u001b[31m  - Limitation: No valid capped e1RM is available; direction uses directly comparable max reps.\u001b[39m\n\u001b[31m- Shared limitation (Carry, Plank, Push Up): Fewer than two comparable observations in the recent window.\"\u001b[39m\n\n   96 |\n   97 |   expect(contexts.every((row) => row.direction === \"insufficient_context\")).toBe(true);\n>  98 |   expect(text).toContain(\"Push Up [push-up]\");\n      |                ^\n   99 |   expect(text).toContain(\"-30x15 | RIR 2\");\n  100 |   expect(text).not.toContain(\"scored e1RM\");\n  101 |   expect(text).toContain(\"75 sec\");\n    at C:\\Users\\jeffa\\Documents\\workout_pwa\\workout-pwa_v2_prs\\tests\\.tmp-i7d3-baseline-format.spec.ts:98:16"
+          ]
+        },
+        {
+          "title": "one-off insufficient context and reps, time, and distance evidence survive Coach formatting",
+          "project": "iphone",
+          "status": "unexpected",
+          "errors": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"Push Up [push-up]\"\u001b[39m\nReceived string:    \u001b[31m\"\u001b[39m\n\u001b[31mRecent Exercise Progression\u001b[39m\n\u001b[31m- Carry — insufficient context · 1 recent observation · latest 2026-10-17\u001b[39m\n\u001b[31m  - Latest: 2026-10-17 | 80 m\u001b[39m\n\u001b[31m- Plank — insufficient context · 1 recent observation · latest 2026-10-17\u001b[39m\n\u001b[31m  - Latest: 2026-10-17 | 75 sec\u001b[39m\n\u001b[31m- Push Up — insufficient context · 1 recent observation · latest 2026-10-17\u001b[39m\n\u001b[31m  - Latest: 2026-10-17 | -30x15 | @2 RIR\u001b[39m\n\u001b[31m  - Limitation: No valid capped e1RM is available; direction uses directly comparable max reps.\u001b[39m\n\u001b[31m- Shared limitation (Carry, Plank, Push Up): Fewer than two comparable observations in the recent window.\"\u001b[39m\n\n   96 |\n   97 |   expect(contexts.every((row) => row.direction === \"insufficient_context\")).toBe(true);\n>  98 |   expect(text).toContain(\"Push Up [push-up]\");\n      |                ^\n   99 |   expect(text).toContain(\"-30x15 | RIR 2\");\n  100 |   expect(text).not.toContain(\"scored e1RM\");\n  101 |   expect(text).toContain(\"75 sec\");\n    at C:\\Users\\jeffa\\Documents\\workout_pwa\\workout-pwa_v2_prs\\tests\\.tmp-i7d3-baseline-format.spec.ts:98:16"
+          ]
+        }
+      ]
+    },
+    "baseline-alias-reproduction": {
+      "startTime": "2026-11-30T19:25:56.435Z",
+      "duration": 33933.344999999994,
+      "expected": 0,
+      "skipped": 0,
+      "unexpected": 2,
+      "flaky": 0,
+      "failures": [
+        {
+          "title": "Paste Workout reuses an existing alias match without replacing canonical exercise metadata",
+          "project": "chromium",
+          "status": "unexpected",
+          "errors": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m1\u001b[39m\nReceived length: \u001b[31m2\u001b[39m\nReceived array:  \u001b[31m[{\"createdAt\": 1796066781971, \"equipmentTags\": [\"barbell\"], \"id\": \"9e0ef0d1-61f5-4281-8072-51d1949a66e3\", \"name\": \"Test Exercise\"}, {\"aliases\": [\"Cable Row Alias\"], \"category\": \"Strength\", \"createdAt\": 1796066781869, \"equipmentTags\": [\"cable\"], \"id\": \"canonical-cable-row\", \"movementPattern\": \"pull\", \"name\": \"Seated Cable Row\", \"normalizedName\": \"seated cable row\", \"strengthSignalRole\": \"included\", \"updatedAt\": 1796066781869}]\u001b[39m\n\n  405 |     return db.exercises.toArray();\n  406 |   });\n> 407 |   expect(catalog).toHaveLength(1);\n      |                   ^\n  408 |   expect(catalog[0]).toMatchObject({\n  409 |     id: \"canonical-cable-row\",\n  410 |     movementPattern: \"pull\",\n    at C:\\Users\\jeffa\\Documents\\workout_pwa\\workout-pwa_v2_prs\\tests\\pasteworkout-duplicate-preview.spec.ts:407:19"
+          ]
+        },
+        {
+          "title": "Paste Workout reuses an existing alias match without replacing canonical exercise metadata",
+          "project": "iphone",
+          "status": "unexpected",
+          "errors": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m1\u001b[39m\nReceived length: \u001b[31m2\u001b[39m\nReceived array:  \u001b[31m[{\"createdAt\": 1796066786292, \"equipmentTags\": [\"barbell\"], \"id\": \"472fabfd-c498-4de9-9173-f747dcefc820\", \"name\": \"Test Exercise\"}, {\"aliases\": [\"Cable Row Alias\"], \"category\": \"Strength\", \"createdAt\": 1796066783445, \"equipmentTags\": [\"cable\"], \"id\": \"canonical-cable-row\", \"movementPattern\": \"pull\", \"name\": \"Seated Cable Row\", \"normalizedName\": \"seated cable row\", \"strengthSignalRole\": \"included\", \"updatedAt\": 1796066783445}]\u001b[39m\n\n  405 |     return db.exercises.toArray();\n  406 |   });\n> 407 |   expect(catalog).toHaveLength(1);\n      |                   ^\n  408 |   expect(catalog[0]).toMatchObject({\n  409 |     id: \"canonical-cable-row\",\n  410 |     movementPattern: \"pull\",\n    at C:\\Users\\jeffa\\Documents\\workout_pwa\\workout-pwa_v2_prs\\tests\\pasteworkout-duplicate-preview.spec.ts:407:19"
+          ]
+        }
+      ]
+    },
+    "ordinary-alias": {
+      "startTime": "2026-11-30T19:26:15.092Z",
+      "duration": 38549.774000000005,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": []
+    },
+    "intermittent-import-rerun": {
+      "startTime": "2026-11-30T19:29:13.930Z",
+      "duration": 28873.803,
+      "expected": 3,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": []
+    }
+  },
+  "typeScript": {
+    "baselineCommit": "462eaa3",
+    "baseline": 230,
+    "current": 230,
+    "exactDiagnosticMultiset": true,
+    "added": [],
+    "removed": []
+  },
+  "frozen": {
+    "chromium": {
+      "backupSha256": "2FD4B08B5A22A58D7A4924A7FBCF74F87E223044B38F84E154632CA813739B39",
+      "sets": 5608,
+      "historicalTechnique": 89,
+      "historicalTechniqueQualifyingEvents": 0,
+      "controlSets": 563,
+      "qualifyingCounts": [
+        18,
+        134,
+        152,
+        358,
+        1213,
+        3120
+      ],
+      "currentStrength": 5.328475006325869,
+      "priorStrength": 9.764967901141615,
+      "delta14d": -4.436492894815746,
+      "exportCharacters": 102275,
+      "coach": {
+        "status": "Watch",
+        "confidence": "Moderate",
+        "why": "The export is on watch. Muscle-preservation risk is still a watch item, not confirmed loss. Recent performance evidence is mixed enough to keep progression conservative.",
+        "today": "Continue current approach and monitor the next 1-2 check-ins.",
+        "biggestWin": "Body weight is decreasing",
+        "biggestRisk": "Lean-preservation risk remains elevated until performance and hydration stabilize.",
+        "explanation": {
+          "why": [
+            "The export is on watch. Muscle-preservation risk is still a watch item, not confirmed loss. Recent performance evidence is mixed enough to keep progression conservative.",
+            "Biggest win: Body weight is decreasing",
+            "Attention: Lean-preservation risk remains elevated until performance and hydration stabilize.",
+            "Today: Continue current approach and monitor the next 1-2 check-ins."
+          ],
+          "whatChanged": [],
+          "evidence": [
+            {
+              "id": "strength-benchmark",
+              "label": "Strength benchmark",
+              "value": "Trap Bar Deadlift · 29d old",
+              "freshness": "stale",
+              "confidence": "low",
+              "note": "The stale benchmark is Trap Bar Deadlift. Current hinge work uses Romanian Deadlift. This is not direct evidence of Trap Bar Deadlift regression; same-exercise comparison confidence is low until that movement is performed again. No newer comparable benchmark available."
+            },
+            {
+              "id": "strength-signal",
+              "label": "Strength signal",
+              "value": "5.33",
+              "direction": "down",
+              "confidence": "low"
+            },
+            {
+              "id": "cardio",
+              "label": "Cardio",
+              "value": "0 activities in 7d",
+              "freshness": "aging",
+              "confidence": "low",
+              "note": "5 walks in the last 28 days."
+            },
+            {
+              "id": "body-composition",
+              "label": "Body composition",
+              "value": "173.0 lb",
+              "freshness": "unknown",
+              "confidence": "high",
+              "note": "Visceral fat is an estimate; use trend only."
+            },
+            {
+              "id": "goal-trajectory",
+              "label": "Goal trajectory",
+              "value": "Watch",
+              "freshness": "unknown",
+              "confidence": "high"
+            }
+          ],
+          "comparisonAvailable": false
+        }
+      },
+      "weeklyPoints": 52,
+      "recordsUnchanged": true,
+      "historicalMetadataCount": 0,
+      "comparisonBaseline": "462eaa3",
+      "allComparableEvidenceExact": true,
+      "exercisesAudited": 491,
+      "scoring": {
+        "trend": true,
+        "current": true,
+        "prior": true,
+        "calculationInputs": true
+      },
+      "historicalContributorPresentationPreserved": true,
+      "actualScoringObservations": 170,
+      "displayedContributorObservations": 193,
+      "rdl": {
+        "exerciseId": "a4decf70-c8ec-4a57-8001-1f15408cb6c3",
+        "exerciseName": "Romanian Deadlift",
+        "metricMode": "reps",
+        "latestObservationAt": 1795185600000,
+        "observationCount": 2,
+        "recentObservations": [
+          {
+            "sessionId": "66c29008-9283-45b8-8448-79ecf4d0956b",
+            "observedAt": 1795185600000,
+            "bestWorkingSet": {
+              "setId": "cfb58f59-7e15-4de4-9bbf-36e384096aba",
+              "load": 125,
+              "reps": 12,
+              "rir": 2,
+              "e1RM": 175
+            },
+            "load": 125,
+            "reps": 12,
+            "rir": 2,
+            "e1RM": 175,
+            "maxReps": 12,
+            "maxLoad": 125,
+            "volume": 4380
+          },
+          {
+            "sessionId": "fb1e0689-8fd7-4d35-8e91-a85057ce89a4",
+            "observedAt": 1794926700000,
+            "bestWorkingSet": {
+              "setId": "ee54b77f-4119-4f9d-af64-899cb5cda5e0",
+              "load": 135,
+              "reps": 12,
+              "rir": 3,
+              "e1RM": 189
+            },
+            "load": 135,
+            "reps": 12,
+            "rir": 3,
+            "e1RM": 189,
+            "maxReps": 12,
+            "maxLoad": 135,
+            "volume": 2770
+          }
+        ],
+        "bestRecentObservation": {
+          "sessionId": "fb1e0689-8fd7-4d35-8e91-a85057ce89a4",
+          "observedAt": 1794926700000,
+          "bestWorkingSet": {
+            "setId": "ee54b77f-4119-4f9d-af64-899cb5cda5e0",
+            "load": 135,
+            "reps": 12,
+            "rir": 3,
+            "e1RM": 189
+          },
+          "load": 135,
+          "reps": 12,
+          "rir": 3,
+          "e1RM": 189,
+          "maxReps": 12,
+          "maxLoad": 135,
+          "volume": 2770
+        },
+        "direction": "lower",
+        "limitations": []
+      }
+    },
+    "iphone": {
+      "backupSha256": "2FD4B08B5A22A58D7A4924A7FBCF74F87E223044B38F84E154632CA813739B39",
+      "sets": 5608,
+      "historicalTechnique": 89,
+      "historicalTechniqueQualifyingEvents": 0,
+      "controlSets": 563,
+      "qualifyingCounts": [
+        18,
+        134,
+        152,
+        358,
+        1213,
+        3120
+      ],
+      "currentStrength": 5.328475006325869,
+      "priorStrength": 9.764967901141615,
+      "delta14d": -4.436492894815746,
+      "exportCharacters": 102275,
+      "coach": {
+        "status": "Watch",
+        "confidence": "Moderate",
+        "why": "The export is on watch. Muscle-preservation risk is still a watch item, not confirmed loss. Recent performance evidence is mixed enough to keep progression conservative.",
+        "today": "Continue current approach and monitor the next 1-2 check-ins.",
+        "biggestWin": "Body weight is decreasing",
+        "biggestRisk": "Lean-preservation risk remains elevated until performance and hydration stabilize.",
+        "explanation": {
+          "why": [
+            "The export is on watch. Muscle-preservation risk is still a watch item, not confirmed loss. Recent performance evidence is mixed enough to keep progression conservative.",
+            "Biggest win: Body weight is decreasing",
+            "Attention: Lean-preservation risk remains elevated until performance and hydration stabilize.",
+            "Today: Continue current approach and monitor the next 1-2 check-ins."
+          ],
+          "whatChanged": [],
+          "evidence": [
+            {
+              "id": "strength-benchmark",
+              "label": "Strength benchmark",
+              "value": "Trap Bar Deadlift · 29d old",
+              "freshness": "stale",
+              "confidence": "low",
+              "note": "The stale benchmark is Trap Bar Deadlift. Current hinge work uses Romanian Deadlift. This is not direct evidence of Trap Bar Deadlift regression; same-exercise comparison confidence is low until that movement is performed again. No newer comparable benchmark available."
+            },
+            {
+              "id": "strength-signal",
+              "label": "Strength signal",
+              "value": "5.33",
+              "direction": "down",
+              "confidence": "low"
+            },
+            {
+              "id": "cardio",
+              "label": "Cardio",
+              "value": "0 activities in 7d",
+              "freshness": "aging",
+              "confidence": "low",
+              "note": "5 walks in the last 28 days."
+            },
+            {
+              "id": "body-composition",
+              "label": "Body composition",
+              "value": "173.0 lb",
+              "freshness": "unknown",
+              "confidence": "high",
+              "note": "Visceral fat is an estimate; use trend only."
+            },
+            {
+              "id": "goal-trajectory",
+              "label": "Goal trajectory",
+              "value": "Watch",
+              "freshness": "unknown",
+              "confidence": "high"
+            }
+          ],
+          "comparisonAvailable": false
+        }
+      },
+      "weeklyPoints": 52,
+      "recordsUnchanged": true,
+      "historicalMetadataCount": 0,
+      "comparisonBaseline": "462eaa3",
+      "allComparableEvidenceExact": true,
+      "exercisesAudited": 491,
+      "scoring": {
+        "trend": true,
+        "current": true,
+        "prior": true,
+        "calculationInputs": true
+      },
+      "historicalContributorPresentationPreserved": true,
+      "actualScoringObservations": 170,
+      "displayedContributorObservations": 193,
+      "rdl": {
+        "exerciseId": "a4decf70-c8ec-4a57-8001-1f15408cb6c3",
+        "exerciseName": "Romanian Deadlift",
+        "metricMode": "reps",
+        "latestObservationAt": 1795185600000,
+        "observationCount": 2,
+        "recentObservations": [
+          {
+            "sessionId": "66c29008-9283-45b8-8448-79ecf4d0956b",
+            "observedAt": 1795185600000,
+            "bestWorkingSet": {
+              "setId": "cfb58f59-7e15-4de4-9bbf-36e384096aba",
+              "load": 125,
+              "reps": 12,
+              "rir": 2,
+              "e1RM": 175
+            },
+            "load": 125,
+            "reps": 12,
+            "rir": 2,
+            "e1RM": 175,
+            "maxReps": 12,
+            "maxLoad": 125,
+            "volume": 4380
+          },
+          {
+            "sessionId": "fb1e0689-8fd7-4d35-8e91-a85057ce89a4",
+            "observedAt": 1794926700000,
+            "bestWorkingSet": {
+              "setId": "ee54b77f-4119-4f9d-af64-899cb5cda5e0",
+              "load": 135,
+              "reps": 12,
+              "rir": 3,
+              "e1RM": 189
+            },
+            "load": 135,
+            "reps": 12,
+            "rir": 3,
+            "e1RM": 189,
+            "maxReps": 12,
+            "maxLoad": 135,
+            "volume": 2770
+          }
+        ],
+        "bestRecentObservation": {
+          "sessionId": "fb1e0689-8fd7-4d35-8e91-a85057ce89a4",
+          "observedAt": 1794926700000,
+          "bestWorkingSet": {
+            "setId": "ee54b77f-4119-4f9d-af64-899cb5cda5e0",
+            "load": 135,
+            "reps": 12,
+            "rir": 3,
+            "e1RM": 189
+          },
+          "load": 135,
+          "reps": 12,
+          "rir": 3,
+          "e1RM": 189,
+          "maxReps": 12,
+          "maxLoad": 135,
+          "volume": 2770
+        },
+        "direction": "lower",
+        "limitations": []
+      }
+    }
+  },
+  "sourceGatesUnchanged": {
+    "src/domain/import/ifWorkoutV2.ts": true,
+    "src/domain/sets/recordingIntentWorkflow.ts": true
+  },
+  "productionActivation": false,
+  "commitsCreated": false,
+  "pushOrDeployment": false,
+  "finalBackupSha256": "2FD4B08B5A22A58D7A4924A7FBCF74F87E223044B38F84E154632CA813739B39",
+  "artifacts": "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7d3-review",
+  "limitations": [
+    "Historical contributor discrepancy intentionally unchanged for D.4.",
+    "Aggregate Strength Signal still pools otherwise eligible ordinary cohorts; its direction is not a direct cohort comparison.",
+    "Unknown execution standards retain explicitly unverified practical comparability.",
+    "PR and Gym recent-best intent integration remain pending."
+  ],
+  "failureClassification": {
+    "baseline": [
+      "Coach formatting assertion expects exercise ID and old RIR text: reproduced against committed D.2 in both engines.",
+      "Paste alias catalog assertion ignores automatic E2E Test Exercise: reproduced using full committed D.2 app in both engines; passes ordinary server in both."
+    ],
+    "intermittent": [
+      "iPhone non-strength import result visibility timed out at existing 5 seconds during broad suite; unchanged test passed all three serial reruns."
+    ],
+    "introducedUnresolvedFailures": 0,
+    "skipped": "Eight opt-in private audits lack their separate environment paths; the dedicated D.3 frozen audit covers both engines and the full evidence."
+  },
+  "productionBuild": {
+    "passed": true,
+    "warnings": [
+      "Existing chunk-size warning.",
+      "Existing Browserslist data age warning."
+    ]
+  },
+  "whitespace": {
+    "tracked": "",
+    "newFiles": [
+      {
+        "file": "docs/technique-comparable-strength.txt",
+        "passed": true
+      },
+      {
+        "file": "docs/verification/i7d3-summary.json",
+        "passed": true
+      },
+      {
+        "file": "playwright.technique-comparable.config.ts",
+        "passed": true
+      },
+      {
+        "file": "scripts/prepare-i7d3-baseline.mjs",
+        "passed": true
+      },
+      {
+        "file": "scripts/summarize-i7d3-verification.mjs",
+        "passed": true
+      },
+      {
+        "file": "src/domain/strength/comparableTrainingContext.ts",
+        "passed": true
+      },
+      {
+        "file": "tests/helpers/comparableStrengthAudit.ts",
+        "passed": true
+      },
+      {
+        "file": "tests/structured-comparable-strength.spec.ts",
+        "passed": true
+      }
+    ],
+    "passed": true
+  }
+}

@@ -1,0 +1,415 @@
+I.7.D.3 — pre-implementation dependency inventory
+Baseline: 462eaa3, committed D.2, clean tree confirmed before implementation.
+
+exerciseProgressionContext builds per-completed-session ordinary observations,
+best capped Epley or directly comparable bodyweight reps, volume, max load/reps,
+28-day/5-observation median comparison with 3% tolerance. It originally uses
+legacy performed intent, not stored working type. recentExerciseProgression
+ranks these for Coach; ExercisesPage uses the same builder. Strength goals use
+recent and all-history versions, with best recent unweighted bodyweight reps.
+
+strengthComparabilityEvidence derives direct/insufficient/stale/missing evidence
+from that comparator. assessComparableStrengthEvidence counts only fresh direct
+higher/similar/lower observations. Phase Quality, Lean Preservation and Coach
+intelligence already distinguish insufficient evidence from demonstrated decline.
+Aggregate Strength Signal direction remains independent. Independent body-composition
+risk inputs, coaching thresholds, priorities and progression guardrails are unchanged.
+Metrics supplies this evidence to State and Report; their transport is unchanged.
+
+computeStrengthSignalV2 is the existing Performance Anchor/Benchmark builder
+(not the D.2 aggregate Strength Signal formula). Scored anchors use legacy
+strengthSignalFilter and strict strength/hypertrophy tracks, role/payload gates,
+effective BW load, capped Epley; assisted anchors retain their special non-e1RM
+semantics. Rank/configuration/exercise selection precedes 90d capacity/28d state
+and freshness selection. Performance/Strength pages and Coach Metrics use it.
+Carry is a historical exception: it checks strength track and stored type exclusion
+(warmup aliases, drop aliases, failure), numeric load/time fallback, NOT legacy
+intent, reps, role or Epley. This exception remains EXACT for metadata-free work;
+new structured carry work additionally passes the accepted ordinary comparison
+contract. No retrospective carry changes.
+
+anchorIntelligence independently records recent meaningful exercise/family
+activity, including technique tracks. Activity is not benchmark freshness, and
+same-family substitution does not make different exercises directly comparable.
+performanceAnchorContext resolves IDs/labels from V2, not a second selector.
+
+cardioStrengthInterferenceContext has a separate legacy filter, per-session
+exercise best Epley and median of up to five prior (minimum two) observations,
+24-hour cardio pairing and 3% tolerance. Integrate intent and pair compatibility
+through the same D.1/B consumer boundary while preserving its arithmetic,
+factual timestamps, movement emphasis and pairing. No causal interpretation.
+
+Plan: comparableTrainingContext delegates classification to D.1 and eligibility
+to B, retaining each caller's existing gates. Its pair policy delegates cohort
+identity equality to B. Same known cohort permits comparisons; different known
+cohorts or known/unknown do not. Legacy/legacy preserves exact behavior;
+unknown/unknown involving new ordinary observations permits practical comparison
+with an explicit unverified-execution limitation. Different canonical IDs never
+compare. No inferred cohort, reassignment, reset or persistence operation.
+
+Session observations partition by recorded cohort before volume/best selection.
+Latest ordinary evidence determines the current comparable cohort; incompatible
+history remains available as historical context, not a trend baseline. Goals keep
+cross-cohort historical best separately from current ordinary evidence and its age.
+Technique-only activity cannot refresh a benchmark or supply a lower comparison.
+
+Unchanged consumers: D.2 aggregate arithmetic and historical contributor display;
+PR engines, Gym recent best, raw History, observations, taxonomy, muscle exposure,
+global guardrails and goal definitions. D.4 must correct the separately accepted
+170 scoring/193 displayed contributor discrepancy (12 technique + 11 timing rows)
+and review interpretation/presentation of unknown standards and mixed aggregate
+cohorts before activation. All production capability gates remain disabled.
+
+I.7.D.3 completion report
+========================
+
+1. Executive summary
+D.2 was confirmed committed at 462eaa3b1e0b4d3aea59944a9ff87451d730daf1,
+with an initially clean tree. D.3 integrates canonical recorded intent into
+ordinary exercise comparison, preservation evidence, anchors/benchmarks, goals
+and cardio proximity. Productive technique remains Training Exposure but supplies
+no ordinary strength improvement/regression evidence. Historical public output
+and stored records remain exactly equal to the immediate D.2 baseline.
+No commit, push, deployment, migration, backfill or PR recomputation was performed.
+
+2. Files added and modified
+Added:
+  src/domain/strength/comparableTrainingContext.ts
+  tests/structured-comparable-strength.spec.ts
+  tests/helpers/comparableStrengthAudit.ts
+  scripts/prepare-i7d3-baseline.mjs
+  scripts/summarize-i7d3-verification.mjs
+  playwright.technique-comparable.config.ts
+  docs/technique-comparable-strength.txt
+  docs/verification/i7d3-summary.json
+Modified:
+  src/domain/progression/exerciseProgressionContext.ts
+  src/domain/goals/strengthGoalProgress.ts
+  src/strength/strengthComparabilityEvidence.ts
+  src/strength/v2/computeStrengthSignalV2.ts
+  src/lib/coachExport/recentExerciseProgression.ts
+  src/lib/coachExport/anchorIntelligence.ts
+  src/lib/coachExport/cardioStrengthInterferenceContext.ts
+  src/lib/coachExport/programmingContext.ts
+  src/lib/coachExport/buildCoachExportMetrics.ts
+  src/pages/ExercisesPage.tsx
+  tests/technique-training-production.spec.ts
+Generated audit fixtures/reports are ignored coverage files or private Temp
+artifacts. Temporary execution configurations and baseline test copies are removed.
+
+3. Complete dependency inventory
+The pre-implementation inventory above traces the source boundaries. Specifically:
+  Recent Exercise Progression, latest/best recent performance, scored e1RM,
+  bodyweight reps, volume/max load/reps -> exerciseProgressionContext.
+  Exercises page -> same context, now supplied occurrence records; factual rows
+  and session history are unchanged.
+  Coach packet -> recentExerciseProgression -> Metrics -> State/Report formatting.
+  Comparable Strength Preservation -> strengthComparabilityEvidence -> existing
+  assessment of fresh direct comparisons, independently of aggregate snapshots.
+  Performance Anchor IDs -> computeStrengthSignalV2 -> performanceAnchorContext.
+  Capacity/state/benchmark/freshness -> V2 candidate and 90d/28d selection.
+  Current-family activity/substitution -> anchorIntelligence's separate factual
+  occurrence lookup; same family does not establish direct exercise comparability.
+  Strength goals -> recent and all-history canonical progression, existing load
+  or reps target, best recent unweighted reps rule, freshness and distance fields.
+  Cardio proximity -> original strength-building session/pairing, exercise best
+  and median baseline, now guarded by the shared intent/cohort boundary.
+  Phase Quality -> phaseQualityModel's existing comparableStrength input.
+  Lean Preservation -> leanPreservationComposite's existing comparableStrength
+  state, plus independent body composition and aggregate strength inputs.
+  Coach intelligence/status/confidence -> existing aggregate-versus-comparable
+  separation; State/Report retain these separate transport fields.
+  Independent progression guardrails/priorities -> existing training-signal and
+  coach-intelligence logic; no new thresholds, causal claims or priorities.
+Stored working type remains relevant to legacy carry and the deferred historical
+contributor display, not a replacement for the canonical new classification.
+
+4. Canonical eligibility integration
+comparableTrainingCandidate is a consumer adapter, not an intent resolver or new
+classification engine. It delegates resolution/diagnostics to D.1's
+resolveCanonicalPerformedTrainingContext, exact canonical ownership to C.1, and
+standard-comparison policy to B's decideTrainingEligibility. Completed context
+comes exclusively from the validated frozen snapshot. The caller retains its
+original metric/track/role/identity/recency gates. For new explicit context these
+gates see frozen track intent and stored working semantics, without allowing a
+current legacy token/default to override an explicitly recorded objective.
+Metadata-free calls execute their original predicate without adding context fields.
+Malformed/new incomplete/conflicting context fails closed; no legacy fallback.
+The original performedSetIntent and D.2 aggregate boundary are unchanged.
+
+5. Prospective comparable-strength eligibility matrix
+Classification                           Ordinary comparison candidate
+ordinary + productive + working          potentially eligible
+technique + productive + working         excluded (qualifying exposure retained)
+technique practice                       excluded (separate control exposure)
+corrective/control                       excluded
+warmup                                  excluded
+conditioning/test                       excluded
+explicit productive drop/failure         excluded
+invalid/incomplete/conflicting           excluded, canonical diagnostic retained
+unspecified + productive + working       legacy-compatible: frozen legacy intent
+                                        must be working; all existing gates apply
+metadata-free historical records         original consumer behavior exactly
+Ordinary objective alone never promotes a measurement, exercise, track or window.
+No load, repetitions, RIR, exercise name or prose determines structured intent.
+
+6. Execution-cohort comparison policy
+Same canonical exercise + same known cohort: permits existing comparison rules.
+Same exercise + different known cohorts: insufficient direct comparability.
+Same exercise + known versus unknown: insufficient direct comparability.
+Different canonical exercise: never directly comparable, including same-family
+substitutions. Invalid/wrong-exercise cohort: no candidate eligibility.
+B's compareExecutionStandards supplies known-cohort identity relationships.
+Cohort equality means matching recorded assignment, not verified execution quality.
+No supported cross-cohort compatibility relationship exists in contract 1.0.0;
+none is invented. No assignment, baseline reset or historical reassignment occurs.
+
+7. Known/unknown standards and edge cases
+Legacy-to-legacy comparisons preserve their original behavior. Unknown/unknown
+ordinary observations involving new context retain practical comparison under
+existing criteria, with execution equivalence explicitly marked unverified.
+Known/unknown never assumes equivalence. New unknown ordinary return observations
+can establish progression against each other, not a previous known cohort.
+Within a session, sets partition by recorded cohort BEFORE best-set/volume
+aggregation. If the latest session contains incompatible ordinary cohorts, there
+is no authoritative single current standard: progression is insufficient, no
+current best is selected, and historical eligible observations remain available.
+Anchors likewise fail closed on incompatible simultaneous latest observations.
+This conservative ambiguity rule does not assign one cohort to the whole session.
+
+8. Recent Exercise Progression
+Existing 28-day lookback, maximum five observations, per-session aggregation,
+positive payload requirements, capped Epley, bodyweight repetition comparability,
+median prior baseline and 3% tolerance are unchanged. Compatible ordinary
+observations are selected before the maximum-observation cap, allowing sufficient
+history within a new cohort without comparing it to an incompatible prior cohort.
+Technique sets cannot become latest/best ordinary evidence, add ordinary volume,
+increase comparable counts or establish higher/lower direction. Actual ordinary
+dates remain intact. Additive evidence records recent technique count, excluded
+set IDs, factual performed recency and cohort limitations for new context only.
+The Coach packet retains a technique-only context even when ordinary evidence is
+absent, rather than hiding recent performed training. No stale timestamp is renewed.
+
+9. Comparable Strength Preservation
+The existing builder now receives occurrence metadata and uses the upgraded
+canonical progression. It retains current structured activity limitations when
+looking up stale ordinary evidence, and includes structured exercise identities
+even when absent from aggregate score populations. The existing assessment still
+counts only fresh direct higher/similar/lower evidence. Excluded technique or
+incompatible cohorts add no lower result and no zero-strength observation.
+The technique-only rolling scenario produces stale ordinary evidence and
+insufficient_comparable_evidence with zero higher/similar/lower counts.
+Aggregate Strength Signal direction remains a separate population-sensitive input.
+
+10. Performance Anchor activity versus benchmark
+Scored and carry anchors use the shared new candidate boundary. Selection rank,
+configured anchor rules, allowed subtypes and same-family substitution remain.
+The factual activity lookup supplements its legacy session selection using D.1's
+validated structured productive event source. It does not equate activity with
+benchmark eligibility. In the Trap Bar test, recent high-load technique activity
+is current while the ordinary benchmark remains 40 days old and stale.
+Technique does not refresh or replace that benchmark. Romanian and Trap Bar
+Deadlift remain distinct exercises. Existing carry's permissive historical path
+remains unchanged, including a legacy exact-technique-token carry observation;
+new structured technique carry is excluded, ordinary distance carry remains eligible.
+
+11. Benchmark selection and freshness
+For the selected canonical exercise, candidate capacity/state/best selection is
+restricted to observations compatible with the latest eligible ordinary standard.
+Original 90-day capacity, 28-day state, stale-capacity update rule, confidence and
+date handling remain. A new cohort's one observation supplies low-confidence
+ordinary benchmark evidence, never a manufactured multi-observation trend.
+Incompatible prior best-set identity is retained as additive historical context;
+stored records/earlier values remain intact. Missing compatible evidence remains
+null/unavailable, not zero. No benchmark registry or baseline-management operation.
+
+12. Strength-goal evidence
+Current comparable goal evidence comes from eligible ordinary work in the
+current comparable cohort; technique cannot replace it. Historical eligible best
+load/reps across cohorts is retained, including original observation identity/date,
+and explicitly limited as historical context rather than a new-cohort achievement.
+The Trap Bar new-cohort test retains historical best 285 while current is 255 and
+distance to 300 is 45. Stale ordinary evidence retains its original date and
+freshness=stale; no new value/date or unsupported direction is generated.
+Ambiguous current standards can leave current value/distance unavailable.
+Existing target definitions, bodyweight rep-goal rule and numerical distance
+formula are unchanged. Future presentation should make historical best and stale
+current-distance limitations explicit; D.3 does not redesign goal management.
+
+13. Cardio/Strength Proximity
+Integrated, not deferred. Existing cardio classification, 24-hour proximity,
+timestamps, session emphasis, candidate Epley calculation, up-to-five/minimum-two
+median baseline and 3% tolerance remain. New candidates use the shared boundary;
+baseline observations are filtered by shared cohort compatibility. Cohorts are
+partitioned before exercise-session best selection. Excluded structured set IDs
+and eligible new execution-equivalence limitations are retained additively.
+Synthetic technique, different-cohort and known/unknown post-cardio work all yield
+insufficient_context; same-cohort lower ordinary work retains a lower comparison.
+Factual performed sessions/pairing remain. No cardio causation is inferred.
+
+14. Downstream coaching interpretation
+No assessment algorithm changed. Phase Quality and Lean Preservation already
+consume the canonical comparable assessment independently of aggregate score
+direction. Coach intelligence explicitly distinguishes aggregate population/
+exposure changes from direct exercise performance decline. State and Report
+transport these existing meanings. A technique-only period supplies insufficient
+comparable evidence, not demonstrated loss, preservation or improvement.
+Independent body-composition risk evidence, priorities and guardrails are retained.
+The aggregate still uses its accepted missing-pattern policy; excluded work is
+not inserted into its observations as a zero. Production interpretation remains
+gated pending D.4 contributor/presentation work and PR/Gym integration.
+
+15. Historical Romanian Deadlift reconciliation
+Actual frozen November 17 best remains 135x12 @3, scored e1RM=189.
+November 20 latest remains 125x12 @2, scored e1RM=175. Existing direction remains
+lower. Raw human observations and legacy technique exclusions remain unchanged.
+The production helper asserts these values and compares the entire observation
+objects against committed D.2. Historical reduced load/prose is never reclassified.
+
+16. Synthetic Trap Bar lifecycle
+Original known cohort: 245 -> 265 -> 285; technique: 215 -> 225 -> 235;
+ordinary return: 245 -> 255. All original records remain.
+Original-cohort return: first lower versus eligible original history, then similar
+under the existing median/3% rule; five ordinary session observations.
+Different-cohort return: first insufficient, then higher within the new cohort;
+two comparable observations, prior 285 retained historically, not a direct baseline.
+Unknown return: first insufficient against known history, then higher versus the
+other unknown return, with unverified equivalence. No cohort is automatically made.
+Three productive technique sets remain separate qualifying training exposure.
+
+17. Rolling-window evidence availability
+Ordinary Trap Bar observations at 45/38 days age out naturally while nine recent
+productive technique sets continue activity. Current ordinary count is zero;
+preservation evidence is stale/insufficient, direction counts all zero. Last goal
+value 285 remains at its original 38-day age with stale freshness. No technique
+observation replaces it or proves strength capability. D.2 rolling-score and
+historical-snapshot tests also pass within the regression suite; its formula is
+unchanged. No stale benchmark is carried forward as a newly performed observation.
+
+18. End-to-end gated import/recording/restore
+The accepted six-set RDL syntax yields six recorded sets, four productive hinge
+events, one control/practice event and one excluded warmup. Two ordinary sets
+enter Strength Signal; one exercise-session progression observation has 3120
+ordinary volume and max load 135, with insufficient progression history.
+Importer and gated recording produce equal full effective resolutions, snapshot
+input contexts (capture wall times deliberately excluded), exposure events,
+Strength Signal inputs, progression, anchors, goals and preservation assessment.
+Backup/restore preserves these results. Changing occurrence defaults to a new
+explicit cohort/practice context leaves completed analytical snapshots unchanged.
+PR table remains empty and importer prsComputed=false. No automatic cohort creation.
+Both engines pass, including the final dedicated snapshot-context equality test.
+
+19. Exact frozen production invariance
+Backup SHA-256 before/after and final review:
+2FD4B08B5A22A58D7A4924A7FBCF74F87E223044B38F84E154632CA813739B39
+As of 2026-11-27T13:51:00.000Z, America/New_York, immediate baseline 462eaa3.
+Both engines: 5608 sets; 89 historical technique records; zero historical technique
+qualifying events; zero added historical metadata; all restored DB records unchanged.
+Six qualifying counts: 18 / 134 / 152 / 358 / 1213 / 3120. Control sets: 563.
+Current normalized Strength Signal: 5.328475006325869.
+Prior 14-day: 9.764967901141615. Delta: -4.436492894815746.
+52 weekly values, actual full-precision scoring traces (top/average/hard/exposure/
+bodyweight/pattern inputs), current/prior snapshots and contributor presentation
+equal D.2. Complete Metrics, State, Report and text equal D.2; export length102275.
+Coach Watch / Moderate; Phase Quality, Lean Preservation, priorities, guardrails,
+progression, preservation, anchors, goals, proximity, PRs and raw observations
+remain exactly unchanged. All 491 exercise catalog records additionally undergo
+current/all-history progression and synthetic load/reps-goal evidence comparison
+against uninstrumented committed D.2 modules. Anchor results also match exactly.
+The retained D.2 scoring audit is compared in full to its immediate saved artifact;
+its earlier read-only D.1 instrumentation remains an additional independent check.
+New internal fields are absent from all metadata-free historical contexts/events.
+
+20. Chromium and iPhone WebKit
+42 focused D.3 tests pass across both projects. Two final explicit snapshot-context
+lifecycle checks pass. Both full frozen audits pass (combined run9.3 minutes).
+Broad regression: 820 passed, two baseline formatting failures.
+Additional boundary suite: 74 passed, four opt-in private audit skips.
+Taxonomy/period/compact/import/PR suite: 183 passed, four opt-in private audit skips,
+two baseline E2E catalog assertions and one intermittent iPhone visibility timeout.
+Negative production-style gates: four passed. Alias test on ordinary server: two
+passed. Timed-out iPhone import test: three of three unchanged serial reruns pass.
+No unresolved introduced failure. No assertions or timeouts were weakened.
+
+21. Production build and TypeScript
+Final production Vite/PWA build passes, including service-worker generation.
+Existing large-chunk and stale Browserslist-data warnings remain.
+TypeScript exits nonzero on the accepted baseline: 230 before, 230 after.
+Normalized file/code/full-message diagnostic MULTISET is identical, ignoring only
+line/column shifts and whitespace. Added0, removed0. Not merely equal counts.
+
+22. Git whitespace
+git diff --check passes. Every new file additionally passes git diff --no-index
+--check against NUL; exit1 with empty check output is the normal added-content
+status, not a whitespace failure. Only existing Git CRLF-to-LF notices remain.
+No commit/push/deploy. The JSON summary records the individual checked files.
+
+23. Remaining cross-consumer dependencies
+D.4: historical contributor calculation/display consistency, compatible timing
+boundaries and directly associated presentation; retain factual History separately.
+The preserved current discrepancy is 170 scoring versus193 displayed observations:
+12 extra technique rows plus11 timing-boundary rows. No correction was made here.
+PR eligibility/recalculation and Gym recent-best recommendations remain pending.
+Aggregate Strength Signal continues pooling otherwise eligible ordinary cohorts
+under D.2's unchanged mathematical model. It must not be interpreted as a direct
+cross-cohort capability comparison. Cohort-qualified benchmark/current-evidence
+presentation and explicit unknown/stale goal labels need activation review.
+No termination, taxonomy, muscle-credit, calendar or mesocycle work is introduced.
+
+24. Production capability remains disabled
+V2 import, recording and historical correction retain their DEV && VITE_E2E=1
+isolation gates, byte-equivalent to D.2. Ordinary server tests reject activation.
+No execution-cohort management UI, public V2 import, technique controls, handoff
+instructions or Coach return instructions are activated. D.3 is not activation
+approval. PR side-effect isolation remains intact.
+
+25. Limitations and unexpected findings
+Two unrelated baseline assertions were demonstrated independently, rather than
+silently classified as baseline: Coach formatting expects old exercise-ID/RIR
+text (committed D.2 module reproduction fails in both engines); alias import
+expects a single catalog record but automatic E2E seeding adds Test Exercise
+(full committed D.2 app reproduction fails in both; ordinary server passes both).
+One iPhone import visibility timeout at its unchanged five-second expectation
+passed all three serial reruns. These failures/assertions remain unmodified.
+Eight opt-in tests require separate older private-audit environment paths; the
+dedicated D.3 audit covers full current/prior/public evidence in both engines.
+Known unrelated History/template behavior and narrow Gym overflow were not fixed.
+Baseline Vite dependency scanning hit a filesystem-sandbox access error; rerunning
+the isolated baseline server with the approved escalation succeeded. This was
+environment setup, not an application failure. No live production DB was opened.
+Opaque cohort IDs cannot establish actual execution quality or supported
+cross-cohort equivalence. Unknown standards remain unverified. Stale numerical
+goal distance remains historical context, not proof of current capability.
+
+26. Recommended I.7.D.4 approach
+Keep D.3's canonical candidate/pair boundaries and D.2's actual scored-observation
+ledger. Correct the historical contributor display in a separate, explicit visible
+change using that ledger, including set-time boundaries, hard-set exposure and
+role normalization. Reconcile 170/193 and the12/11 causes with dedicated approval
+of changed display fields; do not change historical scores or factual History.
+Carry recorded cohort/unknown/stale limitations through contributor/benchmark/goal
+presentation without creating a second comparator or score. Review mixed aggregate
+populations as evidence availability, not demonstrated capability change. Keep
+production capability disabled until remaining PR/Gym safety and presentation
+dependencies are accepted. Stop here for D.3 review.
+
+Verification artifacts and reproduction
+--------------------------------------
+Private artifacts:
+C:/Users/jeffa/AppData/Local/Temp/ironforge-i7d3-review/
+  completion-summary.json; typescript-comparison.json; baseline-source-manifest.json
+  invariance-chromium.json; invariance-iphone.json (full retained evidence)
+  focused-final.json; snapshot-lifecycle-final.json; frozen-initial.json
+  regressions.json; boundaries.json; taxonomy-period-import-pr.json; disabled.json
+  baseline-format-reproduction.json; baseline-alias-reproduction.json
+  ordinary-alias.json; intermittent-import-rerun.json
+  synthetic/*.json (per-engine cohort, rolling, anchor and gated lifecycle evidence)
+Repository summary: docs/verification/i7d3-summary.json.
+Generate committed baseline modules: node scripts/prepare-i7d3-baseline.mjs.
+Optional --format-repro emits a temporary copy of the unchanged historical test.
+Run focused and opt-in frozen tests with playwright.technique-comparable.config.ts;
+set IRONFORGE_I7D3_AUDIT to a private output directory for frozen audits. The
+Strength audit also uses node scripts/prepare-i7d2-baseline.mjs's retained fixture.
+The full D.2 app used for alias reproduction is an ignored git archive under
+coverage/i7d3-baseline-app, not another working tree or modified Git checkout.
+Generate review summary after logs/reports: node scripts/summarize-i7d3-verification.mjs.

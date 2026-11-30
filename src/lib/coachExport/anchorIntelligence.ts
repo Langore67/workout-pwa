@@ -1,4 +1,5 @@
-import type { Exercise, Session, SetEntry, Track } from "../../db";
+import type { Exercise, Session, SessionItem, SetEntry, Track } from "../../db";
+import { buildTrainingExposureEventSource } from '../../domain/training/trainingExposureContext';
 import { getCanonicalExerciseNormalizedName } from "../../domain/exercises/exerciseAliasMap";
 import type { StrengthPattern } from "../../strength/Strength";
 import { selectRecentStrengthBuildingSessions } from "./strengthBuildingSessions";
@@ -155,13 +156,14 @@ function setTime(set: SetEntry) {
 }
 
 function buildRecentMovementLookup(args: {
+  sessionItems?: readonly SessionItem[];
   sessions: Session[];
   sets: SetEntry[];
   tracks: Track[];
   exercises: Exercise[];
   asOf: number;
 }) {
-  const recentSessions = selectRecentStrengthBuildingSessions({
+  const legacySessions = selectRecentStrengthBuildingSessions({
     sessions: args.sessions,
     sets: args.sets,
     tracks: args.tracks,
@@ -169,6 +171,9 @@ function buildRecentMovementLookup(args: {
     asOf: args.asOf,
     maxAgeDays: RECENT_WINDOW_DAYS,
   });
+  const structuredActivity = new Set(buildTrainingExposureEventSource(args).events.filter(event => event.trainingContext && event.kind !== 'control').map(event => event.sessionId));
+  const recentSessions = [...new Map([...legacySessions, ...args.sessions.filter(session => structuredActivity.has(session.id) && !session.deletedAt && Number(session.endedAt) <= args.asOf && Number(session.endedAt) >= args.asOf - RECENT_WINDOW_DAYS * DAY_MS)].map(session => [session.id, session])).values()]
+    .sort((a, b) => Number(b.endedAt ?? b.startedAt) - Number(a.endedAt ?? a.startedAt)).slice(0, 8);
   const recentSessionIds = new Set(recentSessions.map((session) => session.id));
   const tracksById = new Map((args.tracks ?? []).map((track) => [track.id, track]));
   const exercisesById = new Map((args.exercises ?? []).map((exercise) => [exercise.id, exercise]));
@@ -306,6 +311,7 @@ function interpretationForAnchor(args: {
 }
 
 export function buildAnchorIntelligence(args: {
+  sessionItems?: readonly SessionItem[];
   anchors: CoachExportAnchorLift[];
   sessions: Session[];
   sets: SetEntry[];

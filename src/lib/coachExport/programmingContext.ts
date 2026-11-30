@@ -115,6 +115,7 @@ export function buildCoachProgrammingContext(args: {
         // older cardio summary shape.
         progression: args.metrics.cardioProgression ?? buildCardioProgressionContext(cardioEvents, { asOf: args.asOf }),
         strengthProximity: buildCardioStrengthInterferenceContext({
+          sessionItems: args.sessionItems,
           sessions: args.sessions,
           sets: args.sets,
           tracks: args.tracks,

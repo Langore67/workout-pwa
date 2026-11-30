@@ -1,4 +1,4 @@
-import type { Exercise, Session, SetEntry, Track } from "../../db";
+import type { Exercise, Session, SessionItem, SetEntry, Track } from "../../db";
 import {
   buildExerciseProgressionContext,
   type ExerciseProgressionContext,
@@ -25,6 +25,7 @@ function roleRank(exercise: Exercise): number {
  * canonical exercise id. Excluded exercises are retained only when anchored.
  */
 export function buildRecentExerciseProgressionPacket(args: {
+  sessionItems?: readonly SessionItem[];
   exercises: readonly Exercise[];
   tracks: readonly Track[];
   sessions: readonly Session[];
@@ -50,9 +51,10 @@ export function buildRecentExerciseProgressionPacket(args: {
       tracks: args.tracks,
       sessions: args.sessions,
       sets: args.sets,
+      sessionItems: args.sessionItems,
       asOf: args.asOf,
     });
-    if (!context?.observationCount) continue;
+    if (!context || (!context.observationCount && !context.structuredEvidence)) continue;
     candidates.push({ context, anchor, roleRank: roleRank(exercise) });
   }
 
