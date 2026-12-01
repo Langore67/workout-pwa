@@ -202,6 +202,7 @@ type CompositeSignal = {
 };
 
 type StrengthSignalResult = {
+  structuredContext?: boolean;
   score: number;
   trend: TrendDirection;
   exerciseSignals: ExerciseSignal[];
@@ -534,7 +535,7 @@ function buildPrimaryCoachingSignal(args: {
   }. Confidence is ${confidence.toLowerCase()}.`;
 
   const strengthBullet =
-    strengthSignal.trend === "improving"
+    strengthSignal.structuredContext ? `Aggregate Strength Signal ${strengthSignal.trend}; comparable capability requires direct exercise evidence` : strengthSignal.trend === "improving"
       ? "Strength improving"
       : strengthSignal.trend === "stable"
         ? "Strength stable"
@@ -1015,12 +1016,14 @@ function buildStrengthSignalFromShared(
         : "Strength Signal is using the shared normalized trend to track productive growth quality.";
 
   return {
+    ...(source?.sets.some(set => set.trainingIntent !== undefined) || source?.sessionItems.some(item => item.trainingIntent !== undefined) ? { structuredContext: true } : {}),
     score,
     trend: trendFromChange(analysis.changePct),
     exerciseSignals,
     composites,
     chartPoints,
-    summary,
+    summary: source?.sets.some(set => set.trainingIntent !== undefined) || source?.sessionItems.some(item => item.trainingIntent !== undefined)
+      ? `${summary} Aggregate direction can reflect observation population, exposure and execution-cohort composition changes; it does not establish strength-capability change.` : summary,
   };
 }
 

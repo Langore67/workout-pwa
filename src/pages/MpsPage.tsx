@@ -56,6 +56,7 @@ import {
   type BodyMetricRow,
 } from "../body/bodySignalModel";
 import { computeSignalConfidence } from "../body/signalConfidence";
+import { structuredPreservationPresentation } from '../domain/coaching/structuredStrengthPresentation';
 
 
 
@@ -73,6 +74,7 @@ type BodySnapshot = BodyMetricRow & {
 };
 
 type MpsModel = {
+  structuredStrengthContext?: boolean;
   state: MpsState;
   title: string;
   note: string;
@@ -948,6 +950,13 @@ export default function MpsPage() {
 	          waistTargetCount,
         });
 
+        // Historical display remains unchanged. New intent-bearing observations
+        // use the accepted direct-comparison and body-risk assessments.
+        const [intentSets, intentItems] = await Promise.all([db.sets.toArray(), db.sessionItems.toArray()]);
+        if (intentSets.some(row => row.trainingIntent !== undefined) || intentItems.some(row => row.trainingIntent !== undefined)) {
+          const { buildCoachExportMetrics } = await import('../lib/coachExport/buildCoachExportMetrics');
+          Object.assign(nextModel, structuredPreservationPresentation(await buildCoachExportMetrics()));
+        }
         if (!cancelled) setModel(nextModel);
       } catch {
         if (!cancelled) {
@@ -1055,7 +1064,7 @@ export default function MpsPage() {
               ) : model?.state === "partial" ? (
                 <div style={{ marginTop: 12, display: "flex", flexDirection: "column", gap: 10 }}>
                    <div style={{ fontSize: 14, fontWeight: 700 }}>
-		   Confidence: {model?.confidenceScore ?? 0}% ({model?.confidenceLabel ?? "Low"})
+		   Confidence: {model?.structuredStrengthContext ? model.confidenceLabel ?? 'Unavailable' : `${model?.confidenceScore ?? 0}% (${model?.confidenceLabel ?? 'Low'})`}
                   </div>
       
                   <div style={{ fontSize: 16, fontWeight: 800 }}>

@@ -2,6 +2,7 @@
 import { db } from "./db";
 import type { Track, SetEntry } from "./db";
 import { computeE1RM } from "./strength/Strength";
+import { compatibleGymReferenceSets } from './domain/strength/gymStrengthReference';
 
 type SetKind = "warmup" | "working" | "drop" | "failure";
 
@@ -13,6 +14,7 @@ export type BestSessionResult = {
   bestReps?: number;
   bestE1RM?: number;
   totalWorkingSets?: number;
+  limitations?: string[];
 };
 
 export type BestSetLike = {
@@ -146,7 +148,7 @@ export function buildWeightedRepsProgressionPlan(params: {
  * Finds the best recent session for a given track in the last N days.
  * "Best" = highest e1RM among WORKING sets with weight+reps.
  */
-export async function getBestSessionLastNDays(trackId: string, days: number): Promise<BestSessionResult | null> {
+export async function getBestSessionLastNDays(trackId: string, days: number, targetSessionId?: string): Promise<BestSessionResult | null> {
   if (!trackId) return null;
 
   const now = Date.now();
@@ -174,9 +176,10 @@ export async function getBestSessionLastNDays(trackId: string, days: number): Pr
 
   if (endedSessionsInWindow.size === 0) return null;
 
-  const candidateSets = allTrackSets
+  const reference = await compatibleGymReferenceSets(trackId, allTrackSets
     .filter((s) => endedSessionsInWindow.has(String(s.sessionId)))
-    .filter((s) => getSetKind(s) === "working");
+    .filter((s) => getSetKind(s) === "working"), targetSessionId);
+  const candidateSets = reference.sets;
 
   // Compute best by e1RM
   let best: BestSessionResult | null = null;
@@ -199,6 +202,7 @@ export async function getBestSessionLastNDays(trackId: string, days: number): Pr
         bestReps: reps,
         bestE1RM: e1,
         totalWorkingSets: candidateSets.filter((x) => String(x.sessionId) === String(s.sessionId)).length,
+        ...(reference.limitations.length ? { limitations: reference.limitations } : {}),
       };
     }
   }

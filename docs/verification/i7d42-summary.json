@@ -1,0 +1,289 @@
+{
+  "slice": "I.7.D.4.2",
+  "baselineCommit": "c5aa271",
+  "initialTreeClean": true,
+  "branch": "feature/coach-export-tightening",
+  "frozenTimestamp": "2026-11-27T13:51:00.000Z",
+  "timezone": "America/New_York",
+  "backupSha256": "2FD4B08B5A22A58D7A4924A7FBCF74F87E223044B38F84E154632CA813739B39",
+  "frozen": {
+    "chromium": {
+      "protectedEvidenceExactlyEqual": true,
+      "allRestoredRecordsUnchanged": true,
+      "storedSets": 5608,
+      "historicalTechniqueRecords": 89,
+      "historicalTechniqueQualifyingExposure": 0,
+      "qualifyingSetCounts": [
+        18,
+        134,
+        152,
+        358,
+        1213,
+        3120
+      ],
+      "historicalControlExposure": 563,
+      "currentStrength": 5.328475006325869,
+      "priorStrength": 9.764967901141615,
+      "delta14d": -4.436492894815746,
+      "currentScoringAndDisplayCount": 170,
+      "exactContributorIdentitiesEqual": true,
+      "weeklySnapshotsAndFullScoringLedgers": 52,
+      "coach": {
+        "status": "Watch",
+        "confidence": "Moderate"
+      },
+      "exportCharacters": 102275,
+      "exportExactlyEqual": true,
+      "newHistoricalMetadata": 0,
+      "historicalGymTracksCompared": 569,
+      "nonemptyGymReferences": 5,
+      "historicalGymReferencesExactlyEqual": true
+    },
+    "iphone": {
+      "protectedEvidenceExactlyEqual": true,
+      "allRestoredRecordsUnchanged": true,
+      "storedSets": 5608,
+      "historicalTechniqueRecords": 89,
+      "historicalTechniqueQualifyingExposure": 0,
+      "qualifyingSetCounts": [
+        18,
+        134,
+        152,
+        358,
+        1213,
+        3120
+      ],
+      "historicalControlExposure": 563,
+      "currentStrength": 5.328475006325869,
+      "priorStrength": 9.764967901141615,
+      "delta14d": -4.436492894815746,
+      "currentScoringAndDisplayCount": 170,
+      "exactContributorIdentitiesEqual": true,
+      "weeklySnapshotsAndFullScoringLedgers": 52,
+      "coach": {
+        "status": "Watch",
+        "confidence": "Moderate"
+      },
+      "exportCharacters": 102275,
+      "exportExactlyEqual": true,
+      "newHistoricalMetadata": 0,
+      "historicalGymTracksCompared": 569,
+      "nonemptyGymReferences": 5,
+      "historicalGymReferencesExactlyEqual": true
+    }
+  },
+  "reports": {
+    "focused-final": {
+      "startTime": "2026-12-01T18:28:02.022Z",
+      "duration": 119275.19900000001,
+      "expected": 22,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": []
+    },
+    "regression": {
+      "startTime": "2026-12-01T18:17:31.823Z",
+      "duration": 445525.372,
+      "expected": 756,
+      "skipped": 2,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": []
+    },
+    "frozen": {
+      "startTime": "2026-12-01T18:15:00.452Z",
+      "duration": 439041.086,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": []
+    },
+    "disabled": {
+      "startTime": "2026-12-01T18:24:40.637Z",
+      "duration": 32333.719999999998,
+      "expected": 4,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": []
+    },
+    "import-v1": {
+      "startTime": "2026-12-01T18:25:03.557Z",
+      "duration": 547524.5959999999,
+      "expected": 100,
+      "skipped": 0,
+      "unexpected": 2,
+      "flaky": 0,
+      "failures": [
+        {
+          "title": "Paste Workout reuses an existing alias match without replacing canonical exercise metadata",
+          "project": "chromium",
+          "errors": [
+            {
+              "location": {
+                "file": "C:\\Users\\jeffa\\Documents\\workout_pwa\\workout-pwa_v2_prs\\tests\\pasteworkout-duplicate-preview.spec.ts",
+                "column": 19,
+                "line": 407
+              },
+              "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m1\u001b[39m\nReceived length: \u001b[31m2\u001b[39m\nReceived array:  \u001b[31m[{\"createdAt\": 1796149525644, \"equipmentTags\": [\"barbell\"], \"id\": \"9762e9d6-48e1-4137-8f11-4e909f7c9ef4\", \"name\": \"Test Exercise\"}, {\"aliases\": [\"Cable Row Alias\"], \"category\": \"Strength\", \"createdAt\": 1796149525610, \"equipmentTags\": [\"cable\"], \"id\": \"canonical-cable-row\", \"movementPattern\": \"pull\", \"name\": \"Seated Cable Row\", \"normalizedName\": \"seated cable row\", \"strengthSignalRole\": \"included\", \"updatedAt\": 1796149525610}]\u001b[39m\n\n  405 |     return db.exercises.toArray();\n  406 |   });\n> 407 |   expect(catalog).toHaveLength(1);\n      |                   ^\n  408 |   expect(catalog[0]).toMatchObject({\n  409 |     id: \"canonical-cable-row\",\n  410 |     movementPattern: \"pull\",\n    at C:\\Users\\jeffa\\Documents\\workout_pwa\\workout-pwa_v2_prs\\tests\\pasteworkout-duplicate-preview.spec.ts:407:19"
+            }
+          ]
+        },
+        {
+          "title": "Paste Workout reuses an existing alias match without replacing canonical exercise metadata",
+          "project": "iphone",
+          "errors": [
+            {
+              "location": {
+                "file": "C:\\Users\\jeffa\\Documents\\workout_pwa\\workout-pwa_v2_prs\\tests\\pasteworkout-duplicate-preview.spec.ts",
+                "column": 19,
+                "line": 407
+              },
+              "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m1\u001b[39m\nReceived length: \u001b[31m2\u001b[39m\nReceived array:  \u001b[31m[{\"createdAt\": 1796149775549, \"equipmentTags\": [\"barbell\"], \"id\": \"69fb0188-858f-4181-bb6c-37e2614ddbaf\", \"name\": \"Test Exercise\"}, {\"aliases\": [\"Cable Row Alias\"], \"category\": \"Strength\", \"createdAt\": 1796149773485, \"equipmentTags\": [\"cable\"], \"id\": \"canonical-cable-row\", \"movementPattern\": \"pull\", \"name\": \"Seated Cable Row\", \"normalizedName\": \"seated cable row\", \"strengthSignalRole\": \"included\", \"updatedAt\": 1796149773485}]\u001b[39m\n\n  405 |     return db.exercises.toArray();\n  406 |   });\n> 407 |   expect(catalog).toHaveLength(1);\n      |                   ^\n  408 |   expect(catalog[0]).toMatchObject({\n  409 |     id: \"canonical-cable-row\",\n  410 |     movementPattern: \"pull\",\n    at C:\\Users\\jeffa\\Documents\\workout_pwa\\workout-pwa_v2_prs\\tests\\pasteworkout-duplicate-preview.spec.ts:407:19"
+            }
+          ]
+        }
+      ]
+    },
+    "presentation": {
+      "startTime": "2026-12-01T18:31:05.994Z",
+      "duration": 16615.741,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": []
+    },
+    "mps": {
+      "startTime": "2026-12-01T18:32:02.698Z",
+      "duration": 19661.864,
+      "expected": 4,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": []
+    },
+    "cohort": {
+      "startTime": "2026-12-01T18:33:20.360Z",
+      "duration": 19232.697,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": []
+    },
+    "baseline-alias": {
+      "startTime": "2026-12-01T18:35:58.596Z",
+      "duration": 14853.957,
+      "expected": 0,
+      "skipped": 0,
+      "unexpected": 2,
+      "flaky": 0,
+      "failures": [
+        {
+          "title": "Paste Workout reuses an existing alias match without replacing canonical exercise metadata",
+          "project": "chromium",
+          "errors": [
+            {
+              "location": {
+                "file": "C:\\Users\\jeffa\\Documents\\workout_pwa\\workout-pwa_v2_prs\\tests\\pasteworkout-duplicate-preview.spec.ts",
+                "column": 19,
+                "line": 407
+              },
+              "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m1\u001b[39m\nReceived length: \u001b[31m2\u001b[39m\nReceived array:  \u001b[31m[{\"createdAt\": 1796150169845, \"equipmentTags\": [\"barbell\"], \"id\": \"6130a106-8ecc-4608-b966-3f806c77bf0d\", \"name\": \"Test Exercise\"}, {\"aliases\": [\"Cable Row Alias\"], \"category\": \"Strength\", \"createdAt\": 1796150169806, \"equipmentTags\": [\"cable\"], \"id\": \"canonical-cable-row\", \"movementPattern\": \"pull\", \"name\": \"Seated Cable Row\", \"normalizedName\": \"seated cable row\", \"strengthSignalRole\": \"included\", \"updatedAt\": 1796150169806}]\u001b[39m\n\n  405 |     return db.exercises.toArray();\n  406 |   });\n> 407 |   expect(catalog).toHaveLength(1);\n      |                   ^\n  408 |   expect(catalog[0]).toMatchObject({\n  409 |     id: \"canonical-cable-row\",\n  410 |     movementPattern: \"pull\",\n    at C:\\Users\\jeffa\\Documents\\workout_pwa\\workout-pwa_v2_prs\\tests\\pasteworkout-duplicate-preview.spec.ts:407:19"
+            }
+          ]
+        },
+        {
+          "title": "Paste Workout reuses an existing alias match without replacing canonical exercise metadata",
+          "project": "iphone",
+          "errors": [
+            {
+              "location": {
+                "file": "C:\\Users\\jeffa\\Documents\\workout_pwa\\workout-pwa_v2_prs\\tests\\pasteworkout-duplicate-preview.spec.ts",
+                "column": 19,
+                "line": 407
+              },
+              "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m1\u001b[39m\nReceived length: \u001b[31m2\u001b[39m\nReceived array:  \u001b[31m[{\"createdAt\": 1796150171693, \"equipmentTags\": [\"barbell\"], \"id\": \"5f38293e-dc1a-40f7-832d-129ee96d9512\", \"name\": \"Test Exercise\"}, {\"aliases\": [\"Cable Row Alias\"], \"category\": \"Strength\", \"createdAt\": 1796150170691, \"equipmentTags\": [\"cable\"], \"id\": \"canonical-cable-row\", \"movementPattern\": \"pull\", \"name\": \"Seated Cable Row\", \"normalizedName\": \"seated cable row\", \"strengthSignalRole\": \"included\", \"updatedAt\": 1796150170691}]\u001b[39m\n\n  405 |     return db.exercises.toArray();\n  406 |   });\n> 407 |   expect(catalog).toHaveLength(1);\n      |                   ^\n  408 |   expect(catalog[0]).toMatchObject({\n  409 |     id: \"canonical-cable-row\",\n  410 |     movementPattern: \"pull\",\n    at C:\\Users\\jeffa\\Documents\\workout_pwa\\workout-pwa_v2_prs\\tests\\pasteworkout-duplicate-preview.spec.ts:407:19"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "typeScript": {
+    "baseline": 230,
+    "current": 230,
+    "normalizedDiagnosticMultisetEqual": true
+  },
+  "sourceInvariance": {
+    "src/domain/import/ifWorkoutV2.ts": true,
+    "src/domain/sets/recordingIntentWorkflow.ts": true,
+    "src/domain/sets/techniqueTrainingContract.ts": true,
+    "src/domain/strength/comparableTrainingContext.ts": true,
+    "src/domain/progression/exerciseProgressionContext.ts": true,
+    "src/domain/training/trainingExposureContext.ts": true,
+    "src/strength/strengthContributors.ts": true,
+    "src/strength/v2/computeStrengthSignalV2.ts": true,
+    "src/domain/goals/strengthGoalProgress.ts": true,
+    "src/lib/coachExport/cardioStrengthInterferenceContext.ts": true,
+    "src/lib/coachExport/coachIntelligence.ts": true,
+    "src/lib/coachExport/leanPreservationComposite.ts": true,
+    "src/body/phaseQualityModel.ts": true,
+    "src/prs.ts": true,
+    "src/finalizeSession.ts": true,
+    "src/testSeed.ts": true,
+    "src/pages/PasteWorkoutPage.tsx": true,
+    "tests/pasteworkout-duplicate-preview.spec.ts": true
+  },
+  "strengthKernelOnlyChange": "Retain the identical admitted ledger for all comparison snapshots when structured records exist; mathematics, populations and timing unchanged.",
+  "productionBuildPassed": true,
+  "changedFiles": [
+    "src/pages/GymPage.tsx",
+    "src/pages/GymPageLegacy.tsx",
+    "src/pages/MpsPage.tsx",
+    "src/pages/PerformanceDashboardPage.tsx",
+    "src/pages/SessionDetailPage.tsx",
+    "src/progression.ts",
+    "src/strength/Strength.ts",
+    "src/strength/strengthComparabilityEvidence.ts"
+  ],
+  "newFiles": [
+    "docs/technique-cross-consumer-consistency.txt",
+    "docs/verification/i7d42-summary.json",
+    "playwright.technique-consistency.config.ts",
+    "scripts/prepare-i7d42-baseline.mjs",
+    "scripts/summarize-i7d42-verification.mjs",
+    "src/domain/coaching/structuredStrengthPresentation.ts",
+    "src/domain/strength/gymStrengthReference.ts",
+    "src/strength/strengthPopulationContext.ts",
+    "tests/strength-cross-consumer-production.spec.ts",
+    "tests/strength-cross-consumer.spec.ts"
+  ],
+  "whitespacePassed": true,
+  "productionCapabilitiesActivated": false,
+  "committed": false,
+  "pushed": false,
+  "deployed": false,
+  "limitations": [
+    "Legacy Gym stored-working compatibility is intentionally preserved, including historical technique-token rows it previously admitted.",
+    "Existing general information copy and wider presentation review remain E.2.",
+    "Dormant ExerciseCardBase must use the canonical boundary before reconnecting.",
+    "PR algorithms/records remain deferred to D.4.3/Q.2 and capability activation remains blocked.",
+    "Existing Gym narrow row overflow is unchanged."
+  ],
+  "fixtureFailuresCorrected": [
+    "Incorrect correction API arguments",
+    "Incorrect objective-control accessible label"
+  ],
+  "baselineFailures": [
+    "230 unchanged TypeScript diagnostics",
+    "Existing build chunk-size/Browserslist warnings",
+    "Alias-preservation test fails in Chromium and iPhone on both c5aa271 and current: E2E seed adds Test Exercise to the expected one-row catalog. Assertion unchanged."
+  ],
+  "intermittentFailures": [],
+  "introducedFailures": [],
+  "artifacts": "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7d42-review"
+}

@@ -6,6 +6,7 @@ import {
 } from "../domain/progression/exerciseProgressionContext";
 import type { StrengthIndexResult, StrengthPattern, StrengthTrendRow } from "./Strength";
 import type { CoachExportAnchorLift } from "../lib/coachExport/types";
+import { strengthPopulationContext, strengthPopulationChange } from './strengthPopulationContext';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const COMPARISON_POINTS = 4;
@@ -23,6 +24,7 @@ export type StrengthSnapshotPatternEvidence = {
 };
 
 export type StrengthSnapshotPopulationEvidence = {
+  structuredPopulation?: ReturnType<typeof strengthPopulationContext>;
   snapshotAt: number;
   windowStartAt: number;
   windowEndAt: number;
@@ -68,6 +70,7 @@ export type StrengthComparabilityEvidence = {
     comparedWeeklyPoints: number;
   } | null;
   populationChange: {
+    structuredComposition?: ReturnType<typeof strengthPopulationChange>;
     exercisesEntering: string[];
     exercisesLeaving: string[];
     sharedExerciseIds: string[];
@@ -125,6 +128,7 @@ function snapshotEvidence(row: StrengthTrendRow | StrengthIndexResult): Strength
   const isTrend = "weekEndMs" in row;
   const patternByName = new Map((row.patterns ?? []).map((pattern) => [pattern.pattern, pattern]));
   return {
+    ...(row.intentEvidence ? { structuredPopulation: strengthPopulationContext(row.intentEvidence) } : {}),
     snapshotAt: isTrend ? row.weekEndMs : row.snapshotAt,
     windowStartAt: row.windowStartAt,
     windowEndAt: isTrend ? row.weekEndMs : row.snapshotAt,
@@ -272,6 +276,10 @@ export function buildStrengthComparabilityEvidence(args: {
         const recentPatterns = new Map(recent.patterns.map((pattern) => [pattern.pattern, pattern]));
         const patterns = Array.from(new Set([...baselinePatterns.keys(), ...recentPatterns.keys()])) as StrengthPattern[];
         return {
+          ...(baseline.structuredPopulation || recent.structuredPopulation ? {
+            structuredComposition: baseline.structuredPopulation && recent.structuredPopulation
+              ? strengthPopulationChange(baseline.structuredPopulation, recent.structuredPopulation) : undefined,
+          } : {}),
           exercisesEntering: Array.from(after).filter((id) => !before.has(id)).sort(),
           exercisesLeaving: Array.from(before).filter((id) => !after.has(id)).sort(),
           sharedExerciseIds: Array.from(after).filter((id) => before.has(id)).sort(),

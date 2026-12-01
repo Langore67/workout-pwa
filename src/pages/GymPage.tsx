@@ -36,6 +36,7 @@ import type {
 } from "../db";
 import { uuid } from "../utils";
 import { getBestSessionLastNDays } from "../progression";
+import { compatibleGymReferenceSets } from '../domain/strength/gymStrengthReference';
 import { finalizeGymSessionWrites } from "../finalizeSession";
 import { resolveExercise } from "../domain/exercises/exerciseResolver";
 import { isBodyweightEffectiveLoadExerciseName } from "../strength/Strength";
@@ -290,7 +291,7 @@ function formatBestSessionSummary(best: Awaited<ReturnType<typeof getBestSession
   }
 
   const endedTxt = best.endedAt ? ` on ${new Date(best.endedAt).toLocaleDateString()}` : "";
-  return `Best in recent sessions: ${best.bestWeight} x ${best.bestReps}${endedTxt}.`;
+  return `Best in recent sessions: ${best.bestWeight} x ${best.bestReps}${endedTxt}.${best.limitations?.length ? ` ${best.limitations.join(' ')}` : ''}`;
 }
 
 function formatCompletedSetForCoachSnapshot(
@@ -1167,7 +1168,7 @@ export default function GymPage() {
         return;
       }
 
-      const best = await getBestSessionLastNDays(currentTrack.id, 5);
+      const best = await getBestSessionLastNDays(currentTrack.id, 5, sessionId);
       const recommendation = getNextWorkingRecommendation({
         trackId: currentTrack.id,
         trackType: currentTrack.trackType,
@@ -1197,7 +1198,7 @@ export default function GymPage() {
     return () => {
       alive = false;
     };
-  }, [currentTrack, currentTrackItem?.repMinOverride, currentTrackItem?.repMaxOverride]);
+  }, [currentTrack, currentTrackItem?.repMinOverride, currentTrackItem?.repMaxOverride, currentTrackItem?.trainingIntent, sessionId]);
 
   /* ------------------------------------------------------------------------
      Breadcrumb 05.11 — Guards
@@ -1757,7 +1758,7 @@ function ExerciseCard({
   /* ------------------------------------------------------------------------
      Breadcrumb 06.13 — Previous session mapping
      ------------------------------------------------------------------------ */
-  const prev = usePrevByWorkingIndex(sessionId, track.id);
+  const prev = usePrevByWorkingIndex(sessionId, track.id, item?.trainingIntent);
 
   /* ------------------------------------------------------------------------
      Breadcrumb 06.14 — Progression / suggestion state
@@ -1794,7 +1795,7 @@ function ExerciseCard({
         return;
       }
 
-      const best = await getBestSessionLastNDays(track.id, 5);
+      const best = await getBestSessionLastNDays(track.id, 5, sessionId);
       const recommendation = getNextWorkingRecommendation({
         trackId: track.id,
         trackType: track.trackType,
@@ -1819,8 +1820,10 @@ function ExerciseCard({
       if (!alive) return;
       setRecentBest(best ?? null);
       setWorkingRecommendation(recommendation);
-      setBestSummary(formatBestSessionSummary(best));
-      setSuggestion(formatNextWorkingRecommendationText(recommendation));
+      setBestSummary(!best && item?.trainingIntent ? 'No compatible ordinary strength observation for this performed context.' : formatBestSessionSummary(best));
+      setSuggestion(!best && item?.trainingIntent
+        ? 'Use the prescribed or entered values; no comparable load recommendation is available.'
+        : formatNextWorkingRecommendationText(recommendation));
       setPrefillWeight(recommendation.targetWeight ?? undefined);
     })();
 
@@ -1836,6 +1839,8 @@ function ExerciseCard({
     workingTarget,
     (track as any).weightJumpDefault,
     track.rirTargetMin,
+    sessionId,
+    item?.trainingIntent,
   ]);
 
   /* ------------------------------------------------------------------------
@@ -3150,9 +3155,10 @@ function useRestTimer() {
 /* ============================================================================
    Breadcrumb 10 — Previous session mapping by working index
    ============================================================================ */
-function usePrevByWorkingIndex(currentSessionId: string, trackId: string) {
+function usePrevByWorkingIndex(currentSessionId: string, trackId: string, trainingIntent?: unknown) {
   const data = useLiveQuery(async () => {
-    const recent = (await db.sets.where("trackId").equals(trackId).reverse().sortBy("createdAt")) as SetEntryX[];
+    const recorded = (await db.sets.where("trackId").equals(trackId).reverse().sortBy("createdAt")) as SetEntryX[];
+    const recent = (await compatibleGymReferenceSets(trackId, recorded, currentSessionId)).sets;
 
     const sessionIds = Array.from(new Set(recent.map((s) => s.sessionId).filter((sid) => sid !== currentSessionId))).slice(0, 30);
 
@@ -3173,7 +3179,7 @@ function usePrevByWorkingIndex(currentSessionId: string, trackId: string) {
       .sort((a, b) => (a.createdAt ?? 0) - (b.createdAt ?? 0));
 
     return { prevSessionId, prevSets };
-  }, [currentSessionId, trackId]);
+  }, [currentSessionId, trackId, trainingIntent]);
 
   function formatMMSS(totalSeconds?: number): string {
     const s = Number(totalSeconds);
