@@ -62,6 +62,7 @@ import {
   computeStrengthIndex,
   computeStrengthTrend,
   type StrengthTrendRow,
+  type StrengthSignalCalculationEvidence,
 } from "../strength/Strength";
 import {
   getPerformanceAnchorIdsFromStrengthSignalV2,
@@ -954,7 +955,8 @@ function buildStrengthSignalFromShared(
   source: DbStrengthSource | null,
   result: Awaited<ReturnType<typeof computeStrengthIndex>> | null,
   trendRows: StrengthTrendRow[],
-  selectedAnchorIdsByPattern?: Parameters<typeof getSelectedAnchorLabelsByPattern>[1]
+  selectedAnchorIdsByPattern?: Parameters<typeof getSelectedAnchorLabelsByPattern>[1],
+  scoringEvidence?: StrengthSignalCalculationEvidence
 ): StrengthSignalResult {
   const chartPoints = [...(trendRows ?? [])]
     .sort((a, b) => a.weekEndMs - b.weekEndMs)
@@ -971,7 +973,7 @@ function buildStrengthSignalFromShared(
     const patternContributors = buildStrengthPatternContributors(
       source,
       Number(result?.bodyweight ?? 0),
-      { formatLabel: normalizeExerciseDisplayLabel, scoringEvidence: result?.intentEvidence }
+      { formatLabel: normalizeExerciseDisplayLabel, scoringEvidence }
   );
   const selectedAnchorLabelsByPattern = getSelectedAnchorLabelsByPattern(
     source,
@@ -1267,9 +1269,11 @@ export default function PerformanceDashboardPage() {
   const [volumeResolution, setVolumeResolution] = useState<VolumeResolution>("W");
   const [strengthResolution, setStrengthResolution] = useState<StrengthResolution>("W");
   const [dbSource, setDbSource] = useState<DbStrengthSource | null>(null);
-  const [sharedStrengthResult, setSharedStrengthResult] = useState<
-    Awaited<ReturnType<typeof computeStrengthIndex>> | null
-  >(null);
+  const [sharedStrengthSnapshot, setSharedStrengthSnapshot] = useState<{
+    result: Awaited<ReturnType<typeof computeStrengthIndex>>;
+    evidence?: StrengthSignalCalculationEvidence;
+  } | null>(null);
+  const sharedStrengthResult = sharedStrengthSnapshot?.result ?? null;
   const [sharedStrengthTrend, setSharedStrengthTrend] = useState<StrengthTrendRow[]>([]);
   const [strengthSignalV2Result, setStrengthSignalV2Result] =
     useState<StrengthSignalV2Result | null>(null);
@@ -1334,21 +1338,22 @@ export default function PerformanceDashboardPage() {
       try {
         await setCurrentPhase(dashboardPhaseToPhase(activePhase));
 
+        let evidence: StrengthSignalCalculationEvidence | undefined;
         const [result, trend, strengthV2Result] = await Promise.all([
-          computeStrengthIndex(28),
+          computeStrengthIndex(28, { onEvidence: value => { evidence = value; } }),
           computeStrengthTrend(SHARED_STRENGTH_TIMELINE_WEEKS, 28),
           computeStrengthSignalV2(),
         ]);
 
         if (cancelled) return;
 
-        setSharedStrengthResult(result ?? null);
+        setSharedStrengthSnapshot(result ? { result, evidence } : null);
         setSharedStrengthTrend(Array.isArray(trend) ? trend : []);
         setStrengthSignalV2Result(strengthV2Result ?? null);
       } catch (err) {
         console.error("PerformanceDashboardPage shared strength load failed:", err);
         if (!cancelled) {
-          setSharedStrengthResult(null);
+          setSharedStrengthSnapshot(null);
           setSharedStrengthTrend([]);
           setStrengthSignalV2Result(null);
         }
@@ -1377,10 +1382,11 @@ export default function PerformanceDashboardPage() {
         dbSource,
         sharedStrengthResult,
         sharedStrengthTrend,
-        selectedAnchorIdsByPattern
+        selectedAnchorIdsByPattern,
+        sharedStrengthSnapshot?.evidence
       );
     },
-    [activePhase, dbSource, sharedStrengthResult, sharedStrengthTrend, strengthSignalV2Result]
+    [activePhase, dbSource, sharedStrengthSnapshot, sharedStrengthTrend, strengthSignalV2Result]
   );
 
   const anchorDiagnosticsRows = useMemo(

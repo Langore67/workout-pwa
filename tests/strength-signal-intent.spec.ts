@@ -86,7 +86,7 @@ test.describe('actual Strength Signal population and contributors', () => {
         let evidence: any;
         const result = await strength.computeStrengthIndexAt(at, 28, { onEvidence: e => evidence = e });
         const input = await source(), ids: string[] = [];
-        const contributors = buildStrengthPatternContributors(input, result.bodyweight, { nowMs: at, scoringEvidence: result.intentEvidence, onIncludedSet: id => ids.push(id) });
+        const contributors = buildStrengthPatternContributors(input, result.bodyweight, { nowMs: at, scoringEvidence: evidence, onIncludedSet: id => ids.push(id) });
         const { intentEvidence, ...score } = result;
         return { score, evidence, contributors, contributorIds: ids.sort(), exposure: buildTrainingExposureContext({ ...input, asOf: at }) };
       };

@@ -213,8 +213,8 @@ function StrengthMovementBreakdown({
                   className="muted"
                   style={{ fontSize: 12, lineHeight: 1.45, marginBottom: 8 }}
                 >
-                  Contribution score (0–10): higher means the exercise is contributing
-                  more strongly to this pattern right now.
+                  Exercise score uses its admitted scoring observations. It is not an
+                  additive share of the pattern score, whose components select across the pattern.
                 </div>
 
                 {item.anchorLabel ? (
