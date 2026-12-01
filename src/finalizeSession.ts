@@ -1,5 +1,5 @@
 import { db, Readiness, SessionSummary, StoredPR, UUID } from "./db";
-import { computeAndStorePRsForSession } from "./prs";
+import { computeAndStorePRsForSession, previewPRsForSession, type PREvaluation } from "./prs";
 import type { PRHit } from "./prs";
 import { computeSessionTotalLifted } from "./lib/sessionTotalLifted";
 import { dispatchCoachDashboardRefresh } from "./lib/coachDashboardEvents";
@@ -19,17 +19,18 @@ import { requireTechniqueRecording, sessionHasTrainingIntent } from './domain/se
 export async function finalizeGymSessionWrites(
   sessionId: UUID,
   opts?: { notes?: string }
-): Promise<{ endedAt: number; prsJson: string; prHits: PRHit[] }> {
+): Promise<{ endedAt: number; prsJson: string; prHits: PRHit[]; prEvaluation?: PREvaluation }> {
   const sess = await db.sessions.get(sessionId);
   if (!sess) throw new Error("finalizeGymSessionWrites: session not found");
 
   if (await sessionHasTrainingIntent(sessionId)) {
     requireTechniqueRecording();
-    // Isolated intent workflow only: never call legacy PR engines on these sets.
+    // Evaluate candidates read-only, keeping import/recording awards inactive.
+    const prEvaluation = await previewPRsForSession(sessionId);
     const endedAt = Date.now(), prsJson = sess.prsJson ?? '[]';
     await db.sessions.update(sessionId, { endedAt, notes: (opts?.notes ?? sess.notes ?? '').trim() || undefined });
     dispatchCoachDashboardRefresh('session:update');
-    return { endedAt, prsJson, prHits: [] };
+    return { endedAt, prsJson, prHits: [], prEvaluation };
   }
 
   const endedAt = Date.now();

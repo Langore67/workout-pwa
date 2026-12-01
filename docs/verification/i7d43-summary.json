@@ -1,0 +1,401 @@
+{
+  "slice": "I.7.D.4.3",
+  "baselineCommit": "721168c",
+  "initialTreeClean": true,
+  "branch": "feature/coach-export-tightening",
+  "frozenTimestamp": "2026-11-27T13:51:00.000Z",
+  "timezone": "America/New_York",
+  "backupSha256": "2FD4B08B5A22A58D7A4924A7FBCF74F87E223044B38F84E154632CA813739B39",
+  "frozen": {
+    "chromium": {
+      "protectedAnalyticalEvidenceExactlyEqual": true,
+      "allRestoredRecordsUnchanged": true,
+      "storedSets": 5608,
+      "historicalTechniqueRecords": 89,
+      "historicalTechniqueQualifyingExposure": 0,
+      "qualifyingSetCounts": [
+        18,
+        134,
+        152,
+        358,
+        1213,
+        3120
+      ],
+      "historicalControlExposure": 563,
+      "strength": 5.328475006325869,
+      "prior14d": 9.764967901141615,
+      "delta14d": -4.436492894815746,
+      "actualAndDisplayedScoringObservations": 170,
+      "exactContributorIdentitiesEqual": true,
+      "historicalGymTrackReferences": 569,
+      "historicalPRRecords": 223,
+      "allPRFieldsAndReferencesExactlyEqual": true,
+      "historicalPRSessionsComparedReadOnly": 298,
+      "historicalPRCandidateObservations": 2698,
+      "legacyCandidateAndProposedAwardBehaviorExactlyEqual": true,
+      "historicalPRRecomputationWrites": 0,
+      "weeklyValuesAndFullScoringLedgers": 52,
+      "coach": {
+        "status": "Watch",
+        "confidence": "Moderate"
+      },
+      "exportCharacters": 102275,
+      "completeExportExactlyEqual": true,
+      "newHistoricalMetadata": 0
+    },
+    "iphone": {
+      "protectedAnalyticalEvidenceExactlyEqual": true,
+      "allRestoredRecordsUnchanged": true,
+      "storedSets": 5608,
+      "historicalTechniqueRecords": 89,
+      "historicalTechniqueQualifyingExposure": 0,
+      "qualifyingSetCounts": [
+        18,
+        134,
+        152,
+        358,
+        1213,
+        3120
+      ],
+      "historicalControlExposure": 563,
+      "strength": 5.328475006325869,
+      "prior14d": 9.764967901141615,
+      "delta14d": -4.436492894815746,
+      "actualAndDisplayedScoringObservations": 170,
+      "exactContributorIdentitiesEqual": true,
+      "historicalGymTrackReferences": 569,
+      "historicalPRRecords": 223,
+      "allPRFieldsAndReferencesExactlyEqual": true,
+      "historicalPRSessionsComparedReadOnly": 298,
+      "historicalPRCandidateObservations": 2698,
+      "legacyCandidateAndProposedAwardBehaviorExactlyEqual": true,
+      "historicalPRRecomputationWrites": 0,
+      "weeklyValuesAndFullScoringLedgers": 52,
+      "coach": {
+        "status": "Watch",
+        "confidence": "Moderate"
+      },
+      "exportCharacters": 102275,
+      "completeExportExactlyEqual": true,
+      "newHistoricalMetadata": 0
+    }
+  },
+  "reports": {
+    "final-awards": {
+      "startTime": "2026-12-01T21:58:36.776Z",
+      "duration": 74592.624,
+      "expected": 24,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "globalErrors": [],
+      "failures": []
+    },
+    "pr-regression": {
+      "startTime": "2026-12-01T21:42:19.865Z",
+      "duration": 137347.58899999998,
+      "expected": 33,
+      "skipped": 0,
+      "unexpected": 3,
+      "flaky": 0,
+      "globalErrors": [],
+      "failures": [
+        {
+          "title": "PRs show on Session Complete after finishing",
+          "project": "chromium",
+          "errors": [
+            {
+              "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+            },
+            {
+              "location": {
+                "file": "C:\\Users\\jeffa\\Documents\\workout_pwa\\workout-pwa_v2_prs\\tests\\prs.spec.ts",
+                "column": 11,
+                "line": 178
+              },
+              "message": "Error: locator.fill: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('input[placeholder*=\"lbs\" i], input[placeholder=\"weight\"], input[name=\"weight\"], input[aria-label*=\"weight\" i], input[inputmode=\"decimal\"]').first()\u001b[22m\n\u001b[2m    - locator resolved to <input readonly type=\"text\" value=\"100\" name=\"weight\" inputmode=\"none\" placeholder=\"lbs\" class=\"cell-input\" aria-label=\"weight\"/>\u001b[22m\n\u001b[2m    - fill(\"135\")\u001b[22m\n\u001b[2m  - attempting fill action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m      - element is not editable\u001b[22m\n\u001b[2m    - retrying fill action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m      - element is not editable\u001b[22m\n\u001b[2m    - retrying fill action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    52 × waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m       - element is not editable\u001b[22m\n\u001b[2m     - retrying fill action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n\n  176 |\n  177 |   // Beat baseline -> should generate prsJson\n> 178 |   await w.fill(\"135\");\n      |           ^\n  179 |   await r.fill(\"8\");\n  180 |   if (await rir.count()) await rir.fill(\"2\");\n  181 |\n    at C:\\Users\\jeffa\\Documents\\workout_pwa\\workout-pwa_v2_prs\\tests\\prs.spec.ts:178:11"
+            }
+          ]
+        },
+        {
+          "title": "PRs show on Session Complete after finishing",
+          "project": "iphone",
+          "errors": [
+            {
+              "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+            },
+            {
+              "location": {
+                "file": "C:\\Users\\jeffa\\Documents\\workout_pwa\\workout-pwa_v2_prs\\tests\\prs.spec.ts",
+                "column": 11,
+                "line": 178
+              },
+              "message": "Error: locator.fill: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('input[placeholder*=\"lbs\" i], input[placeholder=\"weight\"], input[name=\"weight\"], input[aria-label*=\"weight\" i], input[inputmode=\"decimal\"]').first()\u001b[22m\n\u001b[2m    - locator resolved to <input readonly type=\"text\" value=\"100\" name=\"weight\" inputmode=\"none\" placeholder=\"lbs\" class=\"cell-input\" aria-label=\"weight\"/>\u001b[22m\n\u001b[2m    - fill(\"135\")\u001b[22m\n\u001b[2m  - attempting fill action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m      - element is not editable\u001b[22m\n\u001b[2m    - retrying fill action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m      - element is not editable\u001b[22m\n\u001b[2m    - retrying fill action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    43 × waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m       - element is not editable\u001b[22m\n\u001b[2m     - retrying fill action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n\n  176 |\n  177 |   // Beat baseline -> should generate prsJson\n> 178 |   await w.fill(\"135\");\n      |           ^\n  179 |   await r.fill(\"8\");\n  180 |   if (await rir.count()) await rir.fill(\"2\");\n  181 |\n    at C:\\Users\\jeffa\\Documents\\workout_pwa\\workout-pwa_v2_prs\\tests\\prs.spec.ts:178:11"
+            }
+          ]
+        },
+        {
+          "title": "Gym prospective objective, completed snapshots, reload and finish without PR awards",
+          "project": "iphone",
+          "errors": [
+            {
+              "location": {
+                "file": "C:\\Users\\jeffa\\Documents\\workout_pwa\\workout-pwa_v2_prs\\tests\\technique-recording-workflow.spec.ts",
+                "column": 102,
+                "line": 32
+              },
+              "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mundefined\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n\n  30 |   const control=page.getByTestId('training-intent:rdl-track');\n  31 |   await control.getByLabel('Exercise objective',{exact:true}).selectOption('ordinary');\n> 32 |   for(let i=0;i<2;i++){await page.getByLabel('Complete set',{exact:true}).nth(i).click({force:true});await expect.poll(async()=>(await intentRows(page))[i].set.completedAt).toBeTruthy();}\n     |                                                                                                      ^\n  33 |   await control.getByLabel('Exercise objective',{exact:true}).selectOption('technique');\n  34 |   for(let i=2;i<4;i++){await page.getByLabel('Complete set',{exact:true}).nth(i).click({force:true});await expect.poll(async()=>(await intentRows(page))[i].set.completedAt).toBeTruthy();}\n  35 |   await page.reload();\n    at C:\\Users\\jeffa\\Documents\\workout_pwa\\workout-pwa_v2_prs\\tests\\technique-recording-workflow.spec.ts:32:102"
+            }
+          ]
+        }
+      ]
+    },
+    "baseline-ui": {
+      "startTime": "2026-12-01T21:48:29.312Z",
+      "duration": 47649.403999999995,
+      "expected": 1,
+      "skipped": 0,
+      "unexpected": 3,
+      "flaky": 0,
+      "globalErrors": [],
+      "failures": [
+        {
+          "title": "PRs show on Session Complete after finishing",
+          "project": "chromium",
+          "errors": [
+            {
+              "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+            },
+            {
+              "location": {
+                "file": "C:\\Users\\jeffa\\Documents\\workout_pwa\\workout-pwa_v2_prs\\tests\\prs.spec.ts",
+                "column": 11,
+                "line": 178
+              },
+              "message": "Error: locator.fill: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('input[placeholder*=\"lbs\" i], input[placeholder=\"weight\"], input[name=\"weight\"], input[aria-label*=\"weight\" i], input[inputmode=\"decimal\"]').first()\u001b[22m\n\u001b[2m    - locator resolved to <input readonly type=\"text\" value=\"100\" name=\"weight\" inputmode=\"none\" placeholder=\"lbs\" class=\"cell-input\" aria-label=\"weight\"/>\u001b[22m\n\u001b[2m    - fill(\"135\")\u001b[22m\n\u001b[2m  - attempting fill action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m      - element is not editable\u001b[22m\n\u001b[2m    - retrying fill action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m      - element is not editable\u001b[22m\n\u001b[2m    - retrying fill action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    40 × waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m       - element is not editable\u001b[22m\n\u001b[2m     - retrying fill action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n\n  176 |\n  177 |   // Beat baseline -> should generate prsJson\n> 178 |   await w.fill(\"135\");\n      |           ^\n  179 |   await r.fill(\"8\");\n  180 |   if (await rir.count()) await rir.fill(\"2\");\n  181 |\n    at C:\\Users\\jeffa\\Documents\\workout_pwa\\workout-pwa_v2_prs\\tests\\prs.spec.ts:178:11"
+            }
+          ]
+        },
+        {
+          "title": "PRs show on Session Complete after finishing",
+          "project": "iphone",
+          "errors": [
+            {
+              "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+            },
+            {
+              "location": {
+                "file": "C:\\Users\\jeffa\\Documents\\workout_pwa\\workout-pwa_v2_prs\\tests\\prs.spec.ts",
+                "column": 11,
+                "line": 178
+              },
+              "message": "Error: locator.fill: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('input[placeholder*=\"lbs\" i], input[placeholder=\"weight\"], input[name=\"weight\"], input[aria-label*=\"weight\" i], input[inputmode=\"decimal\"]').first()\u001b[22m\n\u001b[2m    - locator resolved to <input readonly type=\"text\" value=\"100\" name=\"weight\" inputmode=\"none\" placeholder=\"lbs\" class=\"cell-input\" aria-label=\"weight\"/>\u001b[22m\n\u001b[2m    - fill(\"135\")\u001b[22m\n\u001b[2m  - attempting fill action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m      - element is not editable\u001b[22m\n\u001b[2m    - retrying fill action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m      - element is not editable\u001b[22m\n\u001b[2m    - retrying fill action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    46 × waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m       - element is not editable\u001b[22m\n\u001b[2m     - retrying fill action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n\n  176 |\n  177 |   // Beat baseline -> should generate prsJson\n> 178 |   await w.fill(\"135\");\n      |           ^\n  179 |   await r.fill(\"8\");\n  180 |   if (await rir.count()) await rir.fill(\"2\");\n  181 |\n    at C:\\Users\\jeffa\\Documents\\workout_pwa\\workout-pwa_v2_prs\\tests\\prs.spec.ts:178:11"
+            }
+          ]
+        },
+        {
+          "title": "Gym prospective objective, completed snapshots, reload and finish without PR awards",
+          "project": "iphone",
+          "errors": [
+            {
+              "location": {
+                "file": "C:\\Users\\jeffa\\Documents\\workout_pwa\\workout-pwa_v2_prs\\tests\\technique-recording-workflow.spec.ts",
+                "column": 102,
+                "line": 32
+              },
+              "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mundefined\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n\n  30 |   const control=page.getByTestId('training-intent:rdl-track');\n  31 |   await control.getByLabel('Exercise objective',{exact:true}).selectOption('ordinary');\n> 32 |   for(let i=0;i<2;i++){await page.getByLabel('Complete set',{exact:true}).nth(i).click({force:true});await expect.poll(async()=>(await intentRows(page))[i].set.completedAt).toBeTruthy();}\n     |                                                                                                      ^\n  33 |   await control.getByLabel('Exercise objective',{exact:true}).selectOption('technique');\n  34 |   for(let i=2;i<4;i++){await page.getByLabel('Complete set',{exact:true}).nth(i).click({force:true});await expect.poll(async()=>(await intentRows(page))[i].set.completedAt).toBeTruthy();}\n  35 |   await page.reload();\n    at C:\\Users\\jeffa\\Documents\\workout_pwa\\workout-pwa_v2_prs\\tests\\technique-recording-workflow.spec.ts:32:102"
+            }
+          ]
+        }
+      ]
+    },
+    "recording-rerun": {
+      "startTime": "2026-12-01T21:47:06.897Z",
+      "duration": 16907.88,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "globalErrors": [],
+      "failures": []
+    },
+    "transaction": {
+      "startTime": "2026-12-01T21:57:03.512Z",
+      "duration": 11600.172999999999,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "globalErrors": [],
+      "failures": []
+    },
+    "domain-regression": {
+      "startTime": "2026-12-01T21:51:07.424Z",
+      "duration": 434651.54000000004,
+      "expected": 678,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "globalErrors": [],
+      "failures": []
+    },
+    "frozen-final": {
+      "startTime": "2026-12-01T21:52:29.976Z",
+      "duration": 515233.01,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "globalErrors": [],
+      "failures": []
+    },
+    "disabled-final": {
+      "startTime": "2026-12-01T21:52:58.482Z",
+      "duration": 44898.948000000004,
+      "expected": 6,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "globalErrors": [],
+      "failures": []
+    },
+    "disabled-last": {
+      "startTime": "2026-12-01T22:02:05.203Z",
+      "duration": 4696.749,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "globalErrors": [],
+      "failures": []
+    }
+  },
+  "typeScript": {
+    "baseline": 230,
+    "current": 230,
+    "normalizedDiagnosticMultisetEqual": true
+  },
+  "sourceInvariance": {
+    "src/domain/sets/techniqueTrainingContract.ts": true,
+    "src/domain/sets/persistedTrainingIntent.ts": true,
+    "src/domain/sets/trainingIntentRepository.ts": true,
+    "src/domain/sets/canonicalPerformedTrainingContext.ts": true,
+    "src/domain/sets/performedSetIntent.ts": true,
+    "src/domain/import/ifWorkoutV2.ts": true,
+    "src/domain/sets/recordingIntentWorkflow.ts": true,
+    "src/domain/strength/comparableTrainingContext.ts": true,
+    "src/domain/progression/exerciseProgressionContext.ts": true,
+    "src/strength/Strength.ts": true,
+    "src/strength/strengthContributors.ts": true,
+    "src/strength/strengthComparabilityEvidence.ts": true,
+    "src/strength/v2/computeStrengthSignalV2.ts": true,
+    "src/domain/goals/strengthGoalProgress.ts": true,
+    "src/domain/training/trainingExposureContext.ts": true,
+    "src/progression.ts": true,
+    "src/pages/GymPage.tsx": true,
+    "src/pages/HistoryPage.tsx": true,
+    "src/pages/SessionCompletePage.tsx": true,
+    "src/db.ts": true,
+    "src/dbBackup.ts": true,
+    "src/pages/PasteWorkoutPage.tsx": true,
+    "src/importers/importSession.ts": true,
+    "tests/prs.spec.ts": true,
+    "tests/pr-detection.spec.ts": true,
+    "tests/technique-recording-workflow.spec.ts": true
+  },
+  "changedSourceFiles": [
+    "src/finalizeSession.ts",
+    "src/prs.ts"
+  ],
+  "newFiles": [
+    "docs/technique-personal-record-safeguards.txt",
+    "docs/verification/i7d43-summary.json",
+    "playwright.technique-pr.config.ts",
+    "scripts/prepare-i7d43-baseline.mjs",
+    "scripts/summarize-i7d43-verification.mjs",
+    "src/domain/sets/personalRecordEligibility.ts",
+    "tests/structured-personal-records-disabled.spec.ts",
+    "tests/structured-personal-records-lifecycle.spec.ts",
+    "tests/structured-personal-records-production.spec.ts",
+    "tests/structured-personal-records.spec.ts"
+  ],
+  "readiness": {
+    "ordinaryStructuredCandidates": {
+      "status": "Ready with documented limitation",
+      "limitation": "Supported finite raw weighted-reps metrics and completed canonical snapshots."
+    },
+    "productiveTechniqueExclusion": {
+      "status": "Ready"
+    },
+    "practiceControlExclusion": {
+      "status": "Ready"
+    },
+    "invalidMetadataExclusion": {
+      "status": "Ready"
+    },
+    "executionCohortCompatibility": {
+      "status": "Ready with documented limitation",
+      "limitation": "Fails closed; explicit-cohort awards are blocked by missing trackPrs cohort provenance."
+    },
+    "gymRecordingAwards": {
+      "status": "Blocked",
+      "limitation": "Normal structured completion remains non-awarding; only explicit E2E isolated awards tested."
+    },
+    "version2ImportAwards": {
+      "status": "Blocked",
+      "limitation": "Intentional PR isolation remains; normal atomic award integration required before activation."
+    },
+    "historicalCorrections": {
+      "status": "Ready with documented limitation",
+      "limitation": "No automatic PR mutation; excluded source references require Q.2 reconciliation."
+    },
+    "duplicateAndTransactionSafety": {
+      "status": "Ready with documented limitation",
+      "limitation": "Prospective isolated service is atomic, including caller transactions; normal workflow wiring still required."
+    },
+    "backupRestore": {
+      "status": "Ready"
+    },
+    "legacyCompatibility": {
+      "status": "Ready"
+    },
+    "existingPresentation": {
+      "status": "Ready with documented limitation",
+      "limitation": "Unchanged. Dormant/older PR UI issues deferred to Q.2."
+    },
+    "unsupportedAssistedDurationDistance": {
+      "status": "Blocked",
+      "limitation": "No safe new metric policy/support inferred; explicit E.1/Q.2 decisions required."
+    },
+    "historicalPRReconciliation": {
+      "status": "Deferred to Q.2 without affecting prospective activation",
+      "limitation": "Preserve achievements; unresolved source metrics fail closed for affected comparisons."
+    },
+    "unrestrictedProductionActivation": {
+      "status": "Blocked"
+    }
+  },
+  "productionBuildPassed": true,
+  "whitespacePassed": true,
+  "productionCapabilitiesActivated": false,
+  "committed": false,
+  "pushed": false,
+  "deployed": false,
+  "normalStructuredGymAwardsEnabled": false,
+  "version2ImportAwardsEnabled": false,
+  "baselineFailures": [
+    "PRs show on Session Complete after finishing: read-only keypad input fill timeout in both engines; reproduced on721168c."
+  ],
+  "intermittentFailures": [
+    "iPhone recording completion poll: reproduced on721168c; current rerun passes unchanged original timeout."
+  ],
+  "introducedIssuesResolved": [
+    "Static Vite capability dependency broke Node collection; changed to lazy use of the same gate.",
+    "Lazy import could outlive caller transaction; Dexie.waitFor now preserves transaction lifetime, verified with full DB equality."
+  ],
+  "fixtureCorrections": [
+    "Real restore adds one existing audit-log event; PR/non-log records are compared exactly and that event separately asserted."
+  ],
+  "introducedFailuresRemaining": [],
+  "artifacts": "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7d43-review"
+}
