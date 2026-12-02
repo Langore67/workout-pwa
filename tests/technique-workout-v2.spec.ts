@@ -47,9 +47,11 @@ for (const [name, body, objectives, exposures] of [
     expect(result.effective.map(r => r.exposure)).toEqual(exposures);
     expect(result.effective).toEqual(result.preview);
     expect(result.rows.every(r => r.trainingIntent?.snapshot?.operation === 'completion')).toBe(true);
-    expect(result.imported.prsComputed).toBe(false);
-    expect(result.prs).toEqual([]);
-    expect(result.sessions[0].prsJson).toBeUndefined();
+    expect(result.imported.prsComputed).toBe(true);
+    const awarding = ['ordinary', 'mixed prospective', 'one-set override'].includes(name);
+    expect(result.prs).toHaveLength(awarding ? 1 : 0);
+    expect(result.imported.prEvaluation.hits).toHaveLength(awarding ? 1 : 0);
+    expect(JSON.parse(result.sessions[0].prsJson!)).toEqual(result.imported.prEvaluation.hits);
     expect(result.tracks.every(t => t.trackType === 'hypertrophy' && !('trainingIntent' in t))).toBe(true);
   });
 }

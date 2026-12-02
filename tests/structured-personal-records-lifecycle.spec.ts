@@ -51,13 +51,13 @@ test('gated importer, recording, restore and completed defaults give equivalent 
     await repo.setOccurrenceTrainingIntent(item.id, { objective: 'ordinary', exposure: 'practice', executionStandard: { kind: 'cohort', exerciseId: 'rdl', cohortId: 'new-default' } });
     return { before, restored, recorded, changedDefaults: await summarize(), imported, prs: await db.trackPrs.toArray() };
   }, NOW);
-  expect(r.before.prEvaluation.candidates.filter(row => row.eligible)).toHaveLength(2); expect(r.before.prEvaluation.hits[0].hits).toEqual(['volume', 'weight', 'e1rm']); expect(r.before.actualAwards).toEqual([]); expect(r.restored).toEqual(r.before); expect(r.recorded).toEqual(r.before); expect(r.changedDefaults).toEqual(r.before);
+  expect(r.before.prEvaluation.candidates.filter(row => row.eligible)).toHaveLength(2); expect(r.before.prEvaluation.hits).toEqual([]); expect(r.imported.prEvaluation.hits[0].hits).toEqual(['volume', 'weight', 'e1rm']); expect(r.before.actualAwards).toEqual([]); expect(r.restored).toEqual(r.before); expect(r.recorded).toEqual(r.before); expect(r.changedDefaults).toEqual(r.before);
   expect(r.before.gym?.bestWeight).toBe(135); expect(r.before.contributorIds).toHaveLength(2); fs.mkdirSync(DIR, { recursive: true }); fs.writeFileSync(`${DIR}/lifecycle-${info.project.name}.json`, JSON.stringify(r, null, 2));
   expect(r.before.events.filter(e => e.kind !== 'control')).toHaveLength(4);
   expect(r.before.events.filter(e => e.kind === 'control')).toHaveLength(1);
   expect(r.before.strength.intentEvidence?.observations).toHaveLength(2);
   expect(r.before.progression).toMatchObject({ observationCount: 1, direction: 'insufficient_context', recentObservations: [{ volume: 3120, maxLoad: 135 }] });
   expect(r.before.assessment.state).toBe('insufficient_comparable_evidence');
-  expect(r.prs).toEqual([]); expect(r.imported.prsComputed).toBe(false);
+  expect(r.prs).toHaveLength(1); expect(r.prs[0]).toMatchObject({ bestWeightValue: 135, bestVolumeValue: 1620, bestE1RMValue: 189, bestWeightSessionId: r.imported.sessionId }); expect(r.imported.prsComputed).toBe(true);
   await info.attach('gated-lifecycle.json', { body: JSON.stringify(r, null, 2), contentType: 'application/json' });
 });

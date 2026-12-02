@@ -25,7 +25,7 @@ async function intentRows(page: Page) {
     return Promise.all(sets.map(async set=>{const track=(await db.tracks.get(set.trackId))!; const item=items.find(i=>i.id===set.trainingIntent?.occurrenceId)??items.find(i=>i.trackId===set.trackId)!;return {set,result:resolveStoredTrainingIntent(set,item,track,canonicalTrainingExerciseId(track,exercises))};}));
   });
 }
-test('Gym prospective objective, completed snapshots, reload and finish without PR awards',async({page},info)=>{
+test('Gym prospective objective, completed snapshots, reload and supported ordinary PR awards',async({page},info)=>{
   await page.goto('/gym/session');
   const control=page.getByTestId('training-intent:rdl-track');
   await control.getByLabel('Exercise objective',{exact:true}).selectOption('ordinary');
@@ -50,7 +50,7 @@ test('Gym prospective objective, completed snapshots, reload and finish without 
   await page.getByRole('button',{name:/Finish Session/i}).last().click();
   await expect(page).toHaveURL(/\/complete\/session/);
   const prs=await page.evaluate(async()=>{const{db}=await import('/src/db.ts');return {records:await db.trackPrs.toArray(),session:await db.sessions.get('session')};});
-  expect(prs.records).toEqual([]);expect(prs.session?.prsJson).toBeUndefined();expect(prs.session?.endedAt).toBeTruthy();
+  expect(prs.records).toHaveLength(1);expect(prs.records[0]).toMatchObject({bestWeightValue:135,bestVolumeValue:1620,bestE1RMValue:189,bestWeightSessionId:'session'});expect(JSON.parse(prs.session!.prsJson!)[0].hits).toEqual(['volume','weight','e1rm']);expect(prs.session?.endedAt).toBeTruthy();
 });
 
 test('pending per-set override, practice, removal, RIR and single-set isolation',async({page})=>{

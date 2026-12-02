@@ -252,27 +252,23 @@ test('legacy awards in a mixed session are not suppressed by structured exclusio
   fs.writeFileSync(`${DIR}/mixed-legacy-restore-${info.project.name}.json`, JSON.stringify(r, null, 2));
 });
 
-test('structured Gym completion evaluates ordinary candidates but awards remain inactive; synthetic isolated awards render accurately', async ({ page }, info) => {
+test('normal structured Gym completion commits awards and repeated finish preserves evidence', async ({ page }, info) => {
   await page.evaluate(async () => {
     const f = (window as any).__pr; await f.add('gym', f.ordinary, { createdAt: f.now - 1800000, completedAt: f.now - 1800000 }); await f.db.sessions.update('gym', { startedAt: f.now - 3600000, endedAt: undefined });
   });
   await page.addInitScript(now => { Date.now = () => now; }, NOW);
   await page.goto('/gym/gym'); await page.getByRole('button', { name: /Finish Session/i }).last().click();
   await expect(page).toHaveURL(/\/complete\/gym/);
-  await expect(page.getByRole('heading', { name: 'PRs (quiet)' })).toHaveCount(0);
-  await page.screenshot({ path: `${DIR}/gym-non-awarding-${info.project.name}.png`, fullPage: true });
-  const r = await page.evaluate(async () => {
-    const { db } = await import('/src/db.ts'); const { computeAndStorePRsForSession } = await import('/src/prs.ts');
-    const before = await db.trackPrs.toArray();
-    const finalizer = await (await import('/src/finalizeSession.ts')).finalizeGymSessionWrites('gym');
-    const hits = await computeAndStorePRsForSession('gym', { isolatedStructuredAwards: true });
-    // Explicit isolated UI fixture only; normal finalization remains non-awarding.
-    await db.sessions.update('gym', { prsJson: JSON.stringify(hits) });
-    return { before, hits, finalizer, records: await db.trackPrs.toArray() };
-  });
-  expect(r.before).toEqual([]); expect(r.hits).toHaveLength(1);
-  expect(r.finalizer.prEvaluation?.candidates[0].eligible).toBe(true); expect(r.finalizer.prHits).toEqual([]);
   await expect(page.getByRole('heading', { name: 'PRs (quiet)' })).toBeVisible();
-  await page.screenshot({ path: `${DIR}/isolated-award-${info.project.name}.png`, fullPage: true });
-  fs.writeFileSync(`${DIR}/ui-award-${info.project.name}.json`, JSON.stringify(r, null, 2));
+  const r = await page.evaluate(async () => {
+    const { db } = await import('/src/db.ts');
+    const records = await db.trackPrs.toArray(), session = await db.sessions.get('gym');
+    const repeated = await (await import('/src/finalizeSession.ts')).finalizeGymSessionWrites('gym');
+    return { records, session, repeated, unchanged: JSON.stringify([records, session]) === JSON.stringify([await db.trackPrs.toArray(), await db.sessions.get('gym')]) };
+  });
+  expect(r.records[0]).toMatchObject({ bestWeightValue: 135, bestVolumeValue: 1620, bestE1RMValue: 189, bestWeightSessionId: 'gym', bestWeightAt: NOW - 1800000 });
+  expect(JSON.parse(r.session!.prsJson!)[0].hits).toEqual(['volume', 'weight', 'e1rm']);
+  expect(r.repeated.prHits).toEqual([]); expect(r.unchanged).toBe(true);
+  await page.screenshot({ path: DIR + '/normal-gym-award-' + info.project.name + '.png', fullPage: true });
+  fs.writeFileSync(DIR + '/ui-award-' + info.project.name + '.json', JSON.stringify(r, null, 2));
 });

@@ -1230,8 +1230,12 @@ export default function GymPage() {
   }
 
   async function finish() {
-    await finalizeCurrentSession();
-    nav(`/complete/${sessionId}`);
+    try {
+      await finalizeCurrentSession();
+      nav(`/complete/${sessionId}`);
+    } catch (err: any) {
+      window.alert(err?.message || 'Finish failed. Please try again.');
+    }
   }
 
   /* ------------------------------------------------------------------------

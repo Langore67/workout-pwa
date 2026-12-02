@@ -37,14 +37,20 @@ export async function previewPRsForSession(sessionId: string): Promise<PREvaluat
   return evaluateSessionPRs(sessionId, false, true);
 }
 
-export async function computeAndStorePRsForSession(sessionId: string, options?: { isolatedStructuredAwards: true }): Promise<PRHit[]> {
-  if (options?.isolatedStructuredAwards) {
+type StructuredPRWorkflow = { structuredWorkflow: 'gym' | 'v2Import' };
+export function computeAndStorePRsForSession(sessionId: string, options: StructuredPRWorkflow): Promise<PREvaluation>;
+export function computeAndStorePRsForSession(sessionId: string, options?: { isolatedStructuredAwards: true }): Promise<PRHit[]>;
+export async function computeAndStorePRsForSession(sessionId: string, options?: { isolatedStructuredAwards: true } | StructuredPRWorkflow): Promise<PRHit[] | PREvaluation> {
+  if (options) {
     // Dynamic loading keeps ordinary Node parser imports independent of Vite's
     // capability module. Keep any caller transaction alive during that import.
     const { requireTechniqueRecording } = await Dexie.waitFor(import('./domain/sets/recordingIntentWorkflow'));
     requireTechniqueRecording(); // DEV + E2E only; no public activation
-    return db.transaction('rw', [db.sessions, db.sets, db.sessionItems, db.tracks, db.exercises, db.trackPrs], async () =>
-      (await evaluateSessionPRs(sessionId, true, true)).hits);
+    const evaluation = await db.transaction('rw', [db.sessions, db.sets, db.sessionItems, db.tracks, db.exercises, db.trackPrs], async () =>
+      evaluateSessionPRs(sessionId, true, true));
+    // Workflow callers need the deterministic candidate/comparison reasons as
+    // well as committed hits. The original API keeps its PRHit[] contract.
+    return 'structuredWorkflow' in options ? evaluation : evaluation.hits;
   }
   return (await evaluateSessionPRs(sessionId, true, false)).hits;
 }

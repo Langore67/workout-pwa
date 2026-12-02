@@ -276,7 +276,7 @@ test.describe('actual Strength Signal population and contributors', () => {
     expect(r.before.evidence.observations).toHaveLength(2);
     expect(r.before.contributorIds).toEqual(r.before.evidence.observations.map((s: any) => s.setId).sort());
     expect(r.before.exposure.windows.allHistory.taxonomy).toMatchObject({ qualifyingSetCount: 4, controlExposureCount: 1 });
-    expect(r.prs).toEqual([]); expect(r.imported.prsComputed).toBe(false);
+    expect(r.prs).toHaveLength(1); expect(r.prs[0]).toMatchObject({ bestWeightValue: 135, bestVolumeValue: 1620, bestE1RMValue: 189, bestWeightSessionId: r.imported.sessionId }); expect(r.imported.prsComputed).toBe(true);
     expect(r.beforeEffective.every((x: any) => x.executionStandard.kind === 'unknown')).toBe(true);
     await info.attach('gated-strength-lifecycle.json', { body: JSON.stringify(r, null, 2), contentType: 'application/json' });
   });

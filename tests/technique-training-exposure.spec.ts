@@ -114,7 +114,7 @@ test('V2 and recording repository produce identical exposure; backup restores ev
  expect(result.before.patterns).toEqual(Array(5).fill('hinge'));
  expect(result.before.objectives).toEqual(['ordinary','technique_development','ordinary','technique_development','technique_development']);
  expect(result.restored).toEqual(result.before);expect(result.recorded).toEqual(result.before);expect(result.changedDefaults).toEqual(result.before);
- expect(result.prs).toEqual([]);expect(result.imported.prsComputed).toBe(false);expect(result.cohorts.every(c=>c===undefined)).toBe(true);
+ expect(result.prs).toHaveLength(1);expect(result.prs[0]).toMatchObject({bestWeightValue:135,bestVolumeValue:1620,bestE1RMValue:189,bestWeightSessionId:result.imported.sessionId});expect(result.imported.prsComputed).toBe(true);expect(result.cohorts.every(c=>c===undefined)).toBe(true);
  await info.attach('I7D1-lifecycle.json',{body:JSON.stringify(result,null,2),contentType:'application/json'});
 });
 

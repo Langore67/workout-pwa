@@ -202,7 +202,7 @@ test('gated importer, recording, restore and completed defaults give equivalent 
   expect(r.before.strength.intentEvidence?.observations).toHaveLength(2);
   expect(r.before.progression).toMatchObject({ observationCount: 1, direction: 'insufficient_context', recentObservations: [{ volume: 3120, maxLoad: 135 }] });
   expect(r.before.assessment.state).toBe('insufficient_comparable_evidence');
-  expect(r.prs).toEqual([]); expect(r.imported.prsComputed).toBe(false);
+  expect(r.prs).toHaveLength(1); expect(r.prs[0]).toMatchObject({ bestWeightValue: 135, bestVolumeValue: 1620, bestE1RMValue: 189, bestWeightSessionId: r.imported.sessionId }); expect(r.imported.prsComputed).toBe(true);
   await info.attach('gated-lifecycle.json', { body: JSON.stringify(r, null, 2), contentType: 'application/json' });
 });
 

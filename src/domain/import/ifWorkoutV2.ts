@@ -4,6 +4,7 @@ import { inspectIfWorkoutContract } from './ifWorkoutContract';
 import { resolvePerformedTrainingContract, validateTechniqueDesignation, type TechniqueDesignation } from '../sets/techniqueTrainingContract';
 import { assertUsableResolution, canonicalTrainingExerciseId } from '../sets/persistedTrainingIntent';
 import { addTrainingIntentSet, setOccurrenceTrainingIntent } from '../sets/trainingIntentRepository';
+import { computeAndStorePRsForSession } from '../../prs';
 
 /** Not advertised or connected to any recording UI. Never enable in a production
  * build before analytical intent integration AND PR safety have been accepted. */
@@ -145,7 +146,7 @@ export async function previewIfWorkoutV2(text: string, bindings: V2Binding[]) {
  * URL parameter, storage flag or production UI can activate this path. */
 export async function importIfWorkoutV2ForIsolatedTest(text: string, bindings: V2Binding[], capability: { isolatedTest: true }) {
   if (!V2_ISOLATED_IMPORT_ENABLED || capability?.isolatedTest !== true) throw new V2ImportError(1, 'Version 2 import is inactive pending analytical and PR safety integration.');
-  return db.transaction('rw', [db.exercises, db.tracks, db.sessions, db.sessionItems, db.sets], async () => {
+  return db.transaction('rw', [db.exercises, db.tracks, db.sessions, db.sessionItems, db.sets, db.trackPrs], async () => {
     const { workout, occurrences } = await previewIfWorkoutV2(text, bindings);
     const clock = (time = '12:00') => new Date(`${workout.date}T${time}:00`).getTime();
     const startedAt = clock(workout.start), endedAt = clock(workout.end ?? workout.start);
@@ -162,6 +163,8 @@ export async function importIfWorkoutV2ForIsolatedTest(text: string, bindings: V
         else await addTrainingIntentSet({ ...step.set, id: uuid(), sessionId, trackId, createdAt: startedAt + sequence++, completedAt: endedAt }, id, step.override);
       }
     }
-    return { sessionId, setCount: sequence, prsComputed: false as const };
+    const prEvaluation = await computeAndStorePRsForSession(sessionId, { structuredWorkflow: 'v2Import' });
+    await db.sessions.update(sessionId, { prsJson: JSON.stringify(prEvaluation.hits) });
+    return { sessionId, setCount: sequence, prsComputed: true as const, prEvaluation };
   });
 }

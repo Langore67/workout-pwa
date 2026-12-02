@@ -1,5 +1,5 @@
 import { db, Readiness, SessionSummary, StoredPR, UUID } from "./db";
-import { computeAndStorePRsForSession, previewPRsForSession, type PREvaluation } from "./prs";
+import { computeAndStorePRsForSession, type PREvaluation } from "./prs";
 import type { PRHit } from "./prs";
 import { computeSessionTotalLifted } from "./lib/sessionTotalLifted";
 import { dispatchCoachDashboardRefresh } from "./lib/coachDashboardEvents";
@@ -25,12 +25,22 @@ export async function finalizeGymSessionWrites(
 
   if (await sessionHasTrainingIntent(sessionId)) {
     requireTechniqueRecording();
-    // Evaluate candidates read-only, keeping import/recording awards inactive.
-    const prEvaluation = await previewPRsForSession(sessionId);
-    const endedAt = Date.now(), prsJson = sess.prsJson ?? '[]';
-    await db.sessions.update(sessionId, { endedAt, notes: (opts?.notes ?? sess.notes ?? '').trim() || undefined });
+    const result = await db.transaction('rw', [db.sessions, db.sets, db.sessionItems, db.tracks, db.exercises, db.trackPrs, db.templates], async () => {
+      const current = await db.sessions.get(sessionId);
+      if (!current || current.deletedAt) throw new Error('Session is unavailable.');
+      // Serialize overlapping finish requests. Never erase committed evidence or
+      // reinterpret an already completed session after a historical correction.
+      if (current.endedAt) return { endedAt: current.endedAt, prsJson: current.prsJson ?? '[]', prHits: [] as PRHit[] };
+      const endedAt = Date.now();
+      await db.sessions.update(sessionId, { endedAt, notes: (opts?.notes ?? current.notes ?? '').trim() || undefined });
+      const prEvaluation = await computeAndStorePRsForSession(sessionId, { structuredWorkflow: 'gym' });
+      const prHits = prEvaluation.hits, prsJson = JSON.stringify(prHits);
+      await db.sessions.update(sessionId, { prsJson });
+      if (current.templateId) await db.templates.update(current.templateId, { lastPerformedAt: endedAt } as any);
+      return { endedAt, prsJson, prHits, prEvaluation };
+    });
     dispatchCoachDashboardRefresh('session:update');
-    return { endedAt, prsJson, prHits: [], prEvaluation };
+    return result;
   }
 
   const endedAt = Date.now();
