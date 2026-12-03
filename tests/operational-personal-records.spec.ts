@@ -177,7 +177,7 @@ test('normal import retains explicit limitation reasons and independent metric a
         if (kind === 'inconsistent-volume') await f.db.trackPrs.update('bench', { bestVolumeValue: 999 });
       }
       const beforePRs = await f.db.trackPrs.toArray();
-      const body = `bench\n${candidateKnown ? 'Execution: ' + JSON.stringify(cohort(kind === 'different-known' ? 'B' : 'A')) + '\n' : ''}work 135x12 @2`;
+      const body = `bench\n${candidateKnown ? 'Execution: ' + JSON.stringify(cohort(kind === 'different-known' ? 'B' : 'A')) + '\n' : ''}${kind === 'duration' ? 'work 30s' : 'work 135x12 @2'}`;
       const text = f.text.slice(0, f.text.indexOf('\nbench')) + '\n' + body;
       const result = await f.commit(text, [f.bindings[0]]);
       rows.push({ kind, result, beforePRs, afterPRs: await f.db.trackPrs.toArray(), sets: await f.db.sets.where('sessionId').equals(result.sessionId).toArray() });

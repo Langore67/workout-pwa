@@ -4,10 +4,10 @@ import { createHash } from 'node:crypto';
 const NOW = Date.parse('2026-11-27T13:51:00.000Z');
 const FILE = 'C:/Users/jeffa/Downloads/workoutapp_backup_2026-11-28_090027.json';
 const HASH = '2FD4B08B5A22A58D7A4924A7FBCF74F87E223044B38F84E154632CA813739B39';
-const DIRECTORY = 'C:/Users/jeffa/AppData/Local/Temp/ironforge-i7d44-review';
+const DIRECTORY = 'C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e1-review';
 const hash = () => createHash('sha256').update(fs.readFileSync(FILE)).digest('hex').toUpperCase();
 test('frozen contributor identity reconciliation and protected analytical evidence', async ({ page }, info) => {
-  test.skip(!process.env.IRONFORGE_I7D44_AUDIT, 'Opt-in private backup audit.');
+  test.skip(!process.env.IRONFORGE_I7E1_AUDIT, 'Opt-in private backup audit.');
   test.setTimeout(900000); expect(hash()).toBe(HASH);
   const phase = 'after';
   await page.route('**/__d41', r => r.fulfill({ contentType: 'text/html', body: '<html>Isolated contributor audit</html>' }));
@@ -61,12 +61,12 @@ test('frozen contributor identity reconciliation and protected analytical eviden
         protectedEvidence = { metrics, state, report, text: formatCoachReportText(report), trend, current: score, prior, traces, priorLedger };
       } finally { Date.now = oldNow; }
     }
-    const gym = await import('/src/progression.ts'), oldGym = await import('/coverage/i7d44-baseline/progression.ts');
+    const gym = await import('/src/progression.ts'), oldGym = await import('/coverage/i7e1-baseline/progression.ts');
     const savedNow = Date.now; Date.now = () => now;
     let gymReferences: any[], prSessions: any[] = [];
     try { gymReferences = await Promise.all([...new Set(input.sets.map((set: any) => set.trackId))].sort().map(async trackId => ({ trackId, baseline: await oldGym.getBestSessionLastNDays(trackId, 5), current: await gym.getBestSessionLastNDays(trackId, 5) }))); }
     finally { Date.now = savedNow; }
-    const prs = await import('/src/prs.ts'), baselinePrs = await import('/coverage/i7d44-baseline/prs.ts');
+    const prs = await import('/src/prs.ts'), baselinePrs = await import('/coverage/i7e1-baseline/prs.ts');
     const savedPRNow = Date.now; Date.now = () => now;
     try { for (const session of input.sessions) {
       const baselineEvaluation = await baselinePrs.previewPRsForSession(session.id);
@@ -91,7 +91,7 @@ test('frozen contributor identity reconciliation and protected analytical eviden
   expect(result.ids.slice().sort()).toEqual((phase === 'before' ? result.oldIds : result.ledger.observations.map((row: any) => row.setId)).slice().sort());
   expect(result.recordsUnchanged).toBe(true); expect(result.historicalSetCount).toBe(5608); expect(result.techniqueRecords).toBe(89); expect(result.newMetadata).toBe(0);
   if (phase === 'after') {
-    const baseline = JSON.parse(fs.readFileSync(`C:/Users/jeffa/AppData/Local/Temp/ironforge-i7d43-review/after-${info.project.name}.json`, 'utf8'));
+    const baseline = JSON.parse(fs.readFileSync(`C:/Users/jeffa/AppData/Local/Temp/ironforge-i7d44-review/after-${info.project.name}.json`, 'utf8'));
     expect(result.protectedEvidence).toEqual(baseline.protectedEvidence);
     expect(result.score).toEqual(baseline.score); expect(result.ledger).toEqual(baseline.ledger);
     expect(result.display).toEqual(baseline.display); expect(result.ids).toEqual(baseline.ids);
