@@ -1,0 +1,209 @@
+{
+  "slice": "I.7.D.4.1",
+  "baselineCommit": "7559174",
+  "initialTreeClean": true,
+  "branch": "feature/coach-export-tightening",
+  "frozenTimestamp": "2026-11-27T13:51:00.000Z",
+  "timezone": "America/New_York",
+  "backupSha256": "2FD4B08B5A22A58D7A4924A7FBCF74F87E223044B38F84E154632CA813739B39",
+  "frozen": {
+    "chromium": {
+      "exact": {
+        "metrics": true,
+        "state": true,
+        "report": true,
+        "text": true,
+        "trend": true,
+        "current": true,
+        "prior": true,
+        "weeklyScoringInputs": true,
+        "currentScoringInputs": true,
+        "priorScoringInputs": true
+      },
+      "sets": 5608,
+      "historicalTechnique": 89,
+      "historicalMetadata": 0,
+      "recordsUnchanged": true,
+      "qualifyingCounts": [
+        18,
+        134,
+        152,
+        358,
+        1213,
+        3120
+      ],
+      "controlExposure": 563,
+      "currentStrength": 5.328475006325869,
+      "priorStrength": 9.764967901141615,
+      "delta14d": -4.436492894815746,
+      "weeklyPoints": 52,
+      "exportCharacters": 102275,
+      "coach": {
+        "status": "Watch",
+        "confidence": "Moderate"
+      },
+      "actualCurrentObservations": 170,
+      "previousDisplayedObservations": 193,
+      "correctedDisplayedObservations": 170
+    },
+    "iphone": {
+      "exact": {
+        "metrics": true,
+        "state": true,
+        "report": true,
+        "text": true,
+        "trend": true,
+        "current": true,
+        "prior": true,
+        "weeklyScoringInputs": true,
+        "currentScoringInputs": true,
+        "priorScoringInputs": true
+      },
+      "sets": 5608,
+      "historicalTechnique": 89,
+      "historicalMetadata": 0,
+      "recordsUnchanged": true,
+      "qualifyingCounts": [
+        18,
+        134,
+        152,
+        358,
+        1213,
+        3120
+      ],
+      "controlExposure": 563,
+      "currentStrength": 5.328475006325869,
+      "priorStrength": 9.764967901141615,
+      "delta14d": -4.436492894815746,
+      "weeklyPoints": 52,
+      "exportCharacters": 102275,
+      "coach": {
+        "status": "Watch",
+        "confidence": "Moderate"
+      },
+      "actualCurrentObservations": 170,
+      "previousDisplayedObservations": 193,
+      "correctedDisplayedObservations": 170
+    }
+  },
+  "reports": {
+    "after-audit": {
+      "startTime": "2026-12-01T17:35:43.727Z",
+      "duration": 380918.978,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": []
+    },
+    "before-screenshots": {
+      "startTime": "2026-12-01T17:35:31.109Z",
+      "duration": 299130.213,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": []
+    },
+    "after-screenshots": {
+      "startTime": "2026-12-01T17:39:46.238Z",
+      "duration": 267772.154,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": []
+    },
+    "focused-final": {
+      "startTime": "2026-12-01T17:46:41.868Z",
+      "duration": 18340.57,
+      "expected": 10,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": []
+    },
+    "component": {
+      "startTime": "2026-12-01T17:44:08.768Z",
+      "duration": 4559.156000000001,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": []
+    },
+    "history": {
+      "startTime": "2026-12-01T17:44:18.187Z",
+      "duration": 8220.93,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": []
+    },
+    "regression": {
+      "startTime": "2026-12-01T17:37:13.745Z",
+      "duration": 214848.048,
+      "expected": 428,
+      "skipped": 4,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": []
+    },
+    "disabled": {
+      "startTime": "2026-12-01T17:41:47.009Z",
+      "duration": 12222.21,
+      "expected": 4,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": []
+    }
+  },
+  "typeScript": {
+    "baseline": 230,
+    "current": 230,
+    "normalizedMultisetEqual": true
+  },
+  "sourceInvariance": {
+    "src/strength/Strength.ts": true,
+    "src/domain/strength/strengthSignalIntentEligibility.ts": true,
+    "src/domain/training/trainingExposureContext.ts": true,
+    "src/domain/progression/exerciseProgressionContext.ts": true,
+    "src/strength/strengthComparabilityEvidence.ts": true,
+    "src/domain/strength/comparableTrainingContext.ts": true,
+    "src/strength/v2/computeStrengthSignalV2.ts": true,
+    "src/domain/goals/strengthGoalProgress.ts": true,
+    "src/lib/coachExport/cardioStrengthInterferenceContext.ts": true,
+    "src/domain/import/ifWorkoutV2.ts": true,
+    "src/domain/sets/recordingIntentWorkflow.ts": true
+  },
+  "changedSourceFiles": [
+    "src/components/performance/DashboardChartCard.tsx",
+    "src/pages/PerformanceDashboardPage.tsx",
+    "src/strength/strengthContributors.ts"
+  ],
+  "productionBuildPassed": true,
+  "whitespace": {
+    "passed": true,
+    "newFiles": [
+      "docs/strength-contributor-correction.txt",
+      "docs/verification/i7d41-summary.json",
+      "playwright.technique-contributors.config.ts",
+      "scripts/prepare-i7d41-baseline.mjs",
+      "scripts/summarize-i7d41-verification.mjs",
+      "tests/strength-contributor-correction.spec.ts",
+      "tests/strength-contributor-ledger.spec.ts"
+    ]
+  },
+  "productionCapabilitiesActivated": false,
+  "committed": false,
+  "pushed": false,
+  "deployed": false,
+  "authorizedPresentationChanges": [
+    "Canonical contributor identities and counts.",
+    "Per-exercise contributor scores from admitted observations using the existing formula helper.",
+    "Associated exercise counts and directly associated explanation wording."
+  ],
+  "artifacts": "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7d41-review"
+}

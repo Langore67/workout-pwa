@@ -1,6 +1,7 @@
 import { db, SetEntry, TrackPRs, Track } from './db';
+import Dexie from 'dexie';
 import { computeE1RM, computeScoredE1RM } from "./strength/Strength";
-import { isStrengthTrackType } from "./domain/trackingMode";
+import { resolvePRCandidate, ordinaryPRAwardCompatibility, type PRCandidateDecision } from './domain/sets/personalRecordEligibility';
 
 export type PRType = 'volume' | 'weight' | 'e1rm';
 
@@ -24,28 +25,99 @@ function prOrder(t: PRType): number {
   return 2;
 }
 
-export async function computeAndStorePRsForSession(sessionId: string): Promise<PRHit[]> {
+export type PREvaluation = {
+  candidates: PRCandidateDecision[];
+  comparisons: { setId: string; metric: PRType; compatible: boolean; reasons: string[] }[];
+  hits: PRHit[];
+  proposedRecords: TrackPRs[];
+};
+
+/** Read-only evaluation of the same PR kernel. Hits are proposals, never awards. */
+export async function previewPRsForSession(sessionId: string): Promise<PREvaluation> {
+  return evaluateSessionPRs(sessionId, false, true);
+}
+
+type StructuredPRWorkflow = { structuredWorkflow: 'gym' | 'v2Import' };
+export function computeAndStorePRsForSession(sessionId: string, options: StructuredPRWorkflow): Promise<PREvaluation>;
+export function computeAndStorePRsForSession(sessionId: string, options?: { isolatedStructuredAwards: true }): Promise<PRHit[]>;
+export async function computeAndStorePRsForSession(sessionId: string, options?: { isolatedStructuredAwards: true } | StructuredPRWorkflow): Promise<PRHit[] | PREvaluation> {
+  if (options) {
+    // Dynamic loading keeps ordinary Node parser imports independent of Vite's
+    // capability module. Keep any caller transaction alive during that import.
+    const { requireTechniqueRecording } = await Dexie.waitFor(import('./domain/sets/recordingIntentWorkflow'));
+    requireTechniqueRecording(); // DEV + E2E only; no public activation
+    const evaluation = await db.transaction('rw', [db.sessions, db.sets, db.sessionItems, db.tracks, db.exercises, db.trackPrs], async () =>
+      evaluateSessionPRs(sessionId, true, true));
+    // Workflow callers need the deterministic candidate/comparison reasons as
+    // well as committed hits. The original API keeps its PRHit[] contract.
+    return 'structuredWorkflow' in options ? evaluation : evaluation.hits;
+  }
+  return (await evaluateSessionPRs(sessionId, true, false)).hits;
+}
+
+async function evaluateSessionPRs(sessionId: string, persist: boolean, structuredAwards: boolean): Promise<PREvaluation> {
+  const evaluation: PREvaluation = { candidates: [], comparisons: [], hits: [], proposedRecords: [] };
   const sets = await db.sets.where('sessionId').equals(sessionId).toArray();
-  if (!sets.length) return [];
+  if (!sets.length) return evaluation;
 
   const working = sets.filter(
     s => s.setType === 'working' && typeof s.weight === 'number' && typeof s.reps === 'number'
   );
-  if (!working.length) return [];
-
-  const trackIds = Array.from(new Set(working.map(s => s.trackId)));
-  const tracks = (await db.tracks.bulkGet(trackIds)).filter(Boolean) as Track[];
+  const [sessionItems, exercises] = await Promise.all([db.sessionItems.toArray(), db.exercises.toArray()]);
+  const allTrackIds = Array.from(new Set(sets.map(s => s.trackId)));
+  const tracks = (await db.tracks.bulkGet(allTrackIds)).filter(Boolean) as Track[];
   const trackById = new Map(tracks.map(t => [t.id, t]));
+  for (const set of sets) {
+    const track = trackById.get(set.trackId);
+    evaluation.candidates.push(track ? resolvePRCandidate({ set, track, exercises, sessionItems })
+      : { setId: set.id, trackId: set.trackId, structured: set.trainingIntent !== undefined, eligible: false, reasons: ['missing_track'] });
+  }
+  const bySet = new Map(evaluation.candidates.map(row => [row.setId, row]));
+  const session = evaluation.candidates.some(row => row.structured) ? await db.sessions.get(sessionId) : undefined;
+  const trackIds = Array.from(new Set(working.map(s => s.trackId)));
 
   const hits: PRHit[] = [];
 
   for (const trackId of trackIds) {
     const track = trackById.get(trackId);
     if (!track) continue;
-    if (!isStrengthTrackType(track.trackType)) continue;
-    if (track.trackingMode !== 'weightedReps') continue;
-
-    const rows = working.filter(s => s.trackId === trackId) as SetEntry[];
+    const rows = working.filter(s => s.trackId === trackId && bySet.get(s.id)?.eligible) as SetEntry[];
+    const existing = await db.trackPrs.get(trackId);
+    const compare = async (set: SetEntry, metric: PRType): Promise<boolean> => {
+      const candidate = bySet.get(set.id)!;
+      if (!candidate.structured) return true;
+      if (!structuredAwards) {
+        evaluation.comparisons.push({ setId: set.id, metric, compatible: false, reasons: ['structured_awards_inactive'] }); return false;
+      }
+      if (!session || session.deletedAt || (persist && (!Number.isFinite(session.endedAt) || Number(session.endedAt) <= 0))) {
+        evaluation.comparisons.push({ setId: set.id, metric, compatible: false, reasons: ['completed_session_required'] }); return false;
+      }
+      if (candidate.identity?.executionStandard.kind === 'cohort') {
+        const result = ordinaryPRAwardCompatibility(candidate, []);
+        evaluation.comparisons.push({ setId: set.id, metric, ...result }); return false;
+      }
+      const prefix = metric === 'volume' ? 'bestVolume' : metric === 'weight' ? 'bestWeight' : 'bestE1RM';
+      const value = existing?.[`${prefix}Value` as keyof TrackPRs];
+      let sources: PRCandidateDecision[] = [];
+      if (value !== undefined) {
+        const sourceSessionId = existing?.[`${prefix}SessionId` as keyof TrackPRs];
+        const at = existing?.[`${prefix}At` as keyof TrackPRs];
+        const weight = metric === 'weight' ? value : existing?.[`${prefix}Weight` as keyof TrackPRs];
+        const reps = existing?.[`${prefix}Reps` as keyof TrackPRs];
+        const sourceSession = typeof sourceSessionId === 'string' ? await db.sessions.get(sourceSessionId) : undefined;
+        const sourceSets = sourceSession && !sourceSession.deletedAt ? (await db.sets.where('sessionId').equals(sourceSession.id).toArray())
+          .filter(row => row.trackId === trackId && row.createdAt === at && row.weight === weight && row.reps === reps
+            && (metric === 'volume' ? Number(row.weight) * Number(row.reps) === value
+              : metric === 'e1rm' ? computeScoredE1RM(Number(row.weight), Number(row.reps)) === value : row.weight === value)) : [];
+        if (!sourceSets.length) {
+          evaluation.comparisons.push({ setId: set.id, metric, compatible: false, reasons: ['pr_source_not_resolvable'] }); return false;
+        }
+        sources = sourceSets.map(row => resolvePRCandidate({ set: row, track, exercises, sessionItems }));
+      }
+      const result = ordinaryPRAwardCompatibility(candidate, sources);
+      evaluation.comparisons.push({ setId: set.id, metric, ...result });
+      return result.compatible;
+    };
 
     let bestVol: { weight: number; reps: number; value: number; at: number } | null = null;
     let bestWt: { weight: number; reps: number; at: number } | null = null;
@@ -57,17 +129,16 @@ export async function computeAndStorePRsForSession(sessionId: string): Promise<P
       const at = s.createdAt;
 
       const vol = w * r;
-      if (!bestVol || vol > bestVol.value) bestVol = { weight: w, reps: r, value: vol, at };
+      if (await compare(s, 'volume')) if (!bestVol || vol > bestVol.value) bestVol = { weight: w, reps: r, value: vol, at };
 
-      if (!bestWt || w > bestWt.weight || (w === bestWt.weight && r > bestWt.reps)) bestWt = { weight: w, reps: r, at };
+      if (await compare(s, 'weight')) if (!bestWt || w > bestWt.weight || (w === bestWt.weight && r > bestWt.reps)) bestWt = { weight: w, reps: r, at };
 
       const e = computeScoredE1RM(w, r);
-      if (e > 0 && (!bestE || e > bestE.value)) {
+      if (await compare(s, 'e1rm') && e > 0 && (!bestE || e > bestE.value)) {
         bestE = { weight: w, reps: r, value: e, at };
       }
     }
 
-    const existing = await db.trackPrs.get(trackId);
     const updated: TrackPRs = existing ?? { trackId, updatedAt: Date.now() };
 
     const curHit: PRHit = { trackId, trackName: track.displayName, hits: [] };
@@ -117,7 +188,8 @@ export async function computeAndStorePRsForSession(sessionId: string): Promise<P
 
     if (curHit.hits.length > 0) {
       updated.updatedAt = Date.now();
-      await db.trackPrs.put(updated);
+      evaluation.proposedRecords.push(updated);
+      if (persist) await db.trackPrs.put(updated);
       hits.push(curHit);
     }
   }
@@ -128,5 +200,6 @@ export async function computeAndStorePRsForSession(sessionId: string): Promise<P
     return ao - bo;
   });
 
-  return hits;
+  evaluation.hits = hits;
+  return evaluation;
 }

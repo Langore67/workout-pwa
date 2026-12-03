@@ -12,7 +12,7 @@ import type { StrengthGoalProgressContext } from "../../domain/goals/strengthGoa
 import type { IntendedWeeklyScheduleContext } from "../../domain/schedule/weeklyTrainingSchedule";
 import type { TrainingExposureContext, TrainingExposureWindow } from "../../domain/training/trainingExposureContext";
 import { formatTrainingExposureEvidence } from './formatTrainingExposureEvidence';
-import type { TrainingExposureEvidence } from '../../domain/training/trainingExposureEvidence';
+import { projectDailyTrainingExposure, type DailyTrainingExposureEvidence } from './dailyTrainingExposure';
 import type { AerobicBaseContext, AerobicBaseWindow } from "../cardio/aerobicBaseContext";
 import type { AerobicBaseGoalProgress } from "../cardio/aerobicBaseGoalProgress";
 
@@ -245,7 +245,7 @@ function compactWeeklySchedule(schedule?: IntendedWeeklyScheduleContext) {
   ];
 }
 
-function renderTrainingExposure(context?: TrainingExposureContext, intendedSchedule?: IntendedWeeklyScheduleContext, evidence?: TrainingExposureEvidence) {
+function renderTrainingExposure(context?: TrainingExposureContext, intendedSchedule?: IntendedWeeklyScheduleContext, evidence?: DailyTrainingExposureEvidence) {
   if (!context) return evidence ? formatTrainingExposureEvidence(evidence) : [] as string[];
   const calendar = context.calendar;
   const schedule = calendar.schedule;
@@ -785,7 +785,7 @@ export function formatCoachReportText(
             "",
           ]
       : []),
-    ...renderTrainingExposure(report.trainingExposure ?? report.programmingContext?.trainingExposure, report.programmingContext?.intendedWeeklySchedule, report.trainingExposureEvidence),
+    ...renderTrainingExposure(report.trainingExposure ?? report.programmingContext?.trainingExposure, report.programmingContext?.intendedWeeklySchedule, report.trainingExposureEvidence ? projectDailyTrainingExposure(report.trainingExposureEvidence, report) : undefined),
     ...renderAerobicBaseContext(report.aerobicBase ?? report.programmingContext?.aerobicBase),
     ...renderProgrammingContext(report.programmingContext, { performanceAnchor: performance?.anchor, cardio }),
     ...(exportOnly

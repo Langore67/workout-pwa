@@ -1,7 +1,9 @@
 /** Independent test-only reader for the documented compact export, not a
  * production calculation or an alternate evidence model. No counts/deltas are
  * calculated: every observed value and nullable comparison is read from text. */
+import { expandCompactExposureTables } from './expandCompactExposureTables';
 export function decodeCompactTrainingExposure(text: string): any {
+  text = expandCompactExposureTables(text);
   const lines = text.split('\n');
   const definitions: Record<string, any> = {};
   for (const line of lines) {
@@ -99,5 +101,6 @@ export function decodeCompactTrainingExposure(text: string): any {
     return { ...(canonicalExerciseId === null ? {} : { canonicalExerciseId }), ...(sourceExerciseId === null ? {} : { sourceExerciseId }), name: exerciseName, ...metadata, windows };
   });
   for (const [index, id, name, laterality] of table('Catalog-only laterality (catalog-wide; no period exposure inferred)')) catalogLaterality[Number(index)] = { id: JSON.parse(id), name: JSON.parse(name), laterality: JSON.parse(laterality) };
-  return { comparisons, catalogLaterality, exercises };
+  const scope = /^Exposure scope: daily_5_windows_v1\./m.test(text) ? { scope: 'daily_5_windows_v1' } : {};
+  return { ...scope, comparisons, catalogLaterality, exercises };
 }

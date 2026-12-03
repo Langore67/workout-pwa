@@ -1,0 +1,187 @@
+IF Workout Version 2 - verified internal syntax reference (I.7.E.1)
+Status: isolated DEV && VITE_E2E=1 only. Public Paste Workout still accepts V1,
+not V2. This reference is input for E.2; it is not published Coach instructions.
+
+Envelope and identities
+Required: IF Workout; exactly one Format Version: 2; Session: nonempty name;
+Date: YYYY-MM-DD. Optional Start:/End: HH:mm use the local timezone. Missing Start
+uses midday; missing End uses Start. A completed end before start is rejected.
+Put session fields before exercises. Use the exact header spelling shown below.
+A bare heading declares an exercise occurrence. The caller must supply exactly one
+explicit existing canonical exercise ID and track ID per occurrence/index. Headings
+do not resolve identity by themselves. There is no catalog/track creation, fallback
+by name, track conversion or exercise metric-mode rewrite. Repeated headings fail.
+All sets describe completed observations. Planned/prescribed sets are unsupported.
+
+Independent intent dimensions
+Each occurrence begins ordinary/productive/unknown. Objective: Ordinary, Technique
+or Unspecified (also exact domain values ordinary, technique_development, unspecified)
+changes only objective. Exposure: productive, practice, control, conditioning or test
+changes only exposure. Execution: unknown clears only the execution reference.
+Execution: JSON uses {"kind":"cohort","exerciseId":"EXISTING-CANONICAL-ID","cohortId":"OPAQUE-ID"}.
+Cohort ownership must match the explicit binding; no cohort registry is created.
+Directive values are case-sensitive; set prefixes/load tokens/units are insensitive.
+Directives apply prospectively. Completed snapshots retain their original context.
+For conditioning/corrective/mobility tracks, declare a compatible Exposure before the
+first set. A set prefix cannot repair an invalid productive occurrence default.
+
+Set line
+PREFIX MEASUREMENT [ /side ] [ @RIR ] [ ; Intent: JSON ] [ | RAW NOTES ]
+Use only one primary measurement per observation. Spaces around x, /side, @ and
+between a numeric duration/distance and its unit are accepted.
+Prefixes:
+  warmup / work / drop / failure retain their stored SetType.
+  technique / practice mean technique_development + practice for that set.
+  corrective / mobility / diagnostic / rehab mean control exposure for that set.
+  conditioning / cardio mean conditioning exposure; test means test exposure.
+The latter prefixes remain stored working, with meaning in structured metadata.
+They do not change reusable TrackType. A contradictory explicit override is invalid.
+
+Measurements
+Repetitions: LOAD x REPS or BW x REPS.
+LOAD: a finite decimal number, Bar (45 external lb), BW (0 external lb),
+BW+N or BW-N (signed external adjustment). Bare negative numeric loads use the
+existing bodyweight/assisted convention and require a compatible bound exercise.
+REPS: positive integer representable exactly as a JavaScript safe integer; no
+physiological upper cap. The existing e1RM scoring/PR cap remains independent.
+Zero external load is valid. Loadless xREPS is not accepted by actual V1 Paste
+Workout despite a dormant private branch, and is not introduced here; use BW.
+Bodyweight is never substituted into the stored external-load field.
+
+Duration: N UNIT, LOAD x N UNIT, BW x N UNIT, or duration CLOCK.
+UNIT: s/sec/secs/second/seconds; min/mins/minute/minutes;
+hr/hrs/hour/hours. Decimal magnitudes are accepted. CLOCK is mm:ss or hh:mm:ss,
+using the existing V1 clock validator. Values normalize with Math.round to seconds
+and must remain finite and >0 after rounding. No repetitions are manufactured.
+An explicitly entered load (including BW=0) is retained independently of seconds.
+Duration-only observations have no load field. Time units are never reps.
+
+Distance: N UNIT, LOAD x N UNIT, or BW x N UNIT.
+UNIT: m/meter/meters; km/kilometer/kilometers; mi/mile/miles.
+Values must be finite and >0; persisted distance is metres with distanceUnit=m.
+Use V1's exact factors: km*1000, mi*1609.344. No additional rounding. No reps or
+seconds are manufactured. Numeric load and distance remain separate fields.
+Steps, yards, kg load suffixes and simultaneous distance+duration are not supported
+by this IF Workout measurement grammar; DB fields/other import formats do not grant
+additional syntax here. Unstructured cardio prose is a note, not a valid V2 set.
+
+Track compatibility
+Repetitions: weightedReps or repsOnly, exercise metric mode absent or reps.
+Duration (including loaded duration): timeSeconds, metric mode absent or time.
+Distance (including loaded distance): exercise.metricMode must explicitly be distance;
+its bound track may be weightedReps, repsOnly or timeSeconds. Distance is an existing
+exercise metric mode, not a new TrackingMode. Secondary explicit load is retained.
+Existing tracking-mode aliases are normalized only for validation, never rewritten.
+checkbox, breaths and unknown modes have no numeric set representation in this V2
+grammar. Mismatches fail preview with source line/exercise; nothing is substituted.
+
+RIR, unilateral observations and notes
+RIR is optional, finite and nonnegative, including decimals and zero. Omission stays
+omitted; it is never inferred from load/objective. There is no arbitrary maximum.
+/side adds the existing per-side note marker; it does not double load/reps/duration/
+distance or split an observation. Left/right exercises keep their explicit identities.
+Intent JSON accepts only the existing designation fields objective, exposure and
+executionStandard. Missing properties inherit. Explicit unspecified/unknown clear
+only that dimension. Nested JSON uses the accepted designation validator.
+Raw notes follow |. Braces, pipes and directive-like prose in notes are preserved
+without interpretation. Raw preview lines are retained. Session Notes: consumes all
+following lines literally, including blank lines and directive-like text.
+
+Preview, commit and PR meaning
+Preview returns original lines, measurement family, normalized fields/input units,
+load meaning/assistance magnitude, identities/modes, override, effective canonical
+intent and PR candidate/cohort reasons. No source-record comparison or proposed/actual
+award is performed by preview. Its compatibility field is candidate/cohort support,
+not proof that an existing metric source can be replaced. Actual source checks run
+in the existing PR service during commit. Expected technique exclusions need no warning.
+All session/items/measurement fields/completed snapshots/PR updates/prsJson commit in
+one transaction. A failure rejects and rolls back all related writes. Retry is safe.
+A nondeleted same session name + startedAt is refused as a duplicate before writes,
+even when the submitted set text differs. Preview is the read-only dry-run equivalent.
+
+Ordinary supported finite raw weighted-reps candidates may award the unchanged load,
+single-set volume and capped Epley metrics. Productive technique is exposure, not an
+ordinary PR candidate. Practice/control/test/conditioning/warmup/drop/failure follow
+the accepted exclusions. Known execution cohorts never initialize/replace trackPrs.
+Structured assistance/negative loads, duration and distance do not gain ordinary
+positive-load PR comparisons or new categories. Deterministic reasons remain in the
+preview/commit results. Missing or inconsistent prior metric sources fail closed per
+metric; unrelated compatible awards can proceed. No historical recomputation.
+
+Differences intentionally preserved or exposed
+V1 may rewrite inferred track modes; V2 validates explicit modes and does not rewrite.
+V1 has lossy loaded-time paths; V2 retains the explicit load and normalized time in
+existing independent SetEntry fields. V1 timed BW can lose its explicit0; V2 retains0.
+V1 set completion timestamps use start+1000+sequence; V2 createdAt uses start+sequence
+and completedAt uses session end. This existing workflow difference is preserved;
+reporting-window edge cases must use the actual recorded timestamps.
+V1 note prefixes/legacy compatibility exceptions are not retroactively structured.
+V2 technique means explicit practice as above; Objective: Technique + work means
+productive technique when the exposure remains productive. Raw human notes do not
+infer either. V1's legacy PR exceptions remain; structured assistance stays excluded.
+
+Complete mixed example (verified through actual parser and bound read-only preview)
+The verification fixture supplies existing IDs equal to these synthetic headings;
+a real caller must supply its actual existing exercise/track IDs separately.
+
+BEGIN VERIFIED WORKOUT mixed
+IF Workout
+Format Version: 2
+Session: E1 Verified Mixed Measurements
+Date: 2026-11-26
+Start: 08:00
+End: 09:00
+Bench Press
+warmup Barx10
+work 132.5x12 @2.5 | Ordinary external-load observation.
+Objective: Technique
+work 95x12 @3
+work 125x10 @2 ; Intent: {"objective":"ordinary"} | One ordinary override.
+practice 45x10
+Pull Up
+work BWx8
+work BWx10 @2
+Weighted Pull Up
+work BW+25x8 @2
+Assisted Pull Up
+work BW-40x8 @3
+work -35.5x10
+Assisted Dip
+work -30x8
+Plank
+work 1.5min
+work 30 sec
+Dead Hang
+work BWx30s
+Loaded Hold
+work 50x30s @2
+Timed Carry
+Objective: Technique
+work 45x0.5min
+Farmer Carry
+work 50x20m
+work 55x0.02km
+Walk
+Exposure: conditioning
+conditioning 0.25 miles
+Split Squat Left
+work 25x10/side @1.5 | Left observation.
+Session Notes:
+- Human notes remain raw.
+Objective: Technique is prose here.
+END VERIFIED WORKOUT
+
+Explicit cohort example: Bench Press is the synthetic bound canonical ID here,
+not a name-resolution instruction. The final observation restores unknown standard.
+BEGIN VERIFIED WORKOUT cohort
+IF Workout
+Format Version: 2
+Session: E1 Verified Cohort
+Date: 2026-11-26
+Bench Press
+Execution: {"kind":"cohort","exerciseId":"Bench Press","cohortId":"paused-A"}
+work 135x10 @2
+work 135x10 ; Intent: {"objective":"technique_development"} | Notes {raw} | unchanged.
+Execution: unknown
+work 125x10
+END VERIFIED WORKOUT

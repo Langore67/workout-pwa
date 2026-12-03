@@ -1,0 +1,4158 @@
+{
+  "slice": "I.7.E.1",
+  "baselineCommit": "40dc138",
+  "d44Committed": true,
+  "initialTreeClean": true,
+  "frozenTimestamp": "2026-11-27T13:51:00.000Z",
+  "timezone": "America/New_York",
+  "backupHashBefore": "2FD4B08B5A22A58D7A4924A7FBCF74F87E223044B38F84E154632CA813739B39",
+  "backupHashAfter": "2FD4B08B5A22A58D7A4924A7FBCF74F87E223044B38F84E154632CA813739B39",
+  "sourceInvariance": {
+    "src/prs.ts": true,
+    "src/finalizeSession.ts": true,
+    "src/db.ts": true,
+    "src/dbBackup.ts": true,
+    "src/pages/GymPage.tsx": true,
+    "src/pages/SessionCompletePage.tsx": true,
+    "src/domain/sets/techniqueTrainingContract.ts": true,
+    "src/domain/sets/persistedTrainingIntent.ts": true,
+    "src/domain/sets/trainingIntentRepository.ts": true,
+    "src/domain/sets/recordingIntentWorkflow.ts": true,
+    "src/domain/sets/canonicalPerformedTrainingContext.ts": true,
+    "src/domain/sets/personalRecordEligibility.ts": true,
+    "src/domain/strength/comparableTrainingContext.ts": true,
+    "src/domain/strength/strengthSignalIntentEligibility.ts": true,
+    "src/domain/training/trainingExposureContext.ts": true,
+    "src/domain/training/trainingExposureEvidence.ts": true,
+    "src/domain/progression/exerciseProgressionContext.ts": true,
+    "src/domain/goals/strengthGoalProgress.ts": true,
+    "src/strength/Strength.ts": true,
+    "src/strength/strengthContributors.ts": true,
+    "src/strength/strengthComparabilityEvidence.ts": true,
+    "src/strength/v2/computeStrengthSignalV2.ts": true,
+    "src/progression.ts": true,
+    "src/domain/import/loadParsing.ts": true,
+    "src/domain/import/setClassParsing.ts": true,
+    "src/domain/import/ifWorkoutContract.ts": true,
+    "src/domain/import/ironForgeFormattingHelp.ts": true,
+    "src/importers/importSession.ts": true,
+    "src/testSeed.ts": true,
+    "src/App.tsx": true,
+    "tests/pasteworkout-duplicate-preview.spec.ts": true,
+    "tests/prs.spec.ts": true,
+    "tests/finish-session.spec.ts": true
+  },
+  "version1ChangeIsMechanicalExtractionOnly": true,
+  "sharedUnitFunctionBodiesExactlyUnchanged": true,
+  "v1Inventory": [
+    {
+      "line": "work 132.5x12 @2.5",
+      "parsed": [
+        {
+          "rawLine": "work 132.5x12 @2.5",
+          "setKind": "work",
+          "weight": 132.5,
+          "reps": 12,
+          "rir": 2.5,
+          "isBodyweight": false,
+          "isPerSide": false
+        }
+      ],
+      "failedLines": []
+    },
+    {
+      "line": "work BWx8",
+      "parsed": [
+        {
+          "rawLine": "work BWx8",
+          "setKind": "work",
+          "weight": 0,
+          "reps": 8,
+          "isBodyweight": true,
+          "isPerSide": false
+        }
+      ],
+      "failedLines": []
+    },
+    {
+      "line": "work BW+25x8 @2",
+      "parsed": [
+        {
+          "rawLine": "work BW+25x8 @2",
+          "setKind": "work",
+          "weight": 25,
+          "reps": 8,
+          "rir": 2,
+          "isBodyweight": true,
+          "isPerSide": false
+        }
+      ],
+      "failedLines": []
+    },
+    {
+      "line": "work BW-40x8 @3",
+      "parsed": [
+        {
+          "rawLine": "work BW-40x8 @3",
+          "setKind": "work",
+          "weight": -40,
+          "reps": 8,
+          "rir": 3,
+          "isBodyweight": true,
+          "isPerSide": false
+        }
+      ],
+      "failedLines": []
+    },
+    {
+      "line": "work -40x8",
+      "parsed": [
+        {
+          "rawLine": "work -40x8",
+          "setKind": "work",
+          "weight": -40,
+          "reps": 8,
+          "isBodyweight": false,
+          "isPerSide": false
+        }
+      ],
+      "failedLines": []
+    },
+    {
+      "line": "work 0x12",
+      "parsed": [
+        {
+          "rawLine": "work 0x12",
+          "setKind": "work",
+          "weight": 0,
+          "reps": 12,
+          "isBodyweight": false,
+          "isPerSide": false
+        }
+      ],
+      "failedLines": []
+    },
+    {
+      "line": "work Barx12",
+      "parsed": [
+        {
+          "rawLine": "work Barx12",
+          "setKind": "work",
+          "weight": 45,
+          "reps": 12,
+          "isBodyweight": false,
+          "isPerSide": false
+        }
+      ],
+      "failedLines": []
+    },
+    {
+      "line": "work x12",
+      "parsed": [],
+      "failedLines": [
+        "work x12"
+      ]
+    },
+    {
+      "line": "work 30s",
+      "parsed": [
+        {
+          "rawLine": "work 30s",
+          "setKind": "work",
+          "seconds": 30,
+          "isPerSide": false
+        }
+      ],
+      "failedLines": []
+    },
+    {
+      "line": "work 1.5 min",
+      "parsed": [
+        {
+          "rawLine": "work 1.5 min",
+          "setKind": "work",
+          "seconds": 90,
+          "isPerSide": false
+        }
+      ],
+      "failedLines": []
+    },
+    {
+      "line": "work BWx30s",
+      "parsed": [
+        {
+          "rawLine": "work BWx30s",
+          "setKind": "work",
+          "weight": 0,
+          "seconds": 30,
+          "isBodyweight": true,
+          "isPerSide": false
+        }
+      ],
+      "failedLines": []
+    },
+    {
+      "line": "work BWx1.5min",
+      "parsed": [
+        {
+          "rawLine": "work BWx1.5min",
+          "setKind": "work",
+          "seconds": 90,
+          "isPerSide": false
+        }
+      ],
+      "failedLines": []
+    },
+    {
+      "line": "work 50x30s",
+      "parsed": [
+        {
+          "rawLine": "work 50x30s",
+          "setKind": "work",
+          "weight": 50,
+          "seconds": 30,
+          "isBodyweight": false,
+          "isPerSide": false
+        }
+      ],
+      "failedLines": []
+    },
+    {
+      "line": "work 50x1.5min",
+      "parsed": [
+        {
+          "rawLine": "work 50x1.5min",
+          "setKind": "work",
+          "seconds": 90,
+          "isPerSide": false
+        }
+      ],
+      "failedLines": []
+    },
+    {
+      "line": "work BWx20m",
+      "parsed": [
+        {
+          "rawLine": "work BWx20m",
+          "setKind": "work",
+          "weight": 0,
+          "distance": 20,
+          "distanceUnit": "m",
+          "isBodyweight": true,
+          "isPerSide": false
+        }
+      ],
+      "failedLines": []
+    },
+    {
+      "line": "work 50x20m",
+      "parsed": [
+        {
+          "rawLine": "work 50x20m",
+          "setKind": "work",
+          "weight": 50,
+          "distance": 20,
+          "distanceUnit": "m",
+          "isBodyweight": false,
+          "isPerSide": false
+        }
+      ],
+      "failedLines": []
+    },
+    {
+      "line": "work 50x0.02km",
+      "parsed": [
+        {
+          "rawLine": "work 50x0.02km",
+          "setKind": "work",
+          "weight": 50,
+          "distance": 20,
+          "distanceUnit": "m",
+          "isBodyweight": false,
+          "isPerSide": false
+        }
+      ],
+      "failedLines": []
+    },
+    {
+      "line": "conditioning 0.25 miles",
+      "parsed": [
+        {
+          "rawLine": "conditioning 0.25 miles",
+          "setKind": "conditioning",
+          "distance": 402.336,
+          "distanceUnit": "m"
+        }
+      ],
+      "failedLines": []
+    },
+    {
+      "line": "conditioning duration 01:30",
+      "parsed": [
+        {
+          "rawLine": "conditioning duration 01:30",
+          "setKind": "conditioning",
+          "seconds": 90
+        }
+      ],
+      "failedLines": []
+    },
+    {
+      "line": "warmup 45x10",
+      "parsed": [
+        {
+          "rawLine": "warmup 45x10",
+          "setKind": "warmup",
+          "weight": 45,
+          "reps": 10,
+          "isBodyweight": false,
+          "isPerSide": false
+        }
+      ],
+      "failedLines": []
+    },
+    {
+      "line": "technique 95x10",
+      "parsed": [
+        {
+          "rawLine": "technique 95x10",
+          "setKind": "technique",
+          "weight": 95,
+          "reps": 10,
+          "isBodyweight": false,
+          "isPerSide": false
+        }
+      ],
+      "failedLines": []
+    },
+    {
+      "line": "corrective BWx12",
+      "parsed": [
+        {
+          "rawLine": "corrective BWx12",
+          "setKind": "corrective",
+          "weight": 0,
+          "reps": 12,
+          "isBodyweight": true,
+          "isPerSide": false
+        }
+      ],
+      "failedLines": []
+    },
+    {
+      "line": "diagnostic BWx12",
+      "parsed": [
+        {
+          "rawLine": "diagnostic BWx12",
+          "setKind": "diagnostic",
+          "weight": 0,
+          "reps": 12,
+          "isBodyweight": true,
+          "isPerSide": false
+        }
+      ],
+      "failedLines": []
+    },
+    {
+      "line": "rehab BWx12",
+      "parsed": [
+        {
+          "rawLine": "rehab BWx12",
+          "setKind": "rehab",
+          "weight": 0,
+          "reps": 12,
+          "isBodyweight": true,
+          "isPerSide": false
+        }
+      ],
+      "failedLines": []
+    },
+    {
+      "line": "test 95x10",
+      "parsed": [
+        {
+          "rawLine": "test 95x10",
+          "setKind": "test",
+          "weight": 95,
+          "reps": 10,
+          "isBodyweight": false,
+          "isPerSide": false
+        }
+      ],
+      "failedLines": []
+    },
+    {
+      "line": "drop 95x10",
+      "parsed": [],
+      "failedLines": []
+    },
+    {
+      "line": "failure 95x10",
+      "parsed": [],
+      "failedLines": []
+    },
+    {
+      "line": "practice 45x10",
+      "parsed": [],
+      "failedLines": []
+    },
+    {
+      "line": "work 25x10/side @1.5 | side observation",
+      "parsed": [
+        {
+          "rawLine": "work 25x10/side @1.5 | side observation",
+          "setKind": "work",
+          "weight": 25,
+          "reps": 10,
+          "rir": 1.5,
+          "isBodyweight": false,
+          "isPerSide": true,
+          "notes": "| side observation"
+        }
+      ],
+      "failedLines": []
+    },
+    {
+      "line": "work 0x0",
+      "parsed": [
+        {
+          "rawLine": "work 0x0",
+          "setKind": "work",
+          "weight": 0,
+          "reps": 0,
+          "isBodyweight": false,
+          "isPerSide": false
+        }
+      ],
+      "failedLines": []
+    },
+    {
+      "line": "work BWx0s",
+      "parsed": [
+        {
+          "rawLine": "work BWx0s",
+          "setKind": "work",
+          "weight": 0,
+          "seconds": 0,
+          "isBodyweight": true,
+          "isPerSide": false
+        }
+      ],
+      "failedLines": []
+    },
+    {
+      "line": "work BWx0m",
+      "parsed": [
+        {
+          "rawLine": "work BWx0m",
+          "setKind": "work",
+          "weight": 0,
+          "isBodyweight": true,
+          "isPerSide": false
+        }
+      ],
+      "failedLines": []
+    },
+    {
+      "line": "work 95x10 @-1",
+      "parsed": [],
+      "failedLines": [
+        "work 95x10 @-1"
+      ]
+    },
+    {
+      "line": "work BWx2kg",
+      "parsed": [],
+      "failedLines": [
+        "work BWx2kg"
+      ]
+    },
+    {
+      "line": "cardio unstructured human observation",
+      "parsed": [
+        {
+          "rawLine": "cardio unstructured human observation",
+          "setKind": "conditioning",
+          "notes": "unstructured human observation"
+        }
+      ],
+      "failedLines": []
+    }
+  ],
+  "productionMeasurementInventory": {
+    "duration / timeSeconds / no-load": 146,
+    "reps / weightedReps / positive": 3505,
+    "reps / repsOnly / zero": 942,
+    "distance / timeSeconds / no-load": 102,
+    "reps / repsOnly / positive": 114,
+    "reps / weightedReps / zero": 163,
+    "reps / timeSeconds / zero": 7,
+    "reps / repsOnly / no-load": 113,
+    "reps / repsOnly / negative": 140,
+    "reps / weightedReps / negative": 40,
+    "other / repsOnly / no-load": 29,
+    "other / timeSeconds / no-load": 36,
+    "reps / weight_reps / zero": 28,
+    "reps / weight_reps / positive": 171,
+    "reps / timeSeconds / positive": 17,
+    "other / weightedReps / no-load": 26,
+    "distance / repsOnly / no-load": 5,
+    "other / weight_reps / no-load": 19,
+    "reps / weightedReps / no-load": 2,
+    "duration / weightedReps / no-load": 3
+  },
+  "frozen": {
+    "chromium": {
+      "protectedAnalyticalEvidenceExactlyEqual": true,
+      "allRestoredRecordsUnchanged": true,
+      "storedSets": 5608,
+      "historicalTechniqueRecords": 89,
+      "historicalTechniqueQualifyingExposure": 0,
+      "qualifyingSetCounts": [
+        18,
+        134,
+        152,
+        358,
+        1213,
+        3120
+      ],
+      "historicalControlExposure": 563,
+      "strength": 5.328475006325869,
+      "prior14d": 9.764967901141615,
+      "delta14d": -4.436492894815746,
+      "actualAndDisplayedScoringObservations": 170,
+      "exactContributorIdentitiesEqual": true,
+      "historicalGymTrackReferences": 569,
+      "historicalPRRecords": 223,
+      "allPRFieldsAndReferencesExactlyEqual": true,
+      "historicalPRSessionsComparedReadOnly": 298,
+      "historicalPRCandidateObservations": 2698,
+      "legacyCandidateAndProposedAwardBehaviorExactlyEqual": true,
+      "historicalPRRecomputationWrites": 0,
+      "weeklyValuesAndFullScoringLedgers": 52,
+      "coach": {
+        "status": "Watch",
+        "confidence": "Moderate"
+      },
+      "exportCharacters": 102275,
+      "completeExportExactlyEqual": true,
+      "newHistoricalMetadata": 0,
+      "immediateBaseline": "40dc138",
+      "exactImmediateBaselineComparison": true
+    },
+    "iphone": {
+      "protectedAnalyticalEvidenceExactlyEqual": true,
+      "allRestoredRecordsUnchanged": true,
+      "storedSets": 5608,
+      "historicalTechniqueRecords": 89,
+      "historicalTechniqueQualifyingExposure": 0,
+      "qualifyingSetCounts": [
+        18,
+        134,
+        152,
+        358,
+        1213,
+        3120
+      ],
+      "historicalControlExposure": 563,
+      "strength": 5.328475006325869,
+      "prior14d": 9.764967901141615,
+      "delta14d": -4.436492894815746,
+      "actualAndDisplayedScoringObservations": 170,
+      "exactContributorIdentitiesEqual": true,
+      "historicalGymTrackReferences": 569,
+      "historicalPRRecords": 223,
+      "allPRFieldsAndReferencesExactlyEqual": true,
+      "historicalPRSessionsComparedReadOnly": 298,
+      "historicalPRCandidateObservations": 2698,
+      "legacyCandidateAndProposedAwardBehaviorExactlyEqual": true,
+      "historicalPRRecomputationWrites": 0,
+      "weeklyValuesAndFullScoringLedgers": 52,
+      "coach": {
+        "status": "Watch",
+        "confidence": "Moderate"
+      },
+      "exportCharacters": 102275,
+      "completeExportExactlyEqual": true,
+      "newHistoricalMetadata": 0,
+      "immediateBaseline": "40dc138",
+      "exactImmediateBaselineComparison": true
+    }
+  },
+  "reports": {
+    "measurements-complete-final": {
+      "startTime": "2026-12-02T11:46:05.264Z",
+      "duration": 130828.59300000001,
+      "expected": 24,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "preview-screenshots": {
+      "startTime": "2026-12-02T11:52:27.093Z",
+      "duration": 20315.554,
+      "expected": 4,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "pr-regression": {
+      "startTime": "2026-12-02T11:24:38.088Z",
+      "duration": 341499.937,
+      "expected": 96,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "v1-regression": {
+      "startTime": "2026-12-02T11:25:19.719Z",
+      "duration": 239900.528,
+      "expected": 36,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "analytical-lifecycle": {
+      "startTime": "2026-12-02T11:37:02.531Z",
+      "duration": 31904.659,
+      "expected": 6,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "frozen": {
+      "startTime": "2026-12-02T11:15:25.819Z",
+      "duration": 451914.59599999996,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "disabled": {
+      "startTime": "2026-12-02T11:27:15.288Z",
+      "duration": 60186.992,
+      "expected": 6,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    }
+  },
+  "synthetic": {
+    "chromium": {
+      "parsedPreview": [
+        {
+          "binding": {
+            "exerciseIndex": 0,
+            "exerciseId": "Bench Press",
+            "trackId": "Bench Press"
+          },
+          "observations": [
+            {
+              "line": 8,
+              "rawLine": "warmup Barx10",
+              "measurement": {
+                "family": "repetitions",
+                "fields": {
+                  "weight": 45,
+                  "reps": 10
+                },
+                "normalizedUnit": "reps",
+                "loadToken": "Bar",
+                "loadUnit": "lb",
+                "perSide": false
+              },
+              "fields": {
+                "setType": "warmup",
+                "weight": 45,
+                "reps": 10
+              },
+              "canonicalExerciseId": "Bench Press",
+              "trackId": "Bench Press",
+              "trackingMode": "weightedReps",
+              "metricMode": "reps",
+              "loadMeaning": "external_load",
+              "objective": "ordinary",
+              "exposure": "productive",
+              "executionStandard": {
+                "kind": "unknown"
+              },
+              "prCandidate": {
+                "eligible": false,
+                "reasons": [
+                  "existing_pr_set_type_gate"
+                ]
+              },
+              "prCompatibility": {
+                "compatible": false,
+                "reasons": [
+                  "existing_pr_set_type_gate"
+                ]
+              },
+              "recordComparison": "not_evaluated_preview_read_only"
+            },
+            {
+              "line": 9,
+              "rawLine": "work 132.5x12 @2.5 | Kept measured external load.",
+              "measurement": {
+                "family": "repetitions",
+                "fields": {
+                  "weight": 132.5,
+                  "rir": 2.5,
+                  "reps": 12
+                },
+                "normalizedUnit": "reps",
+                "loadToken": "132.5",
+                "loadUnit": "lb",
+                "perSide": false
+              },
+              "fields": {
+                "setType": "working",
+                "weight": 132.5,
+                "rir": 2.5,
+                "reps": 12,
+                "notes": "Kept measured external load."
+              },
+              "canonicalExerciseId": "Bench Press",
+              "trackId": "Bench Press",
+              "trackingMode": "weightedReps",
+              "metricMode": "reps",
+              "loadMeaning": "external_load",
+              "objective": "ordinary",
+              "exposure": "productive",
+              "executionStandard": {
+                "kind": "unknown"
+              },
+              "prCandidate": {
+                "eligible": true,
+                "reasons": [
+                  "ordinary_pr_candidate"
+                ]
+              },
+              "prCompatibility": {
+                "compatible": true,
+                "reasons": [
+                  "execution_standard_equivalence_unverified"
+                ]
+              },
+              "recordComparison": "not_evaluated_preview_read_only"
+            }
+          ]
+        },
+        {
+          "binding": {
+            "exerciseIndex": 1,
+            "exerciseId": "Pull Up",
+            "trackId": "Pull Up"
+          },
+          "observations": [
+            {
+              "line": 11,
+              "rawLine": "work BWx8",
+              "measurement": {
+                "family": "repetitions",
+                "fields": {
+                  "weight": 0,
+                  "reps": 8
+                },
+                "normalizedUnit": "reps",
+                "loadToken": "BW",
+                "loadUnit": "lb",
+                "perSide": false
+              },
+              "fields": {
+                "setType": "working",
+                "weight": 0,
+                "reps": 8
+              },
+              "canonicalExerciseId": "Pull Up",
+              "trackId": "Pull Up",
+              "trackingMode": "repsOnly",
+              "metricMode": "reps",
+              "loadMeaning": "bodyweight_external_adjustment",
+              "objective": "ordinary",
+              "exposure": "productive",
+              "executionStandard": {
+                "kind": "unknown"
+              },
+              "prCandidate": {
+                "eligible": false,
+                "reasons": [
+                  "existing_pr_track_or_metric_gate"
+                ]
+              },
+              "prCompatibility": {
+                "compatible": false,
+                "reasons": [
+                  "existing_pr_track_or_metric_gate"
+                ]
+              },
+              "recordComparison": "not_evaluated_preview_read_only"
+            },
+            {
+              "line": 12,
+              "rawLine": "work BWx10 @2",
+              "measurement": {
+                "family": "repetitions",
+                "fields": {
+                  "weight": 0,
+                  "rir": 2,
+                  "reps": 10
+                },
+                "normalizedUnit": "reps",
+                "loadToken": "BW",
+                "loadUnit": "lb",
+                "perSide": false
+              },
+              "fields": {
+                "setType": "working",
+                "weight": 0,
+                "rir": 2,
+                "reps": 10
+              },
+              "canonicalExerciseId": "Pull Up",
+              "trackId": "Pull Up",
+              "trackingMode": "repsOnly",
+              "metricMode": "reps",
+              "loadMeaning": "bodyweight_external_adjustment",
+              "objective": "ordinary",
+              "exposure": "productive",
+              "executionStandard": {
+                "kind": "unknown"
+              },
+              "prCandidate": {
+                "eligible": false,
+                "reasons": [
+                  "existing_pr_track_or_metric_gate"
+                ]
+              },
+              "prCompatibility": {
+                "compatible": false,
+                "reasons": [
+                  "existing_pr_track_or_metric_gate"
+                ]
+              },
+              "recordComparison": "not_evaluated_preview_read_only"
+            }
+          ]
+        },
+        {
+          "binding": {
+            "exerciseIndex": 2,
+            "exerciseId": "Weighted Pull Up",
+            "trackId": "Weighted Pull Up"
+          },
+          "observations": [
+            {
+              "line": 14,
+              "rawLine": "work BW+25x8 @2",
+              "measurement": {
+                "family": "repetitions",
+                "fields": {
+                  "weight": 25,
+                  "rir": 2,
+                  "reps": 8
+                },
+                "normalizedUnit": "reps",
+                "loadToken": "BW+25",
+                "loadUnit": "lb",
+                "perSide": false
+              },
+              "fields": {
+                "setType": "working",
+                "weight": 25,
+                "rir": 2,
+                "reps": 8
+              },
+              "canonicalExerciseId": "Weighted Pull Up",
+              "trackId": "Weighted Pull Up",
+              "trackingMode": "weightedReps",
+              "metricMode": "reps",
+              "loadMeaning": "bodyweight_external_adjustment",
+              "objective": "ordinary",
+              "exposure": "productive",
+              "executionStandard": {
+                "kind": "unknown"
+              },
+              "prCandidate": {
+                "eligible": true,
+                "reasons": [
+                  "ordinary_pr_candidate"
+                ]
+              },
+              "prCompatibility": {
+                "compatible": true,
+                "reasons": [
+                  "execution_standard_equivalence_unverified"
+                ]
+              },
+              "recordComparison": "not_evaluated_preview_read_only"
+            }
+          ]
+        },
+        {
+          "binding": {
+            "exerciseIndex": 3,
+            "exerciseId": "Assisted Pull Up",
+            "trackId": "Assisted Pull Up"
+          },
+          "observations": [
+            {
+              "line": 16,
+              "rawLine": "work BW-40x8 @3",
+              "measurement": {
+                "family": "repetitions",
+                "fields": {
+                  "weight": -40,
+                  "rir": 3,
+                  "reps": 8
+                },
+                "normalizedUnit": "reps",
+                "loadToken": "BW-40",
+                "loadUnit": "lb",
+                "perSide": false
+              },
+              "fields": {
+                "setType": "working",
+                "weight": -40,
+                "rir": 3,
+                "reps": 8
+              },
+              "canonicalExerciseId": "Assisted Pull Up",
+              "trackId": "Assisted Pull Up",
+              "trackingMode": "weightedReps",
+              "metricMode": "reps",
+              "loadMeaning": "assistance",
+              "assistanceMagnitude": 40,
+              "objective": "ordinary",
+              "exposure": "productive",
+              "executionStandard": {
+                "kind": "unknown"
+              },
+              "prCandidate": {
+                "eligible": false,
+                "reasons": [
+                  "unsupported_structured_pr_measurement"
+                ]
+              },
+              "prCompatibility": {
+                "compatible": false,
+                "reasons": [
+                  "unsupported_structured_pr_measurement"
+                ]
+              },
+              "recordComparison": "not_evaluated_preview_read_only"
+            },
+            {
+              "line": 17,
+              "rawLine": "work -35.5x10",
+              "measurement": {
+                "family": "repetitions",
+                "fields": {
+                  "weight": -35.5,
+                  "reps": 10
+                },
+                "normalizedUnit": "reps",
+                "loadToken": "-35.5",
+                "loadUnit": "lb",
+                "perSide": false
+              },
+              "fields": {
+                "setType": "working",
+                "weight": -35.5,
+                "reps": 10
+              },
+              "canonicalExerciseId": "Assisted Pull Up",
+              "trackId": "Assisted Pull Up",
+              "trackingMode": "weightedReps",
+              "metricMode": "reps",
+              "loadMeaning": "assistance",
+              "assistanceMagnitude": 35.5,
+              "objective": "ordinary",
+              "exposure": "productive",
+              "executionStandard": {
+                "kind": "unknown"
+              },
+              "prCandidate": {
+                "eligible": false,
+                "reasons": [
+                  "unsupported_structured_pr_measurement"
+                ]
+              },
+              "prCompatibility": {
+                "compatible": false,
+                "reasons": [
+                  "unsupported_structured_pr_measurement"
+                ]
+              },
+              "recordComparison": "not_evaluated_preview_read_only"
+            }
+          ]
+        },
+        {
+          "binding": {
+            "exerciseIndex": 4,
+            "exerciseId": "Assisted Dip",
+            "trackId": "Assisted Dip"
+          },
+          "observations": [
+            {
+              "line": 19,
+              "rawLine": "work -30x8 @2",
+              "measurement": {
+                "family": "repetitions",
+                "fields": {
+                  "weight": -30,
+                  "rir": 2,
+                  "reps": 8
+                },
+                "normalizedUnit": "reps",
+                "loadToken": "-30",
+                "loadUnit": "lb",
+                "perSide": false
+              },
+              "fields": {
+                "setType": "working",
+                "weight": -30,
+                "rir": 2,
+                "reps": 8
+              },
+              "canonicalExerciseId": "Assisted Dip",
+              "trackId": "Assisted Dip",
+              "trackingMode": "repsOnly",
+              "metricMode": "reps",
+              "loadMeaning": "assistance",
+              "assistanceMagnitude": 30,
+              "objective": "ordinary",
+              "exposure": "productive",
+              "executionStandard": {
+                "kind": "unknown"
+              },
+              "prCandidate": {
+                "eligible": false,
+                "reasons": [
+                  "existing_pr_track_or_metric_gate"
+                ]
+              },
+              "prCompatibility": {
+                "compatible": false,
+                "reasons": [
+                  "existing_pr_track_or_metric_gate"
+                ]
+              },
+              "recordComparison": "not_evaluated_preview_read_only"
+            }
+          ]
+        },
+        {
+          "binding": {
+            "exerciseIndex": 5,
+            "exerciseId": "Assisted Chin Up",
+            "trackId": "Assisted Chin Up"
+          },
+          "observations": [
+            {
+              "line": 21,
+              "rawLine": "work BW-25x10",
+              "measurement": {
+                "family": "repetitions",
+                "fields": {
+                  "weight": -25,
+                  "reps": 10
+                },
+                "normalizedUnit": "reps",
+                "loadToken": "BW-25",
+                "loadUnit": "lb",
+                "perSide": false
+              },
+              "fields": {
+                "setType": "working",
+                "weight": -25,
+                "reps": 10
+              },
+              "canonicalExerciseId": "Assisted Chin Up",
+              "trackId": "Assisted Chin Up",
+              "trackingMode": "weightedReps",
+              "metricMode": "reps",
+              "loadMeaning": "assistance",
+              "assistanceMagnitude": 25,
+              "objective": "ordinary",
+              "exposure": "productive",
+              "executionStandard": {
+                "kind": "unknown"
+              },
+              "prCandidate": {
+                "eligible": false,
+                "reasons": [
+                  "unsupported_structured_pr_measurement"
+                ]
+              },
+              "prCompatibility": {
+                "compatible": false,
+                "reasons": [
+                  "unsupported_structured_pr_measurement"
+                ]
+              },
+              "recordComparison": "not_evaluated_preview_read_only"
+            }
+          ]
+        },
+        {
+          "binding": {
+            "exerciseIndex": 6,
+            "exerciseId": "Plank",
+            "trackId": "Plank"
+          },
+          "observations": [
+            {
+              "line": 23,
+              "rawLine": "work 1.5min",
+              "measurement": {
+                "family": "duration",
+                "fields": {
+                  "seconds": 90
+                },
+                "normalizedUnit": "s",
+                "inputUnit": "min",
+                "perSide": false
+              },
+              "fields": {
+                "setType": "working",
+                "seconds": 90
+              },
+              "canonicalExerciseId": "Plank",
+              "trackId": "Plank",
+              "trackingMode": "timeSeconds",
+              "metricMode": "time",
+              "loadMeaning": "none",
+              "objective": "ordinary",
+              "exposure": "productive",
+              "executionStandard": {
+                "kind": "unknown"
+              },
+              "prCandidate": {
+                "eligible": false,
+                "reasons": [
+                  "existing_pr_track_or_metric_gate"
+                ]
+              },
+              "prCompatibility": {
+                "compatible": false,
+                "reasons": [
+                  "existing_pr_track_or_metric_gate"
+                ]
+              },
+              "recordComparison": "not_evaluated_preview_read_only"
+            },
+            {
+              "line": 24,
+              "rawLine": "work 30 sec",
+              "measurement": {
+                "family": "duration",
+                "fields": {
+                  "seconds": 30
+                },
+                "normalizedUnit": "s",
+                "inputUnit": "sec",
+                "perSide": false
+              },
+              "fields": {
+                "setType": "working",
+                "seconds": 30
+              },
+              "canonicalExerciseId": "Plank",
+              "trackId": "Plank",
+              "trackingMode": "timeSeconds",
+              "metricMode": "time",
+              "loadMeaning": "none",
+              "objective": "ordinary",
+              "exposure": "productive",
+              "executionStandard": {
+                "kind": "unknown"
+              },
+              "prCandidate": {
+                "eligible": false,
+                "reasons": [
+                  "existing_pr_track_or_metric_gate"
+                ]
+              },
+              "prCompatibility": {
+                "compatible": false,
+                "reasons": [
+                  "existing_pr_track_or_metric_gate"
+                ]
+              },
+              "recordComparison": "not_evaluated_preview_read_only"
+            }
+          ]
+        },
+        {
+          "binding": {
+            "exerciseIndex": 7,
+            "exerciseId": "Dead Hang",
+            "trackId": "Dead Hang"
+          },
+          "observations": [
+            {
+              "line": 26,
+              "rawLine": "work BWx30s",
+              "measurement": {
+                "family": "duration",
+                "fields": {
+                  "weight": 0,
+                  "seconds": 30
+                },
+                "normalizedUnit": "s",
+                "loadToken": "BW",
+                "loadUnit": "lb",
+                "inputUnit": "s",
+                "perSide": false
+              },
+              "fields": {
+                "setType": "working",
+                "weight": 0,
+                "seconds": 30
+              },
+              "canonicalExerciseId": "Dead Hang",
+              "trackId": "Dead Hang",
+              "trackingMode": "timeSeconds",
+              "metricMode": "time",
+              "loadMeaning": "external_load",
+              "objective": "ordinary",
+              "exposure": "productive",
+              "executionStandard": {
+                "kind": "unknown"
+              },
+              "prCandidate": {
+                "eligible": false,
+                "reasons": [
+                  "existing_pr_track_or_metric_gate"
+                ]
+              },
+              "prCompatibility": {
+                "compatible": false,
+                "reasons": [
+                  "existing_pr_track_or_metric_gate"
+                ]
+              },
+              "recordComparison": "not_evaluated_preview_read_only"
+            }
+          ]
+        },
+        {
+          "binding": {
+            "exerciseIndex": 8,
+            "exerciseId": "Loaded Hold",
+            "trackId": "Loaded Hold"
+          },
+          "observations": [
+            {
+              "line": 28,
+              "rawLine": "work 50x30s @2",
+              "measurement": {
+                "family": "duration",
+                "fields": {
+                  "weight": 50,
+                  "rir": 2,
+                  "seconds": 30
+                },
+                "normalizedUnit": "s",
+                "loadToken": "50",
+                "loadUnit": "lb",
+                "inputUnit": "s",
+                "perSide": false
+              },
+              "fields": {
+                "setType": "working",
+                "weight": 50,
+                "rir": 2,
+                "seconds": 30
+              },
+              "canonicalExerciseId": "Loaded Hold",
+              "trackId": "Loaded Hold",
+              "trackingMode": "timeSeconds",
+              "metricMode": "time",
+              "loadMeaning": "external_load",
+              "objective": "ordinary",
+              "exposure": "productive",
+              "executionStandard": {
+                "kind": "unknown"
+              },
+              "prCandidate": {
+                "eligible": false,
+                "reasons": [
+                  "existing_pr_track_or_metric_gate"
+                ]
+              },
+              "prCompatibility": {
+                "compatible": false,
+                "reasons": [
+                  "existing_pr_track_or_metric_gate"
+                ]
+              },
+              "recordComparison": "not_evaluated_preview_read_only"
+            }
+          ]
+        },
+        {
+          "binding": {
+            "exerciseIndex": 9,
+            "exerciseId": "Timed Carry",
+            "trackId": "Timed Carry"
+          },
+          "observations": [
+            {
+              "line": 31,
+              "rawLine": "work 45x0.5min",
+              "measurement": {
+                "family": "duration",
+                "fields": {
+                  "weight": 45,
+                  "seconds": 30
+                },
+                "normalizedUnit": "s",
+                "loadToken": "45",
+                "loadUnit": "lb",
+                "inputUnit": "min",
+                "perSide": false
+              },
+              "fields": {
+                "setType": "working",
+                "weight": 45,
+                "seconds": 30
+              },
+              "canonicalExerciseId": "Timed Carry",
+              "trackId": "Timed Carry",
+              "trackingMode": "timeSeconds",
+              "metricMode": "time",
+              "loadMeaning": "external_load",
+              "objective": "technique_development",
+              "exposure": "productive",
+              "executionStandard": {
+                "kind": "unknown"
+              },
+              "prCandidate": {
+                "eligible": false,
+                "reasons": [
+                  "technique_not_ordinary_pr"
+                ]
+              },
+              "prCompatibility": {
+                "compatible": false,
+                "reasons": [
+                  "technique_not_ordinary_pr"
+                ]
+              },
+              "recordComparison": "not_evaluated_preview_read_only"
+            }
+          ]
+        },
+        {
+          "binding": {
+            "exerciseIndex": 10,
+            "exerciseId": "Farmer Carry",
+            "trackId": "Farmer Carry"
+          },
+          "observations": [
+            {
+              "line": 33,
+              "rawLine": "work 50x20m",
+              "measurement": {
+                "family": "distance",
+                "fields": {
+                  "weight": 50,
+                  "distance": 20,
+                  "distanceUnit": "m"
+                },
+                "normalizedUnit": "m",
+                "loadToken": "50",
+                "loadUnit": "lb",
+                "inputUnit": "m",
+                "perSide": false
+              },
+              "fields": {
+                "setType": "working",
+                "weight": 50,
+                "distance": 20,
+                "distanceUnit": "m"
+              },
+              "canonicalExerciseId": "Farmer Carry",
+              "trackId": "Farmer Carry",
+              "trackingMode": "weightedReps",
+              "metricMode": "distance",
+              "loadMeaning": "external_load",
+              "objective": "ordinary",
+              "exposure": "productive",
+              "executionStandard": {
+                "kind": "unknown"
+              },
+              "prCandidate": {
+                "eligible": false,
+                "reasons": [
+                  "existing_pr_track_or_metric_gate"
+                ]
+              },
+              "prCompatibility": {
+                "compatible": false,
+                "reasons": [
+                  "existing_pr_track_or_metric_gate"
+                ]
+              },
+              "recordComparison": "not_evaluated_preview_read_only"
+            },
+            {
+              "line": 34,
+              "rawLine": "work 55x0.02km",
+              "measurement": {
+                "family": "distance",
+                "fields": {
+                  "weight": 55,
+                  "distance": 20,
+                  "distanceUnit": "m"
+                },
+                "normalizedUnit": "m",
+                "loadToken": "55",
+                "loadUnit": "lb",
+                "inputUnit": "km",
+                "perSide": false
+              },
+              "fields": {
+                "setType": "working",
+                "weight": 55,
+                "distance": 20,
+                "distanceUnit": "m"
+              },
+              "canonicalExerciseId": "Farmer Carry",
+              "trackId": "Farmer Carry",
+              "trackingMode": "weightedReps",
+              "metricMode": "distance",
+              "loadMeaning": "external_load",
+              "objective": "ordinary",
+              "exposure": "productive",
+              "executionStandard": {
+                "kind": "unknown"
+              },
+              "prCandidate": {
+                "eligible": false,
+                "reasons": [
+                  "existing_pr_track_or_metric_gate"
+                ]
+              },
+              "prCompatibility": {
+                "compatible": false,
+                "reasons": [
+                  "existing_pr_track_or_metric_gate"
+                ]
+              },
+              "recordComparison": "not_evaluated_preview_read_only"
+            }
+          ]
+        },
+        {
+          "binding": {
+            "exerciseIndex": 11,
+            "exerciseId": "Walk",
+            "trackId": "Walk"
+          },
+          "observations": [
+            {
+              "line": 37,
+              "rawLine": "conditioning 0.25 miles",
+              "measurement": {
+                "family": "distance",
+                "fields": {
+                  "distance": 402.336,
+                  "distanceUnit": "m"
+                },
+                "normalizedUnit": "m",
+                "inputUnit": "miles",
+                "perSide": false
+              },
+              "fields": {
+                "setType": "working",
+                "distance": 402.336,
+                "distanceUnit": "m"
+              },
+              "canonicalExerciseId": "Walk",
+              "trackId": "Walk",
+              "trackingMode": "repsOnly",
+              "metricMode": "distance",
+              "loadMeaning": "none",
+              "objective": "ordinary",
+              "exposure": "conditioning",
+              "executionStandard": {
+                "kind": "unknown"
+              },
+              "prCandidate": {
+                "eligible": false,
+                "reasons": [
+                  "nonproductive_not_ordinary_pr"
+                ]
+              },
+              "prCompatibility": {
+                "compatible": false,
+                "reasons": [
+                  "nonproductive_not_ordinary_pr"
+                ]
+              },
+              "recordComparison": "not_evaluated_preview_read_only"
+            }
+          ]
+        },
+        {
+          "binding": {
+            "exerciseIndex": 12,
+            "exerciseId": "Split Squat Left",
+            "trackId": "Split Squat Left"
+          },
+          "observations": [
+            {
+              "line": 39,
+              "rawLine": "work 25x10/side @1.5 | Left observation.",
+              "measurement": {
+                "family": "repetitions",
+                "fields": {
+                  "weight": 25,
+                  "rir": 1.5,
+                  "reps": 10
+                },
+                "normalizedUnit": "reps",
+                "loadToken": "25",
+                "loadUnit": "lb",
+                "perSide": true
+              },
+              "fields": {
+                "setType": "working",
+                "weight": 25,
+                "rir": 1.5,
+                "reps": 10,
+                "notes": "Left observation. | per-side"
+              },
+              "canonicalExerciseId": "Split Squat Left",
+              "trackId": "Split Squat Left",
+              "trackingMode": "weightedReps",
+              "metricMode": "reps",
+              "loadMeaning": "external_load",
+              "objective": "ordinary",
+              "exposure": "productive",
+              "executionStandard": {
+                "kind": "unknown"
+              },
+              "prCandidate": {
+                "eligible": true,
+                "reasons": [
+                  "ordinary_pr_candidate"
+                ]
+              },
+              "prCompatibility": {
+                "compatible": true,
+                "reasons": [
+                  "execution_standard_equivalence_unverified"
+                ]
+              },
+              "recordComparison": "not_evaluated_preview_read_only"
+            }
+          ]
+        }
+      ],
+      "persistedMeasurements": [
+        {
+          "id": "041cbc45-bca0-43d3-86ce-935c563bd84f",
+          "sessionId": "d57901a2-a506-450e-b890-51e174808ebd",
+          "trackId": "Assisted Pull Up",
+          "setType": "working",
+          "weight": -35.5,
+          "reps": 10,
+          "createdAt": 1795698000006,
+          "completedAt": 1795701600000,
+          "snapshotSha256": "7E2E11522CE865F04C892B2028B9355AFE2D8940D3324EF849DDA84FC8C171EA"
+        },
+        {
+          "id": "0bd87c6b-45c5-4b2c-955d-ef9a043055c8",
+          "sessionId": "d57901a2-a506-450e-b890-51e174808ebd",
+          "trackId": "Dead Hang",
+          "setType": "working",
+          "weight": 0,
+          "seconds": 30,
+          "createdAt": 1795698000011,
+          "completedAt": 1795701600000,
+          "snapshotSha256": "8F2610C7DC35916740F96B405207823A0A5426386B74CAE40B5D543934CF7313"
+        },
+        {
+          "id": "24f270b4-b2f7-44fd-847d-4fa38388316e",
+          "sessionId": "d57901a2-a506-450e-b890-51e174808ebd",
+          "trackId": "Weighted Pull Up",
+          "setType": "working",
+          "weight": 25,
+          "reps": 8,
+          "rir": 2,
+          "createdAt": 1795698000004,
+          "completedAt": 1795701600000,
+          "snapshotSha256": "CF0D18AA3330BDDC482BFFE9378462D98E4376F01014C717608BBF27CFB874F8"
+        },
+        {
+          "id": "2f1d0736-7647-4757-9c3d-2bd07a774cb6",
+          "sessionId": "d57901a2-a506-450e-b890-51e174808ebd",
+          "trackId": "Walk",
+          "setType": "working",
+          "distance": 402.336,
+          "distanceUnit": "m",
+          "createdAt": 1795698000016,
+          "completedAt": 1795701600000,
+          "snapshotSha256": "D51C00D80D8331FD1DC6DF6425F6B45E35A8B6F0BF82A546B0EBE53C300F71E3"
+        },
+        {
+          "id": "31b85050-d48a-41ae-a43e-0abae7628055",
+          "sessionId": "d57901a2-a506-450e-b890-51e174808ebd",
+          "trackId": "Pull Up",
+          "setType": "working",
+          "weight": 0,
+          "reps": 8,
+          "createdAt": 1795698000002,
+          "completedAt": 1795701600000,
+          "snapshotSha256": "0534A92658D84223DEB2341334C7DF63F6AD4B1EA4E87B678C07EA382A0CB5B2"
+        },
+        {
+          "id": "46d38bc7-e34e-4204-ae10-c85302545904",
+          "sessionId": "d57901a2-a506-450e-b890-51e174808ebd",
+          "trackId": "Farmer Carry",
+          "setType": "working",
+          "weight": 50,
+          "distance": 20,
+          "distanceUnit": "m",
+          "createdAt": 1795698000014,
+          "completedAt": 1795701600000,
+          "snapshotSha256": "65229022ECAD312456276E0D28EEF63EDB8927C308B8A19C3F4112B9052AFDD5"
+        },
+        {
+          "id": "6f17a8c6-4d73-4dce-a013-c2c8de32c1b0",
+          "sessionId": "d57901a2-a506-450e-b890-51e174808ebd",
+          "trackId": "Bench Press",
+          "setType": "working",
+          "weight": 132.5,
+          "reps": 12,
+          "rir": 2.5,
+          "notes": "Kept measured external load.",
+          "createdAt": 1795698000001,
+          "completedAt": 1795701600000,
+          "snapshotSha256": "05AD315C25106287BC7411DBD1F9C12DB45E7D3FF84A9BAE07F907EB66FE32B1"
+        },
+        {
+          "id": "74229353-1470-4ce8-a7a9-50ffe13a27da",
+          "sessionId": "d57901a2-a506-450e-b890-51e174808ebd",
+          "trackId": "Assisted Chin Up",
+          "setType": "working",
+          "weight": -25,
+          "reps": 10,
+          "createdAt": 1795698000008,
+          "completedAt": 1795701600000,
+          "snapshotSha256": "E9944C338EC6E4EAAA5C1846B380BE51E692E8620913FE078EADF4E17C89FF5B"
+        },
+        {
+          "id": "8ab307c3-e8e6-4ff5-b586-cf3ea1f20247",
+          "sessionId": "d57901a2-a506-450e-b890-51e174808ebd",
+          "trackId": "Timed Carry",
+          "setType": "working",
+          "weight": 45,
+          "seconds": 30,
+          "createdAt": 1795698000013,
+          "completedAt": 1795701600000,
+          "snapshotSha256": "785EE074947512F8B95C62368734BF768AF76C6E09EFDC354972DCE512335CE0"
+        },
+        {
+          "id": "a0ee7d20-36ce-47a2-920d-f97c23f0ed75",
+          "sessionId": "d57901a2-a506-450e-b890-51e174808ebd",
+          "trackId": "Assisted Pull Up",
+          "setType": "working",
+          "weight": -40,
+          "reps": 8,
+          "rir": 3,
+          "createdAt": 1795698000005,
+          "completedAt": 1795701600000,
+          "snapshotSha256": "7E2E11522CE865F04C892B2028B9355AFE2D8940D3324EF849DDA84FC8C171EA"
+        },
+        {
+          "id": "a26470fc-7ee2-43d5-8214-d717b792c8c3",
+          "sessionId": "d57901a2-a506-450e-b890-51e174808ebd",
+          "trackId": "Farmer Carry",
+          "setType": "working",
+          "weight": 55,
+          "distance": 20,
+          "distanceUnit": "m",
+          "createdAt": 1795698000015,
+          "completedAt": 1795701600000,
+          "snapshotSha256": "65229022ECAD312456276E0D28EEF63EDB8927C308B8A19C3F4112B9052AFDD5"
+        },
+        {
+          "id": "a7a4b1be-f9a9-40ae-b933-adbc73e7a642",
+          "sessionId": "d57901a2-a506-450e-b890-51e174808ebd",
+          "trackId": "Bench Press",
+          "setType": "warmup",
+          "weight": 45,
+          "reps": 10,
+          "createdAt": 1795698000000,
+          "completedAt": 1795701600000,
+          "snapshotSha256": "4E9890653EA058C6256EB1EF74C37FD0514D07DCBFC4F490E5E1FA424BF63802"
+        },
+        {
+          "id": "b1200212-79c1-4aaf-99aa-db9e656535b5",
+          "sessionId": "d57901a2-a506-450e-b890-51e174808ebd",
+          "trackId": "Split Squat Left",
+          "setType": "working",
+          "weight": 25,
+          "reps": 10,
+          "rir": 1.5,
+          "notes": "Left observation. | per-side",
+          "createdAt": 1795698000017,
+          "completedAt": 1795701600000,
+          "snapshotSha256": "D44A5E2322927C486919A2743AB3ECBDD68EA17A22B84D9E05F858662FA90243"
+        },
+        {
+          "id": "d8b45e5b-d6c1-47f0-b028-031b6173dced",
+          "sessionId": "d57901a2-a506-450e-b890-51e174808ebd",
+          "trackId": "Plank",
+          "setType": "working",
+          "seconds": 90,
+          "createdAt": 1795698000009,
+          "completedAt": 1795701600000,
+          "snapshotSha256": "64B366B343380EAFA404C30615A01F5B04ECA2C610A4A2934170DEDF4B2DAA0A"
+        },
+        {
+          "id": "d9b453b1-b5d7-4e87-a240-69839b06ee6c",
+          "sessionId": "d57901a2-a506-450e-b890-51e174808ebd",
+          "trackId": "Pull Up",
+          "setType": "working",
+          "weight": 0,
+          "reps": 10,
+          "rir": 2,
+          "createdAt": 1795698000003,
+          "completedAt": 1795701600000,
+          "snapshotSha256": "0534A92658D84223DEB2341334C7DF63F6AD4B1EA4E87B678C07EA382A0CB5B2"
+        },
+        {
+          "id": "daa414fe-4938-4f48-a20b-b8dbdcdda3bd",
+          "sessionId": "d57901a2-a506-450e-b890-51e174808ebd",
+          "trackId": "Loaded Hold",
+          "setType": "working",
+          "weight": 50,
+          "seconds": 30,
+          "rir": 2,
+          "createdAt": 1795698000012,
+          "completedAt": 1795701600000,
+          "snapshotSha256": "FA7E3CD4BA38A0F55EFADDF84134FAF52700005F9C4E66386EF9AF690374FD46"
+        },
+        {
+          "id": "f73e744e-6974-486f-9a72-7cd702533236",
+          "sessionId": "d57901a2-a506-450e-b890-51e174808ebd",
+          "trackId": "Assisted Dip",
+          "setType": "working",
+          "weight": -30,
+          "reps": 8,
+          "rir": 2,
+          "createdAt": 1795698000007,
+          "completedAt": 1795701600000,
+          "snapshotSha256": "DD30C7AA60D2B93FE78B76F83813FB622A7FB39C67A1A9A6B60D9DF4A01AB645"
+        },
+        {
+          "id": "fa7a636e-5668-47b1-861c-3b33d59427bf",
+          "sessionId": "d57901a2-a506-450e-b890-51e174808ebd",
+          "trackId": "Plank",
+          "setType": "working",
+          "seconds": 30,
+          "createdAt": 1795698000010,
+          "completedAt": 1795701600000,
+          "snapshotSha256": "64B366B343380EAFA404C30615A01F5B04ECA2C610A4A2934170DEDF4B2DAA0A"
+        }
+      ],
+      "records": [
+        {
+          "trackId": "Bench Press",
+          "updatedAt": 1795787460000,
+          "bestVolumeValue": 1590,
+          "bestVolumeWeight": 132.5,
+          "bestVolumeReps": 12,
+          "bestVolumeAt": 1795698000001,
+          "bestVolumeSessionId": "d57901a2-a506-450e-b890-51e174808ebd",
+          "bestWeightValue": 132.5,
+          "bestWeightReps": 12,
+          "bestWeightAt": 1795698000001,
+          "bestWeightSessionId": "d57901a2-a506-450e-b890-51e174808ebd",
+          "bestE1RMValue": 185.5,
+          "bestE1RMWeight": 132.5,
+          "bestE1RMReps": 12,
+          "bestE1RMAt": 1795698000001,
+          "bestE1RMSessionId": "d57901a2-a506-450e-b890-51e174808ebd"
+        },
+        {
+          "trackId": "Split Squat Left",
+          "updatedAt": 1795787460000,
+          "bestVolumeValue": 250,
+          "bestVolumeWeight": 25,
+          "bestVolumeReps": 10,
+          "bestVolumeAt": 1795698000017,
+          "bestVolumeSessionId": "d57901a2-a506-450e-b890-51e174808ebd",
+          "bestWeightValue": 25,
+          "bestWeightReps": 10,
+          "bestWeightAt": 1795698000017,
+          "bestWeightSessionId": "d57901a2-a506-450e-b890-51e174808ebd",
+          "bestE1RMValue": 33.33333333333333,
+          "bestE1RMWeight": 25,
+          "bestE1RMReps": 10,
+          "bestE1RMAt": 1795698000017,
+          "bestE1RMSessionId": "d57901a2-a506-450e-b890-51e174808ebd"
+        },
+        {
+          "trackId": "Weighted Pull Up",
+          "updatedAt": 1795787460000,
+          "bestVolumeValue": 200,
+          "bestVolumeWeight": 25,
+          "bestVolumeReps": 8,
+          "bestVolumeAt": 1795698000004,
+          "bestVolumeSessionId": "d57901a2-a506-450e-b890-51e174808ebd",
+          "bestWeightValue": 25,
+          "bestWeightReps": 8,
+          "bestWeightAt": 1795698000004,
+          "bestWeightSessionId": "d57901a2-a506-450e-b890-51e174808ebd",
+          "bestE1RMValue": 31.666666666666664,
+          "bestE1RMWeight": 25,
+          "bestE1RMReps": 8,
+          "bestE1RMAt": 1795698000004,
+          "bestE1RMSessionId": "d57901a2-a506-450e-b890-51e174808ebd"
+        }
+      ],
+      "session": {
+        "id": "d57901a2-a506-450e-b890-51e174808ebd",
+        "templateName": "E1 Measurement Fixture",
+        "startedAt": 1795698000000,
+        "endedAt": 1795701600000,
+        "notes": "- Human observations remain raw.\nObjective: Technique is prose here.",
+        "prsJson": "[{\"trackId\":\"Weighted Pull Up\",\"trackName\":\"Weighted Pull Up\",\"hits\":[\"volume\",\"weight\",\"e1rm\"],\"volume\":{\"weight\":25,\"reps\":8,\"value\":200},\"weight\":{\"weight\":25,\"reps\":8},\"e1rm\":{\"weight\":25,\"reps\":8,\"value\":31.666666666666664}},{\"trackId\":\"Bench Press\",\"trackName\":\"Bench Press\",\"hits\":[\"volume\",\"weight\",\"e1rm\"],\"volume\":{\"weight\":132.5,\"reps\":12,\"value\":1590},\"weight\":{\"weight\":132.5,\"reps\":12},\"e1rm\":{\"weight\":132.5,\"reps\":12,\"value\":185.5}},{\"trackId\":\"Split Squat Left\",\"trackName\":\"Split Squat Left\",\"hits\":[\"volume\",\"weight\",\"e1rm\"],\"volume\":{\"weight\":25,\"reps\":10,\"value\":250},\"weight\":{\"weight\":25,\"reps\":10},\"e1rm\":{\"weight\":25,\"reps\":10,\"value\":33.33333333333333}}]"
+      },
+      "previewReadOnly": true,
+      "duplicateRefusalUnchanged": true,
+      "literalRestore": true,
+      "expectedRestoreLogs": 1,
+      "rollback": [
+        {
+          "point": "second-set",
+          "error": "Injected second-set",
+          "exactRollback": true,
+          "beforeSha256": "5870D1667D4E5D0E39EE71E669DDD512C3F25FFECD198E38B262506F8ACA38BE",
+          "afterSha256": "5870D1667D4E5D0E39EE71E669DDD512C3F25FFECD198E38B262506F8ACA38BE"
+        },
+        {
+          "point": "second-pr",
+          "error": "Injected second-pr",
+          "exactRollback": true,
+          "beforeSha256": "5870D1667D4E5D0E39EE71E669DDD512C3F25FFECD198E38B262506F8ACA38BE",
+          "afterSha256": "5870D1667D4E5D0E39EE71E669DDD512C3F25FFECD198E38B262506F8ACA38BE"
+        },
+        {
+          "point": "prs-json",
+          "error": "Injected prs-json",
+          "exactRollback": true,
+          "beforeSha256": "5870D1667D4E5D0E39EE71E669DDD512C3F25FFECD198E38B262506F8ACA38BE",
+          "afterSha256": "5870D1667D4E5D0E39EE71E669DDD512C3F25FFECD198E38B262506F8ACA38BE"
+        },
+        {
+          "point": "final-abort",
+          "error": "Transaction committed too early. See http://bit.ly/2kdckMn",
+          "exactRollback": true,
+          "beforeSha256": "5870D1667D4E5D0E39EE71E669DDD512C3F25FFECD198E38B262506F8ACA38BE",
+          "afterSha256": "5870D1667D4E5D0E39EE71E669DDD512C3F25FFECD198E38B262506F8ACA38BE"
+        }
+      ],
+      "retry": {
+        "measurements": [
+          {
+            "id": "7733ea94-3884-463b-90c3-c652e111cff6",
+            "sessionId": "c4c748e3-b3fe-4425-94f7-68d280214da4",
+            "trackId": "Farmer Carry",
+            "setType": "working",
+            "weight": 50,
+            "distance": 20,
+            "distanceUnit": "m",
+            "createdAt": 1795698000005,
+            "completedAt": 1795701600000,
+            "snapshotSha256": "65229022ECAD312456276E0D28EEF63EDB8927C308B8A19C3F4112B9052AFDD5"
+          },
+          {
+            "id": "87b8a905-c95c-4730-a8bb-14be15bd1545",
+            "sessionId": "c4c748e3-b3fe-4425-94f7-68d280214da4",
+            "trackId": "Assisted Pull Up",
+            "setType": "working",
+            "weight": -40,
+            "reps": 8,
+            "createdAt": 1795698000002,
+            "completedAt": 1795701600000,
+            "snapshotSha256": "7E2E11522CE865F04C892B2028B9355AFE2D8940D3324EF849DDA84FC8C171EA"
+          },
+          {
+            "id": "d66beffa-4a56-43f9-a8b7-67f4ee358147",
+            "sessionId": "c4c748e3-b3fe-4425-94f7-68d280214da4",
+            "trackId": "Plank",
+            "setType": "working",
+            "seconds": 30,
+            "createdAt": 1795698000003,
+            "completedAt": 1795701600000,
+            "snapshotSha256": "64B366B343380EAFA404C30615A01F5B04ECA2C610A4A2934170DEDF4B2DAA0A"
+          },
+          {
+            "id": "db4fbeae-2007-4f97-9eb5-3df5574743bb",
+            "sessionId": "c4c748e3-b3fe-4425-94f7-68d280214da4",
+            "trackId": "Weighted Pull Up",
+            "setType": "working",
+            "weight": 25,
+            "reps": 8,
+            "createdAt": 1795698000001,
+            "completedAt": 1795701600000,
+            "snapshotSha256": "CF0D18AA3330BDDC482BFFE9378462D98E4376F01014C717608BBF27CFB874F8"
+          },
+          {
+            "id": "e02b0de7-ad4e-419c-8c02-0d49bb42cfe7",
+            "sessionId": "c4c748e3-b3fe-4425-94f7-68d280214da4",
+            "trackId": "Loaded Hold",
+            "setType": "working",
+            "weight": 50,
+            "seconds": 30,
+            "createdAt": 1795698000004,
+            "completedAt": 1795701600000,
+            "snapshotSha256": "FA7E3CD4BA38A0F55EFADDF84134FAF52700005F9C4E66386EF9AF690374FD46"
+          },
+          {
+            "id": "e8049b7c-c589-45c6-b491-c0bcf28941d7",
+            "sessionId": "c4c748e3-b3fe-4425-94f7-68d280214da4",
+            "trackId": "Bench Press",
+            "setType": "working",
+            "weight": 132.5,
+            "reps": 12,
+            "rir": 2,
+            "createdAt": 1795698000000,
+            "completedAt": 1795701600000,
+            "snapshotSha256": "05AD315C25106287BC7411DBD1F9C12DB45E7D3FF84A9BAE07F907EB66FE32B1"
+          }
+        ],
+        "records": [
+          {
+            "trackId": "Bench Press",
+            "updatedAt": 1795787460000,
+            "bestVolumeValue": 1590,
+            "bestVolumeWeight": 132.5,
+            "bestVolumeReps": 12,
+            "bestVolumeAt": 1795698000000,
+            "bestVolumeSessionId": "c4c748e3-b3fe-4425-94f7-68d280214da4",
+            "bestWeightValue": 132.5,
+            "bestWeightReps": 12,
+            "bestWeightAt": 1795698000000,
+            "bestWeightSessionId": "c4c748e3-b3fe-4425-94f7-68d280214da4",
+            "bestE1RMValue": 185.5,
+            "bestE1RMWeight": 132.5,
+            "bestE1RMReps": 12,
+            "bestE1RMAt": 1795698000000,
+            "bestE1RMSessionId": "c4c748e3-b3fe-4425-94f7-68d280214da4"
+          },
+          {
+            "trackId": "Weighted Pull Up",
+            "updatedAt": 1795787460000,
+            "bestVolumeValue": 200,
+            "bestVolumeWeight": 25,
+            "bestVolumeReps": 8,
+            "bestVolumeAt": 1795698000001,
+            "bestVolumeSessionId": "c4c748e3-b3fe-4425-94f7-68d280214da4",
+            "bestWeightValue": 25,
+            "bestWeightReps": 8,
+            "bestWeightAt": 1795698000001,
+            "bestWeightSessionId": "c4c748e3-b3fe-4425-94f7-68d280214da4",
+            "bestE1RMValue": 31.666666666666664,
+            "bestE1RMWeight": 25,
+            "bestE1RMReps": 8,
+            "bestE1RMAt": 1795698000001,
+            "bestE1RMSessionId": "c4c748e3-b3fe-4425-94f7-68d280214da4"
+          }
+        ],
+        "session": {
+          "id": "c4c748e3-b3fe-4425-94f7-68d280214da4",
+          "templateName": "E1 Measurement Fixture",
+          "startedAt": 1795698000000,
+          "endedAt": 1795701600000,
+          "prsJson": "[{\"trackId\":\"Weighted Pull Up\",\"trackName\":\"Weighted Pull Up\",\"hits\":[\"volume\",\"weight\",\"e1rm\"],\"volume\":{\"weight\":25,\"reps\":8,\"value\":200},\"weight\":{\"weight\":25,\"reps\":8},\"e1rm\":{\"weight\":25,\"reps\":8,\"value\":31.666666666666664}},{\"trackId\":\"Bench Press\",\"trackName\":\"Bench Press\",\"hits\":[\"volume\",\"weight\",\"e1rm\"],\"volume\":{\"weight\":132.5,\"reps\":12,\"value\":1590},\"weight\":{\"weight\":132.5,\"reps\":12},\"e1rm\":{\"weight\":132.5,\"reps\":12,\"value\":185.5}}]"
+        }
+      },
+      "assisted": {
+        "measurements": [
+          {
+            "id": "32a5d513-7a09-4eae-9c59-b53771fded9b",
+            "sessionId": "724194e9-9c98-4e19-99d5-89a420a5b243",
+            "trackId": "Assisted Pull Up",
+            "setType": "working",
+            "weight": -40,
+            "reps": 8,
+            "rir": 2,
+            "createdAt": 1795698000000,
+            "completedAt": 1795701600000,
+            "snapshotSha256": "7E2E11522CE865F04C892B2028B9355AFE2D8940D3324EF849DDA84FC8C171EA"
+          },
+          {
+            "id": "6438a62b-2f54-4f0b-9e73-7a319aa41491",
+            "sessionId": "724194e9-9c98-4e19-99d5-89a420a5b243",
+            "trackId": "Assisted Pull Up",
+            "setType": "working",
+            "weight": 40,
+            "reps": 8,
+            "createdAt": 1795698000001,
+            "completedAt": 1795701600000,
+            "snapshotSha256": "7E2E11522CE865F04C892B2028B9355AFE2D8940D3324EF849DDA84FC8C171EA"
+          },
+          {
+            "id": "3ca136e7-ed5c-4184-8b62-60dcc3b9e176",
+            "sessionId": "724194e9-9c98-4e19-99d5-89a420a5b243",
+            "trackId": "Assisted Dip",
+            "setType": "working",
+            "weight": -30.5,
+            "reps": 10,
+            "createdAt": 1795698000002,
+            "completedAt": 1795701600000,
+            "snapshotSha256": "DD30C7AA60D2B93FE78B76F83813FB622A7FB39C67A1A9A6B60D9DF4A01AB645"
+          },
+          {
+            "id": "1b777af6-b2c3-4541-98b1-09765c25590a",
+            "sessionId": "724194e9-9c98-4e19-99d5-89a420a5b243",
+            "trackId": "Assisted Dip",
+            "setType": "working",
+            "weight": 30.5,
+            "reps": 10,
+            "createdAt": 1795698000003,
+            "completedAt": 1795701600000,
+            "snapshotSha256": "DD30C7AA60D2B93FE78B76F83813FB622A7FB39C67A1A9A6B60D9DF4A01AB645"
+          },
+          {
+            "id": "025a2702-1db4-46ee-a7d5-aa0b8efa8f8a",
+            "sessionId": "724194e9-9c98-4e19-99d5-89a420a5b243",
+            "trackId": "Assisted Chin Up",
+            "setType": "working",
+            "weight": -25,
+            "reps": 6,
+            "createdAt": 1795698000004,
+            "completedAt": 1795701600000,
+            "snapshotSha256": "E9944C338EC6E4EAAA5C1846B380BE51E692E8620913FE078EADF4E17C89FF5B"
+          },
+          {
+            "id": "1dfd53d7-d9cc-495a-b205-481d23d20012",
+            "sessionId": "724194e9-9c98-4e19-99d5-89a420a5b243",
+            "trackId": "Assisted Chin Up",
+            "setType": "working",
+            "weight": 25,
+            "reps": 6,
+            "createdAt": 1795698000005,
+            "completedAt": 1795701600000,
+            "snapshotSha256": "E9944C338EC6E4EAAA5C1846B380BE51E692E8620913FE078EADF4E17C89FF5B"
+          }
+        ],
+        "semantics": [
+          {
+            "bodyweightLb": 200,
+            "assistanceLb": 40,
+            "effectiveResistanceLb": 160
+          },
+          {
+            "bodyweightLb": 200,
+            "assistanceLb": 40,
+            "effectiveResistanceLb": 160
+          },
+          {
+            "bodyweightLb": 200,
+            "assistanceLb": 30.5,
+            "effectiveResistanceLb": 169.5
+          },
+          {
+            "bodyweightLb": 200,
+            "assistanceLb": 30.5,
+            "effectiveResistanceLb": 169.5
+          },
+          {
+            "bodyweightLb": 200,
+            "assistanceLb": 25,
+            "effectiveResistanceLb": 175
+          },
+          {
+            "bodyweightLb": 200,
+            "assistanceLb": 25,
+            "effectiveResistanceLb": 175
+          }
+        ],
+        "prReasons": [
+          [
+            "unsupported_structured_pr_measurement"
+          ],
+          [
+            "existing_pr_track_or_metric_gate"
+          ],
+          [
+            "assisted_pr_metric_policy_unresolved"
+          ],
+          [
+            "unsupported_structured_pr_measurement"
+          ],
+          [
+            "existing_pr_track_or_metric_gate"
+          ],
+          [
+            "assisted_pr_metric_policy_unresolved"
+          ]
+        ],
+        "productiveExposure": 6,
+        "strength": 0
+      },
+      "v1v2": {
+        "measurementsEqual": true,
+        "catalogUnchanged": true,
+        "v1Session": {
+          "id": "64d912e9-6216-47c0-a5e5-a430aa834539",
+          "startedAt": 1795698000000,
+          "endedAt": 1795701600000,
+          "templateName": "E1 Measurement Fixture",
+          "updatedAt": 1795701600000,
+          "prsJson": "[{\"trackId\":\"Weighted Pull Up\",\"trackName\":\"Weighted Pull Up\",\"hits\":[\"volume\",\"weight\",\"e1rm\"],\"volume\":{\"weight\":25,\"reps\":8,\"value\":200},\"weight\":{\"weight\":25,\"reps\":8},\"e1rm\":{\"weight\":25,\"reps\":8,\"value\":31.666666666666664}},{\"trackId\":\"Bench Press\",\"trackName\":\"Bench Press\",\"hits\":[\"volume\",\"weight\",\"e1rm\"],\"volume\":{\"weight\":132.5,\"reps\":12,\"value\":1590},\"weight\":{\"weight\":132.5,\"reps\":12},\"e1rm\":{\"weight\":132.5,\"reps\":12,\"value\":185.5}},{\"trackId\":\"Split Squat Left\",\"trackName\":\"Split Squat Left\",\"hits\":[\"volume\",\"weight\",\"e1rm\"],\"volume\":{\"weight\":25,\"reps\":10,\"value\":250},\"weight\":{\"weight\":25,\"reps\":10},\"e1rm\":{\"weight\":25,\"reps\":10,\"value\":33.33333333333333}}]"
+        },
+        "v2Session": {
+          "id": "50e15b1b-cadd-4911-93e3-0b36f7ec92cd",
+          "templateName": "E1 Measurement Fixture",
+          "startedAt": 1795698000000,
+          "endedAt": 1795701600000,
+          "prsJson": "[{\"trackId\":\"Split Squat Left\",\"trackName\":\"Split Squat Left\",\"hits\":[\"volume\",\"weight\",\"e1rm\"],\"volume\":{\"weight\":25,\"reps\":10,\"value\":250},\"weight\":{\"weight\":25,\"reps\":10},\"e1rm\":{\"weight\":25,\"reps\":10,\"value\":33.33333333333333}},{\"trackId\":\"Weighted Pull Up\",\"trackName\":\"Weighted Pull Up\",\"hits\":[\"volume\",\"weight\",\"e1rm\"],\"volume\":{\"weight\":25,\"reps\":8,\"value\":200},\"weight\":{\"weight\":25,\"reps\":8},\"e1rm\":{\"weight\":25,\"reps\":8,\"value\":31.666666666666664}},{\"trackId\":\"Bench Press\",\"trackName\":\"Bench Press\",\"hits\":[\"volume\",\"weight\",\"e1rm\"],\"volume\":{\"weight\":132.5,\"reps\":12,\"value\":1590},\"weight\":{\"weight\":132.5,\"reps\":12},\"e1rm\":{\"weight\":132.5,\"reps\":12,\"value\":185.5}}]"
+        },
+        "v1Measurements": [
+          {
+            "id": "33e5e1e3-8468-4625-ba9b-79dab04cc2ba",
+            "sessionId": "64d912e9-6216-47c0-a5e5-a430aa834539",
+            "trackId": "Bench Press",
+            "setType": "warmup",
+            "weight": 45,
+            "reps": 10,
+            "createdAt": 1795698001000,
+            "completedAt": 1795698001000
+          },
+          {
+            "id": "68317ff5-d9ed-4934-8dde-a240bd888eb4",
+            "sessionId": "64d912e9-6216-47c0-a5e5-a430aa834539",
+            "trackId": "Bench Press",
+            "setType": "working",
+            "weight": 132.5,
+            "reps": 12,
+            "rir": 2.5,
+            "notes": "Bench observation.",
+            "createdAt": 1795698001001,
+            "completedAt": 1795698001001
+          },
+          {
+            "id": "032117c0-ca23-4243-ac61-6fe6dbe38c08",
+            "sessionId": "64d912e9-6216-47c0-a5e5-a430aa834539",
+            "trackId": "Pull Up",
+            "setType": "working",
+            "weight": 0,
+            "reps": 8,
+            "createdAt": 1795698001002,
+            "completedAt": 1795698001002
+          },
+          {
+            "id": "39c33fd2-679e-4f25-bb6f-fed362839117",
+            "sessionId": "64d912e9-6216-47c0-a5e5-a430aa834539",
+            "trackId": "Weighted Pull Up",
+            "setType": "working",
+            "weight": 25,
+            "reps": 8,
+            "rir": 2,
+            "createdAt": 1795698001003,
+            "completedAt": 1795698001003
+          },
+          {
+            "id": "dd136282-e770-4246-b39e-e7d301ebee2f",
+            "sessionId": "64d912e9-6216-47c0-a5e5-a430aa834539",
+            "trackId": "Assisted Pull Up",
+            "setType": "working",
+            "weight": -40,
+            "reps": 8,
+            "rir": 3,
+            "createdAt": 1795698001004,
+            "completedAt": 1795698001004
+          },
+          {
+            "id": "8a36616a-931e-4192-b0c2-988ee640a732",
+            "sessionId": "64d912e9-6216-47c0-a5e5-a430aa834539",
+            "trackId": "Plank",
+            "setType": "working",
+            "seconds": 30,
+            "createdAt": 1795698001005,
+            "completedAt": 1795698001005
+          },
+          {
+            "id": "f296262a-03fd-4e79-834a-65912c592b59",
+            "sessionId": "64d912e9-6216-47c0-a5e5-a430aa834539",
+            "trackId": "Farmer Carry",
+            "setType": "working",
+            "weight": 50,
+            "distance": 20,
+            "distanceUnit": "m",
+            "createdAt": 1795698001006,
+            "completedAt": 1795698001006
+          },
+          {
+            "id": "9e5f66f6-c474-4329-bb8e-d8042dc07164",
+            "sessionId": "64d912e9-6216-47c0-a5e5-a430aa834539",
+            "trackId": "Split Squat Left",
+            "setType": "working",
+            "weight": 25,
+            "reps": 10,
+            "rir": 1.5,
+            "notes": "Left observation. | per-side",
+            "createdAt": 1795698001007,
+            "completedAt": 1795698001007
+          }
+        ],
+        "v2Measurements": [
+          {
+            "id": "c15a85d3-75fb-4f74-9ce4-5b4937b6b78b",
+            "sessionId": "50e15b1b-cadd-4911-93e3-0b36f7ec92cd",
+            "trackId": "Bench Press",
+            "setType": "warmup",
+            "weight": 45,
+            "reps": 10,
+            "createdAt": 1795698000000,
+            "completedAt": 1795701600000,
+            "snapshotSha256": "4E9890653EA058C6256EB1EF74C37FD0514D07DCBFC4F490E5E1FA424BF63802"
+          },
+          {
+            "id": "efb31729-f525-424c-953a-17e17a73b7fb",
+            "sessionId": "50e15b1b-cadd-4911-93e3-0b36f7ec92cd",
+            "trackId": "Bench Press",
+            "setType": "working",
+            "weight": 132.5,
+            "reps": 12,
+            "rir": 2.5,
+            "notes": "Bench observation.",
+            "createdAt": 1795698000001,
+            "completedAt": 1795701600000,
+            "snapshotSha256": "05AD315C25106287BC7411DBD1F9C12DB45E7D3FF84A9BAE07F907EB66FE32B1"
+          },
+          {
+            "id": "c95ae9ab-6eb8-4664-b1aa-d016ed3e29ca",
+            "sessionId": "50e15b1b-cadd-4911-93e3-0b36f7ec92cd",
+            "trackId": "Pull Up",
+            "setType": "working",
+            "weight": 0,
+            "reps": 8,
+            "createdAt": 1795698000002,
+            "completedAt": 1795701600000,
+            "snapshotSha256": "0534A92658D84223DEB2341334C7DF63F6AD4B1EA4E87B678C07EA382A0CB5B2"
+          },
+          {
+            "id": "b969444c-1e84-467f-9ef7-4037affd035a",
+            "sessionId": "50e15b1b-cadd-4911-93e3-0b36f7ec92cd",
+            "trackId": "Weighted Pull Up",
+            "setType": "working",
+            "weight": 25,
+            "reps": 8,
+            "rir": 2,
+            "createdAt": 1795698000003,
+            "completedAt": 1795701600000,
+            "snapshotSha256": "CF0D18AA3330BDDC482BFFE9378462D98E4376F01014C717608BBF27CFB874F8"
+          },
+          {
+            "id": "db2a704d-eef4-48e2-b0ae-3e3a55ed180d",
+            "sessionId": "50e15b1b-cadd-4911-93e3-0b36f7ec92cd",
+            "trackId": "Assisted Pull Up",
+            "setType": "working",
+            "weight": -40,
+            "reps": 8,
+            "rir": 3,
+            "createdAt": 1795698000004,
+            "completedAt": 1795701600000,
+            "snapshotSha256": "7E2E11522CE865F04C892B2028B9355AFE2D8940D3324EF849DDA84FC8C171EA"
+          },
+          {
+            "id": "cdb3adae-c122-454f-8fce-7eb4f874a749",
+            "sessionId": "50e15b1b-cadd-4911-93e3-0b36f7ec92cd",
+            "trackId": "Plank",
+            "setType": "working",
+            "seconds": 30,
+            "createdAt": 1795698000005,
+            "completedAt": 1795701600000,
+            "snapshotSha256": "64B366B343380EAFA404C30615A01F5B04ECA2C610A4A2934170DEDF4B2DAA0A"
+          },
+          {
+            "id": "0755af8b-d63f-47b5-82a2-9c4bfdba3bbc",
+            "sessionId": "50e15b1b-cadd-4911-93e3-0b36f7ec92cd",
+            "trackId": "Farmer Carry",
+            "setType": "working",
+            "weight": 50,
+            "distance": 20,
+            "distanceUnit": "m",
+            "createdAt": 1795698000006,
+            "completedAt": 1795701600000,
+            "snapshotSha256": "65229022ECAD312456276E0D28EEF63EDB8927C308B8A19C3F4112B9052AFDD5"
+          },
+          {
+            "id": "17033d3b-a0fb-4521-b28a-4435738eb585",
+            "sessionId": "50e15b1b-cadd-4911-93e3-0b36f7ec92cd",
+            "trackId": "Split Squat Left",
+            "setType": "working",
+            "weight": 25,
+            "reps": 10,
+            "rir": 1.5,
+            "notes": "Left observation. | per-side",
+            "createdAt": 1795698000007,
+            "completedAt": 1795701600000,
+            "snapshotSha256": "D44A5E2322927C486919A2743AB3ECBDD68EA17A22B84D9E05F858662FA90243"
+          }
+        ],
+        "timestampDifferenceExplicitlyVerified": true
+      },
+      "gymRecordingAdapterExact": true,
+      "normalGymUIArtifact": "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e1-review/normal-gym-v2-measurements-chromium.json",
+      "v1LoadedTimeLimitationArtifact": "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e1-review/v1-loaded-duration-limitation-chromium.json",
+      "documentedExamples": [
+        {
+          "name": "mixed",
+          "parsedObservationCount": 20
+        },
+        {
+          "name": "cohort",
+          "parsedObservationCount": 3
+        }
+      ],
+      "syntaxCases": 48
+    },
+    "iphone": {
+      "parsedPreview": [
+        {
+          "binding": {
+            "exerciseIndex": 0,
+            "exerciseId": "Bench Press",
+            "trackId": "Bench Press"
+          },
+          "observations": [
+            {
+              "line": 8,
+              "rawLine": "warmup Barx10",
+              "measurement": {
+                "family": "repetitions",
+                "fields": {
+                  "weight": 45,
+                  "reps": 10
+                },
+                "normalizedUnit": "reps",
+                "loadToken": "Bar",
+                "loadUnit": "lb",
+                "perSide": false
+              },
+              "fields": {
+                "setType": "warmup",
+                "weight": 45,
+                "reps": 10
+              },
+              "canonicalExerciseId": "Bench Press",
+              "trackId": "Bench Press",
+              "trackingMode": "weightedReps",
+              "metricMode": "reps",
+              "loadMeaning": "external_load",
+              "objective": "ordinary",
+              "exposure": "productive",
+              "executionStandard": {
+                "kind": "unknown"
+              },
+              "prCandidate": {
+                "eligible": false,
+                "reasons": [
+                  "existing_pr_set_type_gate"
+                ]
+              },
+              "prCompatibility": {
+                "compatible": false,
+                "reasons": [
+                  "existing_pr_set_type_gate"
+                ]
+              },
+              "recordComparison": "not_evaluated_preview_read_only"
+            },
+            {
+              "line": 9,
+              "rawLine": "work 132.5x12 @2.5 | Kept measured external load.",
+              "measurement": {
+                "family": "repetitions",
+                "fields": {
+                  "weight": 132.5,
+                  "rir": 2.5,
+                  "reps": 12
+                },
+                "normalizedUnit": "reps",
+                "loadToken": "132.5",
+                "loadUnit": "lb",
+                "perSide": false
+              },
+              "fields": {
+                "setType": "working",
+                "weight": 132.5,
+                "rir": 2.5,
+                "reps": 12,
+                "notes": "Kept measured external load."
+              },
+              "canonicalExerciseId": "Bench Press",
+              "trackId": "Bench Press",
+              "trackingMode": "weightedReps",
+              "metricMode": "reps",
+              "loadMeaning": "external_load",
+              "objective": "ordinary",
+              "exposure": "productive",
+              "executionStandard": {
+                "kind": "unknown"
+              },
+              "prCandidate": {
+                "eligible": true,
+                "reasons": [
+                  "ordinary_pr_candidate"
+                ]
+              },
+              "prCompatibility": {
+                "compatible": true,
+                "reasons": [
+                  "execution_standard_equivalence_unverified"
+                ]
+              },
+              "recordComparison": "not_evaluated_preview_read_only"
+            }
+          ]
+        },
+        {
+          "binding": {
+            "exerciseIndex": 1,
+            "exerciseId": "Pull Up",
+            "trackId": "Pull Up"
+          },
+          "observations": [
+            {
+              "line": 11,
+              "rawLine": "work BWx8",
+              "measurement": {
+                "family": "repetitions",
+                "fields": {
+                  "weight": 0,
+                  "reps": 8
+                },
+                "normalizedUnit": "reps",
+                "loadToken": "BW",
+                "loadUnit": "lb",
+                "perSide": false
+              },
+              "fields": {
+                "setType": "working",
+                "weight": 0,
+                "reps": 8
+              },
+              "canonicalExerciseId": "Pull Up",
+              "trackId": "Pull Up",
+              "trackingMode": "repsOnly",
+              "metricMode": "reps",
+              "loadMeaning": "bodyweight_external_adjustment",
+              "objective": "ordinary",
+              "exposure": "productive",
+              "executionStandard": {
+                "kind": "unknown"
+              },
+              "prCandidate": {
+                "eligible": false,
+                "reasons": [
+                  "existing_pr_track_or_metric_gate"
+                ]
+              },
+              "prCompatibility": {
+                "compatible": false,
+                "reasons": [
+                  "existing_pr_track_or_metric_gate"
+                ]
+              },
+              "recordComparison": "not_evaluated_preview_read_only"
+            },
+            {
+              "line": 12,
+              "rawLine": "work BWx10 @2",
+              "measurement": {
+                "family": "repetitions",
+                "fields": {
+                  "weight": 0,
+                  "rir": 2,
+                  "reps": 10
+                },
+                "normalizedUnit": "reps",
+                "loadToken": "BW",
+                "loadUnit": "lb",
+                "perSide": false
+              },
+              "fields": {
+                "setType": "working",
+                "weight": 0,
+                "rir": 2,
+                "reps": 10
+              },
+              "canonicalExerciseId": "Pull Up",
+              "trackId": "Pull Up",
+              "trackingMode": "repsOnly",
+              "metricMode": "reps",
+              "loadMeaning": "bodyweight_external_adjustment",
+              "objective": "ordinary",
+              "exposure": "productive",
+              "executionStandard": {
+                "kind": "unknown"
+              },
+              "prCandidate": {
+                "eligible": false,
+                "reasons": [
+                  "existing_pr_track_or_metric_gate"
+                ]
+              },
+              "prCompatibility": {
+                "compatible": false,
+                "reasons": [
+                  "existing_pr_track_or_metric_gate"
+                ]
+              },
+              "recordComparison": "not_evaluated_preview_read_only"
+            }
+          ]
+        },
+        {
+          "binding": {
+            "exerciseIndex": 2,
+            "exerciseId": "Weighted Pull Up",
+            "trackId": "Weighted Pull Up"
+          },
+          "observations": [
+            {
+              "line": 14,
+              "rawLine": "work BW+25x8 @2",
+              "measurement": {
+                "family": "repetitions",
+                "fields": {
+                  "weight": 25,
+                  "rir": 2,
+                  "reps": 8
+                },
+                "normalizedUnit": "reps",
+                "loadToken": "BW+25",
+                "loadUnit": "lb",
+                "perSide": false
+              },
+              "fields": {
+                "setType": "working",
+                "weight": 25,
+                "rir": 2,
+                "reps": 8
+              },
+              "canonicalExerciseId": "Weighted Pull Up",
+              "trackId": "Weighted Pull Up",
+              "trackingMode": "weightedReps",
+              "metricMode": "reps",
+              "loadMeaning": "bodyweight_external_adjustment",
+              "objective": "ordinary",
+              "exposure": "productive",
+              "executionStandard": {
+                "kind": "unknown"
+              },
+              "prCandidate": {
+                "eligible": true,
+                "reasons": [
+                  "ordinary_pr_candidate"
+                ]
+              },
+              "prCompatibility": {
+                "compatible": true,
+                "reasons": [
+                  "execution_standard_equivalence_unverified"
+                ]
+              },
+              "recordComparison": "not_evaluated_preview_read_only"
+            }
+          ]
+        },
+        {
+          "binding": {
+            "exerciseIndex": 3,
+            "exerciseId": "Assisted Pull Up",
+            "trackId": "Assisted Pull Up"
+          },
+          "observations": [
+            {
+              "line": 16,
+              "rawLine": "work BW-40x8 @3",
+              "measurement": {
+                "family": "repetitions",
+                "fields": {
+                  "weight": -40,
+                  "rir": 3,
+                  "reps": 8
+                },
+                "normalizedUnit": "reps",
+                "loadToken": "BW-40",
+                "loadUnit": "lb",
+                "perSide": false
+              },
+              "fields": {
+                "setType": "working",
+                "weight": -40,
+                "rir": 3,
+                "reps": 8
+              },
+              "canonicalExerciseId": "Assisted Pull Up",
+              "trackId": "Assisted Pull Up",
+              "trackingMode": "weightedReps",
+              "metricMode": "reps",
+              "loadMeaning": "assistance",
+              "assistanceMagnitude": 40,
+              "objective": "ordinary",
+              "exposure": "productive",
+              "executionStandard": {
+                "kind": "unknown"
+              },
+              "prCandidate": {
+                "eligible": false,
+                "reasons": [
+                  "unsupported_structured_pr_measurement"
+                ]
+              },
+              "prCompatibility": {
+                "compatible": false,
+                "reasons": [
+                  "unsupported_structured_pr_measurement"
+                ]
+              },
+              "recordComparison": "not_evaluated_preview_read_only"
+            },
+            {
+              "line": 17,
+              "rawLine": "work -35.5x10",
+              "measurement": {
+                "family": "repetitions",
+                "fields": {
+                  "weight": -35.5,
+                  "reps": 10
+                },
+                "normalizedUnit": "reps",
+                "loadToken": "-35.5",
+                "loadUnit": "lb",
+                "perSide": false
+              },
+              "fields": {
+                "setType": "working",
+                "weight": -35.5,
+                "reps": 10
+              },
+              "canonicalExerciseId": "Assisted Pull Up",
+              "trackId": "Assisted Pull Up",
+              "trackingMode": "weightedReps",
+              "metricMode": "reps",
+              "loadMeaning": "assistance",
+              "assistanceMagnitude": 35.5,
+              "objective": "ordinary",
+              "exposure": "productive",
+              "executionStandard": {
+                "kind": "unknown"
+              },
+              "prCandidate": {
+                "eligible": false,
+                "reasons": [
+                  "unsupported_structured_pr_measurement"
+                ]
+              },
+              "prCompatibility": {
+                "compatible": false,
+                "reasons": [
+                  "unsupported_structured_pr_measurement"
+                ]
+              },
+              "recordComparison": "not_evaluated_preview_read_only"
+            }
+          ]
+        },
+        {
+          "binding": {
+            "exerciseIndex": 4,
+            "exerciseId": "Assisted Dip",
+            "trackId": "Assisted Dip"
+          },
+          "observations": [
+            {
+              "line": 19,
+              "rawLine": "work -30x8 @2",
+              "measurement": {
+                "family": "repetitions",
+                "fields": {
+                  "weight": -30,
+                  "rir": 2,
+                  "reps": 8
+                },
+                "normalizedUnit": "reps",
+                "loadToken": "-30",
+                "loadUnit": "lb",
+                "perSide": false
+              },
+              "fields": {
+                "setType": "working",
+                "weight": -30,
+                "rir": 2,
+                "reps": 8
+              },
+              "canonicalExerciseId": "Assisted Dip",
+              "trackId": "Assisted Dip",
+              "trackingMode": "repsOnly",
+              "metricMode": "reps",
+              "loadMeaning": "assistance",
+              "assistanceMagnitude": 30,
+              "objective": "ordinary",
+              "exposure": "productive",
+              "executionStandard": {
+                "kind": "unknown"
+              },
+              "prCandidate": {
+                "eligible": false,
+                "reasons": [
+                  "existing_pr_track_or_metric_gate"
+                ]
+              },
+              "prCompatibility": {
+                "compatible": false,
+                "reasons": [
+                  "existing_pr_track_or_metric_gate"
+                ]
+              },
+              "recordComparison": "not_evaluated_preview_read_only"
+            }
+          ]
+        },
+        {
+          "binding": {
+            "exerciseIndex": 5,
+            "exerciseId": "Assisted Chin Up",
+            "trackId": "Assisted Chin Up"
+          },
+          "observations": [
+            {
+              "line": 21,
+              "rawLine": "work BW-25x10",
+              "measurement": {
+                "family": "repetitions",
+                "fields": {
+                  "weight": -25,
+                  "reps": 10
+                },
+                "normalizedUnit": "reps",
+                "loadToken": "BW-25",
+                "loadUnit": "lb",
+                "perSide": false
+              },
+              "fields": {
+                "setType": "working",
+                "weight": -25,
+                "reps": 10
+              },
+              "canonicalExerciseId": "Assisted Chin Up",
+              "trackId": "Assisted Chin Up",
+              "trackingMode": "weightedReps",
+              "metricMode": "reps",
+              "loadMeaning": "assistance",
+              "assistanceMagnitude": 25,
+              "objective": "ordinary",
+              "exposure": "productive",
+              "executionStandard": {
+                "kind": "unknown"
+              },
+              "prCandidate": {
+                "eligible": false,
+                "reasons": [
+                  "unsupported_structured_pr_measurement"
+                ]
+              },
+              "prCompatibility": {
+                "compatible": false,
+                "reasons": [
+                  "unsupported_structured_pr_measurement"
+                ]
+              },
+              "recordComparison": "not_evaluated_preview_read_only"
+            }
+          ]
+        },
+        {
+          "binding": {
+            "exerciseIndex": 6,
+            "exerciseId": "Plank",
+            "trackId": "Plank"
+          },
+          "observations": [
+            {
+              "line": 23,
+              "rawLine": "work 1.5min",
+              "measurement": {
+                "family": "duration",
+                "fields": {
+                  "seconds": 90
+                },
+                "normalizedUnit": "s",
+                "inputUnit": "min",
+                "perSide": false
+              },
+              "fields": {
+                "setType": "working",
+                "seconds": 90
+              },
+              "canonicalExerciseId": "Plank",
+              "trackId": "Plank",
+              "trackingMode": "timeSeconds",
+              "metricMode": "time",
+              "loadMeaning": "none",
+              "objective": "ordinary",
+              "exposure": "productive",
+              "executionStandard": {
+                "kind": "unknown"
+              },
+              "prCandidate": {
+                "eligible": false,
+                "reasons": [
+                  "existing_pr_track_or_metric_gate"
+                ]
+              },
+              "prCompatibility": {
+                "compatible": false,
+                "reasons": [
+                  "existing_pr_track_or_metric_gate"
+                ]
+              },
+              "recordComparison": "not_evaluated_preview_read_only"
+            },
+            {
+              "line": 24,
+              "rawLine": "work 30 sec",
+              "measurement": {
+                "family": "duration",
+                "fields": {
+                  "seconds": 30
+                },
+                "normalizedUnit": "s",
+                "inputUnit": "sec",
+                "perSide": false
+              },
+              "fields": {
+                "setType": "working",
+                "seconds": 30
+              },
+              "canonicalExerciseId": "Plank",
+              "trackId": "Plank",
+              "trackingMode": "timeSeconds",
+              "metricMode": "time",
+              "loadMeaning": "none",
+              "objective": "ordinary",
+              "exposure": "productive",
+              "executionStandard": {
+                "kind": "unknown"
+              },
+              "prCandidate": {
+                "eligible": false,
+                "reasons": [
+                  "existing_pr_track_or_metric_gate"
+                ]
+              },
+              "prCompatibility": {
+                "compatible": false,
+                "reasons": [
+                  "existing_pr_track_or_metric_gate"
+                ]
+              },
+              "recordComparison": "not_evaluated_preview_read_only"
+            }
+          ]
+        },
+        {
+          "binding": {
+            "exerciseIndex": 7,
+            "exerciseId": "Dead Hang",
+            "trackId": "Dead Hang"
+          },
+          "observations": [
+            {
+              "line": 26,
+              "rawLine": "work BWx30s",
+              "measurement": {
+                "family": "duration",
+                "fields": {
+                  "weight": 0,
+                  "seconds": 30
+                },
+                "normalizedUnit": "s",
+                "loadToken": "BW",
+                "loadUnit": "lb",
+                "inputUnit": "s",
+                "perSide": false
+              },
+              "fields": {
+                "setType": "working",
+                "weight": 0,
+                "seconds": 30
+              },
+              "canonicalExerciseId": "Dead Hang",
+              "trackId": "Dead Hang",
+              "trackingMode": "timeSeconds",
+              "metricMode": "time",
+              "loadMeaning": "external_load",
+              "objective": "ordinary",
+              "exposure": "productive",
+              "executionStandard": {
+                "kind": "unknown"
+              },
+              "prCandidate": {
+                "eligible": false,
+                "reasons": [
+                  "existing_pr_track_or_metric_gate"
+                ]
+              },
+              "prCompatibility": {
+                "compatible": false,
+                "reasons": [
+                  "existing_pr_track_or_metric_gate"
+                ]
+              },
+              "recordComparison": "not_evaluated_preview_read_only"
+            }
+          ]
+        },
+        {
+          "binding": {
+            "exerciseIndex": 8,
+            "exerciseId": "Loaded Hold",
+            "trackId": "Loaded Hold"
+          },
+          "observations": [
+            {
+              "line": 28,
+              "rawLine": "work 50x30s @2",
+              "measurement": {
+                "family": "duration",
+                "fields": {
+                  "weight": 50,
+                  "rir": 2,
+                  "seconds": 30
+                },
+                "normalizedUnit": "s",
+                "loadToken": "50",
+                "loadUnit": "lb",
+                "inputUnit": "s",
+                "perSide": false
+              },
+              "fields": {
+                "setType": "working",
+                "weight": 50,
+                "rir": 2,
+                "seconds": 30
+              },
+              "canonicalExerciseId": "Loaded Hold",
+              "trackId": "Loaded Hold",
+              "trackingMode": "timeSeconds",
+              "metricMode": "time",
+              "loadMeaning": "external_load",
+              "objective": "ordinary",
+              "exposure": "productive",
+              "executionStandard": {
+                "kind": "unknown"
+              },
+              "prCandidate": {
+                "eligible": false,
+                "reasons": [
+                  "existing_pr_track_or_metric_gate"
+                ]
+              },
+              "prCompatibility": {
+                "compatible": false,
+                "reasons": [
+                  "existing_pr_track_or_metric_gate"
+                ]
+              },
+              "recordComparison": "not_evaluated_preview_read_only"
+            }
+          ]
+        },
+        {
+          "binding": {
+            "exerciseIndex": 9,
+            "exerciseId": "Timed Carry",
+            "trackId": "Timed Carry"
+          },
+          "observations": [
+            {
+              "line": 31,
+              "rawLine": "work 45x0.5min",
+              "measurement": {
+                "family": "duration",
+                "fields": {
+                  "weight": 45,
+                  "seconds": 30
+                },
+                "normalizedUnit": "s",
+                "loadToken": "45",
+                "loadUnit": "lb",
+                "inputUnit": "min",
+                "perSide": false
+              },
+              "fields": {
+                "setType": "working",
+                "weight": 45,
+                "seconds": 30
+              },
+              "canonicalExerciseId": "Timed Carry",
+              "trackId": "Timed Carry",
+              "trackingMode": "timeSeconds",
+              "metricMode": "time",
+              "loadMeaning": "external_load",
+              "objective": "technique_development",
+              "exposure": "productive",
+              "executionStandard": {
+                "kind": "unknown"
+              },
+              "prCandidate": {
+                "eligible": false,
+                "reasons": [
+                  "technique_not_ordinary_pr"
+                ]
+              },
+              "prCompatibility": {
+                "compatible": false,
+                "reasons": [
+                  "technique_not_ordinary_pr"
+                ]
+              },
+              "recordComparison": "not_evaluated_preview_read_only"
+            }
+          ]
+        },
+        {
+          "binding": {
+            "exerciseIndex": 10,
+            "exerciseId": "Farmer Carry",
+            "trackId": "Farmer Carry"
+          },
+          "observations": [
+            {
+              "line": 33,
+              "rawLine": "work 50x20m",
+              "measurement": {
+                "family": "distance",
+                "fields": {
+                  "weight": 50,
+                  "distance": 20,
+                  "distanceUnit": "m"
+                },
+                "normalizedUnit": "m",
+                "loadToken": "50",
+                "loadUnit": "lb",
+                "inputUnit": "m",
+                "perSide": false
+              },
+              "fields": {
+                "setType": "working",
+                "weight": 50,
+                "distance": 20,
+                "distanceUnit": "m"
+              },
+              "canonicalExerciseId": "Farmer Carry",
+              "trackId": "Farmer Carry",
+              "trackingMode": "weightedReps",
+              "metricMode": "distance",
+              "loadMeaning": "external_load",
+              "objective": "ordinary",
+              "exposure": "productive",
+              "executionStandard": {
+                "kind": "unknown"
+              },
+              "prCandidate": {
+                "eligible": false,
+                "reasons": [
+                  "existing_pr_track_or_metric_gate"
+                ]
+              },
+              "prCompatibility": {
+                "compatible": false,
+                "reasons": [
+                  "existing_pr_track_or_metric_gate"
+                ]
+              },
+              "recordComparison": "not_evaluated_preview_read_only"
+            },
+            {
+              "line": 34,
+              "rawLine": "work 55x0.02km",
+              "measurement": {
+                "family": "distance",
+                "fields": {
+                  "weight": 55,
+                  "distance": 20,
+                  "distanceUnit": "m"
+                },
+                "normalizedUnit": "m",
+                "loadToken": "55",
+                "loadUnit": "lb",
+                "inputUnit": "km",
+                "perSide": false
+              },
+              "fields": {
+                "setType": "working",
+                "weight": 55,
+                "distance": 20,
+                "distanceUnit": "m"
+              },
+              "canonicalExerciseId": "Farmer Carry",
+              "trackId": "Farmer Carry",
+              "trackingMode": "weightedReps",
+              "metricMode": "distance",
+              "loadMeaning": "external_load",
+              "objective": "ordinary",
+              "exposure": "productive",
+              "executionStandard": {
+                "kind": "unknown"
+              },
+              "prCandidate": {
+                "eligible": false,
+                "reasons": [
+                  "existing_pr_track_or_metric_gate"
+                ]
+              },
+              "prCompatibility": {
+                "compatible": false,
+                "reasons": [
+                  "existing_pr_track_or_metric_gate"
+                ]
+              },
+              "recordComparison": "not_evaluated_preview_read_only"
+            }
+          ]
+        },
+        {
+          "binding": {
+            "exerciseIndex": 11,
+            "exerciseId": "Walk",
+            "trackId": "Walk"
+          },
+          "observations": [
+            {
+              "line": 37,
+              "rawLine": "conditioning 0.25 miles",
+              "measurement": {
+                "family": "distance",
+                "fields": {
+                  "distance": 402.336,
+                  "distanceUnit": "m"
+                },
+                "normalizedUnit": "m",
+                "inputUnit": "miles",
+                "perSide": false
+              },
+              "fields": {
+                "setType": "working",
+                "distance": 402.336,
+                "distanceUnit": "m"
+              },
+              "canonicalExerciseId": "Walk",
+              "trackId": "Walk",
+              "trackingMode": "repsOnly",
+              "metricMode": "distance",
+              "loadMeaning": "none",
+              "objective": "ordinary",
+              "exposure": "conditioning",
+              "executionStandard": {
+                "kind": "unknown"
+              },
+              "prCandidate": {
+                "eligible": false,
+                "reasons": [
+                  "nonproductive_not_ordinary_pr"
+                ]
+              },
+              "prCompatibility": {
+                "compatible": false,
+                "reasons": [
+                  "nonproductive_not_ordinary_pr"
+                ]
+              },
+              "recordComparison": "not_evaluated_preview_read_only"
+            }
+          ]
+        },
+        {
+          "binding": {
+            "exerciseIndex": 12,
+            "exerciseId": "Split Squat Left",
+            "trackId": "Split Squat Left"
+          },
+          "observations": [
+            {
+              "line": 39,
+              "rawLine": "work 25x10/side @1.5 | Left observation.",
+              "measurement": {
+                "family": "repetitions",
+                "fields": {
+                  "weight": 25,
+                  "rir": 1.5,
+                  "reps": 10
+                },
+                "normalizedUnit": "reps",
+                "loadToken": "25",
+                "loadUnit": "lb",
+                "perSide": true
+              },
+              "fields": {
+                "setType": "working",
+                "weight": 25,
+                "rir": 1.5,
+                "reps": 10,
+                "notes": "Left observation. | per-side"
+              },
+              "canonicalExerciseId": "Split Squat Left",
+              "trackId": "Split Squat Left",
+              "trackingMode": "weightedReps",
+              "metricMode": "reps",
+              "loadMeaning": "external_load",
+              "objective": "ordinary",
+              "exposure": "productive",
+              "executionStandard": {
+                "kind": "unknown"
+              },
+              "prCandidate": {
+                "eligible": true,
+                "reasons": [
+                  "ordinary_pr_candidate"
+                ]
+              },
+              "prCompatibility": {
+                "compatible": true,
+                "reasons": [
+                  "execution_standard_equivalence_unverified"
+                ]
+              },
+              "recordComparison": "not_evaluated_preview_read_only"
+            }
+          ]
+        }
+      ],
+      "persistedMeasurements": [
+        {
+          "id": "1c6af4d3-ac61-404a-95ef-86a3ea002791",
+          "sessionId": "656ae398-5584-47d1-82b5-de6ab1771476",
+          "trackId": "Pull Up",
+          "setType": "working",
+          "weight": 0,
+          "reps": 10,
+          "rir": 2,
+          "createdAt": 1795698000003,
+          "completedAt": 1795701600000,
+          "snapshotSha256": "0534A92658D84223DEB2341334C7DF63F6AD4B1EA4E87B678C07EA382A0CB5B2"
+        },
+        {
+          "id": "1fc44d7d-d567-450b-bcfc-0a44fc950f34",
+          "sessionId": "656ae398-5584-47d1-82b5-de6ab1771476",
+          "trackId": "Walk",
+          "setType": "working",
+          "distance": 402.336,
+          "distanceUnit": "m",
+          "createdAt": 1795698000016,
+          "completedAt": 1795701600000,
+          "snapshotSha256": "D51C00D80D8331FD1DC6DF6425F6B45E35A8B6F0BF82A546B0EBE53C300F71E3"
+        },
+        {
+          "id": "27444a55-da3d-4a8c-87cc-1b80b1264bcb",
+          "sessionId": "656ae398-5584-47d1-82b5-de6ab1771476",
+          "trackId": "Assisted Pull Up",
+          "setType": "working",
+          "weight": -40,
+          "reps": 8,
+          "rir": 3,
+          "createdAt": 1795698000005,
+          "completedAt": 1795701600000,
+          "snapshotSha256": "7E2E11522CE865F04C892B2028B9355AFE2D8940D3324EF849DDA84FC8C171EA"
+        },
+        {
+          "id": "28ddef3c-108d-4ac0-a62c-088077c6799d",
+          "sessionId": "656ae398-5584-47d1-82b5-de6ab1771476",
+          "trackId": "Dead Hang",
+          "setType": "working",
+          "weight": 0,
+          "seconds": 30,
+          "createdAt": 1795698000011,
+          "completedAt": 1795701600000,
+          "snapshotSha256": "8F2610C7DC35916740F96B405207823A0A5426386B74CAE40B5D543934CF7313"
+        },
+        {
+          "id": "2cffaa63-a4bf-4b6d-8404-fb6acc34ce70",
+          "sessionId": "656ae398-5584-47d1-82b5-de6ab1771476",
+          "trackId": "Plank",
+          "setType": "working",
+          "seconds": 30,
+          "createdAt": 1795698000010,
+          "completedAt": 1795701600000,
+          "snapshotSha256": "64B366B343380EAFA404C30615A01F5B04ECA2C610A4A2934170DEDF4B2DAA0A"
+        },
+        {
+          "id": "303fa655-2a68-4089-a0e2-c53704e55cb5",
+          "sessionId": "656ae398-5584-47d1-82b5-de6ab1771476",
+          "trackId": "Pull Up",
+          "setType": "working",
+          "weight": 0,
+          "reps": 8,
+          "createdAt": 1795698000002,
+          "completedAt": 1795701600000,
+          "snapshotSha256": "0534A92658D84223DEB2341334C7DF63F6AD4B1EA4E87B678C07EA382A0CB5B2"
+        },
+        {
+          "id": "3269bb1e-6541-45e5-a48b-6de7347ee9e9",
+          "sessionId": "656ae398-5584-47d1-82b5-de6ab1771476",
+          "trackId": "Loaded Hold",
+          "setType": "working",
+          "weight": 50,
+          "seconds": 30,
+          "rir": 2,
+          "createdAt": 1795698000012,
+          "completedAt": 1795701600000,
+          "snapshotSha256": "FA7E3CD4BA38A0F55EFADDF84134FAF52700005F9C4E66386EF9AF690374FD46"
+        },
+        {
+          "id": "3d14c464-e78b-40ab-a6e9-7b72fcab2a73",
+          "sessionId": "656ae398-5584-47d1-82b5-de6ab1771476",
+          "trackId": "Weighted Pull Up",
+          "setType": "working",
+          "weight": 25,
+          "reps": 8,
+          "rir": 2,
+          "createdAt": 1795698000004,
+          "completedAt": 1795701600000,
+          "snapshotSha256": "CF0D18AA3330BDDC482BFFE9378462D98E4376F01014C717608BBF27CFB874F8"
+        },
+        {
+          "id": "4a17c824-31d0-41d9-ab9f-688d78917ef4",
+          "sessionId": "656ae398-5584-47d1-82b5-de6ab1771476",
+          "trackId": "Plank",
+          "setType": "working",
+          "seconds": 90,
+          "createdAt": 1795698000009,
+          "completedAt": 1795701600000,
+          "snapshotSha256": "64B366B343380EAFA404C30615A01F5B04ECA2C610A4A2934170DEDF4B2DAA0A"
+        },
+        {
+          "id": "5275257f-6fa9-4ef8-9930-3ff7dd6fb7b8",
+          "sessionId": "656ae398-5584-47d1-82b5-de6ab1771476",
+          "trackId": "Assisted Chin Up",
+          "setType": "working",
+          "weight": -25,
+          "reps": 10,
+          "createdAt": 1795698000008,
+          "completedAt": 1795701600000,
+          "snapshotSha256": "E9944C338EC6E4EAAA5C1846B380BE51E692E8620913FE078EADF4E17C89FF5B"
+        },
+        {
+          "id": "820f47d6-be34-4f41-8211-b36bed5b6929",
+          "sessionId": "656ae398-5584-47d1-82b5-de6ab1771476",
+          "trackId": "Bench Press",
+          "setType": "working",
+          "weight": 132.5,
+          "reps": 12,
+          "rir": 2.5,
+          "notes": "Kept measured external load.",
+          "createdAt": 1795698000001,
+          "completedAt": 1795701600000,
+          "snapshotSha256": "05AD315C25106287BC7411DBD1F9C12DB45E7D3FF84A9BAE07F907EB66FE32B1"
+        },
+        {
+          "id": "887cab03-1cd3-4958-856f-aeeb754e37e3",
+          "sessionId": "656ae398-5584-47d1-82b5-de6ab1771476",
+          "trackId": "Bench Press",
+          "setType": "warmup",
+          "weight": 45,
+          "reps": 10,
+          "createdAt": 1795698000000,
+          "completedAt": 1795701600000,
+          "snapshotSha256": "4E9890653EA058C6256EB1EF74C37FD0514D07DCBFC4F490E5E1FA424BF63802"
+        },
+        {
+          "id": "a64c5851-83c7-44c6-8969-f2d1aa2009d0",
+          "sessionId": "656ae398-5584-47d1-82b5-de6ab1771476",
+          "trackId": "Timed Carry",
+          "setType": "working",
+          "weight": 45,
+          "seconds": 30,
+          "createdAt": 1795698000013,
+          "completedAt": 1795701600000,
+          "snapshotSha256": "785EE074947512F8B95C62368734BF768AF76C6E09EFDC354972DCE512335CE0"
+        },
+        {
+          "id": "a683c73c-8782-4e47-a1aa-552a974f91c4",
+          "sessionId": "656ae398-5584-47d1-82b5-de6ab1771476",
+          "trackId": "Farmer Carry",
+          "setType": "working",
+          "weight": 50,
+          "distance": 20,
+          "distanceUnit": "m",
+          "createdAt": 1795698000014,
+          "completedAt": 1795701600000,
+          "snapshotSha256": "65229022ECAD312456276E0D28EEF63EDB8927C308B8A19C3F4112B9052AFDD5"
+        },
+        {
+          "id": "ae777645-2c21-417e-8c90-eea74cbf01bd",
+          "sessionId": "656ae398-5584-47d1-82b5-de6ab1771476",
+          "trackId": "Farmer Carry",
+          "setType": "working",
+          "weight": 55,
+          "distance": 20,
+          "distanceUnit": "m",
+          "createdAt": 1795698000015,
+          "completedAt": 1795701600000,
+          "snapshotSha256": "65229022ECAD312456276E0D28EEF63EDB8927C308B8A19C3F4112B9052AFDD5"
+        },
+        {
+          "id": "c17416b0-81d3-464f-aba0-2490048dbfea",
+          "sessionId": "656ae398-5584-47d1-82b5-de6ab1771476",
+          "trackId": "Assisted Pull Up",
+          "setType": "working",
+          "weight": -35.5,
+          "reps": 10,
+          "createdAt": 1795698000006,
+          "completedAt": 1795701600000,
+          "snapshotSha256": "7E2E11522CE865F04C892B2028B9355AFE2D8940D3324EF849DDA84FC8C171EA"
+        },
+        {
+          "id": "d572d0c4-3dc1-40f5-8143-cc48d99ed3c0",
+          "sessionId": "656ae398-5584-47d1-82b5-de6ab1771476",
+          "trackId": "Split Squat Left",
+          "setType": "working",
+          "weight": 25,
+          "reps": 10,
+          "rir": 1.5,
+          "notes": "Left observation. | per-side",
+          "createdAt": 1795698000017,
+          "completedAt": 1795701600000,
+          "snapshotSha256": "D44A5E2322927C486919A2743AB3ECBDD68EA17A22B84D9E05F858662FA90243"
+        },
+        {
+          "id": "fbce714e-2dbc-4971-811c-5f91343f7667",
+          "sessionId": "656ae398-5584-47d1-82b5-de6ab1771476",
+          "trackId": "Assisted Dip",
+          "setType": "working",
+          "weight": -30,
+          "reps": 8,
+          "rir": 2,
+          "createdAt": 1795698000007,
+          "completedAt": 1795701600000,
+          "snapshotSha256": "DD30C7AA60D2B93FE78B76F83813FB622A7FB39C67A1A9A6B60D9DF4A01AB645"
+        }
+      ],
+      "records": [
+        {
+          "trackId": "Bench Press",
+          "updatedAt": 1795787460000,
+          "bestVolumeValue": 1590,
+          "bestVolumeWeight": 132.5,
+          "bestVolumeReps": 12,
+          "bestVolumeAt": 1795698000001,
+          "bestVolumeSessionId": "656ae398-5584-47d1-82b5-de6ab1771476",
+          "bestWeightValue": 132.5,
+          "bestWeightReps": 12,
+          "bestWeightAt": 1795698000001,
+          "bestWeightSessionId": "656ae398-5584-47d1-82b5-de6ab1771476",
+          "bestE1RMValue": 185.5,
+          "bestE1RMWeight": 132.5,
+          "bestE1RMReps": 12,
+          "bestE1RMAt": 1795698000001,
+          "bestE1RMSessionId": "656ae398-5584-47d1-82b5-de6ab1771476"
+        },
+        {
+          "trackId": "Split Squat Left",
+          "updatedAt": 1795787460000,
+          "bestVolumeValue": 250,
+          "bestVolumeWeight": 25,
+          "bestVolumeReps": 10,
+          "bestVolumeAt": 1795698000017,
+          "bestVolumeSessionId": "656ae398-5584-47d1-82b5-de6ab1771476",
+          "bestWeightValue": 25,
+          "bestWeightReps": 10,
+          "bestWeightAt": 1795698000017,
+          "bestWeightSessionId": "656ae398-5584-47d1-82b5-de6ab1771476",
+          "bestE1RMValue": 33.33333333333333,
+          "bestE1RMWeight": 25,
+          "bestE1RMReps": 10,
+          "bestE1RMAt": 1795698000017,
+          "bestE1RMSessionId": "656ae398-5584-47d1-82b5-de6ab1771476"
+        },
+        {
+          "trackId": "Weighted Pull Up",
+          "updatedAt": 1795787460000,
+          "bestVolumeValue": 200,
+          "bestVolumeWeight": 25,
+          "bestVolumeReps": 8,
+          "bestVolumeAt": 1795698000004,
+          "bestVolumeSessionId": "656ae398-5584-47d1-82b5-de6ab1771476",
+          "bestWeightValue": 25,
+          "bestWeightReps": 8,
+          "bestWeightAt": 1795698000004,
+          "bestWeightSessionId": "656ae398-5584-47d1-82b5-de6ab1771476",
+          "bestE1RMValue": 31.666666666666664,
+          "bestE1RMWeight": 25,
+          "bestE1RMReps": 8,
+          "bestE1RMAt": 1795698000004,
+          "bestE1RMSessionId": "656ae398-5584-47d1-82b5-de6ab1771476"
+        }
+      ],
+      "session": {
+        "id": "656ae398-5584-47d1-82b5-de6ab1771476",
+        "templateName": "E1 Measurement Fixture",
+        "startedAt": 1795698000000,
+        "endedAt": 1795701600000,
+        "notes": "- Human observations remain raw.\nObjective: Technique is prose here.",
+        "prsJson": "[{\"trackId\":\"Weighted Pull Up\",\"trackName\":\"Weighted Pull Up\",\"hits\":[\"volume\",\"weight\",\"e1rm\"],\"volume\":{\"weight\":25,\"reps\":8,\"value\":200},\"weight\":{\"weight\":25,\"reps\":8},\"e1rm\":{\"weight\":25,\"reps\":8,\"value\":31.666666666666664}},{\"trackId\":\"Bench Press\",\"trackName\":\"Bench Press\",\"hits\":[\"volume\",\"weight\",\"e1rm\"],\"volume\":{\"weight\":132.5,\"reps\":12,\"value\":1590},\"weight\":{\"weight\":132.5,\"reps\":12},\"e1rm\":{\"weight\":132.5,\"reps\":12,\"value\":185.5}},{\"trackId\":\"Split Squat Left\",\"trackName\":\"Split Squat Left\",\"hits\":[\"volume\",\"weight\",\"e1rm\"],\"volume\":{\"weight\":25,\"reps\":10,\"value\":250},\"weight\":{\"weight\":25,\"reps\":10},\"e1rm\":{\"weight\":25,\"reps\":10,\"value\":33.33333333333333}}]"
+      },
+      "previewReadOnly": true,
+      "duplicateRefusalUnchanged": true,
+      "literalRestore": true,
+      "expectedRestoreLogs": 1,
+      "rollback": [
+        {
+          "point": "second-set",
+          "error": "Injected second-set",
+          "exactRollback": true,
+          "beforeSha256": "5870D1667D4E5D0E39EE71E669DDD512C3F25FFECD198E38B262506F8ACA38BE",
+          "afterSha256": "5870D1667D4E5D0E39EE71E669DDD512C3F25FFECD198E38B262506F8ACA38BE"
+        },
+        {
+          "point": "second-pr",
+          "error": "Injected second-pr",
+          "exactRollback": true,
+          "beforeSha256": "5870D1667D4E5D0E39EE71E669DDD512C3F25FFECD198E38B262506F8ACA38BE",
+          "afterSha256": "5870D1667D4E5D0E39EE71E669DDD512C3F25FFECD198E38B262506F8ACA38BE"
+        },
+        {
+          "point": "prs-json",
+          "error": "Injected prs-json",
+          "exactRollback": true,
+          "beforeSha256": "5870D1667D4E5D0E39EE71E669DDD512C3F25FFECD198E38B262506F8ACA38BE",
+          "afterSha256": "5870D1667D4E5D0E39EE71E669DDD512C3F25FFECD198E38B262506F8ACA38BE"
+        },
+        {
+          "point": "final-abort",
+          "error": "Transaction committed too early. See http://bit.ly/2kdckMn",
+          "exactRollback": true,
+          "beforeSha256": "5870D1667D4E5D0E39EE71E669DDD512C3F25FFECD198E38B262506F8ACA38BE",
+          "afterSha256": "5870D1667D4E5D0E39EE71E669DDD512C3F25FFECD198E38B262506F8ACA38BE"
+        }
+      ],
+      "retry": {
+        "measurements": [
+          {
+            "id": "4dcbc3bb-791f-45f0-a820-98bf601980e1",
+            "sessionId": "21ae3ab8-dffc-4f6a-80c7-65d6a760a2b3",
+            "trackId": "Farmer Carry",
+            "setType": "working",
+            "weight": 50,
+            "distance": 20,
+            "distanceUnit": "m",
+            "createdAt": 1795698000005,
+            "completedAt": 1795701600000,
+            "snapshotSha256": "65229022ECAD312456276E0D28EEF63EDB8927C308B8A19C3F4112B9052AFDD5"
+          },
+          {
+            "id": "5e57d9f4-2125-4c4a-ba96-86e6752cd319",
+            "sessionId": "21ae3ab8-dffc-4f6a-80c7-65d6a760a2b3",
+            "trackId": "Bench Press",
+            "setType": "working",
+            "weight": 132.5,
+            "reps": 12,
+            "rir": 2,
+            "createdAt": 1795698000000,
+            "completedAt": 1795701600000,
+            "snapshotSha256": "05AD315C25106287BC7411DBD1F9C12DB45E7D3FF84A9BAE07F907EB66FE32B1"
+          },
+          {
+            "id": "b7915529-e861-4466-b156-c760d4b0896d",
+            "sessionId": "21ae3ab8-dffc-4f6a-80c7-65d6a760a2b3",
+            "trackId": "Weighted Pull Up",
+            "setType": "working",
+            "weight": 25,
+            "reps": 8,
+            "createdAt": 1795698000001,
+            "completedAt": 1795701600000,
+            "snapshotSha256": "CF0D18AA3330BDDC482BFFE9378462D98E4376F01014C717608BBF27CFB874F8"
+          },
+          {
+            "id": "cdbe41d7-2864-4df2-b791-eee93db7fd73",
+            "sessionId": "21ae3ab8-dffc-4f6a-80c7-65d6a760a2b3",
+            "trackId": "Assisted Pull Up",
+            "setType": "working",
+            "weight": -40,
+            "reps": 8,
+            "createdAt": 1795698000002,
+            "completedAt": 1795701600000,
+            "snapshotSha256": "7E2E11522CE865F04C892B2028B9355AFE2D8940D3324EF849DDA84FC8C171EA"
+          },
+          {
+            "id": "e625a3f9-968d-434e-a509-bb8eccc31267",
+            "sessionId": "21ae3ab8-dffc-4f6a-80c7-65d6a760a2b3",
+            "trackId": "Loaded Hold",
+            "setType": "working",
+            "weight": 50,
+            "seconds": 30,
+            "createdAt": 1795698000004,
+            "completedAt": 1795701600000,
+            "snapshotSha256": "FA7E3CD4BA38A0F55EFADDF84134FAF52700005F9C4E66386EF9AF690374FD46"
+          },
+          {
+            "id": "eba647de-978d-470e-934d-0c59317e53d2",
+            "sessionId": "21ae3ab8-dffc-4f6a-80c7-65d6a760a2b3",
+            "trackId": "Plank",
+            "setType": "working",
+            "seconds": 30,
+            "createdAt": 1795698000003,
+            "completedAt": 1795701600000,
+            "snapshotSha256": "64B366B343380EAFA404C30615A01F5B04ECA2C610A4A2934170DEDF4B2DAA0A"
+          }
+        ],
+        "records": [
+          {
+            "trackId": "Bench Press",
+            "updatedAt": 1795787460000,
+            "bestVolumeValue": 1590,
+            "bestVolumeWeight": 132.5,
+            "bestVolumeReps": 12,
+            "bestVolumeAt": 1795698000000,
+            "bestVolumeSessionId": "21ae3ab8-dffc-4f6a-80c7-65d6a760a2b3",
+            "bestWeightValue": 132.5,
+            "bestWeightReps": 12,
+            "bestWeightAt": 1795698000000,
+            "bestWeightSessionId": "21ae3ab8-dffc-4f6a-80c7-65d6a760a2b3",
+            "bestE1RMValue": 185.5,
+            "bestE1RMWeight": 132.5,
+            "bestE1RMReps": 12,
+            "bestE1RMAt": 1795698000000,
+            "bestE1RMSessionId": "21ae3ab8-dffc-4f6a-80c7-65d6a760a2b3"
+          },
+          {
+            "trackId": "Weighted Pull Up",
+            "updatedAt": 1795787460000,
+            "bestVolumeValue": 200,
+            "bestVolumeWeight": 25,
+            "bestVolumeReps": 8,
+            "bestVolumeAt": 1795698000001,
+            "bestVolumeSessionId": "21ae3ab8-dffc-4f6a-80c7-65d6a760a2b3",
+            "bestWeightValue": 25,
+            "bestWeightReps": 8,
+            "bestWeightAt": 1795698000001,
+            "bestWeightSessionId": "21ae3ab8-dffc-4f6a-80c7-65d6a760a2b3",
+            "bestE1RMValue": 31.666666666666664,
+            "bestE1RMWeight": 25,
+            "bestE1RMReps": 8,
+            "bestE1RMAt": 1795698000001,
+            "bestE1RMSessionId": "21ae3ab8-dffc-4f6a-80c7-65d6a760a2b3"
+          }
+        ],
+        "session": {
+          "id": "21ae3ab8-dffc-4f6a-80c7-65d6a760a2b3",
+          "templateName": "E1 Measurement Fixture",
+          "startedAt": 1795698000000,
+          "endedAt": 1795701600000,
+          "prsJson": "[{\"trackId\":\"Bench Press\",\"trackName\":\"Bench Press\",\"hits\":[\"volume\",\"weight\",\"e1rm\"],\"volume\":{\"weight\":132.5,\"reps\":12,\"value\":1590},\"weight\":{\"weight\":132.5,\"reps\":12},\"e1rm\":{\"weight\":132.5,\"reps\":12,\"value\":185.5}},{\"trackId\":\"Weighted Pull Up\",\"trackName\":\"Weighted Pull Up\",\"hits\":[\"volume\",\"weight\",\"e1rm\"],\"volume\":{\"weight\":25,\"reps\":8,\"value\":200},\"weight\":{\"weight\":25,\"reps\":8},\"e1rm\":{\"weight\":25,\"reps\":8,\"value\":31.666666666666664}}]"
+        }
+      },
+      "assisted": {
+        "measurements": [
+          {
+            "id": "7915f494-0e22-419d-b03d-3990f7a379fe",
+            "sessionId": "ad125b07-5e7a-4a1c-b462-541435cac1f4",
+            "trackId": "Assisted Pull Up",
+            "setType": "working",
+            "weight": -40,
+            "reps": 8,
+            "rir": 2,
+            "createdAt": 1795698000000,
+            "completedAt": 1795701600000,
+            "snapshotSha256": "7E2E11522CE865F04C892B2028B9355AFE2D8940D3324EF849DDA84FC8C171EA"
+          },
+          {
+            "id": "ed5f299c-9e02-49b9-a3d7-7666a80171f9",
+            "sessionId": "ad125b07-5e7a-4a1c-b462-541435cac1f4",
+            "trackId": "Assisted Pull Up",
+            "setType": "working",
+            "weight": 40,
+            "reps": 8,
+            "createdAt": 1795698000001,
+            "completedAt": 1795701600000,
+            "snapshotSha256": "7E2E11522CE865F04C892B2028B9355AFE2D8940D3324EF849DDA84FC8C171EA"
+          },
+          {
+            "id": "b2124eee-f903-45f2-af92-156e885bfca5",
+            "sessionId": "ad125b07-5e7a-4a1c-b462-541435cac1f4",
+            "trackId": "Assisted Dip",
+            "setType": "working",
+            "weight": -30.5,
+            "reps": 10,
+            "createdAt": 1795698000002,
+            "completedAt": 1795701600000,
+            "snapshotSha256": "DD30C7AA60D2B93FE78B76F83813FB622A7FB39C67A1A9A6B60D9DF4A01AB645"
+          },
+          {
+            "id": "7a852a10-3fcf-4c3b-80db-0fd24a3cde0c",
+            "sessionId": "ad125b07-5e7a-4a1c-b462-541435cac1f4",
+            "trackId": "Assisted Dip",
+            "setType": "working",
+            "weight": 30.5,
+            "reps": 10,
+            "createdAt": 1795698000003,
+            "completedAt": 1795701600000,
+            "snapshotSha256": "DD30C7AA60D2B93FE78B76F83813FB622A7FB39C67A1A9A6B60D9DF4A01AB645"
+          },
+          {
+            "id": "d2171775-7c22-4676-a101-2e330c18d307",
+            "sessionId": "ad125b07-5e7a-4a1c-b462-541435cac1f4",
+            "trackId": "Assisted Chin Up",
+            "setType": "working",
+            "weight": -25,
+            "reps": 6,
+            "createdAt": 1795698000004,
+            "completedAt": 1795701600000,
+            "snapshotSha256": "E9944C338EC6E4EAAA5C1846B380BE51E692E8620913FE078EADF4E17C89FF5B"
+          },
+          {
+            "id": "197d4bd9-d488-4f05-a7a7-14222eab8d14",
+            "sessionId": "ad125b07-5e7a-4a1c-b462-541435cac1f4",
+            "trackId": "Assisted Chin Up",
+            "setType": "working",
+            "weight": 25,
+            "reps": 6,
+            "createdAt": 1795698000005,
+            "completedAt": 1795701600000,
+            "snapshotSha256": "E9944C338EC6E4EAAA5C1846B380BE51E692E8620913FE078EADF4E17C89FF5B"
+          }
+        ],
+        "semantics": [
+          {
+            "bodyweightLb": 200,
+            "assistanceLb": 40,
+            "effectiveResistanceLb": 160
+          },
+          {
+            "bodyweightLb": 200,
+            "assistanceLb": 40,
+            "effectiveResistanceLb": 160
+          },
+          {
+            "bodyweightLb": 200,
+            "assistanceLb": 30.5,
+            "effectiveResistanceLb": 169.5
+          },
+          {
+            "bodyweightLb": 200,
+            "assistanceLb": 30.5,
+            "effectiveResistanceLb": 169.5
+          },
+          {
+            "bodyweightLb": 200,
+            "assistanceLb": 25,
+            "effectiveResistanceLb": 175
+          },
+          {
+            "bodyweightLb": 200,
+            "assistanceLb": 25,
+            "effectiveResistanceLb": 175
+          }
+        ],
+        "prReasons": [
+          [
+            "assisted_pr_metric_policy_unresolved"
+          ],
+          [
+            "unsupported_structured_pr_measurement"
+          ],
+          [
+            "existing_pr_track_or_metric_gate"
+          ],
+          [
+            "existing_pr_track_or_metric_gate"
+          ],
+          [
+            "unsupported_structured_pr_measurement"
+          ],
+          [
+            "assisted_pr_metric_policy_unresolved"
+          ]
+        ],
+        "productiveExposure": 6,
+        "strength": 0
+      },
+      "v1v2": {
+        "measurementsEqual": true,
+        "catalogUnchanged": true,
+        "v1Session": {
+          "id": "69bc32f9-9028-4e52-ab9f-3343fd66daec",
+          "startedAt": 1795698000000,
+          "endedAt": 1795701600000,
+          "templateName": "E1 Measurement Fixture",
+          "updatedAt": 1795701600000,
+          "prsJson": "[{\"trackId\":\"Weighted Pull Up\",\"trackName\":\"Weighted Pull Up\",\"hits\":[\"volume\",\"weight\",\"e1rm\"],\"volume\":{\"weight\":25,\"reps\":8,\"value\":200},\"weight\":{\"weight\":25,\"reps\":8},\"e1rm\":{\"weight\":25,\"reps\":8,\"value\":31.666666666666664}},{\"trackId\":\"Split Squat Left\",\"trackName\":\"Split Squat Left\",\"hits\":[\"volume\",\"weight\",\"e1rm\"],\"volume\":{\"weight\":25,\"reps\":10,\"value\":250},\"weight\":{\"weight\":25,\"reps\":10},\"e1rm\":{\"weight\":25,\"reps\":10,\"value\":33.33333333333333}},{\"trackId\":\"Bench Press\",\"trackName\":\"Bench Press\",\"hits\":[\"volume\",\"weight\",\"e1rm\"],\"volume\":{\"weight\":132.5,\"reps\":12,\"value\":1590},\"weight\":{\"weight\":132.5,\"reps\":12},\"e1rm\":{\"weight\":132.5,\"reps\":12,\"value\":185.5}}]"
+        },
+        "v2Session": {
+          "id": "70897eb7-8b80-4947-aca3-874ddce62f0a",
+          "templateName": "E1 Measurement Fixture",
+          "startedAt": 1795698000000,
+          "endedAt": 1795701600000,
+          "prsJson": "[{\"trackId\":\"Weighted Pull Up\",\"trackName\":\"Weighted Pull Up\",\"hits\":[\"volume\",\"weight\",\"e1rm\"],\"volume\":{\"weight\":25,\"reps\":8,\"value\":200},\"weight\":{\"weight\":25,\"reps\":8},\"e1rm\":{\"weight\":25,\"reps\":8,\"value\":31.666666666666664}},{\"trackId\":\"Split Squat Left\",\"trackName\":\"Split Squat Left\",\"hits\":[\"volume\",\"weight\",\"e1rm\"],\"volume\":{\"weight\":25,\"reps\":10,\"value\":250},\"weight\":{\"weight\":25,\"reps\":10},\"e1rm\":{\"weight\":25,\"reps\":10,\"value\":33.33333333333333}},{\"trackId\":\"Bench Press\",\"trackName\":\"Bench Press\",\"hits\":[\"volume\",\"weight\",\"e1rm\"],\"volume\":{\"weight\":132.5,\"reps\":12,\"value\":1590},\"weight\":{\"weight\":132.5,\"reps\":12},\"e1rm\":{\"weight\":132.5,\"reps\":12,\"value\":185.5}}]"
+        },
+        "v1Measurements": [
+          {
+            "id": "c77e1b94-cede-47be-b9db-2d8d168c09b7",
+            "sessionId": "69bc32f9-9028-4e52-ab9f-3343fd66daec",
+            "trackId": "Bench Press",
+            "setType": "warmup",
+            "weight": 45,
+            "reps": 10,
+            "createdAt": 1795698001000,
+            "completedAt": 1795698001000
+          },
+          {
+            "id": "320a4d2d-bf57-4576-a145-a4a9eebb5859",
+            "sessionId": "69bc32f9-9028-4e52-ab9f-3343fd66daec",
+            "trackId": "Bench Press",
+            "setType": "working",
+            "weight": 132.5,
+            "reps": 12,
+            "rir": 2.5,
+            "notes": "Bench observation.",
+            "createdAt": 1795698001001,
+            "completedAt": 1795698001001
+          },
+          {
+            "id": "691c9404-d245-48c4-a118-f6abd2ee3e3a",
+            "sessionId": "69bc32f9-9028-4e52-ab9f-3343fd66daec",
+            "trackId": "Pull Up",
+            "setType": "working",
+            "weight": 0,
+            "reps": 8,
+            "createdAt": 1795698001002,
+            "completedAt": 1795698001002
+          },
+          {
+            "id": "0f47171f-eed5-4458-9b28-26c793000941",
+            "sessionId": "69bc32f9-9028-4e52-ab9f-3343fd66daec",
+            "trackId": "Weighted Pull Up",
+            "setType": "working",
+            "weight": 25,
+            "reps": 8,
+            "rir": 2,
+            "createdAt": 1795698001003,
+            "completedAt": 1795698001003
+          },
+          {
+            "id": "cab1e7cc-c1f7-4b8f-879f-b4a8ca1b170b",
+            "sessionId": "69bc32f9-9028-4e52-ab9f-3343fd66daec",
+            "trackId": "Assisted Pull Up",
+            "setType": "working",
+            "weight": -40,
+            "reps": 8,
+            "rir": 3,
+            "createdAt": 1795698001004,
+            "completedAt": 1795698001004
+          },
+          {
+            "id": "77e7b2c5-3b65-4f78-85b8-eb0897e45ad8",
+            "sessionId": "69bc32f9-9028-4e52-ab9f-3343fd66daec",
+            "trackId": "Plank",
+            "setType": "working",
+            "seconds": 30,
+            "createdAt": 1795698001005,
+            "completedAt": 1795698001005
+          },
+          {
+            "id": "c2c31ac7-9ee2-4977-9823-523116f7c913",
+            "sessionId": "69bc32f9-9028-4e52-ab9f-3343fd66daec",
+            "trackId": "Farmer Carry",
+            "setType": "working",
+            "weight": 50,
+            "distance": 20,
+            "distanceUnit": "m",
+            "createdAt": 1795698001006,
+            "completedAt": 1795698001006
+          },
+          {
+            "id": "1ea5418c-d990-4260-b7db-e91eeed31b43",
+            "sessionId": "69bc32f9-9028-4e52-ab9f-3343fd66daec",
+            "trackId": "Split Squat Left",
+            "setType": "working",
+            "weight": 25,
+            "reps": 10,
+            "rir": 1.5,
+            "notes": "Left observation. | per-side",
+            "createdAt": 1795698001007,
+            "completedAt": 1795698001007
+          }
+        ],
+        "v2Measurements": [
+          {
+            "id": "ee159d2e-8cc9-4f04-ba3e-a7ce87c9bcd8",
+            "sessionId": "70897eb7-8b80-4947-aca3-874ddce62f0a",
+            "trackId": "Bench Press",
+            "setType": "warmup",
+            "weight": 45,
+            "reps": 10,
+            "createdAt": 1795698000000,
+            "completedAt": 1795701600000,
+            "snapshotSha256": "4E9890653EA058C6256EB1EF74C37FD0514D07DCBFC4F490E5E1FA424BF63802"
+          },
+          {
+            "id": "f57cc3d1-8bad-45fb-ab25-8aa2440ed9d0",
+            "sessionId": "70897eb7-8b80-4947-aca3-874ddce62f0a",
+            "trackId": "Bench Press",
+            "setType": "working",
+            "weight": 132.5,
+            "reps": 12,
+            "rir": 2.5,
+            "notes": "Bench observation.",
+            "createdAt": 1795698000001,
+            "completedAt": 1795701600000,
+            "snapshotSha256": "05AD315C25106287BC7411DBD1F9C12DB45E7D3FF84A9BAE07F907EB66FE32B1"
+          },
+          {
+            "id": "62b7b0ee-1dba-45aa-ae76-5183ac70e35b",
+            "sessionId": "70897eb7-8b80-4947-aca3-874ddce62f0a",
+            "trackId": "Pull Up",
+            "setType": "working",
+            "weight": 0,
+            "reps": 8,
+            "createdAt": 1795698000002,
+            "completedAt": 1795701600000,
+            "snapshotSha256": "0534A92658D84223DEB2341334C7DF63F6AD4B1EA4E87B678C07EA382A0CB5B2"
+          },
+          {
+            "id": "1df28c1b-baa8-4dfc-9aa7-fbbe6adb3acd",
+            "sessionId": "70897eb7-8b80-4947-aca3-874ddce62f0a",
+            "trackId": "Weighted Pull Up",
+            "setType": "working",
+            "weight": 25,
+            "reps": 8,
+            "rir": 2,
+            "createdAt": 1795698000003,
+            "completedAt": 1795701600000,
+            "snapshotSha256": "CF0D18AA3330BDDC482BFFE9378462D98E4376F01014C717608BBF27CFB874F8"
+          },
+          {
+            "id": "c737b13d-057a-4655-8ad6-5c0b8e1d069d",
+            "sessionId": "70897eb7-8b80-4947-aca3-874ddce62f0a",
+            "trackId": "Assisted Pull Up",
+            "setType": "working",
+            "weight": -40,
+            "reps": 8,
+            "rir": 3,
+            "createdAt": 1795698000004,
+            "completedAt": 1795701600000,
+            "snapshotSha256": "7E2E11522CE865F04C892B2028B9355AFE2D8940D3324EF849DDA84FC8C171EA"
+          },
+          {
+            "id": "15ddcd18-59eb-4ede-af0c-5a3b60859b3a",
+            "sessionId": "70897eb7-8b80-4947-aca3-874ddce62f0a",
+            "trackId": "Plank",
+            "setType": "working",
+            "seconds": 30,
+            "createdAt": 1795698000005,
+            "completedAt": 1795701600000,
+            "snapshotSha256": "64B366B343380EAFA404C30615A01F5B04ECA2C610A4A2934170DEDF4B2DAA0A"
+          },
+          {
+            "id": "1fd4c744-8195-4cb4-9f96-679471c891f3",
+            "sessionId": "70897eb7-8b80-4947-aca3-874ddce62f0a",
+            "trackId": "Farmer Carry",
+            "setType": "working",
+            "weight": 50,
+            "distance": 20,
+            "distanceUnit": "m",
+            "createdAt": 1795698000006,
+            "completedAt": 1795701600000,
+            "snapshotSha256": "65229022ECAD312456276E0D28EEF63EDB8927C308B8A19C3F4112B9052AFDD5"
+          },
+          {
+            "id": "af3cca49-ad76-4e92-bdf1-ffb3b0fa57a6",
+            "sessionId": "70897eb7-8b80-4947-aca3-874ddce62f0a",
+            "trackId": "Split Squat Left",
+            "setType": "working",
+            "weight": 25,
+            "reps": 10,
+            "rir": 1.5,
+            "notes": "Left observation. | per-side",
+            "createdAt": 1795698000007,
+            "completedAt": 1795701600000,
+            "snapshotSha256": "D44A5E2322927C486919A2743AB3ECBDD68EA17A22B84D9E05F858662FA90243"
+          }
+        ],
+        "timestampDifferenceExplicitlyVerified": true
+      },
+      "gymRecordingAdapterExact": true,
+      "normalGymUIArtifact": "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e1-review/normal-gym-v2-measurements-iphone.json",
+      "v1LoadedTimeLimitationArtifact": "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e1-review/v1-loaded-duration-limitation-iphone.json",
+      "documentedExamples": [
+        {
+          "name": "mixed",
+          "parsedObservationCount": 20
+        },
+        {
+          "name": "cohort",
+          "parsedObservationCount": 3
+        }
+      ],
+      "syntaxCases": 48
+    }
+  },
+  "readiness": {
+    "weightedRepetitions": {
+      "status": "Ready"
+    },
+    "unweightedBodyweight": {
+      "status": "Ready"
+    },
+    "weightedBodyweight": {
+      "status": "Ready"
+    },
+    "assistedRecording": {
+      "status": "Ready with documented limitation",
+      "limitation": "Existing canonical assisted semantics; structured ordinary PRs remain excluded."
+    },
+    "durationRecording": {
+      "status": "Ready with documented limitation",
+      "limitation": "Loaded time retained; existing Gym time UI has no separate load editor."
+    },
+    "distanceRecording": {
+      "status": "Ready with documented limitation",
+      "limitation": "Explicit exercise metricMode=distance and compatible numeric track required."
+    },
+    "combinedMeasurements": {
+      "status": "Ready with documented limitation",
+      "limitation": "One primary quantity with independent load; V1 loaded-time loss is not reproduced; no general Gym editor added."
+    },
+    "modeCompatibility": {
+      "status": "Ready"
+    },
+    "structuredIntent": {
+      "status": "Ready"
+    },
+    "completedSetIntegrity": {
+      "status": "Ready"
+    },
+    "version1Compatibility": {
+      "status": "Ready"
+    },
+    "ordinaryPRAwards": {
+      "status": "Ready",
+      "limitation": "D.4.4 gates, raw weighted-reps metric and safe source requirements still apply."
+    },
+    "explicitCohortPRs": {
+      "status": "Blocked",
+      "dependency": "Q.2 provenance representation; E.3 explicit constrained-activation approval."
+    },
+    "assistedPRs": {
+      "status": "Blocked",
+      "dependency": "Explicit Q.2 semantics/representation review and E.3 approval; E.1 grants factual measurement support only."
+    },
+    "durationDistancePRs": {
+      "status": "Existing unsupported functionality outside I.7",
+      "limitation": "No categories introduced."
+    },
+    "atomicTransactions": {
+      "status": "Ready"
+    },
+    "backupRestore": {
+      "status": "Ready"
+    },
+    "publicActivation": {
+      "status": "Blocked",
+      "dependency": "E.2 presentation/Coach integration and explicit E.3 activation approval; no production capabilities activated."
+    }
+  },
+  "typeScript": {
+    "baseline": 230,
+    "current": 230,
+    "normalizedDiagnosticMultisetEqual": true
+  },
+  "productionBuildPassed": true,
+  "whitespacePassed": true,
+  "changedFiles": [
+    "src/domain/import/ifWorkoutV2.ts",
+    "src/pages/PasteWorkoutPage.tsx",
+    "tests/operational-personal-records.spec.ts",
+    "tests/structured-personal-records-production.spec.ts"
+  ],
+  "addedFiles": [
+    "docs/if-workout-v2-syntax-reference.txt",
+    "docs/technique-workout-v2-measurement-completeness.txt",
+    "docs/verification/i7e1-summary.json",
+    "scripts/prepare-i7e1-baseline.mjs",
+    "scripts/summarize-i7e1-verification.mjs",
+    "src/domain/import/ifWorkoutV2Measurements.ts",
+    "src/domain/import/measurementUnits.ts",
+    "tests/helpers/v2MeasurementAudit.ts",
+    "tests/v2-measurement-inventory.spec.ts",
+    "tests/v2-measurements.spec.ts"
+  ],
+  "screenshots": [
+    "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e1-review/mixed-preview-chromium.png",
+    "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e1-review/mixed-preview-viewport-chromium.png",
+    "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e1-review/validation-preview-chromium.png",
+    "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e1-review/gym-measurement-inputs-chromium.png",
+    "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e1-review/mixed-preview-iphone.png",
+    "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e1-review/mixed-preview-viewport-iphone.png",
+    "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e1-review/validation-preview-iphone.png",
+    "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e1-review/gym-measurement-inputs-iphone.png"
+  ],
+  "artifacts": [
+    "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e1-review/mixed-measurements-chromium.json",
+    "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e1-review/measurement-rollback-chromium.json",
+    "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e1-review/v1-v2-semantic-equivalence-chromium.json",
+    "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e1-review/gym-import-measurement-equivalence-chromium.json",
+    "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e1-review/normal-gym-v2-measurements-chromium.json",
+    "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e1-review/syntax-corpus-chromium.json",
+    "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e1-review/intent-measurement-matrix-chromium.json",
+    "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e1-review/invalid-measurements-chromium.json",
+    "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e1-review/assisted-measurements-chromium.json",
+    "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e1-review/unilateral-measurements-chromium.json",
+    "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e1-review/verified-syntax-reference-chromium.json",
+    "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e1-review/v1-parser-inventory-chromium.json",
+    "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e1-review/mixed-measurements-iphone.json",
+    "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e1-review/measurement-rollback-iphone.json",
+    "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e1-review/v1-v2-semantic-equivalence-iphone.json",
+    "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e1-review/gym-import-measurement-equivalence-iphone.json",
+    "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e1-review/normal-gym-v2-measurements-iphone.json",
+    "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e1-review/syntax-corpus-iphone.json",
+    "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e1-review/intent-measurement-matrix-iphone.json",
+    "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e1-review/invalid-measurements-iphone.json",
+    "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e1-review/assisted-measurements-iphone.json",
+    "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e1-review/unilateral-measurements-iphone.json",
+    "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e1-review/verified-syntax-reference-iphone.json",
+    "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e1-review/v1-parser-inventory-iphone.json"
+  ],
+  "finalVerificationFailures": [],
+  "introducedFailuresRemaining": [],
+  "baselineFailuresReusedAsExcuses": [],
+  "knownPriorDebtNotRerun": [
+    "D.4.4 read-only keypad fill test, CSV catalog-seed counts, MPS scoped locator and pointer checkbox intermittency remain documented; no unrelated assertion or timeout changed."
+  ],
+  "resolvedDevelopmentFindings": [
+    "Initialized React preamble and canonical analytical helper imports in the new private test harness.",
+    "Conditioning fixture now declares compatible exposure; existing intent validation retained.",
+    "Carry date ties and equal-priority PR ordering retain original traversal behavior; tests verify exact source facts and semantic per-track metrics.",
+    "V1/V2 existing timestamp contracts are separately asserted; common-window analytical numeric evidence remains equal.",
+    "Duplicate whole-DB comparison occurs after existing analytical configuration initialization; no table is omitted.",
+    "Native checkbox Space interaction verifies normal Gym completion without pointer hit-area races.",
+    "Rollback fixture proportionately spans six observations/all measurement families and two awarding tracks; all four failure points/full-table equality retained.",
+    "Dormant unreachable V1 xREPS grammar was excluded rather than promoted."
+  ],
+  "previewScreenshotsVisuallyReviewed": true,
+  "previewScreenshotsArePrivateReadOnlyVerificationSurfaces": true,
+  "productionCapabilitiesActivated": false,
+  "publicV2Activated": false,
+  "committed": false,
+  "pushed": false,
+  "deployed": false,
+  "privateArtifacts": "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e1-review"
+}

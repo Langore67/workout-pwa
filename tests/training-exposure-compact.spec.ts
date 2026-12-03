@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { decodeCompactTrainingExposure } from './helpers/decodeCompactTrainingExposure';
+import { expandCompactExposureTables } from './helpers/expandCompactExposureTables';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -46,7 +47,7 @@ for (const variant of ['complete', 'partial', 'empty', 'dst'] as const) test(`ex
   expect(decodeCompactTrainingExposure(result.text)).toEqual(JSON.parse(JSON.stringify(result.evidence)));
   if (variant !== 'empty') expect(result.text.split('\n').filter(line => /^D\d+ = /.test(line) && line.includes('Unique')).length).toBe(1);
   if (variant === 'empty') {
-    expect(result.text).toContain('~0/~0/-');
+    expect(expandCompactExposureTables(result.text)).toContain('~0/~0/-');
     expect(result.text).toContain('Catalog-only laterality');
     expect(decodeCompactTrainingExposure(result.text).catalogLaterality).toHaveLength(3);
   }

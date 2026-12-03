@@ -1,0 +1,204 @@
+IronForge I.7.E.2.1a — Daily Coaching Export Historical Scope
+
+1. Executive summary and baseline
+Implemented Scenario B only. Committed E.2.1 baseline 1dc874e was clean before work.
+Bare export: 82526 -> 76644 characters (7.127% smaller).
+Actual copied export: 82552 -> 76670. Complete Start-page handoff: 85064 ->
+79182 characters (5882 fewer; 6.915%).
+Neither the 21-day raw-note scope nor R90 exercise detail changed. Production
+structured capabilities remain disabled. No commit, push or deployment.
+
+2. Files added and modified
+Production: new src/lib/coachReport/dailyTrainingExposure.ts; modified
+formatCoachReportText.ts and formatTrainingExposureEvidence.ts in that directory.
+Verification: new scripts/prepare-i7e21a-baseline.mjs, scripts/report-i7e21a.mjs,
+tests/coach-export-daily-scope.spec.ts, tests/coach-export-daily-projection.spec.ts,
+tests/helpers/dailyExposureOracle.ts. Updated independent decoder, existing mobile
+export/handoff tests, and frozen structured-personal-records-production harness.
+Documentation: this report; compact-format reference; verification summary JSON.
+Detailed private artifacts: C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e21a-review
+
+3. Architecture and exact approved scope
+Only report-text presentation projects complete canonical exposure into a cloned
+five-window daily object. Canonical domain types/builders, Metrics, State, Report,
+calculation inputs, six-window dashboards and database records are untouched.
+The formatter's full canonical input remains six-window capable. A minimal additive
+Exposure scope: daily_5_windows_v1 declaration identifies the projected format-2
+representation. ALL summary/movement/control/laterality/exercise counts, boundary,
+legend column and comparison metadata are absent from daily exports. Canonical
+shared limitations remain because all apply to retained windows.
+
+4. Exercise populations and catalog policy
+WTD/PFW/R14/R28/R90 current AND previous evidence determines inclusion. A resolved
+row is removed only if its four qualifying/control/side measurement fields prove
+zero in observed current, observed previous, available current, available previous
+and delta for every retained window. Nonzero, unavailable, partial, inconsistent,
+missing context and unresolved identities are retained conservatively. There is no
+name-based exposure selection, subjective ranking, cutoff or alternate time engine.
+Canonical R90 boundaries retain previous-period-only exposure, including 120-day
+examples. Relevant missing/invalid/conflicting classifications survive with rows.
+Frozen population: 287 -> 242; 45 exclusions independently prove retained zeros.
+Exact canonical/source identities, names and all comparison fields are private in
+retained-excluded-{chromium,iphone}.json; no identities are merged or renumbered.
+Catalog entries survive when linked to retained canonical/source IDs or explicit
+programming goal/progression IDs, anchor/role/current-movement exercise names.
+Name-only programming associations keep every exact catalog match, never select
+exposure rows or resolve identity. Relative catalog order survives and local indices
+are rebuilt. Unrelated catalog-only entries are omitted. All frozen 34 entries are
+retained, each referenced by retained evidence; no frozen catalog-only saving.
+Synthetic programming-only metadata remains while unrelated metadata disappears.
+
+5–8. Four alternatives measured before final implementation
+A: bare 79976 chars / 80139 UTF-8 bytes / ~19994 tokens; copied 80002; full handoff 82514 chars / 82679 bytes / ~20629 tokens; exposure 42267; notes 24469; exercise rows 287, excluded 0; catalog 34; classifications 33; bare reduction 3.090%. Remove ALL only; retain all exercise/catalog rows.
+B: bare 76644 chars / 76807 UTF-8 bytes / ~19161 tokens; copied 76670; full handoff 79182 chars / 79347 bytes / ~19796 tokens; exposure 38935; notes 24469; exercise rows 242, excluded 45; catalog 34; classifications 30; bare reduction 7.127%. Remove ALL; retain recorded or unresolved retained-window evidence and referenced/programming catalog metadata. IMPLEMENTED.
+C: bare 74725 chars / 74888 UTF-8 bytes / ~18682 tokens; copied 74751; full handoff 77263 chars / 77428 bytes / ~19316 tokens; exposure 37016; notes 24469; exercise rows 242, excluded 45; catalog 34; classifications 30; bare reduction 9.453%. B plus omit R90 exercise detail; keep R90 summary. MEASURED ONLY.
+D: bare 66322 chars / 66477 UTF-8 bytes / ~16581 tokens; copied 66348; full handoff 68860 chars / 69017 bytes / ~17215 tokens; exposure 38935; notes 14147; exercise rows 242, excluded 45; catalog 34; classifications 30; bare reduction 19.635%. B plus 14-day raw observation projection. MEASURED ONLY; production remains 21 days.
+Token counts are estimates: ceil(UTF-16 characters / 4), not a model tokenizer or
+native ChatGPT capacity. No suitable tokenizer is installed. JSON includes complete
+section bytes, lines, shares and token estimates, copied and full handoff sizes.
+A removes only ALL. B additionally applies the approved deterministic row policy
+and regenerates definitions. C would remove only R90 exercise detail, preserving
+R90 aggregate evidence. D would select 14-day raw observations in a disposable
+read-only fixture; production defaults/builders never changed. C and D are NOT
+implemented. No size cap, truncation, attachment or multipart workflow exists.
+
+9. Before/after section inventory
+IronForge Coach Export: 58 -> 58 chars; 58 -> 58 bytes; literal exact
+Current Context: 1044 -> 1044 chars; 1050 -> 1050 bytes; literal exact
+Goals: 1570 -> 1570 chars; 1596 -> 1596 bytes; literal exact
+Performance: 610 -> 610 chars; 611 -> 611 bytes; literal exact
+Comparable Strength Preservation: 1830 -> 1830 chars; 1848 -> 1848 bytes; literal exact
+Recent Session Observations: 24469 -> 24469 chars; 24489 -> 24489 bytes; literal exact
+Body / Recovery: 1912 -> 1912 chars; 1929 -> 1929 bytes; literal exact
+Training Signals (Recent Sessions): 36 -> 36 chars; 36 -> 36 bytes; literal exact
+Stimulus / Coverage: 195 -> 195 chars; 195 -> 195 bytes; literal exact
+What's Working: 46 -> 46 chars; 46 -> 46 bytes; literal exact
+Watch Now: 36 -> 36 chars; 36 -> 36 bytes; literal exact
+Cardio: 198 -> 198 chars; 198 -> 198 bytes; literal exact
+Training Exposure / Schedule: 249 -> 249 chars; 260 -> 260 bytes; literal exact
+Training Exposure: 44817 -> 38935 chars; 44821 -> 38939 bytes; authorized projection
+Aerobic Base Exposure: 281 -> 281 chars; 285 -> 285 bytes; literal exact
+Programming Context: 4809 -> 4809 chars; 4865 -> 4865 bytes; literal exact
+Next Workout Focus: 20 -> 20 chars; 20 -> 20 bytes; literal exact
+Progression Guardrails: 83 -> 83 chars; 83 -> 83 bytes; literal exact
+Methods / Definitions: 263 -> 263 chars; 263 -> 263 bytes; literal exact
+All reduction is in Training Exposure: 44817 -> 38935 section characters. Bare
+UTF-8 bytes: 82689 -> 76807; estimated tokens:
+20632 -> 19161. Training Exposure occupies
+50.800% and raw observations 31.926% of the resulting bare export. Shared class
+definitions fall from 33 to 30; definitions and count templates are rebuilt locally.
+An early measurement fixture accidentally swallowed the unchanged latest-strength
+line and a blank line. Corrected estimates preserve both; the final production and
+scenario-B texts are literally equal. No production evidence was removed by that
+fixture error.
+
+10–13. Reconciliation, diagnostics, decoding and raw observations
+Three distinct proofs: complete canonical analytical evidence equals E.2.1; an
+independent exclusion oracle produces the exact authorized projection; an independent
+format-2 reader reconstructs every retained projected field exactly. Frozen current
+and previous exercise sums reconcile to original populations and summary counts for
+all four measurements in each retained window. Denominators do not depend on row
+selection. Boundaries, local dates, UTC endpoints/inclusion, coverage, partial zeros,
+nullable comparisons, deltas, classification/provenance and laterality remain exact.
+Monday/DST cases, empty history, recent ordinary/control-only, prior-only R90, older
+only, side evidence, diagnostic disagreements, unresolved identity, valid reactivation
+and aging-out scenarios pass. Mixed legacy/structured technique and practice evidence
+uses existing completed intent snapshots and the canonical builder. Existing growth
+scenarios additionally cover large catalogs/history, multiline Unicode and notes.
+Shared classes/templates used only by excluded evidence disappear; all remaining
+references are self-contained and reconstruct correctly. Internal six-window codec
+round-trips and dashboard tests still pass.
+Raw observations: exactly 14 entries, 23848 verbatim text characters, 24469-character
+Recent Session Observations section. The entire section is literally identical,
+including source/date/session/set context, ordering, Unicode and multiline content.
+All unrelated export sections are literally equal. Historical performance/PR/freshness
+and goals are independent of exposure scope and remain intact.
+
+14–16. Frozen analytical, database and historical PR invariance
+Backup hash before and after: 2FD4B08B5A22A58D7A4924A7FBCF74F87E223044B38F84E154632CA813739B39
+Frozen instant 2026-11-27T13:51:00.000Z; America/New_York. Both engines passed full
+existing audit: 5608 sets; 89 technique records; technique qualifying exposure 0;
+563 all-time controls; six qualifying totals 18/134/152/358/1213/3120; Strength Signal
+5.328475006325869, prior 9.764967901141615, delta -4.436492894815746. All 52 historical
+scores and full scoring inputs, 170 actual/displayed contributor identities, 569 Gym
+references, 223 literal PR records with provenance/timestamps and 2698 eligible PR
+observations across 298 sessions match. No historical writes/recomputation. All
+restored records remain unchanged and new metadata is zero. Coach Watch/Moderate;
+Metrics/State/Report, progression/preservation, anchors/benchmarks, goals, cohorts,
+cardio/proximity/recovery and all coaching guardrails match E.2.1 exactly.
+
+17–19. Clipboard, handoff, browsers and regression results
+One-action copy is unchanged. Both engines verify exact complete writeText arguments,
+full fallback selection, one write, successful confirmation and screenshots. Chromium
+uses the full frozen DB; WebKit uses the accepted small-history/large-verbatim-note
+fixture for normal UI preparation. Full frozen evidence is separately verified on
+WebKit. Existing full-backup WebKit Progress preparation timeout remains a known
+baseline limitation; it was not rerun or misreported as truncation. Native Chromium
+round-trip equals the complete text after Windows LF/CRLF normalization (77997
+native characters, 1327 CRLF pairs vs 76670 generated characters). WebKit native
+write succeeds; native read fails with NotAllowedError, an engine permission boundary.
+Exact API/fallback data and native read permission are distinct claims.
+Complete handoff is 79182 characters / 79347 UTF-8 bytes / ~19796 tokens; it contains
+context exactly once and unchanged saved protocol, Today context, wrapper and V1
+return instructions. Existing actual Start-page copy tests still match their preview.
+Final suites: scenario sizing 2 passed; workflow/projection/mobile/handoff 16 passed;
+additional strengthened projection checks 4 passed; frozen audits 2 passed; capability
+gates 6 passed. Regression: 240 passed, four existing failures (two tests x two
+engines) in training-exposure-export.spec.ts: padded format-1 row assertion and
+explicit ~0/~0/- delta assertion conflict with accepted format-2 compaction. Both
+reproduced against the extracted committed E.2.1 formatter/codec: same four failures,
+two other checks passed. Unrelated assertions remain untouched. Earlier new-test
+failures came from the corrected scenario fixture and artifact scheduling, then
+passed after correction; they are not classified as historical failures. No timeout
+was increased. Negative capability checks: 6 passed without VITE_E2E.
+
+20. Build, TypeScript and whitespace
+Production build passed with existing chunk/dynamic-import/Browserslist warnings.
+TypeScript: exactly 230 baseline diagnostics; normalized full multiset identical,
+zero introduced/removed. Line positions are normalized, diagnostic content/counts
+are not. Git whitespace checks passed including new files. No schema, backup-format,
+import grammar, analytical, PR or production-gate source changes.
+
+21–23. Limitations and mobile acceptance
+79182-character complete handoff remains above the provisional 50000–60000 objective.
+No universal ChatGPT limit is claimed. Browser emulation does not verify the native
+iPhone ChatGPT composer. Physical paste AND submit of the complete handoff remains
+pending user acceptance. The primary workflow is still clipboard-only; artifacts
+are private verification evidence, not file-management steps for daily coaching.
+C saves another 1919 characters; D another 10322. Neither is authorized for deployment
+and neither alone reaches the provisional target. Further scope reductions require
+explicit approval. No attachment or multipart fallback is implemented.
+
+24–26. Review artifacts and recommended E.2.2 next step
+Private JSON includes all four scenarios, exact retained/excluded identities and
+zero-field exclusion proofs, decoded projection, complete section equality, frozen
+audit evidence, clipboard/native boundaries, screenshots and Unicode/growth cases.
+Before/after bare exports, copied exports and complete handoffs are retained outside
+tracked files. Tracked summary: docs/verification/i7e21a-summary.json.
+Next: physically test this complete clipboard handoff first. E.2.2 can add approved
+structured-intent presentation and verified V2 return guidance while preserving this
+presentation boundary, five-window scope, independent decoder and transaction/PR
+safeguards. Such additions need their own scope and size/evidence verification;
+this slice activates none of them. Stop after E.2.1a for review.
+
+Verification implementation notes
+The final decoder refinement recognizes the scope declaration only at the start of
+a line, so an exercise name containing similar text cannot change interpretation.
+Its 14-check daily/full-six-window/exception round-trip regression passed.
+Intentional assertion changes: mobile export and growth tests now compare decoded
+daily evidence to an independent projection, while retaining literal unaffected-text
+and raw-observation assertions and complete source immutability checks. The old
+82552-character minimum is replaced by nonempty plus exact complete payload equality;
+an authorized smaller export must not fail an obsolete minimum-size assumption.
+Mobile copy fixtures reference immutable measured B payloads, avoiding generated
+artifact ordering dependencies. Handoff tests compare immediate E.2.1 copy text to
+B and require unchanged wrapper/instructions and exactly one context. The frozen
+audit's E21A branch retains full analytical equality and changes only decoded export
+expectation and immediate baseline text length. Legacy E.1 format regression artifacts
+are explicitly named legacy-*; immediate E.2.1 inventories are section-comparison.json
+and scenarios-{engine}.json. No unrelated failing assertion was modified.
+
+Scenario D would retain 6 raw entries / 13879 raw text characters and a 14147-character
+raw section, versus B's 14 / 23848 / 24469. This is a measured unapproved alternative.
+Frozen class definition count is 30 after projection; exact local C/D/H/V inventories
+and all section shares are recoverable directly from the private complete exports.

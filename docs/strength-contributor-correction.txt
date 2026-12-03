@@ -1,0 +1,264 @@
+I.7.D.4.1 — Strength Signal contributor-display correction
+========================================================
+
+1. Executive summary
+Displayed scoring contributors now come exclusively from the associated canonical
+Strength Signal scored-observation ledger. The frozen current population is170,
+matching exact observation identities, replacing the previous193. The23 removed
+display-only rows comprise12 legacy technique observations and11 set/session
+timing-boundary observations, with no overlap, additions or other discrepancy.
+Strength Signal calculations, historical scores, records, Training Exposure,
+comparable evidence, anchors, goals, PRs and Coach output remain unchanged.
+
+Baseline: D.3 commit7559174, initially clean feature/coach-export-tightening branch,
+matching origin/feature/coach-export-tightening. This is the accepted deployed
+interim release identified by the user; the branch contains that complete D.3
+implementation. No deployment or production maintenance was performed here.
+Both source capability gates remain unchanged and disabled for ordinary use.
+Reviewed the accepted D.2/D.3 documents and verification summaries before editing.
+The170/193 discrepancy was reproduced on both engines before implementation;
+before screenshots additionally use an isolated, unmodified Git archive of D.3.
+
+2. Files added and modified
+Modified:
+  src/strength/strengthContributors.ts
+  src/pages/PerformanceDashboardPage.tsx
+  src/components/performance/DashboardChartCard.tsx
+  tests/strength-signal-intent.spec.ts
+Added:
+  tests/strength-contributor-ledger.spec.ts
+  tests/strength-contributor-correction.spec.ts
+  scripts/prepare-i7d41-baseline.mjs
+  scripts/summarize-i7d41-verification.mjs
+  playwright.technique-contributors.config.ts
+  docs/strength-contributor-correction.txt
+  docs/verification/i7d41-summary.json
+The existing structured test fixture now supplies its captured canonical ledger
+for legacy as well as structured sets. Its calculation assertions are unchanged.
+Temporary execution configurations are removed; generated baseline fixtures and
+private backup evidence remain in ignored coverage or private Temp directories.
+
+3. Root cause
+The historical contributor helper independently selected stored working sets with
+a completedAt, measurements and a session-endedAt inside its own28-day window.
+It did not share the calculation's performed-intent selection or set timestamp
+window. It independently resolved exercise/movement identity, effective load,
+role weighting and formula, and used completed counts for exposure even when
+hard-set counts existed. Thus factual work could appear as scoring evidence when
+the actual score excluded it. The D.2 structured-only ledger path left these
+legacy inconsistencies deliberately unchanged pending this explicit correction.
+
+4. Canonical contributor population integration
+Performance captures the existing onEvidence callback from the SAME
+computeStrengthIndex call supplying its displayed result. Result and ledger are
+stored together in one React state value; no second calculation is performed.
+The contributor builder projects ledger observations by canonical exercise ID and
+movement pattern. It uses catalog identity only for labels and the unchanged
+scoreStrengthSignalObservations helper for standalone exercise values.
+There is no independent eligibility, timestamp window, intent interpretation,
+exercise-name identity inference, effective-load or role normalization in display.
+External nowMs/bodyweight arguments cannot override the associated ledger.
+Missing ledger yields no fabricated contributors. Rounded-zero exercise scores
+retain their actual observations rather than silently dropping their identity.
+Strength.ts and its formulas/constants/selection logic are byte-equivalent to D.3.
+
+5. Exact193-versus170 reconciliation
+Both engines reproduce193 distinct previous displayed IDs and170 distinct actual
+scoring IDs. All170 actual observations were already in the previous display.
+The corrected display contains exactly the170 scoring IDs, not merely an equal
+count. These are observation populations grouped into exercise rows, not193
+individual DOM rows. No duplicate, added or unexplained observation remains.
+Technique12: Romanian Deadlift2; Single-Arm Landmine Press Left3/Right3;
+Smith Machine Bench Press3; Seated Cable Row1.
+Timing11: Cable Tricep Pushdown1; Single Arm DB Overhead Press Left1/Right1;
+Matrix Chest Press2; Incline DB Bench Press3; Overhead Cable Tricep Extension1;
+Cable Biceps Curl2. These populations are disjoint; decomposition is asserted.
+Private reconciliation.json includes all193 union observations with exact set,
+exercise, session and track identities; movement; stored type; resolved legacy
+intent; set/session/window timestamps; and before/after/calculation inclusion
+decisions and reasons. Factual recorded history is a separate population.
+
+6. Exercise-level and movement-pattern reconciliation
+Each line's canonical pattern score remains unchanged. Exercise values below are
+standalone explanation values, not additive shares of the aggregate.
+
+Movement | Actual | Previous display | Corrected | Technique removed | Timing removed
+squat    | 2      | 2                | 2         | 0                 | 0
+hinge    | 7      | 9                | 7         | 2                 | 0
+push     | 54     | 72               | 54        | 9                 | 9
+pull     | 107    | 110              | 107       | 1                 | 2
+TOTAL    | 170    | 193              | 170       | 12                | 11
+
+Exercise | Pattern | Actual/Previous/Corrected | Technique/Timing removed | Exercise score before -> after
+Cable Tricep Pushdown | push | 7/8/7 | 0/1 | 1.61 -> 1.61
+Romanian Deadlift | hinge | 5/7/5 | 2/0 | 5.93 -> 5.59
+Single Arm DB Overhead Press Left | push | 3/4/3 | 0/1 | 1.08 -> 0.89
+Single-Arm Landmine Press Right | push | 0/3/0 | 3/0 | 0.80 -> absent
+Matrix Chest Press | push | 0/2/0 | 0/2 | 1.99 -> absent
+Single Arm DB Overhead Press Right | push | 4/5/4 | 0/1 | 1.06 -> 0.91
+Incline DB Bench Press | push | 1/4/1 | 0/3 | 2.10 -> 1.84
+Overhead Cable Tricep Extension | push | 7/8/7 | 0/1 | 1.29 -> 1.29
+Cable Biceps Curl | pull | 1/3/1 | 0/2 | 1.45 -> 1.45
+Single-Arm Landmine Press Left | push | 0/3/0 | 3/0 | 0.80 -> absent
+Smith Machine Bench Press | push | 0/3/0 | 3/0 | 2.18 -> absent
+Seated Cable Row | pull | 0/1/0 | 1/0 | 3.29 -> absent
+Added observations0. Other discrepancies0. Complete unchanged exercise rows and
+all canonical IDs are retained in the JSON, not omitted from the audit.
+
+7. Timing-boundary findings
+All11 frozen timing extras have set timestamps on2026-10-30 at13:22:01.xxxZ,
+before the lower cutoff13:51:00Z, while their session ended14:50Z inside the
+window. The display previously admitted them by session time; the calculation
+excluded them by set time. The corrected display never reconstructs that window.
+Synthetic tests verify inclusive lower/upper boundaries, one millisecond outside
+each, future sets, eligible sets whose sessions fall outside the window, midnight
+spanning sessions, both repeated local01:30 observations during the autumn DST
+transition, current/historical snapshot dates and legacy flagless completion
+fallback. Existing calculation semantics, including its elapsed28-day window and
+timestamp fallbacks, are preserved rather than replaced with local-calendar rules.
+
+8. Affected presentation fields and component meanings
+Authorized differences: movementBreakdown.includedExercises membership and score,
+associated composites/debugComposites exerciseCount, and the direct contributor
+explanation. Before exercise counts squat/hinge/push/pull=1/2/16/21; after1/2/12/20.
+The existing interface is retained. No observation-count card or new layout is
+introduced; identity counts are audited through the admitted display-row callback.
+The unsupported0–10 description is replaced by wording that exercise values use
+admitted observations and are not additive pattern shares. No general icon changed.
+
+The canonical ledger carries effective load, scored e1RM, role-adjusted working
+value, hard flag, exercise/pattern identity and observation timestamp. Existing
+formula helper reuses these values: top=max scored e1RM; average=top three working
+values; exposure uses hard counts when present, otherwise completed scoring
+counts, under the existing cap. Weights remain.55/.30/.15; bodyweight normalization
+remains unchanged. Secondary weighting applies to working values, not the top.
+components-{engine}.json records complete scoring IDs versus top-value IDs,
+average-value IDs and hard/fallback exposure IDs for every pattern and exercise.
+Tied maxima and interchangeable equal average values are explicitly identified;
+no claim is made that every admitted observation contributes equally to every
+component, or that standalone exercise scores sum to the pattern score.
+
+9. Unchanged actual scoring populations
+Current actual observations remain170; prior and weekly actual populations match
+D.3 at full precision and exact identity/order. The presentation consumes the
+ledger; it cannot promote ordinary, technique, practice/control, invalid context,
+unsupported measurement or excluded role into the calculation. Completed
+structured snapshots remain authoritative through the unchanged D.2 boundary.
+Productive technique still qualifies for D.1 Training Exposure and remains outside
+standard strength scoring and D.3 ordinary comparison. No stored classification
+or historical observation has been rewritten.
+
+10. Exact historical Strength Signal invariance
+Verified backup SHA-256 before/after testing and final summary:
+2FD4B08B5A22A58D7A4924A7FBCF74F87E223044B38F84E154632CA813739B39
+Frozen as of2026-11-27T13:51:00.000Z, America/New_York, committed D.3 baseline.
+Current Strength Signal5.328475006325869; prior14-day9.764967901141615;
+delta-4.436492894815746. All52 weekly values, current/prior results, movement
+scores and full scored-input ledgers match the saved D.3 evidence exactly.
+No Epley, repetition cap, top/average/exposure/hard-set rule, weight, normalization,
+window, missing-pattern or historical-best calculation was changed.
+
+11. Complete Gym Coach Export comparison
+Complete Metrics, Coach State, Coach Report and text equal D.3 exactly in both
+engines. Export remains102275 characters. It does not contain the corrected
+Performance contributor-presentation fields; there is no export exception/diff.
+Coach remains Watch / Moderate. Coaching assessments and guardrails, comparable
+progression/preservation, cohort evidence, anchors/benchmarks, goals, cardio
+proximity and PR evidence all remain unchanged in these complete transports.
+
+12. Factual History and database-record invariance
+All restored tables remain byte-equivalent under the existing deterministic JSON
+record comparison across analytical evaluation. Sets5608; historical technique89;
+new historical metadata0. The full backup is not modified. Training Exposure,
+including complete compact evidence, is exactly unchanged: six qualifying counts
+18/134/152/358/1213/3120; historical controls563; technique qualifying exposure0.
+Focused UI checks retain125x12 technique work and its exact raw observation in
+Session History and the factual detailed exercise log, even though it is excluded
+from scoring. No History implementation or stored session/set was edited.
+
+13. Focused and regression results
+10 focused tests pass across the two engines: ordinary/legacy technique track/
+exact token/structured technique/practice/control/invalid/identical measurements;
+timing edges, session dates, midnight, DST and snapshots; all movements, secondary/
+excluded roles, hard versus fallback exposure, top-three average, empty data;
+ledger authority despite absent source sets/different source roles or clocks;
+rounded-zero values; factual Session and exercise History.
+Two component-subset tests, two additional History UI checks, two protected frozen
+audits and before/after expansion/collapse screenshot checks also pass.
+Relevant regressions:428 passed,4 skipped. Coverage includes existing Strength
+Signal/effective load/structured intent, comparable evidence/cohorts, Training
+Exposure/compact transport, Coach Export and Performance contributor expansion.
+The four skips are older opt-in private production audits without their separate
+environment paths; the dedicated D.4.1 full frozen audit runs in both engines.
+Four ordinary-server capability rejection tests pass. No existing calculation
+assertion was weakened. No final baseline, intermittent or introduced failure.
+
+14. Chromium and iPhone WebKit / screenshots
+Full after audits pass in both engines (combined6.3m). Before screenshots against
+committed D.3 pass (5.0m); corrected screenshots/expand/collapse/bounds pass (4.5m).
+Desktop and narrow iPhone details were visually inspected. Corrected RDL5.59
+replaces5.93; Barbell Romanian Deadlift5.12 remains. Text and rows fit the card;
+horizontal bounds/scroll-width assertions pass. No dashboard layout was redesigned.
+Private directory contains:
+  before-details-chromium.png / after-details-chromium.png
+  before-details-iphone.png / after-details-iphone.png
+  before-performance-chromium.png / after-performance-chromium.png
+  before-performance-iphone.png / after-performance-iphone.png
+Full-page images retain surrounding context; cropped images show the corrected
+direct contributor explanation and values clearly.
+
+15. Production build and TypeScript
+Production Vite/PWA build passed, including service worker generation. Existing
+large-chunk and outdated Browserslist-data warnings remain outside this slice.
+TypeScript remains230 existing diagnostics. Normalized file/code/full-message
+multiset matches D.3 exactly, ignoring only line/column shifts and whitespace.
+The compiler's nonzero baseline exit is retained; no general remediation.
+
+16. Git whitespace
+git diff --check passes. Every added file is additionally checked against NUL
+with git diff --no-index --check; exit1 with empty check output indicates added
+content, not a whitespace failure. Only Git CRLF-to-LF notices remain.
+Source invariance checks verify the calculation and D.1/D.2/D.3 consumer/gate
+modules unchanged. No commit, push, deploy or production maintenance was performed.
+
+17. Production capabilities remain disabled
+Public V2 import, structured recording/correction, cohort management and new Gym
+Coach instructions remain inactive. Gate source is unchanged from7559174 and the
+ordinary-server rejection tests pass. PR algorithms and side-effect isolation,
+Gym recent-best, mixed-cohort aggregate interpretation and all D.4.2/D.4.3 work
+are untouched. New code is limited to the authorized contributor presentation.
+
+18. Limitations and unexpected findings
+The first WebKit baseline fixture was stopped during a slow whole-backup restore;
+the accepted chunked restore and dedicated unmodified baseline server were used
+for the completed baseline/screenshots. Full preserved-data after audits passed.
+New focused fixture issues were corrected: a floating-point operation-order
+expectation uses an appropriate mathematical tolerance while actual historical
+values remain exact; History observations require opening two existing nested
+disclosures. The new frozen UI fixture uses the same15-minute budget as the full
+data audit. Existing assertions/timeouts and unrelated application code are unchanged.
+Existing D.2/D.3 opt-in audits intentionally asserting unchanged contributor
+presentation describe the prior slice; the explicit D.4.1 audit supersedes that
+presentation assertion and retains full calculation/transport invariance.
+No unrelated History/template behavior, Gym narrow-screen issue, TypeScript debt,
+PR or recent-best integration was changed. Stop after D.4.1 for review.
+
+Artifacts and reproduction
+--------------------------
+Repository verification summary: docs/verification/i7d41-summary.json.
+Private evidence: C:/Users/jeffa/AppData/Local/Temp/ironforge-i7d41-review/
+  reconciliation.json (exact identity decisions and all exercise/pattern tables)
+  reconciliation-table.txt; completion-summary.json; typescript-comparison.json
+  before-{engine}.json; after-{engine}.json (complete protected evidence)
+  components-{engine}.json; focused/regression/frozen/capability test reports
+  all screenshot pairs listed above.
+Generate baseline contributor module: node scripts/prepare-i7d41-baseline.mjs.
+Its imports alone are redirected; baseline contributor logic is uninstrumented.
+The before UI app is a Git archive of7559174 under ignored coverage, not a second
+working tree or a modified checkout. Reuse the disposable E2E server for tests;
+playwright.technique-contributors.config.ts accepts IRONFORGE_I7D41_BASE_URL.
+IRONFORGE_I7D41_PHASE=before reproduces the old population; phase=after verifies
+the authorized new population and complete protected evidence. Run the frozen
+audit before its component-subset test, which reads the retained after artifact.
+node scripts/summarize-i7d41-verification.mjs regenerates summary/reconciliation
+and rejects unexpected identity,12/11 decomposition or protected-output differences.

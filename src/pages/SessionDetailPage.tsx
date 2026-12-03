@@ -519,7 +519,7 @@ export default function SessionDetailPage() {
         return;
       }
 
-      const best = await getBestSessionLastNDays(currentTrack.id, 5);
+      const best = await getBestSessionLastNDays(currentTrack.id, 5, sessionId);
       const recommendation = getNextWorkingRecommendation({
         trackId: currentTrack.id,
         trackType: currentTrack.trackType,

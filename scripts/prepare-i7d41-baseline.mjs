@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+const baseline = '7559174';
+const root = 'coverage/i7d41-baseline';
+fs.mkdirSync(root, { recursive: true });
+const file = 'src/strength/strengthContributors.ts';
+const original = execFileSync('git', ['show', `${baseline}:${file}`], { encoding: 'utf8' });
+fs.writeFileSync(`${root}/strengthContributors.ts`, original.replaceAll('"./Strength"', '"/src/strength/Strength.ts"').replaceAll('"../', '"/src/').replaceAll("'../", "'/src/"));
+fs.writeFileSync(`${root}/manifest.json`, JSON.stringify({ baseline, file, sha256: createHash('sha256').update(original).digest('hex'), instrumentation: 'None; only imports redirected to unchanged shared dependencies.' }, null, 2));

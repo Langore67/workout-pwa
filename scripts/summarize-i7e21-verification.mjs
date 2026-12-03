@@ -1,0 +1,80 @@
+import fs from 'node:fs';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { isDeepStrictEqual as equal } from 'node:util';
+import { directory, inventory } from './coach-export-size-inventory.mjs';
+const text=path=>{const b=fs.readFileSync(path);return b.toString(b[0]===255?'utf16le':'utf8').replace(/^\uFEFF/,'').replaceAll('\r','');};
+const read=path=>JSON.parse(text(path));
+const assert=(value,message)=>{if(!value)throw Error(message);};
+const sha=value=>createHash('sha256').update(typeof value==='string'?value:JSON.stringify(value)).digest('hex').toUpperCase();
+assert(execFileSync('git',['rev-parse','--short','HEAD'],{encoding:'utf8'}).trim()==='5b45b4e','Immediate E.1 baseline moved');
+const changedSource=execFileSync('git',['diff','--name-only','--','src'],{encoding:'utf8'}).trim().split(/\r?\n/).filter(Boolean);
+assert(equal(changedSource,['src/lib/coachReport/formatTrainingExposureEvidence.ts']),'Unexpected tracked source mutation');
+const protectedFiles=['src/db.ts','src/dbBackup.ts','src/prs.ts','src/finalizeSession.ts','src/lib/coachExport/buildCoachExportMetrics.ts','src/lib/coachExport/formatCoachExportText.ts','src/lib/coachState/buildCoachState.ts','src/lib/coachReport/buildCoachReport.ts','src/lib/coachReport/formatCoachReportText.ts','src/domain/coaching/gymCoachHandoff.ts','src/domain/coaching/aiCoachingProtocol.ts','src/domain/import/ironForgeFormattingHelp.ts','src/lib/clipboard/copyTextToClipboard.ts','src/pages/ProgressPage.tsx','src/components/AICoachingPromptCard.tsx','src/domain/import/ifWorkoutV2.ts','src/domain/import/ifWorkoutV2Measurements.ts','src/domain/sets/recordingIntentWorkflow.ts'];
+const sourceInvariance=Object.fromEntries(protectedFiles.map(file=>[file,text(file)===execFileSync('git',['show',`5b45b4e:${file}`],{encoding:'utf8'}).replaceAll('\r','')]));
+assert(Object.values(sourceInvariance).every(Boolean),'Protected source/instruction/capability changed');
+const reports={};
+for(const name of ['mobile-final','scenarios-final','exceptions','handoff','regression','frozen','disabled']) {
+  const path=`coverage/i7e21-${name}-tests.json`,r=read(path);
+  assert(!r.errors.length&&!r.stats.unexpected&&!r.stats.skipped&&!r.stats.flaky,`${name}: unresolved verification failure`);
+  reports[name]=r.stats;fs.writeFileSync(`${directory}/${name}-tests.json`,JSON.stringify(r,null,2));
+}
+const frozen={},sizes={},clipboard={},scenarios={},handoff={},screenshots=[],artifacts=[];
+for(const engine of ['chromium','iphone']) {
+  const old=read(`C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e1-review/after-${engine}.json`),current=read(`${directory}/after-${engine}.json`);
+  const {text:oldText,...oldProtected}=old.protectedEvidence,{text:newText,...newProtected}=current.protectedEvidence;
+  assert(equal(oldProtected,newProtected),`${engine}: canonical analytical evidence changed`);
+  for(const key of ['score','ledger','display','ids','gymReferences'])assert(equal(old[key],current[key]),`${engine}: ${key} changed`);
+  assert(current.recordsUnchanged&&current.historicalSetCount===5608&&current.techniqueRecords===89&&current.newMetadata===0,'Restored records changed');
+  assert(current.prRecords.length===223&&current.prRecords.every(r=>equal(r.before,r.after)),'Historical PR changed');
+  assert(current.prSessions.length===298&&current.prSessions.every(r=>equal(r.candidateIds,r.baselineIds)&&equal(r.hits,r.baselineHits)&&equal(r.proposedRecords,r.baselineProposedRecords)),'PR eligibility/proposals changed');
+  assert(oldText.length===102275&&newText===text(`${directory}/frozen-after-${engine}.txt`),'Frozen formatter artifact mismatch');
+  const exposure=oldProtected.metrics.trainingExposureEvidence,observations=oldProtected.report.recentSessionObservations;
+  frozen[engine]={exactCanonicalMetricsStateReport:true,exactFull52WeekHistoryAndInputs:true,exactRestoredDatabase:true,sets:5608,techniqueRecords:89,techniqueQualifyingExposure:0,controlExposure:563,qualifyingCounts:[18,134,152,358,1213,3120],current:5.328475006325869,prior:9.764967901141615,delta:-4.436492894815746,contributorIdentities:170,gymReferences:569,prRecords:223,prCandidates:2698,prSessions:298,status:'Watch',confidence:'Moderate',newMetadata:0,canonicalProtectedSha256:sha(oldProtected),exposureSha256:sha(exposure),exerciseRows:exposure.exercises.length,catalogRows:exposure.catalogLaterality.length,rawObservationCount:observations.length,rawTextCharacters:observations.reduce((n,r)=>n+r.rawText.length,0),rawEvidenceSha256:sha(observations)};
+  sizes[engine]=read(`${directory}/section-sizes-${engine}.json`);
+  assert(sizes[engine].canonicalExposureExact&&sizes[engine].allOtherSectionsLiteralExact&&sizes[engine].inputUnchanged,'Semantic proof missing');
+  assert(sizes[engine].before.total.characters===102275&&sizes[engine].after.total.characters===82526&&sizes[engine].copyBefore.total.characters===102301&&sizes[engine].copyAfter.total.characters===82552,'Size changed after verification');
+  clipboard[engine]={api:read(`${directory}/clipboard-api-${engine}.json`),fallback:read(`${directory}/clipboard-fallback-${engine}.json`),native:read(`${directory}/native-clipboard-${engine}.json`)};
+  assert(clipboard[engine].api.exactCompleteText&&clipboard[engine].fallback.exactCompleteText,'Incomplete clipboard transfer');
+  assert(clipboard[engine].native.write.ok,'Native clipboard write rejected');
+  if(engine==='chromium')assert(clipboard[engine].native.nativeRoundTripVerified,'Native normalized clipboard round trip failed');
+  scenarios[engine]=read(`${directory}/growth-scenarios-${engine}.json`);
+  assert(scenarios[engine].length===9&&scenarios[engine].every(r=>r.inputUnchanged&&r.allOtherTextExact),'Scenario evidence changed');
+  assert(scenarios[engine].find(r=>r.name==='structured').canonicalRows>0,'Structured occurrence graph missing');
+  const exceptions=read(`${directory}/codec-exceptions-${engine}.json`);
+  assert(exceptions.entireCanonicalEvidenceExact&&exceptions.repeatDeterministic&&exceptions.inputUnchanged,'Explicit source exception changed');
+  handoff[engine]=read(`${directory}/handoff-size-${engine}.json`);
+  assert(handoff[engine].contextOnce&&handoff[engine].allWrapperTextExactlyUnchanged&&handoff[engine].version1ReturnInstructionsPreserved,'Handoff content changed or duplicated');
+  for(const mode of ['api','fallback']){const path=`${directory}/copy-${mode}-${engine}.png`;assert(fs.existsSync(path),'Missing copy screenshot');screenshots.push(path);}
+  for(const prefix of ['frozen-before','frozen-after','copy-before','copy-after','handoff-before','handoff-after'])artifacts.push(`${directory}/${prefix}-${engine}.txt`);
+}
+assert(equal(sizes.chromium,sizes.iphone),'Engine format/size differences');
+const diagnostics=path=>text(path).split(/(?=^src\/.*?\(\d+,\d+\): error TS)/m).filter(r=>/^src\//.test(r)).map(r=>r.replace(/\(\d+,\d+\)(?=: error TS)/,'').replace(/\s+/g,' ').trim()).sort();
+const baseline=diagnostics('coverage/i7e1-typescript-final.txt'),current=diagnostics('coverage/i7e21-typescript.txt');
+const typeScript={baseline:baseline.length,current:current.length,normalizedDiagnosticMultisetEqual:equal(baseline,current)};
+assert(typeScript.baseline===230&&typeScript.normalizedDiagnosticMultisetEqual,'Introduced TypeScript diagnostic');
+fs.writeFileSync(`${directory}/typescript-comparison.json`,JSON.stringify({...typeScript,baselineDiagnostics:baseline,currentDiagnostics:current},null,2));
+const hash=createHash('sha256').update(fs.readFileSync('C:/Users/jeffa/Downloads/workoutapp_backup_2026-11-28_090027.json')).digest('hex').toUpperCase();
+assert(hash==='2FD4B08B5A22A58D7A4924A7FBCF74F87E223044B38F84E154632CA813739B39','Backup hash changed');
+assert(read(`${directory}/baseline-size-and-redundancy.json`).backupSha256===hash,'Initial backup hash differs');
+assert(text('coverage/i7e21-build.txt').includes('dist/sw.js'),'Production build incomplete');
+const redundancy=read(`${directory}/supplemental-redundancy-inventory.json`);
+const sizeEvidence={...sizes,handoff,redundancyInventory:`${directory}/supplemental-redundancy-inventory.json`,sharedCountTemplates:redundancy.after.definitions.V,maximumClassInheritanceDepth:redundancy.after.maximumClassInheritanceDepth,deltaCharacters:19749,deltaBytesUtf8:19749,acceptedCharacterReductionPercent:100*19749/102275,actualCopyCharacterReductionPercent:100*19749/102301,tokenEstimateMethod:sizes.chromium.before.tokenMethod,targetReached:false};
+fs.writeFileSync(`${directory}/size-before-after.json`,JSON.stringify(sizeEvidence,null,2));
+const changedFiles=execFileSync('git',['diff','--name-only'],{encoding:'utf8'}).trim().split(/\r?\n/).filter(Boolean);
+const addedFiles=execFileSync('git',['ls-files','--others','--exclude-standard'],{encoding:'utf8'}).trim().split(/\r?\n/).filter(Boolean);
+const baselineUI=read('coverage/i7e21-baseline-frozen-ui-tests.json');
+assert(baselineUI.stats.unexpected===1&&JSON.stringify(baselineUI).includes('120000ms'),'Missing full-backup WebKit E.1 reproduction');
+fs.writeFileSync(`${directory}/baseline-frozen-ui-tests.json`,JSON.stringify(baselineUI,null,2));
+for(const name of ['initial','compact','mobile']){const path=`coverage/i7e21-${name}-tests.json`;if(fs.existsSync(path))fs.writeFileSync(`${directory}/development-${name}-tests.json`,JSON.stringify(read(path),null,2));}
+const baselineFailure={engine:'iphone',case:'Full frozen database normal Progress export preparation',classification:'Reproduced with committed E.1 formatter; existing full-backup UI preparation exceeds original 120-second fixture budget before copy.',reproduction:`${directory}/baseline-frozen-ui-tests.json`,oldFormatterSource:'coverage/i7e21-baseline/formatTrainingExposureEvidence.ts',timeoutExtended:false,coverage:'Full frozen analytical/text audits pass; normal current copy handler additionally passes with 129677-character complete synthetic export.',nativeComposerConclusion:'None'};
+const resolvedDevelopmentFindings=['Corrected the new synthetic objective token to accepted technique_development; canonical invalid-intent guards were retained.','Supplied completed occurrence graph in structured fixture; canonical exposure remains fail-closed without it, with 10 productive ordinary/technique observations verified once valid.','Fixed size-inventory handling of reports with no observation section; complete partition assertions retained.','Corrected fallback instrumentation to inspect the actual selected offscreen textarea rather than assume DOM focus.','Asserted native Windows clipboard equality after explicit LF/CRLF normalization and recorded raw inequality/counts.','Changed the directly affected old empty-coverage text assertion to inspect deterministic expanded text; complete canonical equality retained.'];
+const summary={slice:'I.7.E.2.1',baselineCommit:'5b45b4e',e1Committed:true,initialTreeClean:true,inventoryCompletedBeforeFormatterChanges:true,formatVersion:2,sourceInvariance,backupHashBefore:hash,backupHashAfter:hash,frozenTimestamp:'2026-11-27T13:51:00.000Z',timezone:'America/New_York',sizeEvidence,frozen,reports,clipboard,scenarios,typeScript,productionBuildPassed:true,whitespacePassed:true,screenshots,screenshotsVisuallyReviewed:true,artifacts,changedFiles,addedFiles:[...new Set([...addedFiles,'docs/verification/i7e21-summary.json'])],semanticEquivalence:{completeCanonicalExposure:true,literalAllOtherExportSections:true,rawHumanTextVerbatim:true,allSourceRelationshipsPreserved:true,requiredInstructionsUnchanged:true,onlyUnreconstructedPresentation:['Markdown cell padding','JSON property order']},baselineFailures:[baselineFailure],resolvedDevelopmentFindings,introducedFailuresRemaining:[],physicalIPhoneAcceptance:'Pending user paste AND successful submission in native ChatGPT app',nativeChatGPTAccountAccessed:false,productionStructuredCapabilitiesActivated:false,version2ReturnInstructionsAdded:false,multipartImplemented:false,fileAttachmentWorkflowAdded:false,committed:false,pushed:false,deployed:false,privateArtifacts:directory};
+fs.writeFileSync('docs/verification/i7e21-summary.json',JSON.stringify(summary,null,2)+'\n');
+const report='docs/coach-export-mobile-optimization.txt';
+const table=sizes.chromium.before.sections.map(before=>{const after=sizes.chromium.after.sections.find(r=>r.section===before.section);return`${before.section} | ${before.characters} -> ${after.characters} chars | ${before.bytesUtf8} -> ${after.bytesUtf8} bytes | ${before.estimatedTokens} -> ${after.estimatedTokens} estimated tokens | ${before.percent.toFixed(2)}% -> ${after.percent.toFixed(2)}%`;});
+fs.writeFileSync(report,text(report).split('\nVerified result ledger')[0].trimEnd()+'\n\nVerified result ledger (generated)\n'+Object.entries(reports).map(([name,r])=>`${name}: ${r.expected} passed; ${r.unexpected} failed; ${r.skipped} skipped; ${r.flaky} flaky.`).join('\n')+'\n\nBefore/after complete section inventory (characters/bytes and rough token proxy)\n'+table.join('\n')+'\n');
+execFileSync('git',['diff','--check']);
+for(const file of summary.addedFiles){const r=spawnSync('git',['diff','--no-index','--check','--','NUL',file],{encoding:'utf8'});assert([0,1].includes(r.status)&&!r.stdout.trim(),`Whitespace failure ${file}`);}
+fs.writeFileSync(`${directory}/completion-summary.json`,JSON.stringify(summary,null,2));
+console.log(JSON.stringify({reports,typeScript,accepted:sizes.chromium.after.total,actualCopy:sizes.chromium.copyAfter.total,backupHash:hash,physicalIPhoneAcceptance:summary.physicalIPhoneAcceptance},null,2));

@@ -6,6 +6,7 @@ import { db } from "../db";
 import type { TemplateItem, Track, SetEntry } from "../db";
 import { uuid } from "../utils";
 import { getBestSessionLastNDays, suggestionFromBest } from "../progression";
+import { compatibleGymReferenceSets } from '../domain/strength/gymStrengthReference';
 import { computeAndStorePRsForSession } from "../prs";
 import { rejectIntentInLegacySession } from '../domain/sets/recordingIntentWorkflow';
 import { dispatchCoachDashboardRefresh } from "../lib/coachDashboardEvents";
@@ -286,7 +287,7 @@ function ExerciseCard({
         return;
       }
 
-      const best = await getBestSessionLastNDays(track.id, 5);
+      const best = await getBestSessionLastNDays(track.id, 5, sessionId);
       const res = suggestionFromBest(track, repMin, repMax, workingTarget, best);
 
       if (!alive) return;
@@ -923,7 +924,8 @@ function useRestTimer() {
 // Previous session’s same exercise + same working-set index
 function usePrevByWorkingIndex(currentSessionId: string, trackId: string) {
   const data = useLiveQuery(async () => {
-    const recent = (await db.sets.where("trackId").equals(trackId).reverse().sortBy("createdAt")) as SetEntryX[];
+    const recorded = (await db.sets.where("trackId").equals(trackId).reverse().sortBy("createdAt")) as SetEntryX[];
+    const recent = (await compatibleGymReferenceSets(trackId, recorded, currentSessionId)).sets;
 
     const sessionIds = Array.from(new Set(recent.map((s) => s.sessionId).filter((sid) => sid !== currentSessionId))).slice(0, 30);
 

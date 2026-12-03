@@ -1,0 +1,2715 @@
+{
+  "slice": "I.7.D.4.4",
+  "baselineCommit": "1b216e6",
+  "initialTreeClean": true,
+  "d43Committed": true,
+  "productionCapabilitiesActivated": false,
+  "frozenTimestamp": "2026-11-27T13:51:00.000Z",
+  "timezone": "America/New_York",
+  "backupHashBefore": "2FD4B08B5A22A58D7A4924A7FBCF74F87E223044B38F84E154632CA813739B39",
+  "backupHashAfter": "2FD4B08B5A22A58D7A4924A7FBCF74F87E223044B38F84E154632CA813739B39",
+  "frozen": {
+    "chromium": {
+      "protectedAnalyticalEvidenceExactlyEqual": true,
+      "allRestoredRecordsUnchanged": true,
+      "storedSets": 5608,
+      "historicalTechniqueRecords": 89,
+      "historicalTechniqueQualifyingExposure": 0,
+      "qualifyingSetCounts": [
+        18,
+        134,
+        152,
+        358,
+        1213,
+        3120
+      ],
+      "historicalControlExposure": 563,
+      "strength": 5.328475006325869,
+      "prior14d": 9.764967901141615,
+      "delta14d": -4.436492894815746,
+      "actualAndDisplayedScoringObservations": 170,
+      "exactContributorIdentitiesEqual": true,
+      "historicalGymTrackReferences": 569,
+      "historicalPRRecords": 223,
+      "allPRFieldsAndReferencesExactlyEqual": true,
+      "historicalPRSessionsComparedReadOnly": 298,
+      "historicalPRCandidateObservations": 2698,
+      "legacyCandidateAndProposedAwardBehaviorExactlyEqual": true,
+      "historicalPRRecomputationWrites": 0,
+      "weeklyValuesAndFullScoringLedgers": 52,
+      "coach": {
+        "status": "Watch",
+        "confidence": "Moderate"
+      },
+      "exportCharacters": 102275,
+      "completeExportExactlyEqual": true,
+      "newHistoricalMetadata": 0,
+      "immediateBaseline": "1b216e6",
+      "exactImmediateBaselineComparison": true
+    },
+    "iphone": {
+      "protectedAnalyticalEvidenceExactlyEqual": true,
+      "allRestoredRecordsUnchanged": true,
+      "storedSets": 5608,
+      "historicalTechniqueRecords": 89,
+      "historicalTechniqueQualifyingExposure": 0,
+      "qualifyingSetCounts": [
+        18,
+        134,
+        152,
+        358,
+        1213,
+        3120
+      ],
+      "historicalControlExposure": 563,
+      "strength": 5.328475006325869,
+      "prior14d": 9.764967901141615,
+      "delta14d": -4.436492894815746,
+      "actualAndDisplayedScoringObservations": 170,
+      "exactContributorIdentitiesEqual": true,
+      "historicalGymTrackReferences": 569,
+      "historicalPRRecords": 223,
+      "allPRFieldsAndReferencesExactlyEqual": true,
+      "historicalPRSessionsComparedReadOnly": 298,
+      "historicalPRCandidateObservations": 2698,
+      "legacyCandidateAndProposedAwardBehaviorExactlyEqual": true,
+      "historicalPRRecomputationWrites": 0,
+      "weeklyValuesAndFullScoringLedgers": 52,
+      "coach": {
+        "status": "Watch",
+        "confidence": "Moderate"
+      },
+      "exportCharacters": 102275,
+      "completeExportExactlyEqual": true,
+      "newHistoricalMetadata": 0,
+      "immediateBaseline": "1b216e6",
+      "exactImmediateBaselineComparison": true
+    }
+  },
+  "reports": {
+    "initial": {
+      "startTime": "2026-12-02T10:25:42.137Z",
+      "duration": 82894.958,
+      "expected": 70,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": []
+    },
+    "operational-acceptance": {
+      "startTime": "2026-12-02T10:34:31.976Z",
+      "duration": 113852.293,
+      "expected": 24,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": []
+    },
+    "regression": {
+      "startTime": "2026-12-02T10:32:34.485Z",
+      "duration": 334178.25800000003,
+      "expected": 374,
+      "skipped": 0,
+      "unexpected": 8,
+      "flaky": 0,
+      "failures": [
+        {
+          "title": "finish stores summary + updates template.lastPerformedAt + navigates",
+          "project": "chromium",
+          "classification": "Invalid test origin: older fixture requires PLAYWRIGHT_BASE_URL; superseded by configured rerun."
+        },
+        {
+          "title": "finish stores PR snapshot when you beat prior baseline",
+          "project": "chromium",
+          "classification": "Invalid test origin: older fixture requires PLAYWRIGHT_BASE_URL; superseded by configured rerun."
+        },
+        {
+          "title": "finish stores summary + updates template.lastPerformedAt + navigates",
+          "project": "iphone",
+          "classification": "Invalid test origin: older fixture requires PLAYWRIGHT_BASE_URL; superseded by configured rerun."
+        },
+        {
+          "title": "finish stores PR snapshot when you beat prior baseline",
+          "project": "iphone",
+          "classification": "Invalid test origin: older fixture requires PLAYWRIGHT_BASE_URL; superseded by configured rerun."
+        },
+        {
+          "title": "PRs show on Session Complete after finishing",
+          "project": "chromium",
+          "classification": "Invalid test origin: older fixture requires PLAYWRIGHT_BASE_URL; superseded by configured rerun."
+        },
+        {
+          "title": "PRs show on Session Complete after finishing",
+          "project": "iphone",
+          "classification": "Invalid test origin: older fixture requires PLAYWRIGHT_BASE_URL; superseded by configured rerun."
+        },
+        {
+          "title": "MPS uses canonical insufficient comparable evidence during a technique-only recent period",
+          "project": "iphone",
+          "classification": "Same failure reproduced against untouched committed D.4.3; expected text present in failure snapshot."
+        },
+        {
+          "title": "Gym prospective objective, completed snapshots, reload and supported ordinary PR awards",
+          "project": "iphone",
+          "classification": "Previously reproduced baseline completion-poll intermittency; current configured rerun passes unchanged timeout."
+        }
+      ]
+    },
+    "regression-rerun": {
+      "startTime": "2026-12-02T10:39:12.051Z",
+      "duration": 118126.157,
+      "expected": 6,
+      "skipped": 0,
+      "unexpected": 4,
+      "flaky": 0,
+      "failures": [
+        {
+          "title": "finish stores summary + updates template.lastPerformedAt + navigates",
+          "project": "iphone",
+          "classification": "Completion-review intermittency reproduced on committed D.4.3; isolated current rerun passes unchanged timeout."
+        },
+        {
+          "title": "PRs show on Session Complete after finishing",
+          "project": "chromium",
+          "classification": "Previously reproduced baseline read-only keypad fill failure; source/test unchanged."
+        },
+        {
+          "title": "PRs show on Session Complete after finishing",
+          "project": "iphone",
+          "classification": "Previously reproduced baseline read-only keypad fill failure; source/test unchanged."
+        },
+        {
+          "title": "MPS uses canonical insufficient comparable evidence during a technique-only recent period",
+          "project": "iphone",
+          "classification": "Same failure reproduced against untouched committed D.4.3; expected text present in failure snapshot."
+        }
+      ]
+    },
+    "finish-final": {
+      "startTime": "2026-12-02T10:44:02.087Z",
+      "duration": 16750.939000000002,
+      "expected": 1,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": []
+    },
+    "baseline-reproduction": {
+      "startTime": "2026-12-02T10:43:19.128Z",
+      "duration": 45444.342,
+      "expected": 1,
+      "skipped": 0,
+      "unexpected": 1,
+      "flaky": 0,
+      "failures": [
+        {
+          "title": "MPS uses canonical insufficient comparable evidence during a technique-only recent period",
+          "project": "iphone",
+          "classification": "Same failure reproduced against untouched committed D.4.3; expected text present in failure snapshot."
+        }
+      ]
+    },
+    "baseline-finish": {
+      "startTime": "2026-12-02T10:45:47.710Z",
+      "duration": 83170.86099999999,
+      "expected": 1,
+      "skipped": 0,
+      "unexpected": 2,
+      "flaky": 0,
+      "failures": [
+        {
+          "title": "finish stores summary + updates template.lastPerformedAt + navigates",
+          "project": "iphone",
+          "classification": "Completion-review intermittency reproduced on committed D.4.3; isolated current rerun passes unchanged timeout."
+        },
+        {
+          "title": "finish stores summary + updates template.lastPerformedAt + navigates",
+          "project": "iphone",
+          "classification": "Completion-review intermittency reproduced on committed D.4.3; isolated current rerun passes unchanged timeout."
+        }
+      ]
+    },
+    "v1-final": {
+      "startTime": "2026-12-02T10:44:25.406Z",
+      "duration": 550963.0020000001,
+      "expected": 276,
+      "skipped": 0,
+      "unexpected": 14,
+      "flaky": 0,
+      "failures": [
+        {
+          "title": "Import CSV REVIEW use-existing path imports against the existing exercise",
+          "project": "chromium",
+          "classification": "Same assertion failure reproduced against untouched committed D.4.3; CSV implementation and test unchanged."
+        },
+        {
+          "title": "Import CSV preview shows REVIEW and blocks create until duplicate review is acknowledged",
+          "project": "chromium",
+          "classification": "Same assertion failure reproduced against untouched committed D.4.3; CSV implementation and test unchanged."
+        },
+        {
+          "title": "Import CSV remembers alias after Use existing and skips review on the next import",
+          "project": "chromium",
+          "classification": "Same assertion failure reproduced against untouched committed D.4.3; CSV implementation and test unchanged."
+        },
+        {
+          "title": "Import CSV Use existing without alias memory still requires review on the next import",
+          "project": "chromium",
+          "classification": "Same assertion failure reproduced against untouched committed D.4.3; CSV implementation and test unchanged."
+        },
+        {
+          "title": "Import CSV creates a new exercise with shared defaults and repeated import reuses it",
+          "project": "chromium",
+          "classification": "Same assertion failure reproduced against untouched committed D.4.3; CSV implementation and test unchanged."
+        },
+        {
+          "title": "Import CSV follows a merged exercise name to its active canonical identity",
+          "project": "chromium",
+          "classification": "Same assertion failure reproduced against untouched committed D.4.3; CSV implementation and test unchanged."
+        },
+        {
+          "title": "Import CSV REVIEW use-existing path imports against the existing exercise",
+          "project": "iphone",
+          "classification": "Same assertion failure reproduced against untouched committed D.4.3; CSV implementation and test unchanged."
+        },
+        {
+          "title": "Import CSV preview shows REVIEW and blocks create until duplicate review is acknowledged",
+          "project": "iphone",
+          "classification": "Same assertion failure reproduced against untouched committed D.4.3; CSV implementation and test unchanged."
+        },
+        {
+          "title": "Import CSV remembers alias after Use existing and skips review on the next import",
+          "project": "iphone",
+          "classification": "Same assertion failure reproduced against untouched committed D.4.3; CSV implementation and test unchanged."
+        },
+        {
+          "title": "Import CSV Use existing without alias memory still requires review on the next import",
+          "project": "iphone",
+          "classification": "Same assertion failure reproduced against untouched committed D.4.3; CSV implementation and test unchanged."
+        },
+        {
+          "title": "Import CSV creates a new exercise with shared defaults and repeated import reuses it",
+          "project": "iphone",
+          "classification": "Same assertion failure reproduced against untouched committed D.4.3; CSV implementation and test unchanged."
+        },
+        {
+          "title": "Import CSV follows a merged exercise name to its active canonical identity",
+          "project": "iphone",
+          "classification": "Same assertion failure reproduced against untouched committed D.4.3; CSV implementation and test unchanged."
+        },
+        {
+          "title": "Paste Workout reuses an existing alias match without replacing canonical exercise metadata",
+          "project": "chromium",
+          "classification": "Previously reproduced baseline catalog-seed alias expectation; source/test unchanged."
+        },
+        {
+          "title": "Paste Workout reuses an existing alias match without replacing canonical exercise metadata",
+          "project": "iphone",
+          "classification": "Previously reproduced baseline catalog-seed alias expectation; source/test unchanged."
+        }
+      ]
+    },
+    "baseline-v1": {
+      "startTime": "2026-12-02T10:48:08.135Z",
+      "duration": 138412.21899999998,
+      "expected": 10,
+      "skipped": 0,
+      "unexpected": 12,
+      "flaky": 0,
+      "failures": [
+        {
+          "title": "Import CSV REVIEW use-existing path imports against the existing exercise",
+          "project": "chromium",
+          "classification": "Same assertion failure reproduced against untouched committed D.4.3; CSV implementation and test unchanged."
+        },
+        {
+          "title": "Import CSV preview shows REVIEW and blocks create until duplicate review is acknowledged",
+          "project": "chromium",
+          "classification": "Same assertion failure reproduced against untouched committed D.4.3; CSV implementation and test unchanged."
+        },
+        {
+          "title": "Import CSV remembers alias after Use existing and skips review on the next import",
+          "project": "chromium",
+          "classification": "Same assertion failure reproduced against untouched committed D.4.3; CSV implementation and test unchanged."
+        },
+        {
+          "title": "Import CSV Use existing without alias memory still requires review on the next import",
+          "project": "chromium",
+          "classification": "Same assertion failure reproduced against untouched committed D.4.3; CSV implementation and test unchanged."
+        },
+        {
+          "title": "Import CSV creates a new exercise with shared defaults and repeated import reuses it",
+          "project": "chromium",
+          "classification": "Same assertion failure reproduced against untouched committed D.4.3; CSV implementation and test unchanged."
+        },
+        {
+          "title": "Import CSV follows a merged exercise name to its active canonical identity",
+          "project": "chromium",
+          "classification": "Same assertion failure reproduced against untouched committed D.4.3; CSV implementation and test unchanged."
+        },
+        {
+          "title": "Import CSV REVIEW use-existing path imports against the existing exercise",
+          "project": "iphone",
+          "classification": "Same assertion failure reproduced against untouched committed D.4.3; CSV implementation and test unchanged."
+        },
+        {
+          "title": "Import CSV preview shows REVIEW and blocks create until duplicate review is acknowledged",
+          "project": "iphone",
+          "classification": "Same assertion failure reproduced against untouched committed D.4.3; CSV implementation and test unchanged."
+        },
+        {
+          "title": "Import CSV remembers alias after Use existing and skips review on the next import",
+          "project": "iphone",
+          "classification": "Same assertion failure reproduced against untouched committed D.4.3; CSV implementation and test unchanged."
+        },
+        {
+          "title": "Import CSV Use existing without alias memory still requires review on the next import",
+          "project": "iphone",
+          "classification": "Same assertion failure reproduced against untouched committed D.4.3; CSV implementation and test unchanged."
+        },
+        {
+          "title": "Import CSV creates a new exercise with shared defaults and repeated import reuses it",
+          "project": "iphone",
+          "classification": "Same assertion failure reproduced against untouched committed D.4.3; CSV implementation and test unchanged."
+        },
+        {
+          "title": "Import CSV follows a merged exercise name to its active canonical identity",
+          "project": "iphone",
+          "classification": "Same assertion failure reproduced against untouched committed D.4.3; CSV implementation and test unchanged."
+        }
+      ]
+    },
+    "frozen": {
+      "startTime": "2026-12-02T10:28:56.878Z",
+      "duration": 530843.164,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": []
+    },
+    "disabled-final": {
+      "startTime": "2026-12-02T10:51:14.925Z",
+      "duration": 19559.558,
+      "expected": 6,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": []
+    }
+  },
+  "typeScript": {
+    "baseline": 230,
+    "current": 230,
+    "normalizedDiagnosticMultisetEqual": true
+  },
+  "sourceInvariance": {
+    "src/domain/sets/personalRecordEligibility.ts": true,
+    "src/domain/sets/techniqueTrainingContract.ts": true,
+    "src/domain/sets/persistedTrainingIntent.ts": true,
+    "src/domain/sets/trainingIntentRepository.ts": true,
+    "src/domain/sets/canonicalPerformedTrainingContext.ts": true,
+    "src/domain/sets/recordingIntentWorkflow.ts": true,
+    "src/domain/strength/comparableTrainingContext.ts": true,
+    "src/domain/progression/exerciseProgressionContext.ts": true,
+    "src/strength/Strength.ts": true,
+    "src/strength/strengthContributors.ts": true,
+    "src/strength/strengthComparabilityEvidence.ts": true,
+    "src/strength/v2/computeStrengthSignalV2.ts": true,
+    "src/domain/goals/strengthGoalProgress.ts": true,
+    "src/domain/training/trainingExposureContext.ts": true,
+    "src/progression.ts": true,
+    "src/pages/MpsPage.tsx": true,
+    "src/pages/SessionCompletePage.tsx": true,
+    "src/db.ts": true,
+    "src/dbBackup.ts": true,
+    "src/pages/PasteWorkoutPage.tsx": true,
+    "src/importers/importSession.ts": true,
+    "tests/prs.spec.ts": true,
+    "tests/pr-detection.spec.ts": true,
+    "tests/finish-session.spec.ts": true,
+    "tests/pasteworkout-duplicate-preview.spec.ts": true,
+    "tests/importcsv-duplicate-preview.spec.ts": true,
+    "src/pages/ImportCsvPage.tsx": true,
+    "src/import.ts": true,
+    "src/testSeed.ts": true,
+    "src/App.tsx": true
+  },
+  "sharedPRKernelExactlyUnchanged": true,
+  "synthetic": {
+    "chromium": {
+      "gym": {
+        "records": [
+          {
+            "trackId": "bench",
+            "updatedAt": 1795787460000,
+            "bestVolumeValue": 1620,
+            "bestVolumeWeight": 135,
+            "bestVolumeReps": 12,
+            "bestVolumeAt": 1795785660000,
+            "bestVolumeSessionId": "gym",
+            "bestWeightValue": 135,
+            "bestWeightReps": 12,
+            "bestWeightAt": 1795785660000,
+            "bestWeightSessionId": "gym",
+            "bestE1RMValue": 189,
+            "bestE1RMWeight": 135,
+            "bestE1RMReps": 12,
+            "bestE1RMAt": 1795785660000,
+            "bestE1RMSessionId": "gym"
+          }
+        ],
+        "session": {
+          "id": "gym",
+          "templateId": "template",
+          "templateName": "Operational",
+          "startedAt": 1795783860000,
+          "endedAt": 1795787460000,
+          "prsJson": "[{\"trackId\":\"bench\",\"trackName\":\"bench\",\"hits\":[\"volume\",\"weight\",\"e1rm\"],\"volume\":{\"weight\":135,\"reps\":12,\"value\":1620},\"weight\":{\"weight\":135,\"reps\":12},\"e1rm\":{\"weight\":135,\"reps\":12,\"value\":189}}]"
+        },
+        "completedSets": [
+          {
+            "id": "bench",
+            "sessionId": "gym",
+            "trackId": "bench",
+            "setType": "working",
+            "createdAt": 1795785660000,
+            "trainingIntent": {
+              "contractVersion": "1.0.0",
+              "occurrenceId": "bench",
+              "snapshot": {
+                "capturedAt": 1795787460000,
+                "operation": "completion",
+                "context": {
+                  "exerciseId": "bench",
+                  "set": {
+                    "setType": "working"
+                  },
+                  "track": {
+                    "trackType": "hypertrophy"
+                  },
+                  "performedExercise": {
+                    "objective": "ordinary",
+                    "exposure": "productive",
+                    "executionStandard": {
+                      "kind": "unknown"
+                    }
+                  }
+                }
+              }
+            },
+            "weight": 135,
+            "reps": 12,
+            "rir": 2,
+            "completedAt": 1795787460000
+          },
+          {
+            "id": "source",
+            "sessionId": "baseline",
+            "trackId": "bench",
+            "setType": "working",
+            "weight": 100,
+            "reps": 10,
+            "createdAt": 10
+          }
+        ]
+      },
+      "v2": {
+        "sessionId": "4e157424-273b-43ef-bd89-ca65a6e66d18",
+        "prsComputed": true,
+        "hits": [
+          {
+            "trackId": "squat",
+            "trackName": "squat",
+            "hits": [
+              "volume",
+              "weight",
+              "e1rm"
+            ],
+            "volume": {
+              "weight": 135,
+              "reps": 12,
+              "value": 1620
+            },
+            "weight": {
+              "weight": 135,
+              "reps": 12
+            },
+            "e1rm": {
+              "weight": 135,
+              "reps": 12,
+              "value": 189
+            }
+          },
+          {
+            "trackId": "bench",
+            "trackName": "bench",
+            "hits": [
+              "volume",
+              "weight",
+              "e1rm"
+            ],
+            "volume": {
+              "weight": 135,
+              "reps": 12,
+              "value": 1620
+            },
+            "weight": {
+              "weight": 135,
+              "reps": 12
+            },
+            "e1rm": {
+              "weight": 135,
+              "reps": 12,
+              "value": 189
+            }
+          }
+        ],
+        "records": [
+          {
+            "trackId": "bench",
+            "updatedAt": 1795787460000,
+            "bestVolumeValue": 1620,
+            "bestVolumeWeight": 135,
+            "bestVolumeReps": 12,
+            "bestVolumeAt": 1795784400000,
+            "bestVolumeSessionId": "4e157424-273b-43ef-bd89-ca65a6e66d18",
+            "bestWeightValue": 135,
+            "bestWeightReps": 12,
+            "bestWeightAt": 1795784400000,
+            "bestWeightSessionId": "4e157424-273b-43ef-bd89-ca65a6e66d18",
+            "bestE1RMValue": 189,
+            "bestE1RMWeight": 135,
+            "bestE1RMReps": 12,
+            "bestE1RMAt": 1795784400000,
+            "bestE1RMSessionId": "4e157424-273b-43ef-bd89-ca65a6e66d18"
+          },
+          {
+            "trackId": "squat",
+            "updatedAt": 1795787460000,
+            "bestVolumeValue": 1620,
+            "bestVolumeWeight": 135,
+            "bestVolumeReps": 12,
+            "bestVolumeAt": 1795784400001,
+            "bestVolumeSessionId": "4e157424-273b-43ef-bd89-ca65a6e66d18",
+            "bestWeightValue": 135,
+            "bestWeightReps": 12,
+            "bestWeightAt": 1795784400001,
+            "bestWeightSessionId": "4e157424-273b-43ef-bd89-ca65a6e66d18",
+            "bestE1RMValue": 189,
+            "bestE1RMWeight": 135,
+            "bestE1RMReps": 12,
+            "bestE1RMAt": 1795784400001,
+            "bestE1RMSessionId": "4e157424-273b-43ef-bd89-ca65a6e66d18"
+          }
+        ],
+        "session": {
+          "id": "4e157424-273b-43ef-bd89-ca65a6e66d18",
+          "templateName": "Operational",
+          "startedAt": 1795784400000,
+          "endedAt": 1795787100000,
+          "prsJson": "[{\"trackId\":\"squat\",\"trackName\":\"squat\",\"hits\":[\"volume\",\"weight\",\"e1rm\"],\"volume\":{\"weight\":135,\"reps\":12,\"value\":1620},\"weight\":{\"weight\":135,\"reps\":12},\"e1rm\":{\"weight\":135,\"reps\":12,\"value\":189}},{\"trackId\":\"bench\",\"trackName\":\"bench\",\"hits\":[\"volume\",\"weight\",\"e1rm\"],\"volume\":{\"weight\":135,\"reps\":12,\"value\":1620},\"weight\":{\"weight\":135,\"reps\":12},\"e1rm\":{\"weight\":135,\"reps\":12,\"value\":189}}]"
+        },
+        "previewUnchanged": true,
+        "duplicateUnchanged": true,
+        "equalObservationsDoNotRewriteRecords": true,
+        "restoreExactExceptExpectedAuditLog": true
+      },
+      "rollback": {
+        "gym": {
+          "failures": [
+            {
+              "point": "second-pr",
+              "error": "Injected second-pr",
+              "exactRollback": true,
+              "beforeSha256": "E4D2486934530B12ED34AE4A92F39273A0B9FF9F6930EBFABFBA0B9B36F80DBA",
+              "afterSha256": "E4D2486934530B12ED34AE4A92F39273A0B9FF9F6930EBFABFBA0B9B36F80DBA"
+            },
+            {
+              "point": "prs-json",
+              "error": "Injected prs-json",
+              "exactRollback": true,
+              "beforeSha256": "E4D2486934530B12ED34AE4A92F39273A0B9FF9F6930EBFABFBA0B9B36F80DBA",
+              "afterSha256": "E4D2486934530B12ED34AE4A92F39273A0B9FF9F6930EBFABFBA0B9B36F80DBA"
+            },
+            {
+              "point": "session",
+              "error": "Injected session",
+              "exactRollback": true,
+              "beforeSha256": "E4D2486934530B12ED34AE4A92F39273A0B9FF9F6930EBFABFBA0B9B36F80DBA",
+              "afterSha256": "E4D2486934530B12ED34AE4A92F39273A0B9FF9F6930EBFABFBA0B9B36F80DBA"
+            },
+            {
+              "point": "item",
+              "error": "Injected item",
+              "exactRollback": true,
+              "beforeSha256": "E4D2486934530B12ED34AE4A92F39273A0B9FF9F6930EBFABFBA0B9B36F80DBA",
+              "afterSha256": "E4D2486934530B12ED34AE4A92F39273A0B9FF9F6930EBFABFBA0B9B36F80DBA"
+            },
+            {
+              "point": "set",
+              "error": "Injected set",
+              "exactRollback": true,
+              "beforeSha256": "E4D2486934530B12ED34AE4A92F39273A0B9FF9F6930EBFABFBA0B9B36F80DBA",
+              "afterSha256": "E4D2486934530B12ED34AE4A92F39273A0B9FF9F6930EBFABFBA0B9B36F80DBA"
+            },
+            {
+              "point": "template",
+              "error": "Injected template",
+              "exactRollback": true,
+              "beforeSha256": "E4D2486934530B12ED34AE4A92F39273A0B9FF9F6930EBFABFBA0B9B36F80DBA",
+              "afterSha256": "E4D2486934530B12ED34AE4A92F39273A0B9FF9F6930EBFABFBA0B9B36F80DBA"
+            },
+            {
+              "point": "outer-abort",
+              "error": "Transaction committed too early. See http://bit.ly/2kdckMn",
+              "exactRollback": true,
+              "beforeSha256": "E4D2486934530B12ED34AE4A92F39273A0B9FF9F6930EBFABFBA0B9B36F80DBA",
+              "afterSha256": "E4D2486934530B12ED34AE4A92F39273A0B9FF9F6930EBFABFBA0B9B36F80DBA"
+            }
+          ],
+          "retryRecords": [
+            {
+              "trackId": "bench",
+              "updatedAt": 1795787460000,
+              "bestVolumeValue": 1620,
+              "bestVolumeWeight": 135,
+              "bestVolumeReps": 12,
+              "bestVolumeAt": 1795785660000,
+              "bestVolumeSessionId": "gym",
+              "bestWeightValue": 135,
+              "bestWeightReps": 12,
+              "bestWeightAt": 1795785660000,
+              "bestWeightSessionId": "gym",
+              "bestE1RMValue": 189,
+              "bestE1RMWeight": 135,
+              "bestE1RMReps": 12,
+              "bestE1RMAt": 1795785660000,
+              "bestE1RMSessionId": "gym"
+            },
+            {
+              "trackId": "squat",
+              "updatedAt": 1795787460000,
+              "bestVolumeValue": 1620,
+              "bestVolumeWeight": 135,
+              "bestVolumeReps": 12,
+              "bestVolumeAt": 1795785660001,
+              "bestVolumeSessionId": "gym",
+              "bestWeightValue": 135,
+              "bestWeightReps": 12,
+              "bestWeightAt": 1795785660001,
+              "bestWeightSessionId": "gym",
+              "bestE1RMValue": 189,
+              "bestE1RMWeight": 135,
+              "bestE1RMReps": 12,
+              "bestE1RMAt": 1795785660001,
+              "bestE1RMSessionId": "gym"
+            }
+          ],
+          "retrySessionEvidence": [
+            {
+              "id": "gym",
+              "endedAt": 1795787460000,
+              "prsJson": "[{\"trackId\":\"bench\",\"trackName\":\"bench\",\"hits\":[\"volume\",\"weight\",\"e1rm\"],\"volume\":{\"weight\":135,\"reps\":12,\"value\":1620},\"weight\":{\"weight\":135,\"reps\":12},\"e1rm\":{\"weight\":135,\"reps\":12,\"value\":189}},{\"trackId\":\"squat\",\"trackName\":\"squat\",\"hits\":[\"volume\",\"weight\",\"e1rm\"],\"volume\":{\"weight\":135,\"reps\":12,\"value\":1620},\"weight\":{\"weight\":135,\"reps\":12},\"e1rm\":{\"weight\":135,\"reps\":12,\"value\":189}}]"
+            }
+          ]
+        },
+        "import": {
+          "failures": [
+            {
+              "point": "second-pr",
+              "error": "Injected second-pr",
+              "exactRollback": true,
+              "beforeSha256": "3570EA11DD3F993551C6D25EBCA72780BDCFE4FBBBD6843C21DA2CC533AE61D7",
+              "afterSha256": "3570EA11DD3F993551C6D25EBCA72780BDCFE4FBBBD6843C21DA2CC533AE61D7"
+            },
+            {
+              "point": "prs-json",
+              "error": "Injected prs-json",
+              "exactRollback": true,
+              "beforeSha256": "3570EA11DD3F993551C6D25EBCA72780BDCFE4FBBBD6843C21DA2CC533AE61D7",
+              "afterSha256": "3570EA11DD3F993551C6D25EBCA72780BDCFE4FBBBD6843C21DA2CC533AE61D7"
+            },
+            {
+              "point": "session",
+              "error": "Injected session",
+              "exactRollback": true,
+              "beforeSha256": "3570EA11DD3F993551C6D25EBCA72780BDCFE4FBBBD6843C21DA2CC533AE61D7",
+              "afterSha256": "3570EA11DD3F993551C6D25EBCA72780BDCFE4FBBBD6843C21DA2CC533AE61D7"
+            },
+            {
+              "point": "item",
+              "error": "Injected item",
+              "exactRollback": true,
+              "beforeSha256": "3570EA11DD3F993551C6D25EBCA72780BDCFE4FBBBD6843C21DA2CC533AE61D7",
+              "afterSha256": "3570EA11DD3F993551C6D25EBCA72780BDCFE4FBBBD6843C21DA2CC533AE61D7"
+            },
+            {
+              "point": "set",
+              "error": "Injected set",
+              "exactRollback": true,
+              "beforeSha256": "3570EA11DD3F993551C6D25EBCA72780BDCFE4FBBBD6843C21DA2CC533AE61D7",
+              "afterSha256": "3570EA11DD3F993551C6D25EBCA72780BDCFE4FBBBD6843C21DA2CC533AE61D7"
+            },
+            {
+              "point": "outer-abort",
+              "error": "Transaction committed too early. See http://bit.ly/2kdckMn",
+              "exactRollback": true,
+              "beforeSha256": "3570EA11DD3F993551C6D25EBCA72780BDCFE4FBBBD6843C21DA2CC533AE61D7",
+              "afterSha256": "3570EA11DD3F993551C6D25EBCA72780BDCFE4FBBBD6843C21DA2CC533AE61D7"
+            }
+          ],
+          "retryRecords": [
+            {
+              "trackId": "bench",
+              "updatedAt": 1795787460000,
+              "bestVolumeValue": 1620,
+              "bestVolumeWeight": 135,
+              "bestVolumeReps": 12,
+              "bestVolumeAt": 1795784400000,
+              "bestVolumeSessionId": "454c736b-3b7f-4103-86cb-a65151e48824",
+              "bestWeightValue": 135,
+              "bestWeightReps": 12,
+              "bestWeightAt": 1795784400000,
+              "bestWeightSessionId": "454c736b-3b7f-4103-86cb-a65151e48824",
+              "bestE1RMValue": 189,
+              "bestE1RMWeight": 135,
+              "bestE1RMReps": 12,
+              "bestE1RMAt": 1795784400000,
+              "bestE1RMSessionId": "454c736b-3b7f-4103-86cb-a65151e48824"
+            },
+            {
+              "trackId": "squat",
+              "updatedAt": 1795787460000,
+              "bestVolumeValue": 1620,
+              "bestVolumeWeight": 135,
+              "bestVolumeReps": 12,
+              "bestVolumeAt": 1795784400001,
+              "bestVolumeSessionId": "454c736b-3b7f-4103-86cb-a65151e48824",
+              "bestWeightValue": 135,
+              "bestWeightReps": 12,
+              "bestWeightAt": 1795784400001,
+              "bestWeightSessionId": "454c736b-3b7f-4103-86cb-a65151e48824",
+              "bestE1RMValue": 189,
+              "bestE1RMWeight": 135,
+              "bestE1RMReps": 12,
+              "bestE1RMAt": 1795784400001,
+              "bestE1RMSessionId": "454c736b-3b7f-4103-86cb-a65151e48824"
+            }
+          ],
+          "retrySessionEvidence": [
+            {
+              "id": "454c736b-3b7f-4103-86cb-a65151e48824",
+              "endedAt": 1795787100000,
+              "prsJson": "[{\"trackId\":\"bench\",\"trackName\":\"bench\",\"hits\":[\"volume\",\"weight\",\"e1rm\"],\"volume\":{\"weight\":135,\"reps\":12,\"value\":1620},\"weight\":{\"weight\":135,\"reps\":12},\"e1rm\":{\"weight\":135,\"reps\":12,\"value\":189}},{\"trackId\":\"squat\",\"trackName\":\"squat\",\"hits\":[\"volume\",\"weight\",\"e1rm\"],\"volume\":{\"weight\":135,\"reps\":12,\"value\":1620},\"weight\":{\"weight\":135,\"reps\":12},\"e1rm\":{\"weight\":135,\"reps\":12,\"value\":189}}]"
+            }
+          ]
+        }
+      },
+      "limitationOutcomes": [
+        {
+          "kind": "first",
+          "prsComputed": true,
+          "candidateReasons": [
+            {
+              "eligible": true,
+              "reasons": [
+                "ordinary_pr_candidate"
+              ]
+            }
+          ],
+          "comparisonReasons": [
+            {
+              "setId": "a5deb384-d94c-45b8-9e84-2a9a00b606a4",
+              "metric": "volume",
+              "compatible": true,
+              "reasons": [
+                "execution_standard_equivalence_unverified"
+              ]
+            },
+            {
+              "setId": "a5deb384-d94c-45b8-9e84-2a9a00b606a4",
+              "metric": "weight",
+              "compatible": true,
+              "reasons": [
+                "execution_standard_equivalence_unverified"
+              ]
+            },
+            {
+              "setId": "a5deb384-d94c-45b8-9e84-2a9a00b606a4",
+              "metric": "e1rm",
+              "compatible": true,
+              "reasons": [
+                "execution_standard_equivalence_unverified"
+              ]
+            }
+          ],
+          "hits": [
+            {
+              "trackId": "bench",
+              "trackName": "bench",
+              "hits": [
+                "volume",
+                "weight",
+                "e1rm"
+              ],
+              "volume": {
+                "weight": 135,
+                "reps": 12,
+                "value": 1620
+              },
+              "weight": {
+                "weight": 135,
+                "reps": 12
+              },
+              "e1rm": {
+                "weight": 135,
+                "reps": 12,
+                "value": 189
+              }
+            }
+          ]
+        },
+        {
+          "kind": "compatible",
+          "prsComputed": true,
+          "candidateReasons": [
+            {
+              "eligible": true,
+              "reasons": [
+                "ordinary_pr_candidate"
+              ]
+            }
+          ],
+          "comparisonReasons": [
+            {
+              "setId": "8b9a5aa6-1e3d-4f2f-9525-8e2e5d7978ce",
+              "metric": "volume",
+              "compatible": true,
+              "reasons": [
+                "execution_standard_equivalence_unverified"
+              ]
+            },
+            {
+              "setId": "8b9a5aa6-1e3d-4f2f-9525-8e2e5d7978ce",
+              "metric": "weight",
+              "compatible": true,
+              "reasons": [
+                "execution_standard_equivalence_unverified"
+              ]
+            },
+            {
+              "setId": "8b9a5aa6-1e3d-4f2f-9525-8e2e5d7978ce",
+              "metric": "e1rm",
+              "compatible": true,
+              "reasons": [
+                "execution_standard_equivalence_unverified"
+              ]
+            }
+          ],
+          "hits": [
+            {
+              "trackId": "bench",
+              "trackName": "bench",
+              "hits": [
+                "volume",
+                "weight",
+                "e1rm"
+              ],
+              "volume": {
+                "weight": 135,
+                "reps": 12,
+                "value": 1620
+              },
+              "weight": {
+                "weight": 135,
+                "reps": 12
+              },
+              "e1rm": {
+                "weight": 135,
+                "reps": 12,
+                "value": 189
+              }
+            }
+          ]
+        },
+        {
+          "kind": "known-first",
+          "prsComputed": true,
+          "candidateReasons": [
+            {
+              "eligible": true,
+              "reasons": [
+                "ordinary_pr_candidate"
+              ]
+            }
+          ],
+          "comparisonReasons": [
+            {
+              "setId": "e6e51183-4a71-41ca-8d50-da4dc574244b",
+              "metric": "volume",
+              "compatible": false,
+              "reasons": [
+                "track_pr_cannot_preserve_execution_cohort"
+              ]
+            },
+            {
+              "setId": "e6e51183-4a71-41ca-8d50-da4dc574244b",
+              "metric": "weight",
+              "compatible": false,
+              "reasons": [
+                "track_pr_cannot_preserve_execution_cohort"
+              ]
+            },
+            {
+              "setId": "e6e51183-4a71-41ca-8d50-da4dc574244b",
+              "metric": "e1rm",
+              "compatible": false,
+              "reasons": [
+                "track_pr_cannot_preserve_execution_cohort"
+              ]
+            }
+          ],
+          "hits": []
+        },
+        {
+          "kind": "same-known",
+          "prsComputed": true,
+          "candidateReasons": [
+            {
+              "eligible": true,
+              "reasons": [
+                "ordinary_pr_candidate"
+              ]
+            }
+          ],
+          "comparisonReasons": [
+            {
+              "setId": "24be613f-9226-4a6b-b3eb-baad734c86aa",
+              "metric": "volume",
+              "compatible": false,
+              "reasons": [
+                "track_pr_cannot_preserve_execution_cohort"
+              ]
+            },
+            {
+              "setId": "24be613f-9226-4a6b-b3eb-baad734c86aa",
+              "metric": "weight",
+              "compatible": false,
+              "reasons": [
+                "track_pr_cannot_preserve_execution_cohort"
+              ]
+            },
+            {
+              "setId": "24be613f-9226-4a6b-b3eb-baad734c86aa",
+              "metric": "e1rm",
+              "compatible": false,
+              "reasons": [
+                "track_pr_cannot_preserve_execution_cohort"
+              ]
+            }
+          ],
+          "hits": []
+        },
+        {
+          "kind": "different-known",
+          "prsComputed": true,
+          "candidateReasons": [
+            {
+              "eligible": true,
+              "reasons": [
+                "ordinary_pr_candidate"
+              ]
+            }
+          ],
+          "comparisonReasons": [
+            {
+              "setId": "a3e6f2eb-461a-473b-abca-e8cf1631aef7",
+              "metric": "volume",
+              "compatible": false,
+              "reasons": [
+                "track_pr_cannot_preserve_execution_cohort"
+              ]
+            },
+            {
+              "setId": "a3e6f2eb-461a-473b-abca-e8cf1631aef7",
+              "metric": "weight",
+              "compatible": false,
+              "reasons": [
+                "track_pr_cannot_preserve_execution_cohort"
+              ]
+            },
+            {
+              "setId": "a3e6f2eb-461a-473b-abca-e8cf1631aef7",
+              "metric": "e1rm",
+              "compatible": false,
+              "reasons": [
+                "track_pr_cannot_preserve_execution_cohort"
+              ]
+            }
+          ],
+          "hits": []
+        },
+        {
+          "kind": "known-unknown",
+          "prsComputed": true,
+          "candidateReasons": [
+            {
+              "eligible": true,
+              "reasons": [
+                "ordinary_pr_candidate"
+              ]
+            }
+          ],
+          "comparisonReasons": [
+            {
+              "setId": "ed608818-ac7c-498a-8c31-0f25ed130105",
+              "metric": "volume",
+              "compatible": false,
+              "reasons": [
+                "known_unknown"
+              ]
+            },
+            {
+              "setId": "ed608818-ac7c-498a-8c31-0f25ed130105",
+              "metric": "weight",
+              "compatible": false,
+              "reasons": [
+                "known_unknown"
+              ]
+            },
+            {
+              "setId": "ed608818-ac7c-498a-8c31-0f25ed130105",
+              "metric": "e1rm",
+              "compatible": false,
+              "reasons": [
+                "known_unknown"
+              ]
+            }
+          ],
+          "hits": []
+        },
+        {
+          "kind": "unknown-known",
+          "prsComputed": true,
+          "candidateReasons": [
+            {
+              "eligible": true,
+              "reasons": [
+                "ordinary_pr_candidate"
+              ]
+            }
+          ],
+          "comparisonReasons": [
+            {
+              "setId": "bef403ac-35a9-48dc-8ddf-934419f74ba6",
+              "metric": "volume",
+              "compatible": false,
+              "reasons": [
+                "track_pr_cannot_preserve_execution_cohort"
+              ]
+            },
+            {
+              "setId": "bef403ac-35a9-48dc-8ddf-934419f74ba6",
+              "metric": "weight",
+              "compatible": false,
+              "reasons": [
+                "track_pr_cannot_preserve_execution_cohort"
+              ]
+            },
+            {
+              "setId": "bef403ac-35a9-48dc-8ddf-934419f74ba6",
+              "metric": "e1rm",
+              "compatible": false,
+              "reasons": [
+                "track_pr_cannot_preserve_execution_cohort"
+              ]
+            }
+          ],
+          "hits": []
+        },
+        {
+          "kind": "missing-session",
+          "prsComputed": true,
+          "candidateReasons": [
+            {
+              "eligible": true,
+              "reasons": [
+                "ordinary_pr_candidate"
+              ]
+            }
+          ],
+          "comparisonReasons": [
+            {
+              "setId": "df67a362-814e-4f5e-af9d-0d971541e179",
+              "metric": "volume",
+              "compatible": false,
+              "reasons": [
+                "pr_source_not_resolvable"
+              ]
+            },
+            {
+              "setId": "df67a362-814e-4f5e-af9d-0d971541e179",
+              "metric": "weight",
+              "compatible": false,
+              "reasons": [
+                "pr_source_not_resolvable"
+              ]
+            },
+            {
+              "setId": "df67a362-814e-4f5e-af9d-0d971541e179",
+              "metric": "e1rm",
+              "compatible": false,
+              "reasons": [
+                "pr_source_not_resolvable"
+              ]
+            }
+          ],
+          "hits": []
+        },
+        {
+          "kind": "missing-set",
+          "prsComputed": true,
+          "candidateReasons": [
+            {
+              "eligible": true,
+              "reasons": [
+                "ordinary_pr_candidate"
+              ]
+            }
+          ],
+          "comparisonReasons": [
+            {
+              "setId": "debef477-61e8-4589-9c20-c6927af97e5b",
+              "metric": "volume",
+              "compatible": false,
+              "reasons": [
+                "pr_source_not_resolvable"
+              ]
+            },
+            {
+              "setId": "debef477-61e8-4589-9c20-c6927af97e5b",
+              "metric": "weight",
+              "compatible": false,
+              "reasons": [
+                "pr_source_not_resolvable"
+              ]
+            },
+            {
+              "setId": "debef477-61e8-4589-9c20-c6927af97e5b",
+              "metric": "e1rm",
+              "compatible": false,
+              "reasons": [
+                "pr_source_not_resolvable"
+              ]
+            }
+          ],
+          "hits": []
+        },
+        {
+          "kind": "inconsistent-volume",
+          "prsComputed": true,
+          "candidateReasons": [
+            {
+              "eligible": true,
+              "reasons": [
+                "ordinary_pr_candidate"
+              ]
+            }
+          ],
+          "comparisonReasons": [
+            {
+              "setId": "26f5f9f8-6fc7-4057-ba0b-df7fc0ef5038",
+              "metric": "volume",
+              "compatible": false,
+              "reasons": [
+                "pr_source_not_resolvable"
+              ]
+            },
+            {
+              "setId": "26f5f9f8-6fc7-4057-ba0b-df7fc0ef5038",
+              "metric": "weight",
+              "compatible": true,
+              "reasons": [
+                "execution_standard_equivalence_unverified"
+              ]
+            },
+            {
+              "setId": "26f5f9f8-6fc7-4057-ba0b-df7fc0ef5038",
+              "metric": "e1rm",
+              "compatible": true,
+              "reasons": [
+                "execution_standard_equivalence_unverified"
+              ]
+            }
+          ],
+          "hits": [
+            {
+              "trackId": "bench",
+              "trackName": "bench",
+              "hits": [
+                "weight",
+                "e1rm"
+              ],
+              "weight": {
+                "weight": 135,
+                "reps": 12
+              },
+              "e1rm": {
+                "weight": 135,
+                "reps": 12,
+                "value": 189
+              }
+            }
+          ]
+        },
+        {
+          "kind": "cross-track",
+          "prsComputed": true,
+          "candidateReasons": [
+            {
+              "eligible": true,
+              "reasons": [
+                "ordinary_pr_candidate"
+              ]
+            }
+          ],
+          "comparisonReasons": [
+            {
+              "setId": "b4d84993-8350-4ab3-a367-9b5b3654b6d9",
+              "metric": "volume",
+              "compatible": false,
+              "reasons": [
+                "pr_source_not_resolvable"
+              ]
+            },
+            {
+              "setId": "b4d84993-8350-4ab3-a367-9b5b3654b6d9",
+              "metric": "weight",
+              "compatible": false,
+              "reasons": [
+                "pr_source_not_resolvable"
+              ]
+            },
+            {
+              "setId": "b4d84993-8350-4ab3-a367-9b5b3654b6d9",
+              "metric": "e1rm",
+              "compatible": false,
+              "reasons": [
+                "pr_source_not_resolvable"
+              ]
+            }
+          ],
+          "hits": []
+        },
+        {
+          "kind": "corrected-excluded",
+          "prsComputed": true,
+          "candidateReasons": [
+            {
+              "eligible": true,
+              "reasons": [
+                "ordinary_pr_candidate"
+              ]
+            }
+          ],
+          "comparisonReasons": [
+            {
+              "setId": "f1ee5154-c33f-4cdc-8bf1-bec8e58da964",
+              "metric": "volume",
+              "compatible": false,
+              "reasons": [
+                "pr_source_requires_historical_reconciliation"
+              ]
+            },
+            {
+              "setId": "f1ee5154-c33f-4cdc-8bf1-bec8e58da964",
+              "metric": "weight",
+              "compatible": false,
+              "reasons": [
+                "pr_source_requires_historical_reconciliation"
+              ]
+            },
+            {
+              "setId": "f1ee5154-c33f-4cdc-8bf1-bec8e58da964",
+              "metric": "e1rm",
+              "compatible": false,
+              "reasons": [
+                "pr_source_requires_historical_reconciliation"
+              ]
+            }
+          ],
+          "hits": []
+        },
+        {
+          "kind": "ambiguous-source",
+          "prsComputed": true,
+          "candidateReasons": [
+            {
+              "eligible": true,
+              "reasons": [
+                "ordinary_pr_candidate"
+              ]
+            }
+          ],
+          "comparisonReasons": [
+            {
+              "setId": "2c65a420-676b-4a9d-be34-1ca3cb3bc619",
+              "metric": "volume",
+              "compatible": false,
+              "reasons": [
+                "pr_source_requires_historical_reconciliation"
+              ]
+            },
+            {
+              "setId": "2c65a420-676b-4a9d-be34-1ca3cb3bc619",
+              "metric": "weight",
+              "compatible": false,
+              "reasons": [
+                "pr_source_requires_historical_reconciliation"
+              ]
+            },
+            {
+              "setId": "2c65a420-676b-4a9d-be34-1ca3cb3bc619",
+              "metric": "e1rm",
+              "compatible": false,
+              "reasons": [
+                "pr_source_requires_historical_reconciliation"
+              ]
+            }
+          ],
+          "hits": []
+        },
+        {
+          "kind": "assisted",
+          "prsComputed": true,
+          "candidateReasons": [
+            {
+              "eligible": false,
+              "reasons": [
+                "assisted_pr_metric_policy_unresolved"
+              ]
+            }
+          ],
+          "comparisonReasons": [],
+          "hits": []
+        },
+        {
+          "kind": "duration",
+          "prsComputed": true,
+          "candidateReasons": [
+            {
+              "eligible": false,
+              "reasons": [
+                "existing_pr_track_or_metric_gate"
+              ]
+            }
+          ],
+          "comparisonReasons": [],
+          "hits": []
+        }
+      ],
+      "independentMetricOutcomes": [
+        {
+          "scenario": "load",
+          "hits": [
+            {
+              "trackId": "bench",
+              "trackName": "bench",
+              "hits": [
+                "weight"
+              ],
+              "volume": {
+                "weight": 160,
+                "reps": 1,
+                "value": 160
+              },
+              "weight": {
+                "weight": 160,
+                "reps": 1
+              },
+              "e1rm": {
+                "weight": 160,
+                "reps": 1,
+                "value": 165.33333333333334
+              }
+            }
+          ]
+        },
+        {
+          "scenario": "volume",
+          "hits": [
+            {
+              "trackId": "bench",
+              "trackName": "bench",
+              "hits": [
+                "volume"
+              ],
+              "volume": {
+                "weight": 100,
+                "reps": 21,
+                "value": 2100
+              },
+              "weight": {
+                "weight": 100,
+                "reps": 21
+              }
+            }
+          ]
+        },
+        {
+          "scenario": "e1rm",
+          "hits": [
+            {
+              "trackId": "bench",
+              "trackName": "bench",
+              "hits": [
+                "e1rm"
+              ],
+              "volume": {
+                "weight": 145,
+                "reps": 10,
+                "value": 1450
+              },
+              "weight": {
+                "weight": 145,
+                "reps": 10
+              },
+              "e1rm": {
+                "weight": 145,
+                "reps": 10,
+                "value": 193.33333333333331
+              }
+            }
+          ]
+        },
+        {
+          "scenario": "multiple",
+          "hits": [
+            {
+              "trackId": "bench",
+              "trackName": "bench",
+              "hits": [
+                "volume",
+                "weight",
+                "e1rm"
+              ],
+              "volume": {
+                "weight": 200,
+                "reps": 12,
+                "value": 2400
+              },
+              "weight": {
+                "weight": 200,
+                "reps": 12
+              },
+              "e1rm": {
+                "weight": 200,
+                "reps": 12,
+                "value": 280
+              }
+            }
+          ]
+        },
+        {
+          "scenario": "none",
+          "hits": []
+        }
+      ],
+      "uiFailureRetry": true
+    },
+    "iphone": {
+      "gym": {
+        "records": [
+          {
+            "trackId": "bench",
+            "updatedAt": 1795787460000,
+            "bestVolumeValue": 1620,
+            "bestVolumeWeight": 135,
+            "bestVolumeReps": 12,
+            "bestVolumeAt": 1795785660000,
+            "bestVolumeSessionId": "gym",
+            "bestWeightValue": 135,
+            "bestWeightReps": 12,
+            "bestWeightAt": 1795785660000,
+            "bestWeightSessionId": "gym",
+            "bestE1RMValue": 189,
+            "bestE1RMWeight": 135,
+            "bestE1RMReps": 12,
+            "bestE1RMAt": 1795785660000,
+            "bestE1RMSessionId": "gym"
+          }
+        ],
+        "session": {
+          "id": "gym",
+          "templateId": "template",
+          "templateName": "Operational",
+          "startedAt": 1795783860000,
+          "endedAt": 1795787460000,
+          "prsJson": "[{\"trackId\":\"bench\",\"trackName\":\"bench\",\"hits\":[\"volume\",\"weight\",\"e1rm\"],\"volume\":{\"weight\":135,\"reps\":12,\"value\":1620},\"weight\":{\"weight\":135,\"reps\":12},\"e1rm\":{\"weight\":135,\"reps\":12,\"value\":189}}]"
+        },
+        "completedSets": [
+          {
+            "id": "bench",
+            "sessionId": "gym",
+            "trackId": "bench",
+            "setType": "working",
+            "createdAt": 1795785660000,
+            "trainingIntent": {
+              "contractVersion": "1.0.0",
+              "occurrenceId": "bench",
+              "snapshot": {
+                "capturedAt": 1795787460000,
+                "operation": "completion",
+                "context": {
+                  "exerciseId": "bench",
+                  "set": {
+                    "setType": "working"
+                  },
+                  "track": {
+                    "trackType": "hypertrophy"
+                  },
+                  "performedExercise": {
+                    "objective": "ordinary",
+                    "exposure": "productive",
+                    "executionStandard": {
+                      "kind": "unknown"
+                    }
+                  }
+                }
+              }
+            },
+            "weight": 135,
+            "reps": 12,
+            "rir": 2,
+            "completedAt": 1795787460000
+          },
+          {
+            "id": "source",
+            "sessionId": "baseline",
+            "trackId": "bench",
+            "setType": "working",
+            "weight": 100,
+            "reps": 10,
+            "createdAt": 10
+          }
+        ]
+      },
+      "v2": {
+        "sessionId": "7a8cc3fd-9433-4b0b-809e-32f0f1ad9776",
+        "prsComputed": true,
+        "hits": [
+          {
+            "trackId": "bench",
+            "trackName": "bench",
+            "hits": [
+              "volume",
+              "weight",
+              "e1rm"
+            ],
+            "volume": {
+              "weight": 135,
+              "reps": 12,
+              "value": 1620
+            },
+            "weight": {
+              "weight": 135,
+              "reps": 12
+            },
+            "e1rm": {
+              "weight": 135,
+              "reps": 12,
+              "value": 189
+            }
+          },
+          {
+            "trackId": "squat",
+            "trackName": "squat",
+            "hits": [
+              "volume",
+              "weight",
+              "e1rm"
+            ],
+            "volume": {
+              "weight": 135,
+              "reps": 12,
+              "value": 1620
+            },
+            "weight": {
+              "weight": 135,
+              "reps": 12
+            },
+            "e1rm": {
+              "weight": 135,
+              "reps": 12,
+              "value": 189
+            }
+          }
+        ],
+        "records": [
+          {
+            "trackId": "bench",
+            "updatedAt": 1795787460000,
+            "bestVolumeValue": 1620,
+            "bestVolumeWeight": 135,
+            "bestVolumeReps": 12,
+            "bestVolumeAt": 1795784400000,
+            "bestVolumeSessionId": "7a8cc3fd-9433-4b0b-809e-32f0f1ad9776",
+            "bestWeightValue": 135,
+            "bestWeightReps": 12,
+            "bestWeightAt": 1795784400000,
+            "bestWeightSessionId": "7a8cc3fd-9433-4b0b-809e-32f0f1ad9776",
+            "bestE1RMValue": 189,
+            "bestE1RMWeight": 135,
+            "bestE1RMReps": 12,
+            "bestE1RMAt": 1795784400000,
+            "bestE1RMSessionId": "7a8cc3fd-9433-4b0b-809e-32f0f1ad9776"
+          },
+          {
+            "trackId": "squat",
+            "updatedAt": 1795787460000,
+            "bestVolumeValue": 1620,
+            "bestVolumeWeight": 135,
+            "bestVolumeReps": 12,
+            "bestVolumeAt": 1795784400001,
+            "bestVolumeSessionId": "7a8cc3fd-9433-4b0b-809e-32f0f1ad9776",
+            "bestWeightValue": 135,
+            "bestWeightReps": 12,
+            "bestWeightAt": 1795784400001,
+            "bestWeightSessionId": "7a8cc3fd-9433-4b0b-809e-32f0f1ad9776",
+            "bestE1RMValue": 189,
+            "bestE1RMWeight": 135,
+            "bestE1RMReps": 12,
+            "bestE1RMAt": 1795784400001,
+            "bestE1RMSessionId": "7a8cc3fd-9433-4b0b-809e-32f0f1ad9776"
+          }
+        ],
+        "session": {
+          "id": "7a8cc3fd-9433-4b0b-809e-32f0f1ad9776",
+          "templateName": "Operational",
+          "startedAt": 1795784400000,
+          "endedAt": 1795787100000,
+          "prsJson": "[{\"trackId\":\"bench\",\"trackName\":\"bench\",\"hits\":[\"volume\",\"weight\",\"e1rm\"],\"volume\":{\"weight\":135,\"reps\":12,\"value\":1620},\"weight\":{\"weight\":135,\"reps\":12},\"e1rm\":{\"weight\":135,\"reps\":12,\"value\":189}},{\"trackId\":\"squat\",\"trackName\":\"squat\",\"hits\":[\"volume\",\"weight\",\"e1rm\"],\"volume\":{\"weight\":135,\"reps\":12,\"value\":1620},\"weight\":{\"weight\":135,\"reps\":12},\"e1rm\":{\"weight\":135,\"reps\":12,\"value\":189}}]"
+        },
+        "previewUnchanged": true,
+        "duplicateUnchanged": true,
+        "equalObservationsDoNotRewriteRecords": true,
+        "restoreExactExceptExpectedAuditLog": true
+      },
+      "rollback": {
+        "gym": {
+          "failures": [
+            {
+              "point": "second-pr",
+              "error": "Injected second-pr",
+              "exactRollback": true,
+              "beforeSha256": "E4D2486934530B12ED34AE4A92F39273A0B9FF9F6930EBFABFBA0B9B36F80DBA",
+              "afterSha256": "E4D2486934530B12ED34AE4A92F39273A0B9FF9F6930EBFABFBA0B9B36F80DBA"
+            },
+            {
+              "point": "prs-json",
+              "error": "Injected prs-json",
+              "exactRollback": true,
+              "beforeSha256": "E4D2486934530B12ED34AE4A92F39273A0B9FF9F6930EBFABFBA0B9B36F80DBA",
+              "afterSha256": "E4D2486934530B12ED34AE4A92F39273A0B9FF9F6930EBFABFBA0B9B36F80DBA"
+            },
+            {
+              "point": "session",
+              "error": "Injected session",
+              "exactRollback": true,
+              "beforeSha256": "E4D2486934530B12ED34AE4A92F39273A0B9FF9F6930EBFABFBA0B9B36F80DBA",
+              "afterSha256": "E4D2486934530B12ED34AE4A92F39273A0B9FF9F6930EBFABFBA0B9B36F80DBA"
+            },
+            {
+              "point": "item",
+              "error": "Injected item",
+              "exactRollback": true,
+              "beforeSha256": "E4D2486934530B12ED34AE4A92F39273A0B9FF9F6930EBFABFBA0B9B36F80DBA",
+              "afterSha256": "E4D2486934530B12ED34AE4A92F39273A0B9FF9F6930EBFABFBA0B9B36F80DBA"
+            },
+            {
+              "point": "set",
+              "error": "Injected set",
+              "exactRollback": true,
+              "beforeSha256": "E4D2486934530B12ED34AE4A92F39273A0B9FF9F6930EBFABFBA0B9B36F80DBA",
+              "afterSha256": "E4D2486934530B12ED34AE4A92F39273A0B9FF9F6930EBFABFBA0B9B36F80DBA"
+            },
+            {
+              "point": "template",
+              "error": "Injected template",
+              "exactRollback": true,
+              "beforeSha256": "E4D2486934530B12ED34AE4A92F39273A0B9FF9F6930EBFABFBA0B9B36F80DBA",
+              "afterSha256": "E4D2486934530B12ED34AE4A92F39273A0B9FF9F6930EBFABFBA0B9B36F80DBA"
+            },
+            {
+              "point": "outer-abort",
+              "error": "Transaction committed too early. See http://bit.ly/2kdckMn",
+              "exactRollback": true,
+              "beforeSha256": "E4D2486934530B12ED34AE4A92F39273A0B9FF9F6930EBFABFBA0B9B36F80DBA",
+              "afterSha256": "E4D2486934530B12ED34AE4A92F39273A0B9FF9F6930EBFABFBA0B9B36F80DBA"
+            }
+          ],
+          "retryRecords": [
+            {
+              "trackId": "bench",
+              "updatedAt": 1795787460000,
+              "bestVolumeValue": 1620,
+              "bestVolumeWeight": 135,
+              "bestVolumeReps": 12,
+              "bestVolumeAt": 1795785660000,
+              "bestVolumeSessionId": "gym",
+              "bestWeightValue": 135,
+              "bestWeightReps": 12,
+              "bestWeightAt": 1795785660000,
+              "bestWeightSessionId": "gym",
+              "bestE1RMValue": 189,
+              "bestE1RMWeight": 135,
+              "bestE1RMReps": 12,
+              "bestE1RMAt": 1795785660000,
+              "bestE1RMSessionId": "gym"
+            },
+            {
+              "trackId": "squat",
+              "updatedAt": 1795787460000,
+              "bestVolumeValue": 1620,
+              "bestVolumeWeight": 135,
+              "bestVolumeReps": 12,
+              "bestVolumeAt": 1795785660001,
+              "bestVolumeSessionId": "gym",
+              "bestWeightValue": 135,
+              "bestWeightReps": 12,
+              "bestWeightAt": 1795785660001,
+              "bestWeightSessionId": "gym",
+              "bestE1RMValue": 189,
+              "bestE1RMWeight": 135,
+              "bestE1RMReps": 12,
+              "bestE1RMAt": 1795785660001,
+              "bestE1RMSessionId": "gym"
+            }
+          ],
+          "retrySessionEvidence": [
+            {
+              "id": "gym",
+              "endedAt": 1795787460000,
+              "prsJson": "[{\"trackId\":\"bench\",\"trackName\":\"bench\",\"hits\":[\"volume\",\"weight\",\"e1rm\"],\"volume\":{\"weight\":135,\"reps\":12,\"value\":1620},\"weight\":{\"weight\":135,\"reps\":12},\"e1rm\":{\"weight\":135,\"reps\":12,\"value\":189}},{\"trackId\":\"squat\",\"trackName\":\"squat\",\"hits\":[\"volume\",\"weight\",\"e1rm\"],\"volume\":{\"weight\":135,\"reps\":12,\"value\":1620},\"weight\":{\"weight\":135,\"reps\":12},\"e1rm\":{\"weight\":135,\"reps\":12,\"value\":189}}]"
+            }
+          ]
+        },
+        "import": {
+          "failures": [
+            {
+              "point": "second-pr",
+              "error": "Injected second-pr",
+              "exactRollback": true,
+              "beforeSha256": "3570EA11DD3F993551C6D25EBCA72780BDCFE4FBBBD6843C21DA2CC533AE61D7",
+              "afterSha256": "3570EA11DD3F993551C6D25EBCA72780BDCFE4FBBBD6843C21DA2CC533AE61D7"
+            },
+            {
+              "point": "prs-json",
+              "error": "Injected prs-json",
+              "exactRollback": true,
+              "beforeSha256": "3570EA11DD3F993551C6D25EBCA72780BDCFE4FBBBD6843C21DA2CC533AE61D7",
+              "afterSha256": "3570EA11DD3F993551C6D25EBCA72780BDCFE4FBBBD6843C21DA2CC533AE61D7"
+            },
+            {
+              "point": "session",
+              "error": "Injected session",
+              "exactRollback": true,
+              "beforeSha256": "3570EA11DD3F993551C6D25EBCA72780BDCFE4FBBBD6843C21DA2CC533AE61D7",
+              "afterSha256": "3570EA11DD3F993551C6D25EBCA72780BDCFE4FBBBD6843C21DA2CC533AE61D7"
+            },
+            {
+              "point": "item",
+              "error": "Injected item",
+              "exactRollback": true,
+              "beforeSha256": "3570EA11DD3F993551C6D25EBCA72780BDCFE4FBBBD6843C21DA2CC533AE61D7",
+              "afterSha256": "3570EA11DD3F993551C6D25EBCA72780BDCFE4FBBBD6843C21DA2CC533AE61D7"
+            },
+            {
+              "point": "set",
+              "error": "Injected set",
+              "exactRollback": true,
+              "beforeSha256": "3570EA11DD3F993551C6D25EBCA72780BDCFE4FBBBD6843C21DA2CC533AE61D7",
+              "afterSha256": "3570EA11DD3F993551C6D25EBCA72780BDCFE4FBBBD6843C21DA2CC533AE61D7"
+            },
+            {
+              "point": "outer-abort",
+              "error": "Transaction committed too early. See http://bit.ly/2kdckMn",
+              "exactRollback": true,
+              "beforeSha256": "3570EA11DD3F993551C6D25EBCA72780BDCFE4FBBBD6843C21DA2CC533AE61D7",
+              "afterSha256": "3570EA11DD3F993551C6D25EBCA72780BDCFE4FBBBD6843C21DA2CC533AE61D7"
+            }
+          ],
+          "retryRecords": [
+            {
+              "trackId": "bench",
+              "updatedAt": 1795787460000,
+              "bestVolumeValue": 1620,
+              "bestVolumeWeight": 135,
+              "bestVolumeReps": 12,
+              "bestVolumeAt": 1795784400000,
+              "bestVolumeSessionId": "8a666d51-1439-494d-903e-33643274227d",
+              "bestWeightValue": 135,
+              "bestWeightReps": 12,
+              "bestWeightAt": 1795784400000,
+              "bestWeightSessionId": "8a666d51-1439-494d-903e-33643274227d",
+              "bestE1RMValue": 189,
+              "bestE1RMWeight": 135,
+              "bestE1RMReps": 12,
+              "bestE1RMAt": 1795784400000,
+              "bestE1RMSessionId": "8a666d51-1439-494d-903e-33643274227d"
+            },
+            {
+              "trackId": "squat",
+              "updatedAt": 1795787460000,
+              "bestVolumeValue": 1620,
+              "bestVolumeWeight": 135,
+              "bestVolumeReps": 12,
+              "bestVolumeAt": 1795784400001,
+              "bestVolumeSessionId": "8a666d51-1439-494d-903e-33643274227d",
+              "bestWeightValue": 135,
+              "bestWeightReps": 12,
+              "bestWeightAt": 1795784400001,
+              "bestWeightSessionId": "8a666d51-1439-494d-903e-33643274227d",
+              "bestE1RMValue": 189,
+              "bestE1RMWeight": 135,
+              "bestE1RMReps": 12,
+              "bestE1RMAt": 1795784400001,
+              "bestE1RMSessionId": "8a666d51-1439-494d-903e-33643274227d"
+            }
+          ],
+          "retrySessionEvidence": [
+            {
+              "id": "8a666d51-1439-494d-903e-33643274227d",
+              "endedAt": 1795787100000,
+              "prsJson": "[{\"trackId\":\"squat\",\"trackName\":\"squat\",\"hits\":[\"volume\",\"weight\",\"e1rm\"],\"volume\":{\"weight\":135,\"reps\":12,\"value\":1620},\"weight\":{\"weight\":135,\"reps\":12},\"e1rm\":{\"weight\":135,\"reps\":12,\"value\":189}},{\"trackId\":\"bench\",\"trackName\":\"bench\",\"hits\":[\"volume\",\"weight\",\"e1rm\"],\"volume\":{\"weight\":135,\"reps\":12,\"value\":1620},\"weight\":{\"weight\":135,\"reps\":12},\"e1rm\":{\"weight\":135,\"reps\":12,\"value\":189}}]"
+            }
+          ]
+        }
+      },
+      "limitationOutcomes": [
+        {
+          "kind": "first",
+          "prsComputed": true,
+          "candidateReasons": [
+            {
+              "eligible": true,
+              "reasons": [
+                "ordinary_pr_candidate"
+              ]
+            }
+          ],
+          "comparisonReasons": [
+            {
+              "setId": "48ee0e56-aa06-45ce-8fa6-085fd467da4f",
+              "metric": "volume",
+              "compatible": true,
+              "reasons": [
+                "execution_standard_equivalence_unverified"
+              ]
+            },
+            {
+              "setId": "48ee0e56-aa06-45ce-8fa6-085fd467da4f",
+              "metric": "weight",
+              "compatible": true,
+              "reasons": [
+                "execution_standard_equivalence_unverified"
+              ]
+            },
+            {
+              "setId": "48ee0e56-aa06-45ce-8fa6-085fd467da4f",
+              "metric": "e1rm",
+              "compatible": true,
+              "reasons": [
+                "execution_standard_equivalence_unverified"
+              ]
+            }
+          ],
+          "hits": [
+            {
+              "trackId": "bench",
+              "trackName": "bench",
+              "hits": [
+                "volume",
+                "weight",
+                "e1rm"
+              ],
+              "volume": {
+                "weight": 135,
+                "reps": 12,
+                "value": 1620
+              },
+              "weight": {
+                "weight": 135,
+                "reps": 12
+              },
+              "e1rm": {
+                "weight": 135,
+                "reps": 12,
+                "value": 189
+              }
+            }
+          ]
+        },
+        {
+          "kind": "compatible",
+          "prsComputed": true,
+          "candidateReasons": [
+            {
+              "eligible": true,
+              "reasons": [
+                "ordinary_pr_candidate"
+              ]
+            }
+          ],
+          "comparisonReasons": [
+            {
+              "setId": "b87fb630-547b-4b84-8b44-f622eaade0cf",
+              "metric": "volume",
+              "compatible": true,
+              "reasons": [
+                "execution_standard_equivalence_unverified"
+              ]
+            },
+            {
+              "setId": "b87fb630-547b-4b84-8b44-f622eaade0cf",
+              "metric": "weight",
+              "compatible": true,
+              "reasons": [
+                "execution_standard_equivalence_unverified"
+              ]
+            },
+            {
+              "setId": "b87fb630-547b-4b84-8b44-f622eaade0cf",
+              "metric": "e1rm",
+              "compatible": true,
+              "reasons": [
+                "execution_standard_equivalence_unverified"
+              ]
+            }
+          ],
+          "hits": [
+            {
+              "trackId": "bench",
+              "trackName": "bench",
+              "hits": [
+                "volume",
+                "weight",
+                "e1rm"
+              ],
+              "volume": {
+                "weight": 135,
+                "reps": 12,
+                "value": 1620
+              },
+              "weight": {
+                "weight": 135,
+                "reps": 12
+              },
+              "e1rm": {
+                "weight": 135,
+                "reps": 12,
+                "value": 189
+              }
+            }
+          ]
+        },
+        {
+          "kind": "known-first",
+          "prsComputed": true,
+          "candidateReasons": [
+            {
+              "eligible": true,
+              "reasons": [
+                "ordinary_pr_candidate"
+              ]
+            }
+          ],
+          "comparisonReasons": [
+            {
+              "setId": "8741b759-739c-4c1c-a0a7-beeeb874b03b",
+              "metric": "volume",
+              "compatible": false,
+              "reasons": [
+                "track_pr_cannot_preserve_execution_cohort"
+              ]
+            },
+            {
+              "setId": "8741b759-739c-4c1c-a0a7-beeeb874b03b",
+              "metric": "weight",
+              "compatible": false,
+              "reasons": [
+                "track_pr_cannot_preserve_execution_cohort"
+              ]
+            },
+            {
+              "setId": "8741b759-739c-4c1c-a0a7-beeeb874b03b",
+              "metric": "e1rm",
+              "compatible": false,
+              "reasons": [
+                "track_pr_cannot_preserve_execution_cohort"
+              ]
+            }
+          ],
+          "hits": []
+        },
+        {
+          "kind": "same-known",
+          "prsComputed": true,
+          "candidateReasons": [
+            {
+              "eligible": true,
+              "reasons": [
+                "ordinary_pr_candidate"
+              ]
+            }
+          ],
+          "comparisonReasons": [
+            {
+              "setId": "a2611bb7-b806-4fd9-a8c1-97be53cd809a",
+              "metric": "volume",
+              "compatible": false,
+              "reasons": [
+                "track_pr_cannot_preserve_execution_cohort"
+              ]
+            },
+            {
+              "setId": "a2611bb7-b806-4fd9-a8c1-97be53cd809a",
+              "metric": "weight",
+              "compatible": false,
+              "reasons": [
+                "track_pr_cannot_preserve_execution_cohort"
+              ]
+            },
+            {
+              "setId": "a2611bb7-b806-4fd9-a8c1-97be53cd809a",
+              "metric": "e1rm",
+              "compatible": false,
+              "reasons": [
+                "track_pr_cannot_preserve_execution_cohort"
+              ]
+            }
+          ],
+          "hits": []
+        },
+        {
+          "kind": "different-known",
+          "prsComputed": true,
+          "candidateReasons": [
+            {
+              "eligible": true,
+              "reasons": [
+                "ordinary_pr_candidate"
+              ]
+            }
+          ],
+          "comparisonReasons": [
+            {
+              "setId": "690b2fdc-2fdd-4f57-a3ea-bbf008cefbf2",
+              "metric": "volume",
+              "compatible": false,
+              "reasons": [
+                "track_pr_cannot_preserve_execution_cohort"
+              ]
+            },
+            {
+              "setId": "690b2fdc-2fdd-4f57-a3ea-bbf008cefbf2",
+              "metric": "weight",
+              "compatible": false,
+              "reasons": [
+                "track_pr_cannot_preserve_execution_cohort"
+              ]
+            },
+            {
+              "setId": "690b2fdc-2fdd-4f57-a3ea-bbf008cefbf2",
+              "metric": "e1rm",
+              "compatible": false,
+              "reasons": [
+                "track_pr_cannot_preserve_execution_cohort"
+              ]
+            }
+          ],
+          "hits": []
+        },
+        {
+          "kind": "known-unknown",
+          "prsComputed": true,
+          "candidateReasons": [
+            {
+              "eligible": true,
+              "reasons": [
+                "ordinary_pr_candidate"
+              ]
+            }
+          ],
+          "comparisonReasons": [
+            {
+              "setId": "0f701790-fab4-4a99-b29e-622a62950bdc",
+              "metric": "volume",
+              "compatible": false,
+              "reasons": [
+                "known_unknown"
+              ]
+            },
+            {
+              "setId": "0f701790-fab4-4a99-b29e-622a62950bdc",
+              "metric": "weight",
+              "compatible": false,
+              "reasons": [
+                "known_unknown"
+              ]
+            },
+            {
+              "setId": "0f701790-fab4-4a99-b29e-622a62950bdc",
+              "metric": "e1rm",
+              "compatible": false,
+              "reasons": [
+                "known_unknown"
+              ]
+            }
+          ],
+          "hits": []
+        },
+        {
+          "kind": "unknown-known",
+          "prsComputed": true,
+          "candidateReasons": [
+            {
+              "eligible": true,
+              "reasons": [
+                "ordinary_pr_candidate"
+              ]
+            }
+          ],
+          "comparisonReasons": [
+            {
+              "setId": "3fa72594-3f4c-45ef-afa3-e332be6f0278",
+              "metric": "volume",
+              "compatible": false,
+              "reasons": [
+                "track_pr_cannot_preserve_execution_cohort"
+              ]
+            },
+            {
+              "setId": "3fa72594-3f4c-45ef-afa3-e332be6f0278",
+              "metric": "weight",
+              "compatible": false,
+              "reasons": [
+                "track_pr_cannot_preserve_execution_cohort"
+              ]
+            },
+            {
+              "setId": "3fa72594-3f4c-45ef-afa3-e332be6f0278",
+              "metric": "e1rm",
+              "compatible": false,
+              "reasons": [
+                "track_pr_cannot_preserve_execution_cohort"
+              ]
+            }
+          ],
+          "hits": []
+        },
+        {
+          "kind": "missing-session",
+          "prsComputed": true,
+          "candidateReasons": [
+            {
+              "eligible": true,
+              "reasons": [
+                "ordinary_pr_candidate"
+              ]
+            }
+          ],
+          "comparisonReasons": [
+            {
+              "setId": "d002d986-7866-40f5-9ae2-c22f0af35505",
+              "metric": "volume",
+              "compatible": false,
+              "reasons": [
+                "pr_source_not_resolvable"
+              ]
+            },
+            {
+              "setId": "d002d986-7866-40f5-9ae2-c22f0af35505",
+              "metric": "weight",
+              "compatible": false,
+              "reasons": [
+                "pr_source_not_resolvable"
+              ]
+            },
+            {
+              "setId": "d002d986-7866-40f5-9ae2-c22f0af35505",
+              "metric": "e1rm",
+              "compatible": false,
+              "reasons": [
+                "pr_source_not_resolvable"
+              ]
+            }
+          ],
+          "hits": []
+        },
+        {
+          "kind": "missing-set",
+          "prsComputed": true,
+          "candidateReasons": [
+            {
+              "eligible": true,
+              "reasons": [
+                "ordinary_pr_candidate"
+              ]
+            }
+          ],
+          "comparisonReasons": [
+            {
+              "setId": "549d404e-8901-4f9a-93a5-2a9e4d0e66df",
+              "metric": "volume",
+              "compatible": false,
+              "reasons": [
+                "pr_source_not_resolvable"
+              ]
+            },
+            {
+              "setId": "549d404e-8901-4f9a-93a5-2a9e4d0e66df",
+              "metric": "weight",
+              "compatible": false,
+              "reasons": [
+                "pr_source_not_resolvable"
+              ]
+            },
+            {
+              "setId": "549d404e-8901-4f9a-93a5-2a9e4d0e66df",
+              "metric": "e1rm",
+              "compatible": false,
+              "reasons": [
+                "pr_source_not_resolvable"
+              ]
+            }
+          ],
+          "hits": []
+        },
+        {
+          "kind": "inconsistent-volume",
+          "prsComputed": true,
+          "candidateReasons": [
+            {
+              "eligible": true,
+              "reasons": [
+                "ordinary_pr_candidate"
+              ]
+            }
+          ],
+          "comparisonReasons": [
+            {
+              "setId": "3b364403-95a2-44bd-b404-d377829edf32",
+              "metric": "volume",
+              "compatible": false,
+              "reasons": [
+                "pr_source_not_resolvable"
+              ]
+            },
+            {
+              "setId": "3b364403-95a2-44bd-b404-d377829edf32",
+              "metric": "weight",
+              "compatible": true,
+              "reasons": [
+                "execution_standard_equivalence_unverified"
+              ]
+            },
+            {
+              "setId": "3b364403-95a2-44bd-b404-d377829edf32",
+              "metric": "e1rm",
+              "compatible": true,
+              "reasons": [
+                "execution_standard_equivalence_unverified"
+              ]
+            }
+          ],
+          "hits": [
+            {
+              "trackId": "bench",
+              "trackName": "bench",
+              "hits": [
+                "weight",
+                "e1rm"
+              ],
+              "weight": {
+                "weight": 135,
+                "reps": 12
+              },
+              "e1rm": {
+                "weight": 135,
+                "reps": 12,
+                "value": 189
+              }
+            }
+          ]
+        },
+        {
+          "kind": "cross-track",
+          "prsComputed": true,
+          "candidateReasons": [
+            {
+              "eligible": true,
+              "reasons": [
+                "ordinary_pr_candidate"
+              ]
+            }
+          ],
+          "comparisonReasons": [
+            {
+              "setId": "cc78b202-0f3e-4948-9816-28fd475b5a68",
+              "metric": "volume",
+              "compatible": false,
+              "reasons": [
+                "pr_source_not_resolvable"
+              ]
+            },
+            {
+              "setId": "cc78b202-0f3e-4948-9816-28fd475b5a68",
+              "metric": "weight",
+              "compatible": false,
+              "reasons": [
+                "pr_source_not_resolvable"
+              ]
+            },
+            {
+              "setId": "cc78b202-0f3e-4948-9816-28fd475b5a68",
+              "metric": "e1rm",
+              "compatible": false,
+              "reasons": [
+                "pr_source_not_resolvable"
+              ]
+            }
+          ],
+          "hits": []
+        },
+        {
+          "kind": "corrected-excluded",
+          "prsComputed": true,
+          "candidateReasons": [
+            {
+              "eligible": true,
+              "reasons": [
+                "ordinary_pr_candidate"
+              ]
+            }
+          ],
+          "comparisonReasons": [
+            {
+              "setId": "e917f503-a2a0-4118-a41a-d6af578521b4",
+              "metric": "volume",
+              "compatible": false,
+              "reasons": [
+                "pr_source_requires_historical_reconciliation"
+              ]
+            },
+            {
+              "setId": "e917f503-a2a0-4118-a41a-d6af578521b4",
+              "metric": "weight",
+              "compatible": false,
+              "reasons": [
+                "pr_source_requires_historical_reconciliation"
+              ]
+            },
+            {
+              "setId": "e917f503-a2a0-4118-a41a-d6af578521b4",
+              "metric": "e1rm",
+              "compatible": false,
+              "reasons": [
+                "pr_source_requires_historical_reconciliation"
+              ]
+            }
+          ],
+          "hits": []
+        },
+        {
+          "kind": "ambiguous-source",
+          "prsComputed": true,
+          "candidateReasons": [
+            {
+              "eligible": true,
+              "reasons": [
+                "ordinary_pr_candidate"
+              ]
+            }
+          ],
+          "comparisonReasons": [
+            {
+              "setId": "2baa29c5-3f99-4bb4-8055-6d038e46fee2",
+              "metric": "volume",
+              "compatible": false,
+              "reasons": [
+                "pr_source_requires_historical_reconciliation"
+              ]
+            },
+            {
+              "setId": "2baa29c5-3f99-4bb4-8055-6d038e46fee2",
+              "metric": "weight",
+              "compatible": false,
+              "reasons": [
+                "pr_source_requires_historical_reconciliation"
+              ]
+            },
+            {
+              "setId": "2baa29c5-3f99-4bb4-8055-6d038e46fee2",
+              "metric": "e1rm",
+              "compatible": false,
+              "reasons": [
+                "pr_source_requires_historical_reconciliation"
+              ]
+            }
+          ],
+          "hits": []
+        },
+        {
+          "kind": "assisted",
+          "prsComputed": true,
+          "candidateReasons": [
+            {
+              "eligible": false,
+              "reasons": [
+                "assisted_pr_metric_policy_unresolved"
+              ]
+            }
+          ],
+          "comparisonReasons": [],
+          "hits": []
+        },
+        {
+          "kind": "duration",
+          "prsComputed": true,
+          "candidateReasons": [
+            {
+              "eligible": false,
+              "reasons": [
+                "existing_pr_track_or_metric_gate"
+              ]
+            }
+          ],
+          "comparisonReasons": [],
+          "hits": []
+        }
+      ],
+      "independentMetricOutcomes": [
+        {
+          "scenario": "load",
+          "hits": [
+            {
+              "trackId": "bench",
+              "trackName": "bench",
+              "hits": [
+                "weight"
+              ],
+              "volume": {
+                "weight": 160,
+                "reps": 1,
+                "value": 160
+              },
+              "weight": {
+                "weight": 160,
+                "reps": 1
+              },
+              "e1rm": {
+                "weight": 160,
+                "reps": 1,
+                "value": 165.33333333333334
+              }
+            }
+          ]
+        },
+        {
+          "scenario": "volume",
+          "hits": [
+            {
+              "trackId": "bench",
+              "trackName": "bench",
+              "hits": [
+                "volume"
+              ],
+              "volume": {
+                "weight": 100,
+                "reps": 21,
+                "value": 2100
+              },
+              "weight": {
+                "weight": 100,
+                "reps": 21
+              }
+            }
+          ]
+        },
+        {
+          "scenario": "e1rm",
+          "hits": [
+            {
+              "trackId": "bench",
+              "trackName": "bench",
+              "hits": [
+                "e1rm"
+              ],
+              "volume": {
+                "weight": 145,
+                "reps": 10,
+                "value": 1450
+              },
+              "weight": {
+                "weight": 145,
+                "reps": 10
+              },
+              "e1rm": {
+                "weight": 145,
+                "reps": 10,
+                "value": 193.33333333333331
+              }
+            }
+          ]
+        },
+        {
+          "scenario": "multiple",
+          "hits": [
+            {
+              "trackId": "bench",
+              "trackName": "bench",
+              "hits": [
+                "volume",
+                "weight",
+                "e1rm"
+              ],
+              "volume": {
+                "weight": 200,
+                "reps": 12,
+                "value": 2400
+              },
+              "weight": {
+                "weight": 200,
+                "reps": 12
+              },
+              "e1rm": {
+                "weight": 200,
+                "reps": 12,
+                "value": 280
+              }
+            }
+          ]
+        },
+        {
+          "scenario": "none",
+          "hits": []
+        }
+      ],
+      "uiFailureRetry": true
+    }
+  },
+  "screenshots": [
+    "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7d44-review/normal-gym-award-chromium.png",
+    "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7d44-review/normal-v2-award-chromium.png",
+    "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7d44-review/normal-gym-award-iphone.png",
+    "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7d44-review/normal-v2-award-iphone.png"
+  ],
+  "readiness": {
+    "supportedOrdinaryUnknownCandidate": {
+      "status": "Ready within isolated gate",
+      "limitation": "Existing raw weighted-reps metric gates and completed snapshots."
+    },
+    "normalGatedGymAwards": {
+      "status": "Ready within isolated gate"
+    },
+    "normalGatedV2Awards": {
+      "status": "Ready within isolated gate"
+    },
+    "techniquePracticeControlExclusions": {
+      "status": "Ready"
+    },
+    "invalidMetadataExclusions": {
+      "status": "Ready"
+    },
+    "knownCohorts": {
+      "status": "Intentionally non-awarding",
+      "dependency": "Q.2 cohort provenance representation; E.3 explicit approval of constrained activation."
+    },
+    "unknownCompatibility": {
+      "status": "Supported with limitation",
+      "limitation": "Execution equivalence remains unverified; E.3 approval."
+    },
+    "existingSourceReconciliation": {
+      "status": "Intentionally constrained per metric",
+      "dependency": "Q.2 historical reconciliation; E.2 limitation presentation; E.3 approval."
+    },
+    "assistedLoad": {
+      "status": "Unsupported for structured PRs",
+      "dependency": "E.1 measurement policy and Q.2 PR semantics; E.3 approval."
+    },
+    "durationDistanceCategories": {
+      "status": "Unsupported",
+      "dependency": "No new categories authorized; E.1 factual measurement completeness, Q.2 any proposed PR categories."
+    },
+    "transactionDuplicateSafety": {
+      "status": "Ready within isolated gate"
+    },
+    "historicalCorrections": {
+      "status": "Ready without automatic awards or repair"
+    },
+    "backupRestore": {
+      "status": "Ready; literal preservation"
+    },
+    "legacyCompatibility": {
+      "status": "Ready; unchanged kernel and exact frozen evidence"
+    },
+    "sessionPRPresentation": {
+      "status": "Ready for committed supported awards",
+      "dependency": "E.2 broader limitation presentation; Q.2 dormant/older PR UI issues."
+    },
+    "finalProductionActivation": {
+      "status": "Blocked; not authorized",
+      "dependency": "E.1, E.2 and explicit E.3 approval; Q.2 limitations must be implemented or explicitly accepted."
+    }
+  },
+  "changedFiles": [
+    "src/domain/import/ifWorkoutV2.ts",
+    "src/finalizeSession.ts",
+    "src/pages/GymPage.tsx",
+    "src/prs.ts",
+    "tests/strength-cross-consumer.spec.ts",
+    "tests/strength-signal-intent.spec.ts",
+    "tests/structured-comparable-strength.spec.ts",
+    "tests/structured-personal-records-disabled.spec.ts",
+    "tests/structured-personal-records-lifecycle.spec.ts",
+    "tests/structured-personal-records-production.spec.ts",
+    "tests/structured-personal-records.spec.ts",
+    "tests/technique-recording-workflow.spec.ts",
+    "tests/technique-training-exposure.spec.ts",
+    "tests/technique-workout-v2.spec.ts"
+  ],
+  "addedFiles": [
+    "docs/technique-operational-pr-integration.txt",
+    "docs/verification/i7d44-summary.json",
+    "scripts/prepare-i7d44-baseline.mjs",
+    "scripts/summarize-i7d44-verification.mjs",
+    "tests/operational-personal-records.spec.ts"
+  ],
+  "productionBuildPassed": true,
+  "whitespacePassed": true,
+  "baselineFailures": [
+    "PRs show on Session Complete after finishing: read-only keypad input fill timeout in both engines; reproduced on721168c.",
+    "iPhone MPS scoped locator: reproduced against untouched 1b216e6; expected page text present in failure snapshot.",
+    "CSV catalog-count assertions: six scenarios in both engines reproduce against untouched 1b216e6 with extra E2E Test Exercise; implementation/tests unchanged.",
+    "Paste Workout alias catalog-count assertion: existing D.4.2 reproduction reused with unchanged implementation/tests."
+  ],
+  "intermittentFailures": [
+    "iPhone structured-recording completion poll: previously reproduced on baseline; current configured rerun passes unchanged timeout.",
+    "iPhone legacy finish review/navigation: reproduced in 2/3 untouched D.4.3 repetitions; current isolated rerun passes unchanged timeout."
+  ],
+  "introducedFailuresRemaining": [],
+  "fixtureCorrections": [
+    "Keypad fixture initially contained a second pending blank set; retained finish guard and narrowed the fixture to the recorded exercise.",
+    "Negative gate query parameter initially bypassed the fixture route and loaded app seeding; corrected route wildcard, keeping full DB equality assertion."
+  ],
+  "artifacts": "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7d44-review",
+  "committed": false,
+  "pushed": false,
+  "deployed": false,
+  "testEnvironmentFindings": [
+    "Initial older Gym/V1 fixture runs omitted PLAYWRIGHT_BASE_URL and used the unrelated 5173 origin; superseded by explicit 5192 reruns.",
+    "Initial V1 wrong-origin run was interrupted; its partial report is retained privately and excluded from acceptance counts."
+  ]
+}

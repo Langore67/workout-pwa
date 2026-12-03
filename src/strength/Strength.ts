@@ -821,7 +821,9 @@ export async function computeStrengthIndexAt(
   options?.onEvidence?.(evidence);
 
   return {
-    ...(structuredInWindow ? { intentEvidence: evidence } : {}),
+    // Retain the same admitted ledger for comparison snapshots when structured
+    // records exist outside this window too. This changes evidence only.
+    ...(hasStructured ? { intentEvidence: evidence } : {}),
     snapshotAt: safeEndAtMs,
     windowStartAt: windowStartMs,
     windowDays: safeWindowDays,

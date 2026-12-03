@@ -1,0 +1,390 @@
+I.7.E.1 - Version 2 measurement completeness
+
+1. Executive summary
+Gated V2 now preserves legitimate repetition, bodyweight, assistance, duration,
+distance and combined load/time or load/distance observations in existing SetEntry
+fields. Measurement syntax is independent of objective/exposure/cohort metadata.
+Preview validates explicit representations without rewriting exercise/track modes.
+The D.4.4 transaction, PR service and all canonical analytical consumers are retained.
+Public V2, recording/correction controls and structured PR awards remain inactive.
+No commit, push, deployment, schema change, backfill or production write occurred.
+
+2. Files
+Modified src/domain/import/ifWorkoutV2.ts; src/pages/PasteWorkoutPage.tsx only to
+extract its existing unit conversion functions unchanged into a shared module.
+Added src/domain/import/measurementUnits.ts and ifWorkoutV2Measurements.ts.
+Added tests/v2-measurement-inventory.spec.ts, tests/v2-measurements.spec.ts,
+tests/helpers/v2MeasurementAudit.ts, scripts/prepare-i7e1-baseline.mjs and
+scripts/summarize-i7e1-verification.mjs; this report, the syntax reference and summary.
+Updated the frozen audit's immediate baseline/paths and one directly affected D.4.4
+duration fixture. The final JSON lists every added/modified file.
+
+3. Confirmed baseline and review
+D.4.4 is committed at40dc138. Initial working tree clean. Reviewed C.1 persistence,
+C.2 V2 import, D.1 exposure, D.2 scoring, D.3 comparability, D.4.2 consistency,
+D.4.3 PR safeguards and D.4.4 operational integration/readiness/transaction evidence.
+Existing DEV && VITE_E2E==='1' remains the single recording/import capability.
+The production backup hash was verified before work and after verification.
+
+4. Version 1 measurement inventory (actual Paste Workout, not generic CSV helpers)
+Source: parseWorkoutText -> parseSetLine -> existing import preview/identity resolver
+-> actual Import Now persistence. The committed parser is compared read-only against
+the current parser over 35 valid/unsupported/malformed observations in each browser.
+Paired actual V1 UI imports independently verify persisted fields. These conventions
+do not imply analytical eligibility; the last paragraphs in this section supply the
+existing per-consumer gates and validation common to every inventory row.
+
+Convention | actual V1 syntax | parsed fields -> persistence | mode/unit | former V2
+Weighted reps | work 132.5x12 @2.5 | weight132.5,reps12,rir2.5 |
+weightedReps (V1 may retune an existing mode); implicit external lb | numeric supported
+BW reps | work BWx8 | weight0,reps8,isBodyweight=true; stored external0, not BW mass |
+usually repsOnly; numeric weighted-rep fields survive even a stale mode | BW parsed
+before E.1 without weight; E.1 now preserves explicit0, matching V1 measurement meaning
+Weighted BW | work BW+25x8 | weight25,reps8,isBodyweight=true -> raw external25 |
+weightedReps when positive weighted signals exist; effective BW computed downstream |
+previously rejected
+Assistance | work BW-40x8 or work -40x8 | weight-40,reps8 (BW token flag only in parse)
+-> signed raw load; positive numeric assistance also survives literally on explicit
+assisted exercises and existing helpers use abs(raw) | weightedReps or repsOnly;
+V1 inference may retune modes | previously rejected negative/BW adjustment syntax
+Zero load | work 0x12 | external0,reps12 -> same | repetition mode |
+supported before E.1; ordinary PR behavior remains separately gated
+Bar | work Barx12 | parseImportLoadToken returns external45 -> same | implicit lb |
+previously rejected
+Duration only | work 30s / work 1.5 min | seconds30/90 -> seconds
+when selected/resolved mode is timeSeconds; no reps/load | round converted seconds |
+previously rejected
+BW time | work BWx30s or BWx1.5min | seconds30/90; standard integer-s path also parses
+weight0, general duration path drops it; V1 time persistence drops weight | timeSeconds |
+previously rejected; V2 preserves explicitly entered BW=0 independently of seconds
+Loaded time | work 50x30s / work 50x1.5min | standard-s parses
+weight50+seconds30; general-unit branch already loses weight; time persistence loses
+load in either case | timeSeconds | previously rejected. V2 preserves both existing
+fields, avoiding this lossy V1 behavior; no new measurement mode/schema was needed
+Distance only | conditioning 0.25 miles or work BWx20m | metres
+402.336 or20, distanceUnit=m; BW token can parse external0 | conditioning commonly
+repsOnly; existing historical timeSeconds distance tracks also exist; Exercise.metricMode
+identifies distance | previously rejected
+Loaded distance | work 50x20m / work 50x0.02km | weight50,distance20,
+unitm -> distance always preserved; load survives weightedReps but can be lost on
+other V1 modes | distance metric + suitable reusable track | previously rejected
+Clock duration | conditioning duration 01:30 | seconds90 ->
+timeSeconds; mm:ss/hh:mm:ss checks existing minute/second ranges | seconds | rejected
+RIR | optional @N (space optional around @), nonnegative decimal | rirN -> same |
+no arbitrary maximum; omitted stays omitted | supported before E.1
+Decimals | decimal loads, RIR, duration magnitudes and distance magnitudes |
+duration rounded to seconds; distance exact existing floating conversion |
+V2 previously supported only nonnegative decimal load/RIR in repetitions
+Unilateral | work 25x10/side @1.5, also timed/distance forms |
+isPerSide=true; stored notes append per-side; never doubles values or changes identity |
+existing left/right exercise+track IDs remain distinct | /side previously rejected
+Set classes | warmup/work/technique/mobility/corrective/diagnostic/rehab/conditioning/
+test, plus cardio forms | warmup stored warmup; other supported prefixes working with
+legacy machine-note intent; associated inferred TrackType can differ | metric independent |
+V2 already had explicit warmup/work/drop/failure/practice and structured classifications
+Human observations | free set-tail notes; Session Notes blocks | V1 normalizes/trims
+set notes and joins machine fragments; raw session observations retain block semantics |
+not a measurement or purpose inference | V2 requires | delimiter and preserves raw notes
+
+Inventory exclusions and accidental tolerance:
+- V1's private xREPS branch is unreachable after whitespace normalization removes
+  the space before x; actual work x12 fails. V2 does not introduce that dormant form.
+- V1 actual drop/failure/practice lines do not produce supported parsed sets. V2's
+  pre-existing explicit versions remain authorized, not claimed V1 parity.
+- V1 can parse reps0/seconds0, or produce an empty distance for0m. V2 rejects these.
+- Negative RIR and kg/yard units are not legitimate supported Paste Workout syntax.
+- Load helper support for assistance words, dumbbell-s suffixes and total annotations
+  does not mean Paste Workout's set grammar accepts them. CSV is a different format.
+- Unstructured cardio prose can become a V1 note-only set; it is not a completed
+  numeric V2 observation. Put prose in human notes instead.
+
+Common inventory semantics:
+V1 uses parseImportLoadToken: BW0, Bar45, signed BW adjustments and finite numeric
+loads. The actual set regex restricts that helper's broader vocabulary. Rep counts
+are integer lexical tokens. Existing V1 accepts some zero payloads and silently drops
+unsupported fields; E.1 does not reproduce those accidents. Existing V1 duration
+conversions use Math.round; m/km/mi use1/1000/1609.344 without added rounding. The
+shared extraction is verified mechanically and the full parser corpus remains exact.
+V1 inference may change existing track modes/Exercise.metricMode; V2 never does.
+Training Exposure requires completed valid payload and its accepted track/taxonomy/
+intent gates. Strength Signal additionally requires its original numeric weight/reps,
+strength/role/pattern/bodyweight/assistance/scored-e1RM gates. Comparable progression,
+goals and anchors retain their own metric/cohort rules. Gym recent-best retains its
+existing numeric and nonnegative-load gate. PRs retain stored working, strength track,
+weightedReps, raw load/reps and unchanged three-metric rules; legacy exceptions persist.
+V2's structured technique/control/assistance/cohort exclusions are independent of
+whether a measurement is valid and recorded. No consumer is broadened by grammar alone.
+
+Representative frozen observations (read-only):5608 records.149 duration observations
+(146timeSeconds/no-load,3weightedReps/no-load),107distance observations
+(102timeSeconds/no-load,5repsOnly/no-load),5242rep observations and110other observations.
+There are180signed negative rep loads, and199rep rows on the historical weight_reps
+alias. Historical stale/mixed-mode observations remain literal; no repair is inferred.
+Private production-measurement-inventory.json retains exact representative samples.
+
+5. Version 2 grammar extensions
+ifWorkoutV2Measurements is a strict syntax/binding adapter over existing load/unit
+converters, not another measurement interpretation or intent engine. It adds the
+established signed/BW adjustment/Bar, unit-bearing duration/distance and /side forms.
+It also accepts the established unambiguous loadless duration/distance conventions
+independently of set purpose. diagnostic/rehab/cardio map to accepted control/
+conditioning distinctions. The existing structured defaults and overrides remain.
+All supported shapes and unit spellings are exercised through the actual parser.
+The separate syntax reference is authoritative; older C.2 notes describe the earlier
+repetition-only milestone and are not the current complete grammar.
+
+6. Weighted and bodyweight behavior
+External decimal load, reps and RIR remain literal. BW is explicit external0; BW+N
+and BW-N retain signed adjustmentN. No body mass is written into weight. Zero external
+load remains legitimate. Bar uses the existing45lb convention. Positive safe-integer
+reps have no physiological cap; JavaScript exact integer representation is required.
+The existing e1RM cap affects analysis/awards, never whether >12reps can be recorded.
+Unilateral raw measurements and explicit track/exercise identities are not doubled.
+
+7. Assistance
+Assisted Pull Up, Assisted Dip and Assisted Chin Up are verified with BW-negative,
+negative numeric and existing positive numeric representations. Stored sign/magnitude
+is retained; canonical assistance helpers interpret abs(raw), not positive resistance.
+Preview explicitly labels assistance and its magnitude while exposing signed fields.
+At bodyweight200, assistance40/30.5/25 retains effective160/169.5/175 under existing
+helpers. These calculations are verification of existing behavior, not new formulas.
+Assisted work retains factual history and applicable Training Exposure/comparable/
+anchor evidence; existing Strength Signal assisted exclusion remains. No new assisted
+PR directionality or volume policy is added. The existing deterministic negative-load,
+assisted-policy or track/metric PR exclusion reason is retained, depending on the gate.
+
+8. Duration
+Plank, Dead Hang, Loaded Hold and timed carry observations use seconds, never reps.
+All existing short/long second/minute/hour unit spellings share V1 converters. Positive
+values that round to0seconds are rejected. Loaded observations retain explicit weight
+alongside seconds; duration-only observations do not fabricate weight. This corrects
+V2 fidelity relative to V1's lossy loaded-time paths without changing V1. Existing
+metric-specific analytical treatment remains; no duration PR category is introduced.
+
+9. Distance
+Distance observations normalize to metres and preserve unitm, independent load and
+missing reps/seconds. Fractional miles/kilometres use exact existing conversion factors.
+Explicit exercise metricMode=distance is required; existing numeric track modes can
+represent its primary distance and independent load fields. Carry selection and its
+historical exception are unchanged. Existing date-tie traversal can choose either
+same-time ordinary carry observation; it is not redefined as maximum-load performance.
+Tests require the selected source's exact facts, exclude technique, retain candidate
+counts and require null carry e1RM. No distance PR category is introduced.
+
+10. Combined measurements
+Load+reps, load+seconds and load+distance are supported independently in existing
+fields. No synthetic repetitions or effective bodyweight substitution. Multiple
+primary quantities on one line (reps+time, distance+time, repeated x tokens) fail
+closed. There is no new duration/distance/assisted performance score.
+
+11. Measurement-mode validation
+Repetitions require weightedReps/repsOnly plus absent/reps exercise metric mode.
+Time requires timeSeconds plus absent/time exercise metric mode. Distance requires
+explicit distance exercise metric mode and an existing numeric tracking mode.
+checkbox/breaths/unknown representations fail with a precise source error. Existing
+mode aliases are normalized for validation only, not persisted as rewrites. Negative
+load requires an existing canonical bodyweight/assisted exercise convention. No name
+infers objective or repairs binding. No fields, modes, IDs or definitions are substituted.
+
+12. Structured intent across measurement families
+Ordinary, productive technique, technique practice, control, warmup, conditioning,
+test, drop, failure, unspecified, ordinary override and known/unknown execution are
+tested across reps, assistance, duration, loaded time and loaded distance. Canonical
+resolution and completed snapshots are reused. A prospective default does not change
+completed meaning; per-set overrides remain authoritative. Non-strength tracks still
+require compatible occurrence exposure before their first observation. No numeric
+value, exercise name or human observation infers purpose.
+
+13. Preview and validation
+Preview returns raw source line, family, normalized/input units, load/assistance,
+reps/seconds/metres/RIR, canonical binding/modes, override and accepted intent/PR
+candidate/cohort reasons. Unit-bearing observations are not zero-rep working sets.
+Preview performs no PR source-record comparison or proposal/persistence. Its explicit
+recordComparison status prevents interpreting candidate support as an award. Actual
+metric sources are checked only by the existing PR service at commit.
+Invalid/missing/nonfinite/negative-where-unsupported/zero primary values, unit errors,
+mixed quantities, track mismatches, invalid RIR, wrong cohort ownership, invalid
+intent/version and malformed metadata fail before related writes. Raw notes after |
+are preserved, including braces/pipes; balanced JSON syntax ends before raw notes.
+The accepted validator still owns metadata meaning. Preview/dry run is read-only.
+Screenshots render the actual domain preview/error results on an explicitly private
+verification surface; no public V2 screen or general UI redesign was introduced.
+
+14. Operational PR preservation
+prs.ts, personalRecordEligibility.ts and finalizeSession.ts are unchanged fromD.4.4.
+Ordinary bench132.5x12 awards volume1590, weight132.5 with12reps and e1RM185.5 through
+normal V2 commit. Exact committed records, source timestamps/session IDs and prsJson
+are in JSON evidence. Known cohorts, technique/practice/control and unsupported
+assisted/time/distance cases retain deterministic exclusions. A valid measurement
+is not rejected merely because its PR category is unsupported. Historical PRs are
+not recomputed. The D.4.4 duration fixture now uses valid work 30s
+on timeSeconds instead of mismatched rep syntax; its no-PR assertion is retained.
+
+15. Transaction and duplicate safety
+The D.4.4 transaction still spans exercises/tracks/sessions/items/sets/trackPrs.
+Complete preview validation precedes creation. Every supported measurement and
+completed snapshot is added through the validated repository, then PR writes and
+prsJson complete atomically. Dexie.waitFor protects the existing lazy capability
+dependency; no independent award transaction or new activation flag exists.
+Injected second-set, second-PR, session-prsJson and final outer abort failures compare
+every table against pre-operation state, then verify successful retry. The rollback
+fixture contains six observations spanning every measurement family and two awarding
+tracks, so second-record failure proves earlier PR rollback. A larger18-observation
+fixture independently verifies full mixed commit/restore and duplicate refusal.
+No partial session, orphaned intent, preview award or duplicate celebration is accepted.
+
+16. V1/V2 semantic equivalence and intentional differences
+Actual V1 Paste Workout UI import and normal gated V2 commit retain matching exercise/
+track IDs and all common measurement fields, notes, classifications and session facts.
+Training Exposure identities/kinds/taxonomy, Strength Signal numerical inputs/results,
+comparable progression, goals, anchors, Gym references and supported PR metrics agree
+within the common fixed reporting window. Additional structured provenance/limitations
+are expected, not forced into literal metadata-free equality.
+Preserved workflow differences are explicitly asserted, not silently erased:
+- V1 createdAt/completedAt=start+1000+sequence; V2 createdAt=start+sequence and
+  completedAt=session end. PR source At fields retain the respective createdAt;
+  source session references retain the actual separate session. Window-edge evidence
+  must continue to use those real timestamps. No timestamp contract was redesigned.
+- Equal-priority award row ordering follows existing primary-key traversal; semantic
+  per-track metrics and internal metric ordering match, not newly generated UUID order.
+- V1 can retune reusable modes and lose loaded-time fields. V2 validates modes and
+  retains explicit fields. The actual V1 loss is captured separately, not hidden as parity.
+- V1 note normalization/legacy technique compatibility and structured intent/cohort/
+  assistance safeguards intentionally differ. No historical metadata is fabricated.
+
+17. Focused synthetic results
+A: weighted bench decimals/optionalRIR and warmup. B/C: explicit BW and BW adjustment.
+D: assisted pull-up/dip/chin-up signed/positive fidelity, exposure and PR exclusion.
+E/F: plank/hang/loaded hold/timed carry seconds. G/H: distance-only and weighted carry,
+with unchanged non-e1RM anchor behavior. I: left/right identities/per-side marker.
+J/L/M: objective/override/cohort matrix across all families. K: complete mixed session.
+N: malformed/unsupported/conflicting input leaves all tables unchanged. O: multi-point
+rollback/retry. P: literal restore of every measurement/snapshot/committed PR plus the
+existing one restore audit event. Exact parsed/persisted evidence is kept privately;
+the summary contains concise exact measurement/PR and rollback evidence.
+
+18. Gym/import/restore end to end
+Normal Gym time input (00:30) and loaded-distance input (50lb,20m), completion and
+finish are compared with equivalent V2 observations and snapshots. Numeric load
+uses the actual keypad; native time/distance inputs and accessible checkbox keyboard
+interaction are used. The existing pointer-controlled checkbox timing issue is not
+fixed or bypassed by a synthetic award helper. D.4.4's normal weighted Gym award tests
+also pass. Validated recording-adapter equivalence covers the complete mixed payload
+and all analytical consumers/PR awards, with equal session completion times.
+Existing Gym time rows do not offer a separate load editor; preserving/importing
+loaded duration does not claim that missing UI was added. Distance rows expose load
+only for weightedReps. These existing UI limits are documented, not redesigned.
+Restore compares literal tables (except its separately asserted audit log) and repeats
+canonical analytical evidence. No restore awards or automatic reconciliation.
+
+19. Frozen production invariance
+Backup SHA256 before/after:
+2FD4B08B5A22A58D7A4924A7FBCF74F87E223044B38F84E154632CA813739B39.
+Immediate comparison baseline40dc138. Frozen2026-11-27T13:51:00.000Z,
+America/New_York. Both browser audits preserve every restored record and raw field;
+5608sets,89historical technique records,0technique qualifying exposure,563controls,
+counts18/134/152/358/1213/3120; strength5.328475006325869,
+prior9.764967901141615,delta-4.436492894815746;170identical scoring/display IDs;
+569Gym references;223PR records with every field/provenance/timestamp;
+2698eligible PR observations across298sessions;Watch/Moderate;102275export characters;
+0new metadata. Complete compact exposure,52weekly values and full ledgers/inputs,
+progression/preservation/cohorts, anchors/benchmarks/goals, proximity, coaching/guardrails
+and complete Metrics/State/Report/Export compare exactly. No historical PR writes.
+
+20. Browser/regression verification
+Final report counts are generated below and in summary.reports. Both Chromium and
+iPhone WebKit run the measurement corpus, normal V1/V2/Gym paths, previews, invalid
+input, PR operations, transactions and restore. The focused D.4.4/intent suites,
+selected V1 measurement/import regressions, canonical analytical lifecycle tests,
+production-style negative gates and frozen audits are reused. No unrelated exhaustive
+suite or weakened assertion/timeout. Known unrelated D.4.4 baseline failures remain
+documented there; they are not used to excuse a new measurement failure.
+Mixed-measurement and blocked-validation preview screenshots were visually reviewed
+on Chromium and iPhone WebKit. Text wraps within the native viewport. These are
+private read-only verification surfaces over the real gated preview result; public
+import presentation remains E.2. Full-page and viewport screenshots remain private.
+
+21. Build/TypeScript/whitespace
+Production build passes with existing chunk/dynamic-import/Browserslist warnings.
+TypeScript remains230 diagnostics with exact normalized MULTISET equality toD.4.4.
+No general remediation. Tracked and new-file whitespace checks pass. Production
+capabilities remain disabled even with query/storage/preference activation attempts.
+
+22. Updated readiness (within the isolated capability unless stated)
+Weighted repetitions: READY.
+Unweighted BW repetitions: READY; explicit stored external0.
+Weighted BW repetitions: READY; raw adjustment, existing downstream effective load.
+Assisted recording: READY WITH DOCUMENTED LIMITATION; existing analytics, no new PR policy.
+Duration recording: READY WITH DOCUMENTED LIMITATION; existing Gym loaded-time UI absent.
+Distance recording: READY WITH DOCUMENTED LIMITATION; explicit distance metric binding.
+Combined load/time and load/distance: READY WITH DOCUMENTED LIMITATION; existing fields,
+V1 lossy behavior explicitly differs; no new category or general Gym editor.
+Measurement-mode compatibility: READY; strict explicit binding, no conversion.
+Structured intent and completed-set integrity: READY.
+V1 compatibility: READY; mechanically unchanged conversions and parser equality.
+Supported ordinary PR awards: READY underD.4.4 gates/metric/source policy.
+Explicit-cohort PRs: BLOCKED; Q.2 representation and E.3 approval.
+Structured assistance PRs: BLOCKED; explicit Q.2 policy/representation review and E.3.
+Duration/distance PRs: EXISTING UNSUPPORTED FUNCTIONALITY OUTSIDE I.7; no categories added.
+Atomic import transactions and literal backup/restore: READY.
+Public activation: BLOCKED; E.2 presentation/Coach integration design and explicit E.3
+approval remain. E.1 completion is not activation approval.
+
+23. Remaining limitations and development findings
+Unsupported primary combinations, units and checkbox/breaths numeric grammar are
+explicit errors. Historical stale modes are preserved, not made new-import-compatible.
+Detailed preview reasons are internal; E.2 still needs public presentation. Known
+cohort provenance and historical PR reconciliation remain Q.2, including RDL provenance.
+No broader schema/architecture change was needed for legitimate measurement storage.
+Initial test harness iterations corrected missing React preamble/imports, an invalid
+conditioning default fixture, and assumptions about carry tie selection, award-row
+ordering and V1/V2 timestamps. Full DB duplicate comparison was moved after existing
+analytical configuration initialization rather than dropping app_meta from comparison.
+New rollback coverage was kept proportionate across six measurement-family examples;
+all four failure points and complete-table equality remain. No timeout was extended.
+The final summary distinguishes resolved harness issues and any remaining failures.
+
+24. Verified syntax reference
+docs/if-workout-v2-syntax-reference.txt is the authoritative E.2 input. Both complete
+embedded examples are extracted and passed through the actual parser and bound
+read-only preview in both browsers. A48-observation syntax corpus covers every unit
+spelling and supported measurement shape; malformed/unsupported cases are rejected.
+
+25. Complete valid mixed example
+Use BEGIN VERIFIED WORKOUT mixed in the syntax reference. It contains warmup, ordinary
+and productive technique work, an ordinary set override, practice, BW/weightedBW,
+assistance, time, loaded time, loaded distance, conditioning distance and unilateral
+observations, plus preserved human notes. Bindings are explicit existing IDs supplied
+by the caller, not inferred from this example's exercise names.
+
+26. Recommended E.2 presentation and Coach integration
+Use the validated preview's measurement family and normalized units to render explicit
+load versus assistance, reps versus seconds/metres, original lines and actual bindings.
+Resolve binding errors before enabling commit; never offer an implicit mode rewrite.
+Present measurement validity separately from candidate analytical/PR support and
+committed awards. Quietly exclude routine technique/practice; summarize unsupported
+cohorts, assistance/categories or source reconciliation without calling them ordinary
+no-improvement. Make lossless loaded time and existing Gym editor limitations clear.
+Use the verified syntax reference and examples for later Coach-return design; do not
+publish or enable those instructions in E.1. Keep public V1 unchanged and require
+explicit E.3 approval before replacing any production capability boundary.
+
+Reproduction
+node scripts/prepare-i7e1-baseline.mjs
+VITE_E2E=1 npm run dev -- --host 127.0.0.1 --port 5192 --strictPort
+Use playwright.technique-pr.config.ts; PLAYWRIGHT_BASE_URL=http://127.0.0.1:5192
+for older fixtures. IRONFORGE_I7E1_AUDIT=1 enables the frozen audit. Ordinary non-E2E
+server5193 uses IRONFORGE_I7D43_BASE_URL for the existing negative-gate configuration.
+node scripts/summarize-i7e1-verification.mjs verifies/regenerates summary and ledger.
+Private artifacts: C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e1-review/.
+No commit, push or deploy. Stop after E.1 and await review.
+
+Verified result ledger (generated from browser reports)
+measurements-complete-final: 24 passed; 0 failures; 0 skipped; 0 flaky.
+preview-screenshots: 4 passed; 0 failures; 0 skipped; 0 flaky.
+pr-regression: 96 passed; 0 failures; 0 skipped; 0 flaky.
+v1-regression: 36 passed; 0 failures; 0 skipped; 0 flaky.
+analytical-lifecycle: 6 passed; 0 failures; 0 skipped; 0 flaky.
+frozen: 2 passed; 0 failures; 0 skipped; 0 flaky.
+disabled: 6 passed; 0 failures; 0 skipped; 0 flaky.
+Production build passed; normalized TypeScript230/230; whitespace passed.

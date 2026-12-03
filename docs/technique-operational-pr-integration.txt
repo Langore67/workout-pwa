@@ -1,0 +1,291 @@
+I.7.D.4.4 - Operational PR award integration
+
+1. Executive summary
+Supported ordinary unknown-standard structured observations now award through the
+normal gated Gym finish and V2 import commit paths. Both delegate to prs.ts and
+atomically retain committed PR hits in session.prsJson. The D.4.3 candidate policy,
+source compatibility checks and three-metric kernel are unchanged. Production
+structured capabilities remain disabled. No commit, push, deployment, migration,
+historical reconciliation or production operation is authorized or performed.
+
+2. Files added and modified
+Implementation: src/prs.ts, src/finalizeSession.ts,
+src/domain/import/ifWorkoutV2.ts, src/pages/GymPage.tsx.
+Added tests/operational-personal-records.spec.ts,
+scripts/prepare-i7d44-baseline.mjs, scripts/summarize-i7d44-verification.mjs,
+this document and docs/verification/i7d44-summary.json.
+Directly affected prior tests: structured-personal-records, its lifecycle,
+production and disabled suites; technique-workout-v2; technique-recording-workflow;
+technique-training-exposure; strength-signal-intent; structured-comparable-strength;
+strength-cross-consumer. Summary JSON contains the exact file inventory.
+
+3. Confirmed baseline
+Immediate baseline 1b216e6 is committed I.7.D.4.3. Initial working tree was clean.
+Read D.4.3 safeguards, verification/readiness matrix, transaction/dependency findings,
+D.4.2 consistency, D.3 comparable strength, B intent contract and C.1/C.2/C.3 intent
+persistence/import/recording documentation. Reused their audits without repeating
+the comprehensive PR inventory. Existing capability remains DEV && VITE_E2E==='1'.
+
+4. Shared PR service integration
+computeAndStorePRsForSession has a workflow overload returning PREvaluation for
+gated Gym/import callers. Its original no-option and isolated-helper PRHit[] API
+remains intact. Both structured variants require the same recording capability.
+The shared evaluateSessionPRs implementation is exactly unchanged from 1b216e6,
+including eligibility, source validation, metric comparisons, ordering and writes.
+No additional resolver, calculation engine, persistence service or registry exists.
+
+5. Normal Gym completion
+finalizeGymSessionWrites requires the existing recording gate before structured
+writes, then reads the current session again inside one read/write transaction.
+It sets endedAt, calls the shared award service, writes actual hits as prsJson and
+updates template.lastPerformedAt together. It includes sessions, sets, sessionItems,
+tracks, exercises, trackPrs and templates. Previously committed set measurements and
+completed snapshots remain intact; the completion transaction reads them under its
+table locks. Gym's keypad draft flush remains an in-progress recording write before
+finalization. A rollback retains that valid pre-finalization recording state.
+Ordinary completed snapshots and per-set overrides govern eligibility even after
+occurrence defaults change. Manual measurements, RIR and prescriptions are retained.
+Metadata-free finalizer writes and PR behavior remain on their original branch.
+Gym finish catches the propagated failure, reports it through its existing alert
+style and stays on Gym; successful commit alone permits completion navigation.
+
+6. Normal gated V2 import
+The existing validated importer includes trackPrs in its transaction. It creates the
+session/items/sets/completed snapshots, awards through the shared service, and stores
+prsJson before commit. Capability validation precedes transaction entry. Parser and
+preview remain read-only; no grammar, binding, measurement or public V1 contract
+changes occur. The normal gated domain importer retains its existing isolated-test
+name; no public V2 import UI is added. Tests call that normal commit entry point,
+never the isolated PR award helper, and inspect its Session Complete presentation.
+
+7. Actual committed evidence
+135x12@2 awards volume1620, raw load135 with reps12 and Epley189. Each metric retains
+the candidate set's createdAt and the committed source session ID. Gym uses the
+recorded createdAt1795785660000; V2 uses session start plus its existing sequence.
+All fields, generated session IDs, updatedAt and exact prsJson are included in
+summary.synthetic.chromium/iphone. Private normal-gym-award and normal-v2-award JSON
+also retain complete synthetic database records. UI screenshots show committed hits.
+
+8. Supported metric behavior
+Unchanged maximum raw load with equal-load rep tie-break, maximum single-set volume
+and capped Epley e1RM. Independent fixtures award load only, volume only, e1RM only,
+multiple metrics and none. Above-cap repetitions can award load/volume independently.
+Raw bodyweight and unilateral semantics remain D.4.3's original engine semantics.
+No normalization, maximum-repetition category, assisted ordering or new PR category.
+
+9. Execution-standard limitations
+Unknown/unknown practical comparisons are supported with explicit
+execution_standard_equivalence_unverified evidence. Known first, same-known,
+different-known and known/unknown candidates do not initialize or replace records:
+track_pr_cannot_preserve_execution_cohort. Known source versus unknown remains
+incompatible. No cohort provenance is fabricated in trackPrs. Q.2 representation
+work and E.3 approval remain necessary for any broader policy.
+
+10. Historical source reconciliation
+Missing source session/set, inconsistent metric values and cross-track source
+mismatches yield pr_source_not_resolvable for affected metrics. Corrected-to-excluded
+and ambiguous sources including an excluded observation yield
+pr_source_requires_historical_reconciliation. All matching source observations are
+validated; no unique source-set identity is fabricated where timestamps collide.
+A blocked volume metric leaves its stored value intact while compatible load/e1RM
+awards proceed. Existing records and Romanian Deadlift provenance remain untouched.
+
+11. Transactions and lifetime safety
+The award service's existing compatible nested Dexie transaction participates in
+the caller transaction; it is not a separately committed transaction. D.4.3's lazy
+capability import remains protected by Dexie.waitFor. This preserves Node parser
+collection and the caller transaction across the asynchronous module dependency.
+Failures after the first PR put, in session PR evidence, session writes, related
+item/set writes, template completion and explicit final outer abort are injected.
+Every table is compared exactly before/after, including earlier committed workout
+data. Import rollback leaves no new session/item/set/snapshot/PR. Successful retry
+awards normally. No error is converted into a successful completion result.
+Full rollback JSON remains private; summary includes exact errors and matching
+SHA256 hashes of before/after complete states, plus committed retry evidence.
+
+12. Duplicate and retry behavior
+Structured Gym's already-ended guard runs inside the serialized transaction. Repeat
+or overlapping finish requests retain original endedAt/prsJson/record timestamps,
+return no new prHits and do not re-evaluate corrected historical work. Existing
+completed sessions from prior slices do not automatically gain historical awards.
+V2 duplicate refusal occurs before writes, under the shared session table lock;
+overlapping identical imports produce one success and one refusal. Equal-valued
+observations in a distinct valid session are evaluated but award nothing and do not
+rewrite record timestamps. Legacy comparison rules are unchanged.
+
+13. Deterministic reasons and result semantics
+V2 prsComputed=true now means PR evaluation was performed, independently of award
+count. prEvaluation.candidates supplies eligibility and reasons;
+prEvaluation.comparisons supplies per-set/per-metric compatibility and reasons;
+prEvaluation.hits supplies actual awards after the caller transaction resolves.
+An eligible compatible candidate with no hits means no supported record exceeded.
+Unsupported cohort/measurement/source cases remain distinguishable through reasons,
+not relabeled as ordinary no-improvement. Errors reject and return no successful
+import/finalization result. Gym returns the same prEvaluation after new completion.
+Repeated already-finalized requests skip evaluation and preserve stored evidence.
+These detailed results are retained for E.2; no schema or backup field was added.
+Expected technique/practice exclusions do not generate a per-set warning UI.
+
+14. Historical correction and restore safety
+Ordinary-to-technique corrections preserve awards; technique-to-ordinary corrections
+and measurement edits do not award. Restore writes literal stored PR/session evidence
+and never calls the PR service. Synthetic round trips compare every non-log table
+and separately require the existing one restore audit event. Frozen restored data
+has no newly added metadata or recomputation writes. No historical repair action.
+
+15. Focused synthetic scenarios
+A/B: compatible ordinary baseline improvements through normal Gym/V2 commit.
+C: first supported unknown record. D/E: identical ordinary/technique measurements
+and higher technique work remain factual exposure, never ordinary technique awards.
+F/G: all explicit known relationships fail closed; practical unknown comparisons
+remain supported/unverified. H: missing, corrupt, corrected, ambiguous and cross-track
+sources tested. I: independent metrics and repetition cap. J: mixed legacy/ordinary/
+technique/practice/warmup Gym awards only legacy and ordinary. K: assisted and
+unsupported measurements persist factually without structured awards. L: completed
+snapshots win after default changes. M/N: full-state rollback, safe retry, equality,
+duplicates and overlapping requests. O: correction and literal restore isolation.
+D.4.3's direct service scenarios remain as focused coverage in addition to normal
+workflow coverage; they are not the sole acceptance evidence.
+
+16. Browser-level workflows and screenshots
+Chromium and iPhone WebKit exercise actual Gym keypad entry, set completion and
+Finish Session navigation; the normal gated importer; and committed Session Complete
+PR evidence. Technique/known-cohort/unresolvable-source Gym completions have no award
+card. Failed Gym evidence persistence stays open, leaves the complete DB unchanged
+and succeeds on retry. Four normal award screenshots and exclusion screenshots are
+in the private artifact directory; their exact paths are listed in the summary.
+No public V2 import screen exists, so import screenshots show the committed session.
+All four award screenshots were visually inspected. Existing mobile global navigation
+overflow and older general PR presentation issues remain outside this slice.
+
+17. Intentional prior non-award assertion changes
+technique-workout-v2: prsComputed is true for every successful evaluation; only the
+ordinary/mixed/ordinary-override fixtures expect PR rows; exclusions still expect zero.
+Their session prsJson must exactly match committed hits, including an empty array.
+technique-recording-workflow: its two completed ordinary135lb observations now award;
+technique115lb observations remain excluded. Snapshot/default assertions are retained.
+structured-personal-records: normal Gym completion now awards directly; removed the
+manual synthetic award + manual prsJson write previously used to illustrate UI.
+structured-personal-records-lifecycle: import awards once; subsequent preview/service
+processing has no improvement. Existing analytical/restore/default equality remains.
+Training Exposure, Strength Signal, comparable-strength and cross-consumer lifecycle
+fixtures now expect the one imported135x12 record and prsComputed=true. All analytical
+assertions remain unchanged. No unrelated assertion or timeout was weakened.
+
+18. Exact frozen historical invariance
+Backup SHA256 before/after:
+2FD4B08B5A22A58D7A4924A7FBCF74F87E223044B38F84E154632CA813739B39.
+Frozen2026-11-27T13:51:00.000Z; America/New_York. Both engines preserve all restored
+records,223 historical PRs including every field/source/timestamp,5608sets,
+89 historical technique records,0 technique qualifying exposure,563 controls,
+counts18/134/152/358/1213/3120,Strength5.328475006325869,
+prior9.764967901141615,delta-4.436492894815746,170 exact scoring/display identities,
+569 Gym references,298 historical PR sessions/2698 eligible observations,
+Watch/Moderate Coach status/confidence,102275-character complete export,0 new metadata.
+Full Metrics/State/Report/export,52-week values and scoring inputs/ledgers, corrected
+contributors, exposure, progression/cohorts/preservation, anchors/benchmarks/goals,
+cardio proximity and coaching guardrails compare exactly to retained D.4.3 evidence.
+Committed1b216e6 preview and progression modules provide immediate-baseline comparisons
+with import redirection only. Historical PR audit evaluation is strictly read-only.
+
+19. Regression and production-capability verification
+Exact test counts/failure classifications are in summary.reports. Reused existing
+focused policy, persistence, analytical lifecycle, legacy PR, V1 import, duplicate and
+Coach Export suites, plus the frozen audit and production-style negative gates.
+No unrelated exhaustive application suite was run. Public V1 parsers/contracts and
+all analytical implementation files are byte-equivalent to1b216e6 after newline
+normalization. Query/localStorage attempts cannot enable the guarded service.
+Preferences are not consulted by capability code. Production Vite DEV=false makes
+the same build-time expression false, even if a preference or E2E variable exists.
+
+20. Build, TypeScript and whitespace
+Production build passes with existing chunk-size/dynamic-import/Browserslist warnings.
+TypeScript retains230 diagnostics, exact normalized MULTISET equality against D.4.3;
+no introduced diagnostics and no general remediation. Tracked/new-file git whitespace
+checks pass. Private JSON contains full diagnostics and browser reports.
+
+21. Remaining activation dependencies
+E.1 must complete factual V2 measurement support without accidentally granting PR
+eligibility. Structured assisted PR directionality/raw-load semantics need explicit
+policy with Q.2. Duration/distance factual support does not authorize new PR categories.
+E.2 must present retained unsupported/cohort/source reasons economically and preserve
+quiet expected technique exclusions. Q.2 owns full cohort-aware PR representation,
+historical reconciliation, RDL provenance, orphan/reassignment concerns and older PR UI.
+E.3 must explicitly approve any constrained activation, including unverified unknown
+comparisons, withheld source metrics and intentionally unsupported award semantics.
+
+22. Updated activation readiness
+Supported ordinary unknown eligibility: READY within the isolated gate.
+Actual normal gated Gym awards: READY within the isolated gate.
+Actual normal gated V2 awards: READY within the isolated gate.
+Technique/practice/control and invalid metadata exclusions: READY.
+Known cohorts: INTENTIONALLY NON-AWARDING; Q.2/E.3 dependency.
+Unknown compatibility: SUPPORTED WITH UNVERIFIED EXECUTION limitation; E.3 review.
+Source reconciliation: CONSTRAINED PER METRIC; Q.2 implementation/E.2/E.3 review.
+Structured assisted semantics: UNSUPPORTED; E.1/Q.2/E.3 dependency.
+Duration/distance categories: UNSUPPORTED, no categories authorized here.
+Transaction/duplicate safety: READY for the gated workflows.
+Historical correction: READY without automatic recomputation or repair.
+Backup/restore: READY for literal preservation.
+Legacy compatibility: READY with unchanged kernel and frozen behavior.
+Session PR presentation: READY for committed supported awards; E.2/Q.2 limitations.
+Final production activation: BLOCKED, NOT AUTHORIZED by D.4.4.
+
+23. Limitations and unexpected findings
+No broader data-model dependency was needed for narrowly supported operational awards.
+The PR service still requires safe metric source evidence; it cannot retain a known
+cohort. Detailed limitation results are returned, not persisted in a new session field.
+First keypad fixture incorrectly included a second pending blank set; fixed the
+fixture, preserving the existing finish guard. A negative-gate fixture route initially
+missed its new query string and loaded app seeding; corrected the route wildcard and
+retained the full DB comparison. Vite's first sandboxed dependency scan was denied;
+the approved outside-sandbox rerun succeeded. Additional baseline/intermittent/test
+environment findings and their exact dispositions are recorded in the summary.
+Older Gym and V1 fixtures require PLAYWRIGHT_BASE_URL in addition to the config's
+baseURL. Initial wrong-origin runs were superseded by explicit5192 reruns; the
+partial initial V1 run was interrupted and excluded from acceptance counts.
+The old read-only keypad fill failure is unchanged and reuses its prior baseline
+reproduction. The iPhone MPS scoped-locator failure reproduces on untouched1b216e6,
+whose failure snapshot contains the expected text. Legacy iPhone finish review/
+navigation intermittency reproduces in2/3 baseline repetitions; an isolated current
+rerun passes. Structured checkbox completion intermittency also passes its configured
+rerun unchanged. Six CSV catalog-count scenarios in both engines reproduce on
+untouched1b216e6: the existing E2E Test Exercise makes expected catalog counts too
+small. The Paste Workout alias catalog-count issue reuses the accepted D.4.2
+reproduction with unchanged source/test. No unrelated assertion or timeout changed.
+
+24. Recommended E.1 implementation approach
+Inventory factual measurement gaps at parser, preview, validated persistence and
+recording boundaries first. Extend only explicitly approved measurement grammar,
+retaining measurements/snapshots and atomic commit behavior. Keep the PR service as
+the sole award boundary: new factual duration/distance/assisted observations must not
+silently become weighted-reps ordinary awards. Specify units, finite-value/range,
+bodyweight/assistance conventions and round-trip expectations before implementing.
+Resolve assisted PR directionality with Q.2 or retain an explicit limitation for E.3.
+Reuse normal-workflow, rollback, duplicate, restore, capability and frozen audits.
+Do not change category definitions, historical records, Coach handoff or production
+activation without the separately authorized slices and review.
+
+Reproduction
+node scripts/prepare-i7d44-baseline.mjs
+VITE_E2E=1 npm run dev -- --host 127.0.0.1 --port 5192 --strictPort
+Use playwright.technique-pr.config.ts and PLAYWRIGHT_BASE_URL=http://127.0.0.1:5192
+for older fixtures. IRONFORGE_I7D44_AUDIT=1 enables the frozen audit. An ordinary
+non-E2E server on5193 is selected with IRONFORGE_I7D43_BASE_URL for negative gates.
+node scripts/summarize-i7d44-verification.mjs verifies and regenerates the summary.
+Private artifacts: C:/Users/jeffa/AppData/Local/Temp/ironforge-i7d44-review/.
+Stop after I.7.D.4.4 and await review. No commit, push or deploy.
+
+Verified result ledger (generated from browser JSON reports)
+initial: 70 passed; 0 classified failures; 0 skipped; 0 flaky.
+operational-acceptance: 24 passed; 0 classified failures; 0 skipped; 0 flaky.
+regression: 374 passed; 8 classified failures; 0 skipped; 0 flaky.
+regression-rerun: 6 passed; 4 classified failures; 0 skipped; 0 flaky.
+finish-final: 1 passed; 0 classified failures; 0 skipped; 0 flaky.
+baseline-reproduction: 1 passed; 1 classified failures; 0 skipped; 0 flaky.
+baseline-finish: 1 passed; 2 classified failures; 0 skipped; 0 flaky.
+v1-final: 276 passed; 14 classified failures; 0 skipped; 0 flaky.
+baseline-v1: 10 passed; 12 classified failures; 0 skipped; 0 flaky.
+frozen: 2 passed; 0 classified failures; 0 skipped; 0 flaky.
+disabled-final: 6 passed; 0 classified failures; 0 skipped; 0 flaky.
+Build passed; TypeScript230/230 exact normalized multiset; whitespace passed.

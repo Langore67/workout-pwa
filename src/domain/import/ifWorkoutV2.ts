@@ -4,12 +4,17 @@ import { inspectIfWorkoutContract } from './ifWorkoutContract';
 import { resolvePerformedTrainingContract, validateTechniqueDesignation, type TechniqueDesignation } from '../sets/techniqueTrainingContract';
 import { assertUsableResolution, canonicalTrainingExerciseId } from '../sets/persistedTrainingIntent';
 import { addTrainingIntentSet, setOccurrenceTrainingIntent } from '../sets/trainingIntentRepository';
+import { computeAndStorePRsForSession } from '../../prs';
+import { parseV2Measurement, validateV2MeasurementBinding, v2LoadMeaning, type V2Measurement } from './ifWorkoutV2Measurements';
+import { decideTrainingEligibility } from '../sets/techniqueTrainingContract';
+import { captureTrainingIntentContext } from '../sets/persistedTrainingIntent';
+import { resolvePRCandidate, ordinaryPRAwardCompatibility } from '../sets/personalRecordEligibility';
 
 /** Not advertised or connected to any recording UI. Never enable in a production
  * build before analytical intent integration AND PR safety have been accepted. */
 export const V2_ISOLATED_IMPORT_ENABLED = import.meta.env.DEV && import.meta.env.VITE_E2E === '1';
 export type V2Step = { line: number; defaults: TechniqueDesignation } | {
-  line: number; set: Pick<SetEntry, 'setType' | 'weight' | 'reps' | 'rir' | 'notes'>; override?: TechniqueDesignation;
+  line: number; rawLine: string; measurement: V2Measurement; set: Pick<SetEntry, 'setType' | 'weight' | 'reps' | 'seconds' | 'distance' | 'distanceUnit' | 'rir' | 'notes'>; override?: TechniqueDesignation;
 };
 export type V2Exercise = { name: string; line: number; steps: V2Step[] };
 export type V2Workout = { formatVersion: 2; session: string; date: string; start?: string; end?: string; notes?: string; exercises: V2Exercise[] };
@@ -24,6 +29,28 @@ function designation(raw: unknown, line: number, exercise: string): TechniqueDes
   const validated = validateTechniqueDesignation(raw);
   if (validated.state !== 'valid') throw new V2ImportError(line, validated.issues.map(i => i.message).join(' '), exercise);
   return validated.value!;
+}
+
+function setOverrideSuffix(tail: string, line: number, exercise: string): { tail: string; override?: TechniqueDesignation } {
+  if (!/^\s*;/.test(tail)) return { tail };
+  const intro = tail.match(/^\s*;\s*Intent:\s*/);
+  const json = intro ? tail.slice(intro[0].length) : '';
+  if (!json.startsWith('{')) throw new V2ImportError(line, 'Intent requires a JSON object.', exercise);
+  let depth = 0, quoted = false, escaped = false;
+  for (let index = 0; index < json.length; index++) {
+    const char = json[index];
+    if (quoted) {
+      if (escaped) escaped = false;
+      else if (char === '\\') escaped = true;
+      else if (char === '"') quoted = false;
+    } else if (char === '"') quoted = true;
+    else if (char === '{') depth++;
+    else if (char === '}' && --depth === 0) {
+      try { return { override: designation(JSON.parse(json.slice(0, index + 1)), line, exercise), tail: json.slice(index + 1) }; }
+      catch (e) { throw new V2ImportError(line, (e as Error).message, exercise); }
+    }
+  }
+  throw new V2ImportError(line, 'Malformed Intent JSON object.', exercise);
 }
 
 /** Strict V2 grammar, separate from permissive legacy parsers. Header validation
@@ -70,35 +97,34 @@ export function parseIfWorkoutV2(text: string): V2Workout {
       else exercise.steps = [next]; // No performed work exists yet; initial defaults are freely editable.
       continue;
     }
-    const set = raw.trimStart().match(/^(warmup|work|drop|failure|practice|technique|corrective|mobility|conditioning|test)\s+(BW|\d+(?:\.\d+)?)x(\d+)(?:\s+@(\d+(?:\.\d+)?))?(.*)$/i);
+    const set = raw.trimStart().match(/^(warmup|work|drop|failure|practice|technique|corrective|mobility|diagnostic|rehab|conditioning|cardio|test)\s+(.+)$/i);
     if (set) {
       if (!exercise) throw new V2ImportError(line, 'Set requires an exercise occurrence.');
       const kind = set[1].toLowerCase();
-      let tail = set[5], override: TechniqueDesignation | undefined;
-      const overrideMatch = tail.match(/^\s*;\s*Intent:\s*(\{.*\})(\s*\|.*)?$/);
-      if (overrideMatch) {
-        try { override = designation(JSON.parse(overrideMatch[1]), line, exercise.name); }
-        catch (e) { throw new V2ImportError(line, e instanceof Error ? e.message : 'Malformed override.', exercise.name); }
-        tail = overrideMatch[2] ?? '';
-      }
+      const split = set[2].search(/\s*;\s*Intent:|\|/);
+      const measurementText = split < 0 ? set[2] : set[2].slice(0, split);
+      let { tail, override } = setOverrideSuffix(split < 0 ? '' : set[2].slice(split), line, exercise.name);
       if (tail.trim() && !/^\s*\|/.test(tail)) throw new V2ImportError(line, 'Unexpected set suffix; use ; Intent: JSON or | raw notes.', exercise.name);
       const prefix: TechniqueDesignation | undefined = kind === 'practice' || kind === 'technique'
         ? { objective: 'technique_development', exposure: 'practice' }
-        : kind === 'corrective' || kind === 'mobility' ? { exposure: 'control' }
-          : kind === 'conditioning' || kind === 'test' ? { exposure: kind } : undefined;
+        : ['corrective', 'mobility', 'diagnostic', 'rehab'].includes(kind) ? { exposure: 'control' }
+          : kind === 'conditioning' || kind === 'cardio' ? { exposure: 'conditioning' } : kind === 'test' ? { exposure: 'test' } : undefined;
       if (prefix && override && Object.keys(prefix).some(k => k in override! && (override as Record<string, unknown>)[k] !== (prefix as Record<string, unknown>)[k])) throw new V2ImportError(line, 'Override conflicts with explicit set prefix.', exercise.name);
       override = prefix || override ? { ...prefix, ...override } : undefined;
+      let measurement: V2Measurement;
+      try { measurement = parseV2Measurement(measurementText); }
+      catch (e) { throw new V2ImportError(line, (e as Error).message, exercise.name); }
+      const notes = tail.trim() ? tail.replace(/^\s*\| ?/, '') : undefined;
+      const storedNotes = [notes, measurement.perSide ? 'per-side' : undefined].filter(value => value !== undefined).join(' | ');
       const row: Extract<V2Step, { set: unknown }>['set'] = {
         setType: kind === 'warmup' ? 'warmup' : kind === 'drop' ? 'drop' : kind === 'failure' ? 'failure' : 'working',
-        ...(set[2].toUpperCase() === 'BW' ? {} : { weight: Number(set[2]) }), reps: Number(set[3]),
-        ...(set[4] === undefined ? {} : { rir: Number(set[4]) }),
-        ...(tail.trim() ? { notes: tail.replace(/^\s*\| ?/, '') } : {}),
+        ...measurement.fields,
+        ...(storedNotes ? { notes: storedNotes } : {}),
       };
-      if (!row.reps || !Number.isFinite(row.reps) || !Number.isFinite(row.weight ?? 0) || !Number.isFinite(row.rir ?? 0)) throw new V2ImportError(line, 'Invalid set measurement.', exercise.name);
-      exercise.steps.push({ line, set: row, ...(override ? { override } : {}) }); continue;
+      exercise.steps.push({ line, rawLine: raw, measurement, set: row, ...(override ? { override } : {}) }); continue;
     }
     // Unknown directive / malformed set MUST NOT turn into an exercise heading.
-    if (value.includes(':') || /^(Objective|Exposure|Execution|warmup|work|drop|failure|practice|technique|corrective|mobility|conditioning|test|diagnostic|rehab|planned)\b/i.test(value) || value.startsWith('-')) throw new V2ImportError(line, 'Unsupported directive or malformed set.');
+    if (value.includes(':') || /^(Objective|Exposure|Execution|warmup|work|drop|failure|practice|technique|corrective|mobility|conditioning|test|diagnostic|rehab|cardio|planned)\b/i.test(value) || value.startsWith('-')) throw new V2ImportError(line, 'Unsupported directive or malformed set.');
     const name = value;
     exercise = { name, line, steps: [{ line, defaults: ordinary() }] };
     result.exercises.push(exercise); defaults = ordinary();
@@ -130,9 +156,24 @@ export async function previewIfWorkoutV2(text: string, bindings: V2Binding[]) {
         catch (e) { throw new V2ImportError(step.line, (e as Error).message, exercise.name); }
       }
       else {
+        const canonicalExercise = exercises.find(e => e.id === binding.exerciseId)!;
+        try { validateV2MeasurementBinding(step.measurement, track, canonicalExercise); }
+        catch (e) { throw new V2ImportError(step.line, (e as Error).message, exercise.name); }
         const resolution = resolvePerformedTrainingContract({ exerciseId: binding.exerciseId, track, set: step.set, performedExercise: defaults, setOverride: step.override });
         try { assertUsableResolution(resolution); } catch (e) { throw new V2ImportError(step.line, (e as Error).message, exercise.name); }
-        observations.push({ line: step.line, resolution });
+        // Model the same completed context in memory to reuse PR eligibility.
+        // This neither persists a set nor evaluates/proposes any PR record.
+        const item = { id: 'v2-preview-' + index, sessionId: 'v2-preview', trackId: track.id, orderIndex: index, createdAt: 1,
+          trainingIntent: { contractVersion: '1.0.0' as const, exerciseId: binding.exerciseId, designation: defaults } };
+        const candidateSet: SetEntry = { ...step.set, id: 'v2-preview-set-' + step.line, sessionId: item.sessionId, trackId: track.id, createdAt: 1, completedAt: 1,
+          trainingIntent: { contractVersion: '1.0.0', occurrenceId: item.id, ...(step.override ? { override: step.override } : {}) } };
+        candidateSet.trainingIntent!.snapshot = { capturedAt: 1, operation: 'completion', context: captureTrainingIntentContext(candidateSet, item, track, binding.exerciseId) };
+        const prCandidate = resolvePRCandidate({ set: candidateSet, track, exercises, sessionItems: [item] });
+        observations.push({ line: step.line, rawLine: step.rawLine, measurement: step.measurement, fields: step.set,
+          canonicalExerciseId: binding.exerciseId, trackId: track.id, trackingMode: track.trackingMode, metricMode: canonicalExercise.metricMode,
+          loadMeaning: v2LoadMeaning(step.measurement, canonicalExercise), ...(v2LoadMeaning(step.measurement, canonicalExercise) === 'assistance' ? { assistanceMagnitude: Math.abs(step.set.weight!) } : {}),
+          override: step.override, resolution, intentEligibility: decideTrainingEligibility(resolution), prCandidate,
+          prCompatibility: ordinaryPRAwardCompatibility(prCandidate, []), recordComparison: 'not_evaluated_preview_read_only' as const });
       }
     }
     occurrences.push({ exercise, binding, observations });
@@ -145,7 +186,7 @@ export async function previewIfWorkoutV2(text: string, bindings: V2Binding[]) {
  * URL parameter, storage flag or production UI can activate this path. */
 export async function importIfWorkoutV2ForIsolatedTest(text: string, bindings: V2Binding[], capability: { isolatedTest: true }) {
   if (!V2_ISOLATED_IMPORT_ENABLED || capability?.isolatedTest !== true) throw new V2ImportError(1, 'Version 2 import is inactive pending analytical and PR safety integration.');
-  return db.transaction('rw', [db.exercises, db.tracks, db.sessions, db.sessionItems, db.sets], async () => {
+  return db.transaction('rw', [db.exercises, db.tracks, db.sessions, db.sessionItems, db.sets, db.trackPrs], async () => {
     const { workout, occurrences } = await previewIfWorkoutV2(text, bindings);
     const clock = (time = '12:00') => new Date(`${workout.date}T${time}:00`).getTime();
     const startedAt = clock(workout.start), endedAt = clock(workout.end ?? workout.start);
@@ -162,6 +203,8 @@ export async function importIfWorkoutV2ForIsolatedTest(text: string, bindings: V
         else await addTrainingIntentSet({ ...step.set, id: uuid(), sessionId, trackId, createdAt: startedAt + sequence++, completedAt: endedAt }, id, step.override);
       }
     }
-    return { sessionId, setCount: sequence, prsComputed: false as const };
+    const prEvaluation = await computeAndStorePRsForSession(sessionId, { structuredWorkflow: 'v2Import' });
+    await db.sessions.update(sessionId, { prsJson: JSON.stringify(prEvaluation.hits) });
+    return { sessionId, setCount: sequence, prsComputed: true as const, prEvaluation };
   });
 }

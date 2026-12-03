@@ -1,0 +1,250 @@
+I.7.D.4.2 — Cross-consumer analytical consistency
+Baseline: c5aa271, accepted D.4.1, clean initial working tree on
+feature/coach-export-tightening. No commit, push or deployment in this slice.
+
+1. Executive summary
+Gym references now use the accepted candidate and pairwise cohort boundaries for
+structured observations. Historical metadata-free Gym selection keeps its original
+metric, stored-type, session-date, ordering and tie behavior. Aggregate evidence
+retains deterministic exercise-scoped cohort composition from the admitted ledger.
+The standalone MPS page uses canonical comparable/Lean Preservation assessments
+when structured records exist. Score mathematics and historical data are unchanged.
+
+2. Files
+Added src/domain/strength/gymStrengthReference.ts,
+src/domain/coaching/structuredStrengthPresentation.ts,
+src/strength/strengthPopulationContext.ts; tests/strength-cross-consumer.spec.ts,
+tests/strength-cross-consumer-production.spec.ts; playwright.technique-consistency.
+config.ts; scripts/prepare-i7d42-baseline.mjs and summarize-i7d42-verification.mjs;
+this document and docs/verification/i7d42-summary.json.
+Modified src/progression.ts; pages/GymPage.tsx, GymPageLegacy.tsx,
+SessionDetailPage.tsx, MpsPage.tsx, PerformanceDashboardPage.tsx;
+strength/Strength.ts and strength/strengthComparabilityEvidence.ts.
+The summary JSON is the final file/check inventory and verification record.
+
+3. Targeted dependency inventory
+Canonical analytical eligibility:
+- Strength.ts: D.2 aggregate scored ledger, all current/prior/weekly snapshots.
+- strengthContributors.ts: D.4.1 ledger projection only; no reconstruction.
+- domain/progression/exerciseProgressionContext.ts: D.3 comparison candidates,
+  same canonical exercise and compatible cohort groups, session observations.
+- strengthComparabilityEvidence.ts: D.3 direct/stale/insufficient evidence;
+  snapshot counts/identities/exposure independent of aggregate direction.
+- strength/v2/computeStrengthSignalV2.ts: D.3 anchors/benchmarks/carry exception.
+- domain/goals/strengthGoalProgress.ts: D.3 current compatible and historical best.
+- lib/coachExport/cardioStrengthInterferenceContext.ts: D.3 comparable pairs.
+- progression.ts getBestSessionLastNDays: Gym recent best; now D.3 candidate and
+  compatibility adapter for structured context. Existing suggestionFromBest and
+  buildWeightedRepsProgressionPlan remain metric-specific recommendation logic.
+- domain/coaching/nextWorkingRecommendation.ts: consumes already selected numeric
+  references; weighted-reps/track/measurement gates and progression rules unchanged.
+- GymPage.tsx: current-exercise Coach snapshot and exercise-card recommendations
+  both pass target session identity. Previous-session tap-to-prefill now filters
+  through the same compatibility boundary before choosing a prior session.
+- GymPageLegacy.tsx: reachable legacy route references use the same boundary;
+  its existing structured-write rejection remains intact.
+- SessionDetailPage.tsx: its associated recommendation/snapshot supplies occurrence
+  session identity; raw historical rows and measurements remain factual.
+
+Factual History / legitimate metric-specific behavior:
+- ExercisesPage.tsx: progression summary and charts consume D.3 progression;
+  session rows, raw best recorded performances and record tiles remain factual.
+  PR-labeled record presentation belongs to D.4.3/Q.2, not recommendation selection.
+- HistoryPage, SessionDetailPage, SessionCompletePage, DevDiagnosticsPage and
+  Gym finish review stored-type counts describe recorded work or completion/RIR
+  checks, not standard-strength candidates. They are deliberately unchanged.
+- PerformanceDashboardPage volume timelines are factual completed stored-working
+  volume. They do not replace canonical Training Exposure or score exposure.
+- strengthBuildingSessions.ts, currentMovementFocus.ts and exerciseVocabulary.ts
+  select factual recent activity and transport observations, not ordinary strength
+  benchmarks. D.3 anchorIntelligence supplements activity with productive structured
+  exposure; benchmark date still comes from eligible ordinary evidence. Existing
+  name-based activity/family vocabulary is not an intent resolver or direct comparator.
+- Track/exercise selection and reusableTrackWorkflow identify exercises/prescriptions;
+  they do not infer an execution cohort or select a comparable strength benchmark.
+- ExerciseCardBase.tsx has no importing consumer; its dormant independent helpers
+  are not an active reference path. Reconnecting it would require the same boundary.
+
+Aggregate interpretation:
+- BodyPage/Phase Quality, leanPreservationComposite, coachIntelligence, Coach State
+  and Coach Report already distinguish direct comparison from aggregate direction.
+  No status thresholds, independent priorities or progression guardrails changed.
+- StrengthPage uses the canonical snapshot/trend and D.3 anchor values. Its aggregate
+  trend labels describe the score, not a verified direct exercise comparison.
+- PerformanceDashboardPage retains formulas/layout and D.4.1 contributor ledger;
+  structured-data summaries explicitly scope direction to the aggregate population.
+- Standalone MpsPage had an independent aggregate-to-preservation interpretation.
+  Its new-record presentation now consumes existing canonical assessments (section12).
+- Information-registry copy and existing historical aggregate wording remain for
+  E.2 presentation review; no general information-icon changes are made here.
+
+PR inventory, deferred D.4.3/Q.2:
+prs.ts computeAndStorePRsForSession, finalizeSession.ts richer legacy PR path,
+components/SessionPRs.tsx, ExercisesPage record tiles, trackPrs and session PR
+transport. These have independent historical stored-working/performance rules.
+Existing gated import/recording/finalization bypass and PR isolation remain required.
+No PR eligibility, awards, stored records or recomputation changes occur here.
+
+4. Gym eligibility integration
+compatibleGymReferenceSets is a consumer adapter, not an intent resolver or scoring
+engine. It delegates D.1 canonical completed context, B eligibility, D.3 candidate
+and pairwise compatibility. Existing callers still own metric/time/session gates.
+Ordinary productive working and accepted unspecified/productive policy are possible
+candidates; technique/productive, practice, control, conditioning, test, warmup,
+drop/failure, invalid/incomplete/conflicting context fail closed for structured work.
+The completed effective snapshot wins even after current occurrence defaults change.
+No measurements, RIR, exercise names or natural-language observations infer purpose.
+
+5. Execution-cohort reference selection
+Target context is resolved as an incomplete prospective working set against its
+explicit session occurrence. No historical cohort is assigned to the occurrence.
+Same known cohort permits candidates; different known and known/unknown do not.
+Unknown/unknown remains practical ordinary comparison with an unverified limitation.
+Different canonical exercises cannot become direct references. Missing/ambiguous
+or malformed structured target context supplies no ordinary recommendation.
+The reference is occurrence-scoped; this does not add a per-set recommendation
+algorithm for an override inside a technique-designated occurrence.
+
+6. Technique-focused occurrences
+The ordinary recent-best panel and tap-to-prefill do not supply a standard strength
+reference for a technique-designated occurrence. Existing entries and prescriptions
+are retained. There is no percentage reduction, technique-specific progression,
+track rewrite, historical reassignment, cohort creation or PR computation.
+Factual technique observations remain available in existing History, independently.
+
+7. No compatible reference
+No best value or load is fabricated. The existing empty-reference recommendation
+has null targetWeight. Structured Gym occurrences say no compatible ordinary strength
+observation. Compatible results can state unverified equivalence and identify other
+historical observations excluded for cohort incompatibility. Existing prescribed
+and manually entered values are not rewritten; the synthetic manual77lb set survives.
+
+8. Factual History
+No history renderer, raw set/session data, notes or measurements is removed or
+retrospectively classified. Full frozen all-table equality is independently checked.
+Analytical recommendation filtering does not delete factual performances.
+
+9–10. Aggregate interpretation and mixed cohorts
+strengthPopulationContext projects the admitted scored ledger into sorted canonical
+exercise groups with known cohort IDs and exact set IDs, separate unknown set IDs,
+scoring count/recency and validated technique/productive-technique excluded IDs.
+Unknown is not a shared verified cohort. Different exercises' cohort IDs are never
+compared as if they conflict. strengthPopulationChange compares cohort counts and
+unknown counts within each exercise, alongside the existing exercise/pattern/exposure
+and bodyweight population-change evidence. It never produces a capability direction.
+Snapshot evidence includes this optional structure only when new records exist.
+Strength.ts retains the SAME ledger for comparison snapshots even when the new
+records lie outside that snapshot window. This one evidence-retention condition
+changes no filter, timing rule, score, input, normalization, weight or formula.
+There is no new aggregate score, cohort score, severity threshold or causal claim.
+
+11. Rolling-window results
+Three ordinary sessions43/36/29days ago followed by technique21/14/7/1days ago:
+the earlier ledger has3 ordinary observations and the current ledger has0. Productive
+technique remains recorded Training Exposure. The existing aggregate becomes0 from
+missing eligible pattern evidence; no technique observation is inserted as zero.
+D.3 retains stale ordinary context and insufficient current comparable evidence;
+lower-comparison count is0. Historical benchmarks retain actual dates. Neither loss
+nor preservation is inferred. Full per-browser evidence is in rolling JSON artifacts.
+
+12. Downstream interpretation
+Canonical Phase Quality, Lean Preservation and Coach decisions/guardrails are reused
+unchanged. For new records, standalone MPS projects canonical Lean Preservation and
+comparable assessment instead of its old aggregate-only capability inference. A Poor
+canonical body/lean-risk result remains At Risk with negative evidence even if direct
+strength evidence is insufficient. Strong without maintained/improving direct evidence
+cannot become Preserved. Existing confidence is sourced from canonical Lean Preservation;
+no aggregate-derived numerical confidence is carried into this new interpretation.
+No new judgment threshold is added. Metadata-free MPS follows the original branch.
+Historical display wording that would change metadata-free coaching is deferred to
+separate presentation approval; it is not silently corrected in this slice.
+
+13. Contributor correction protection
+Actual and displayed current scoring observations remain170, with exact identities.
+The D.4.1 projection is unchanged. The12 technique and11 timing extras remain excluded
+from scoring display and preserved in History. All52 weekly admitted ledgers and
+current/prior full-precision inputs are compared to retained committed D.4.1 evidence.
+
+14. Focused synthetic scenarios
+RDL135 ordinary /125 technique /155x10 technique /45 practice: ordinary recent best
+stays135; the high technique observation cannot become a recommendation or contributor.
+Trap-style A285/B245,B255/newC/unknown/technique targets select compatible history
+only. A/B/unknown remain explicit; noC reference is fabricated. Completed default
+changes, explicit ordinary correction, same measurements/different objective, invalid
+metadata/wrong exercise cohort, legacy exact tokens and raw prose are covered.
+Additional bench/squat/row/pull-up/accessory/unilateral/assisted/duration/distance
+fixtures retain their existing metric gates. In particular Gym's old best-session
+selector excludes negative loads and requires numeric weight/reps; the separate
+assisted recommendation helper's existing behavior is not rewritten.
+
+15. End-to-end lifecycle
+The six-set gated V2 contract fixture and equivalent gated recording are compared
+through persisted completed snapshots, D.1 exposure, D.2 scored ledger/contributors,
+D.3 progression/anchors/goals/preservation and Gym references. Four productive hinge
+events, one practice control, two ordinary scoring observations and135lb recent best.
+Backup/restore and later default changes preserve the same effective evidence.
+Validated completed correction is separately tested. PR tables remain empty and
+import prsComputed=false. There is no production activation.
+
+16–20. Frozen/browser/build/diagnostic/whitespace verification
+Final exact results are in docs/verification/i7d42-summary.json; identity-level/full
+protected evidence is in the private review artifact directory. Backup hashes are
+checked before and after. Immediate source baseline is c5aa271. Exact comparisons
+cover Metrics/State/Report/text,52 weekly values and scoring ledgers,current/prior,
+corrected contributors, all-table DB records, exposure/comparable/benchmark/goal/
+cardio/PR/coaching inputs. Each historical Gym track's5-day reference is compared
+against a generated unmodified git-show c5aa271 progression module.
+Screenshots cover compatible, unavailable and technique Gym occurrences on desktop
+Chromium and iPhone WebKit. Existing narrow Gym row overflow remains out of scope.
+Production build and normalized TypeScript diagnostic MULTISET are checked against
+D.4.1's230 diagnostics. Tracked and all new-file whitespace checks are included.
+Known unrelated History/template assertions are not weakened or changed.
+
+21–22. Remaining dependencies and production boundary
+Independent metric gates, factual activity/history, historical Gym compatibility,
+and PR paths are classified in section3. PR safeguards remain the next activation
+blocker; dormant ExerciseCardBase must not be reconnected without integration.
+E.2 must review broader information copy and display of cohort/population limitations.
+Public V2, structured recording/corrections, cohort management and Gym Coach return
+instructions remain disabled. Existing DEV && VITE_E2E=1 isolated gates unchanged.
+No schema, taxonomy, reporting period, import grammar, historical record, migration,
+maintenance, backfill, PR recomputation or production operation is introduced.
+
+23. Limitations and unexpected findings
+Legacy Gym retains its historical stored-working behavior, including historical
+exact technique-token rows where that selector previously admitted them; structured
+observations fail closed. This explicit compatibility exception avoids changing
+metadata-free recommendations without authorization. It is distinct from Strength
+Signal, which has always excluded those historical technique rows.
+MPS independent aggregate interpretation was the only additional active capability
+inference found requiring new-record correction. General legacy copy is deferred.
+Initial new fixtures used the wrong correction API argument and objective-control
+label; these fixture errors were fixed without weakening production assertions.
+Any final baseline/intermittent/introduced failures are listed in summary JSON.
+Final main regression:756 passed,2 opt-in skips,0 failures. Focused scenarios:22
+passed across both engines; final cohort/presentation/MPS reruns also pass.
+Frozen audits:2 passed. Ordinary-server capability checks:4 passed.
+V1 import regressions:100 passed,2 baseline failures. The alias-preservation test
+fails at line407 in both engines because E2E seeding adds Test Exercise to the
+expected one-row catalog. Both failures reproduce against an unmodified Git archive
+of c5aa271 on isolated port5191. Source/test hashes remain unchanged; no assertion
+is weakened. No introduced or intermittent failures remain. Build passes and the
+normalized TypeScript multiset remains exactly230/230. All whitespace checks pass.
+
+24. Recommended D.4.3 approach
+Inventory each PR writer and read-side record tile separately. Use completed canonical
+context and accepted cohort compatibility as explicit prospective safeguards while
+preserving historical PR rows and factual achievements. Keep measurement-specific
+record definitions independent from ordinary comparable performance; do not reset,
+reassign or recompute historical records. Exercise importer/recording/correction/
+restore/finalization transaction paths and prove existing no-side-effect isolation
+before proposing activation. Do not treat this slice as activation approval.
+
+Reproduction
+node scripts/prepare-i7d42-baseline.mjs
+Disposable server: VITE_E2E=1 npm run dev -- --host 127.0.0.1 --port 5192 --strictPort
+npx playwright test tests/strength-cross-consumer.spec.ts --config=playwright.technique-consistency.config.ts
+IRONFORGE_I7D42_AUDIT=1 enables strength-cross-consumer-production.spec.ts.
+Set PLAYWRIGHT_BASE_URL=http://127.0.0.1:5192 for older regression fixtures.
+node scripts/summarize-i7d42-verification.mjs regenerates the concise summary.
+Private artifacts: C:/Users/jeffa/AppData/Local/Temp/ironforge-i7d42-review/.
