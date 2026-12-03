@@ -1,0 +1,147 @@
+IronForge complete Coach Export format 2 — I.7.E.2.1
+
+Scope and interpretation
+Each export is independent. No external dictionary, program or prior export is
+needed. Current assessment, body, aggregate strength, comparable strength, anchors,
+goals, progression, cardio, programming, raw observations and Methods remain literal
+prose in their existing sections. Only Training Exposure's tables and shared
+classification definitions use the rules below. The export announces format 2
+inside that section. This is an EXPORT representation version, not IF Workout
+Format Version 2. Workout return instructions remain Version 1.
+
+Factual counts are evidence, not adequacy targets or prescriptions. Aggregate
+Strength Signal direction is not direct same-exercise capability change. Missing
+evidence is never zero. Partial recorded observations are not complete logging.
+The existing literal coaching interpretations/limitations remain authoritative.
+
+Table layout and identities
+Tables retain their heading, named columns and separator row. A pipe separates
+columns without padding. Read every row in header order; never shift empty columns.
+Identity/name cells are JSON. JSON escaping preserves quotes, Unicode, newlines,
+backslashes and literal pipes (\u007c). UUIDs are unchanged, not ranked or renumbered.
+null canonical ID means unresolved, not a new shared exercise identity.
+
+In canonical exercise rows, an empty Source ID means the same canonical ID (the
+base notation '='). A JSON null Source ID stays unknown. An empty Catalog means
+no catalog entry (the base '-'), not unknown laterality. Explicit catalog @i uses
+that row's identity/name and classification exercise laterality for catalog-wide
+entry i; @i:value overrides catalog laterality. Original catalog order is preserved
+by index. Catalog-only entries are printed separately, never treated as period
+exposure. Equal names, counts or notes do not merge identities or observations.
+
+Count-column defaults (summary and exercise tables only)
+Empty count cells, including omitted trailing columns, expand to '.'. This default
+applies only after the first count column named in that table's header. A literal
+'=' repeats the preceding COUNT cell in the same row. It cannot start a count row.
+Every identity/metric row is retained, including measured-zero rows. Period-boundary
+and catalog tables do not use count defaults.
+
+V1, V2, ... are exact shared COUNT-CELL templates, defined in the same export as
+Vn = JSON-string. Expand them at their own row identity and window. These share
+representation only: a value in WTD is still WTD evidence, never an R14 observation.
+References are printed only when the complete definition plus uses saves space.
+They do not select, rank, combine or drop evidence. IDs are local to this export.
+
+Reporting periods and coverage
+The six named columns are WTD (week to date), PFW (previous complete/full week),
+R14/R28/R90 (rolling 14/28/90 local-day windows) and ALL (all history). Weeks start
+Monday. Each export prints exact UTC endpoints, endpoint inclusivity, local dates,
+elapsed milliseconds, coverage and comparison semantics for current and previous
+periods. [a,b] includes both endpoints; [a,b) excludes the end. Starts are inclusive.
+Equivalent local progress is preserved across DST; equal elapsed milliseconds
+must not be assumed. ALL has no preceding comparison. These boundaries are literal
+canonical values, not calculated by the compact formatter.
+
+Hn definitions contain exact coverage objects; history coverage basis is printed.
+L references preserve canonical comparison limitations. D references preserve exact
+diagnostic strings, including unique exceptions and duplicate issue occurrences.
+
+Summary cells
+The base form is current/previous/signed-difference. '.' means measured 0/0/0.
+'-' is unavailable, never zero. '~N' retains N recorded observations while the
+comparison value is unavailable because of incomplete/partial period coverage.
+NofD retains the explicit numerator and denominator. Denominators remain printed;
+the verification decoder checks each against its own period's qualifying/control
+total. Units are sets or sessions, as the named canonical field specifies; no
+bilateral-equivalent or bodyweight normalization is introduced.
+
+If only C/P is printed, reconstruct its difference as available C minus available
+P, with '+' on positive results. If either operand is unavailable ('-' or '~N'),
+the difference is '-'. An explicitly printed third component overrides this rule.
+The formatter omits a difference only after checking exact agreement with this
+reconstruction; exceptional canonical differences are retained explicitly.
+
+Exercise cells
+The base form is C>P;delta. Each vector is ordered Q,K,SQ,SK: qualifying sets,
+control sets, side-specific qualifying sets, side-specific control sets. Missing
+TRAILING VECTOR entries are literal zero. z means four measured zeros; ~z means
+four recorded zeros with unavailable comparison values. '-' means four unavailable
+values, or the absence of a preceding period when used in P. '~N' retains recorded
+counts with unavailable comparison values. '.' expands to z>z;z only for two
+available measured-zero periods. Zero never means an absent identity or proof that
+all training was logged. Example: 3,0,3 means Q=3,K=0,SQ=3,SK=0.
+
+When ';delta' is omitted, reconstruct each component using available current minus
+available previous; any unavailable operand yields '-'. Four zero deltas encode z;
+four unavailable deltas encode '-'; otherwise omit trailing literal zero deltas.
+Explicit deltas override this rule. Example: 3>2 reconstructs 3>2;+1. A value '~3'
+still records three observations but cannot support an available comparison.
+
+Classification definitions
+C definitions retain origin and the entire classification object: taxonomy version,
+state, provenance, disposition/pattern/family where present, laterality, issues and
+any explicit exceptions. Laterality.exercise is catalog metadata; performedSet is
+performed-side evidence. They remain independent.
+
+If 'Class defaults = JSON-object' is printed, an ordinary Cn = JSON-object starts
+from those defaults and recursively overlays its explicit properties. Arrays replace
+whole arrays; null is literal null, never absence. Missing properties inherit only
+from the stated defaults. Keys absent from any corresponding class object are never
+silently supplied as defaults. Expand D references inside issues after inheritance.
+
+Cn = Cm + JSON-object instead starts from the complete earlier Cm and recursively
+overlays the JSON. It does NOT additionally inherit Class defaults. No inherited
+properties are deleted; such inheritance is used only when every base key exists
+in the target. Forward references and cycles are not emitted. All C identities
+remain explicit, even when their expanded objects share properties.
+
+Example (illustrative; actual exports define their own local references):
+Class defaults = {"origin":"legacy","classification":{"taxonomyVersion":"1.1.0","laterality":{"exercise":"unknown","performedSet":"unknown"}}}
+C1 = {"classification":{"state":"missing","issues":["D1"]}}
+C2 = C1 + {"classification":{"laterality":{"performedSet":"unilateral"}}}
+D1 = "Missing classification."
+V1 = "3>2"
+|Canonical ID|Exercise|Source ID|Class|Catalog|WTD|PFW|R14|R28|R90|ALL|
+|---|---|---|---|---|---|---|---|---|---|---|
+|"example-id"|"Example"||C2||V1|
+The source identity equals example-id; no catalog entry is asserted. WTD expands
+to 3>2;+1 in Q, with trailing vector zero components. PFW/R14/R28/R90/ALL are '.'
+because their trailing cells were omitted. This illustrates encoding, not a claim
+about any actual athlete's history or classification.
+
+Reconstruction order
+1. Read local definitions, table headers, periods and coverage.
+2. Expand C defaults or earlier-class inheritance, then D issue references.
+3. Fill empty source/catalog/count cells and omitted trailing COUNT columns.
+4. Expand V references and same-row '=' count repeats.
+5. Reconstruct omitted deltas, respecting availability and explicit exceptions.
+6. Apply the base vector/summary notation and catalog index rules above.
+No observations, identities, counts, classifications or periods are selected here.
+
+Raw observations and instructions
+All existing human observation text, order and displayed date/session/exercise/set
+associations remain literal and unchanged. Distinct observations with identical
+wording are retained independently. Their content is not compact-table syntax even
+if it resembles a heading or a V/C definition. Do not infer objective from prose.
+Existing status/confidence/freshness and analytical limitations outside Training
+Exposure retain their original literal wording. The default coaching protocol,
+customized instructions, handoff composition and Version 1 completion/return
+instructions are unchanged; no Version 2 return grammar is introduced.
+
+Verification scope
+The independent test decoder expands this notation into the existing format-1
+decoder, then compares the COMPLETE canonical exposure object. Outside Training
+Exposure, full text equality is required. JSON property order and table padding
+are presentation only; their original whitespace/order is not reconstructed.
+All original field meanings and displayed evidence remain recoverable. The decoder
+is a verification tool, not a prerequisite for Gym Coach operation.

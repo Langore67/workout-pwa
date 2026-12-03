@@ -1,7 +1,9 @@
 /** Independent test-only reader for the documented compact export, not a
  * production calculation or an alternate evidence model. No counts/deltas are
  * calculated: every observed value and nullable comparison is read from text. */
+import { expandCompactExposureTables } from './expandCompactExposureTables';
 export function decodeCompactTrainingExposure(text: string): any {
+  text = expandCompactExposureTables(text);
   const lines = text.split('\n');
   const definitions: Record<string, any> = {};
   for (const line of lines) {

@@ -1,6 +1,7 @@
 import type { TrainingExposureEvidence } from '../../domain/training/trainingExposureEvidence';
 import type { ExposureCountDifference, ExposurePeriodCounts, ExposureComparisonPeriod } from '../../domain/training/trainingExposureComparisons';
 import { MOVEMENT_TAXONOMY_VERSION } from '../../domain/training/movementTaxonomyContract';
+import { compactExposureTables } from './compactExposureTables';
 
 const periods = [['week_to_date', 'WTD'], ['previous_complete_week', 'PFW'], ['rolling_14_days', 'R14'], ['rolling_28_days', 'R28'], ['rolling_90_days', 'R90'], ['all_history', 'ALL']] as const;
 const label = (value: string) => value === 'anti_rotation' ? 'Anti-rotation' : value.replace(/([a-z])([A-Z])/g, '$1 $2').replaceAll('_', ' ').replace(/^./, c => c.toUpperCase());
@@ -117,5 +118,5 @@ export function formatTrainingExposureEvidence(evidence: TrainingExposureEvidenc
     ...table('Canonical exercise evidence', ['Canonical ID', 'Exercise', 'Source ID', 'Class', 'Catalog', ...periods.map(([, name]) => name)], exerciseRows),
     ...table('Catalog-only laterality (catalog-wide; no period exposure inferred)', ['Index', 'Canonical ID', 'Exercise', 'Exercise laterality'], evidence.catalogLaterality.flatMap((c, i) => catalogIndexes.has(i) ? [] : [[String(i), json(c.id), json(c.name), json(c.laterality)]])),
   );
-  return lines;
+  return compactExposureTables(lines);
 }

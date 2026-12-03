@@ -1,0 +1,5896 @@
+{
+  "slice": "I.7.E.2.1",
+  "baselineCommit": "5b45b4e",
+  "e1Committed": true,
+  "initialTreeClean": true,
+  "inventoryCompletedBeforeFormatterChanges": true,
+  "formatVersion": 2,
+  "sourceInvariance": {
+    "src/db.ts": true,
+    "src/dbBackup.ts": true,
+    "src/prs.ts": true,
+    "src/finalizeSession.ts": true,
+    "src/lib/coachExport/buildCoachExportMetrics.ts": true,
+    "src/lib/coachExport/formatCoachExportText.ts": true,
+    "src/lib/coachState/buildCoachState.ts": true,
+    "src/lib/coachReport/buildCoachReport.ts": true,
+    "src/lib/coachReport/formatCoachReportText.ts": true,
+    "src/domain/coaching/gymCoachHandoff.ts": true,
+    "src/domain/coaching/aiCoachingProtocol.ts": true,
+    "src/domain/import/ironForgeFormattingHelp.ts": true,
+    "src/lib/clipboard/copyTextToClipboard.ts": true,
+    "src/pages/ProgressPage.tsx": true,
+    "src/components/AICoachingPromptCard.tsx": true,
+    "src/domain/import/ifWorkoutV2.ts": true,
+    "src/domain/import/ifWorkoutV2Measurements.ts": true,
+    "src/domain/sets/recordingIntentWorkflow.ts": true
+  },
+  "backupHashBefore": "2FD4B08B5A22A58D7A4924A7FBCF74F87E223044B38F84E154632CA813739B39",
+  "backupHashAfter": "2FD4B08B5A22A58D7A4924A7FBCF74F87E223044B38F84E154632CA813739B39",
+  "frozenTimestamp": "2026-11-27T13:51:00.000Z",
+  "timezone": "America/New_York",
+  "sizeEvidence": {
+    "chromium": {
+      "before": {
+        "total": {
+          "characters": 102275,
+          "bytesUtf8": 102438,
+          "lines": 1331,
+          "estimatedTokens": 25569
+        },
+        "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+        "sections": [
+          {
+            "section": "IronForge Coach Export",
+            "characters": 58,
+            "bytesUtf8": 58,
+            "lines": 4,
+            "estimatedTokens": 15,
+            "percent": 0.056709850892202394
+          },
+          {
+            "section": "Current Context",
+            "characters": 1044,
+            "bytesUtf8": 1050,
+            "lines": 22,
+            "estimatedTokens": 261,
+            "percent": 1.0207773160596432
+          },
+          {
+            "section": "Goals",
+            "characters": 1570,
+            "bytesUtf8": 1596,
+            "lines": 34,
+            "estimatedTokens": 393,
+            "percent": 1.535076998288927
+          },
+          {
+            "section": "Performance",
+            "characters": 610,
+            "bytesUtf8": 611,
+            "lines": 11,
+            "estimatedTokens": 153,
+            "percent": 0.5964311904179908
+          },
+          {
+            "section": "Comparable Strength Preservation",
+            "characters": 1830,
+            "bytesUtf8": 1848,
+            "lines": 10,
+            "estimatedTokens": 458,
+            "percent": 1.7892935712539721
+          },
+          {
+            "section": "Recent Session Observations",
+            "characters": 24469,
+            "bytesUtf8": 24489,
+            "lines": 599,
+            "estimatedTokens": 6118,
+            "percent": 23.924712784160352
+          },
+          {
+            "section": "Body / Recovery",
+            "characters": 1912,
+            "bytesUtf8": 1929,
+            "lines": 43,
+            "estimatedTokens": 478,
+            "percent": 1.869469567342948
+          },
+          {
+            "section": "Training Signals (Recent Sessions)",
+            "characters": 36,
+            "bytesUtf8": 36,
+            "lines": 3,
+            "estimatedTokens": 9,
+            "percent": 0.03519921779516011
+          },
+          {
+            "section": "Stimulus / Coverage",
+            "characters": 195,
+            "bytesUtf8": 195,
+            "lines": 8,
+            "estimatedTokens": 49,
+            "percent": 0.19066242972378392
+          },
+          {
+            "section": "What's Working",
+            "characters": 46,
+            "bytesUtf8": 46,
+            "lines": 4,
+            "estimatedTokens": 12,
+            "percent": 0.044976778293815696
+          },
+          {
+            "section": "Watch Now",
+            "characters": 36,
+            "bytesUtf8": 36,
+            "lines": 4,
+            "estimatedTokens": 9,
+            "percent": 0.03519921779516011
+          },
+          {
+            "section": "Cardio",
+            "characters": 198,
+            "bytesUtf8": 198,
+            "lines": 7,
+            "estimatedTokens": 50,
+            "percent": 0.1935956978733806
+          },
+          {
+            "section": "Training Exposure / Schedule",
+            "characters": 249,
+            "bytesUtf8": 260,
+            "lines": 7,
+            "estimatedTokens": 63,
+            "percent": 0.24346125641652408
+          },
+          {
+            "section": "Training Exposure",
+            "characters": 64566,
+            "bytesUtf8": 64570,
+            "lines": 494,
+            "estimatedTokens": 16142,
+            "percent": 63.12979711561965
+          },
+          {
+            "section": "Aerobic Base Exposure",
+            "characters": 281,
+            "bytesUtf8": 285,
+            "lines": 6,
+            "estimatedTokens": 71,
+            "percent": 0.27474945001222195
+          },
+          {
+            "section": "Programming Context",
+            "characters": 4809,
+            "bytesUtf8": 4865,
+            "lines": 82,
+            "estimatedTokens": 1203,
+            "percent": 4.702028843803471
+          },
+          {
+            "section": "Next Workout Focus",
+            "characters": 20,
+            "bytesUtf8": 20,
+            "lines": 3,
+            "estimatedTokens": 5,
+            "percent": 0.01955512099731117
+          },
+          {
+            "section": "Progression Guardrails",
+            "characters": 83,
+            "bytesUtf8": 83,
+            "lines": 4,
+            "estimatedTokens": 21,
+            "percent": 0.08115375213884136
+          },
+          {
+            "section": "Methods / Definitions",
+            "characters": 263,
+            "bytesUtf8": 263,
+            "lines": 4,
+            "estimatedTokens": 66,
+            "percent": 0.2571498411146419
+          }
+        ],
+        "ranked": [
+          {
+            "section": "Training Exposure",
+            "characters": 64566,
+            "bytesUtf8": 64570,
+            "lines": 494,
+            "estimatedTokens": 16142,
+            "percent": 63.12979711561965
+          },
+          {
+            "section": "Recent Session Observations",
+            "characters": 24469,
+            "bytesUtf8": 24489,
+            "lines": 599,
+            "estimatedTokens": 6118,
+            "percent": 23.924712784160352
+          },
+          {
+            "section": "Programming Context",
+            "characters": 4809,
+            "bytesUtf8": 4865,
+            "lines": 82,
+            "estimatedTokens": 1203,
+            "percent": 4.702028843803471
+          },
+          {
+            "section": "Body / Recovery",
+            "characters": 1912,
+            "bytesUtf8": 1929,
+            "lines": 43,
+            "estimatedTokens": 478,
+            "percent": 1.869469567342948
+          },
+          {
+            "section": "Comparable Strength Preservation",
+            "characters": 1830,
+            "bytesUtf8": 1848,
+            "lines": 10,
+            "estimatedTokens": 458,
+            "percent": 1.7892935712539721
+          },
+          {
+            "section": "Goals",
+            "characters": 1570,
+            "bytesUtf8": 1596,
+            "lines": 34,
+            "estimatedTokens": 393,
+            "percent": 1.535076998288927
+          },
+          {
+            "section": "Current Context",
+            "characters": 1044,
+            "bytesUtf8": 1050,
+            "lines": 22,
+            "estimatedTokens": 261,
+            "percent": 1.0207773160596432
+          },
+          {
+            "section": "Performance",
+            "characters": 610,
+            "bytesUtf8": 611,
+            "lines": 11,
+            "estimatedTokens": 153,
+            "percent": 0.5964311904179908
+          },
+          {
+            "section": "Aerobic Base Exposure",
+            "characters": 281,
+            "bytesUtf8": 285,
+            "lines": 6,
+            "estimatedTokens": 71,
+            "percent": 0.27474945001222195
+          },
+          {
+            "section": "Methods / Definitions",
+            "characters": 263,
+            "bytesUtf8": 263,
+            "lines": 4,
+            "estimatedTokens": 66,
+            "percent": 0.2571498411146419
+          },
+          {
+            "section": "Training Exposure / Schedule",
+            "characters": 249,
+            "bytesUtf8": 260,
+            "lines": 7,
+            "estimatedTokens": 63,
+            "percent": 0.24346125641652408
+          },
+          {
+            "section": "Cardio",
+            "characters": 198,
+            "bytesUtf8": 198,
+            "lines": 7,
+            "estimatedTokens": 50,
+            "percent": 0.1935956978733806
+          },
+          {
+            "section": "Stimulus / Coverage",
+            "characters": 195,
+            "bytesUtf8": 195,
+            "lines": 8,
+            "estimatedTokens": 49,
+            "percent": 0.19066242972378392
+          },
+          {
+            "section": "Progression Guardrails",
+            "characters": 83,
+            "bytesUtf8": 83,
+            "lines": 4,
+            "estimatedTokens": 21,
+            "percent": 0.08115375213884136
+          },
+          {
+            "section": "IronForge Coach Export",
+            "characters": 58,
+            "bytesUtf8": 58,
+            "lines": 4,
+            "estimatedTokens": 15,
+            "percent": 0.056709850892202394
+          },
+          {
+            "section": "What's Working",
+            "characters": 46,
+            "bytesUtf8": 46,
+            "lines": 4,
+            "estimatedTokens": 12,
+            "percent": 0.044976778293815696
+          },
+          {
+            "section": "Training Signals (Recent Sessions)",
+            "characters": 36,
+            "bytesUtf8": 36,
+            "lines": 3,
+            "estimatedTokens": 9,
+            "percent": 0.03519921779516011
+          },
+          {
+            "section": "Watch Now",
+            "characters": 36,
+            "bytesUtf8": 36,
+            "lines": 4,
+            "estimatedTokens": 9,
+            "percent": 0.03519921779516011
+          },
+          {
+            "section": "Next Workout Focus",
+            "characters": 20,
+            "bytesUtf8": 20,
+            "lines": 3,
+            "estimatedTokens": 5,
+            "percent": 0.01955512099731117
+          }
+        ]
+      },
+      "after": {
+        "total": {
+          "characters": 82526,
+          "bytesUtf8": 82689,
+          "lines": 1387,
+          "estimatedTokens": 20632
+        },
+        "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+        "sections": [
+          {
+            "section": "IronForge Coach Export",
+            "characters": 58,
+            "bytesUtf8": 58,
+            "lines": 4,
+            "estimatedTokens": 15,
+            "percent": 0.07028088117684124
+          },
+          {
+            "section": "Current Context",
+            "characters": 1044,
+            "bytesUtf8": 1050,
+            "lines": 22,
+            "estimatedTokens": 261,
+            "percent": 1.2650558611831422
+          },
+          {
+            "section": "Goals",
+            "characters": 1570,
+            "bytesUtf8": 1596,
+            "lines": 34,
+            "estimatedTokens": 393,
+            "percent": 1.9024307490972543
+          },
+          {
+            "section": "Performance",
+            "characters": 610,
+            "bytesUtf8": 611,
+            "lines": 11,
+            "estimatedTokens": 153,
+            "percent": 0.7391609916874682
+          },
+          {
+            "section": "Comparable Strength Preservation",
+            "characters": 1830,
+            "bytesUtf8": 1848,
+            "lines": 10,
+            "estimatedTokens": 458,
+            "percent": 2.2174829750624045
+          },
+          {
+            "section": "Recent Session Observations",
+            "characters": 24469,
+            "bytesUtf8": 24489,
+            "lines": 599,
+            "estimatedTokens": 6118,
+            "percent": 29.650049681312556
+          },
+          {
+            "section": "Body / Recovery",
+            "characters": 1912,
+            "bytesUtf8": 1929,
+            "lines": 43,
+            "estimatedTokens": 478,
+            "percent": 2.3168456001744904
+          },
+          {
+            "section": "Training Signals (Recent Sessions)",
+            "characters": 36,
+            "bytesUtf8": 36,
+            "lines": 3,
+            "estimatedTokens": 9,
+            "percent": 0.04362261590286697
+          },
+          {
+            "section": "Stimulus / Coverage",
+            "characters": 195,
+            "bytesUtf8": 195,
+            "lines": 8,
+            "estimatedTokens": 49,
+            "percent": 0.23628916947386278
+          },
+          {
+            "section": "What's Working",
+            "characters": 46,
+            "bytesUtf8": 46,
+            "lines": 4,
+            "estimatedTokens": 12,
+            "percent": 0.05574000920921891
+          },
+          {
+            "section": "Watch Now",
+            "characters": 36,
+            "bytesUtf8": 36,
+            "lines": 4,
+            "estimatedTokens": 9,
+            "percent": 0.04362261590286697
+          },
+          {
+            "section": "Cardio",
+            "characters": 198,
+            "bytesUtf8": 198,
+            "lines": 7,
+            "estimatedTokens": 50,
+            "percent": 0.23992438746576836
+          },
+          {
+            "section": "Training Exposure / Schedule",
+            "characters": 249,
+            "bytesUtf8": 260,
+            "lines": 7,
+            "estimatedTokens": 63,
+            "percent": 0.30172309332816327
+          },
+          {
+            "section": "Training Exposure",
+            "characters": 44817,
+            "bytesUtf8": 44821,
+            "lines": 550,
+            "estimatedTokens": 11205,
+            "percent": 54.306521581077476
+          },
+          {
+            "section": "Aerobic Base Exposure",
+            "characters": 281,
+            "bytesUtf8": 285,
+            "lines": 6,
+            "estimatedTokens": 71,
+            "percent": 0.34049875190848944
+          },
+          {
+            "section": "Programming Context",
+            "characters": 4809,
+            "bytesUtf8": 4865,
+            "lines": 82,
+            "estimatedTokens": 1203,
+            "percent": 5.827254441024647
+          },
+          {
+            "section": "Next Workout Focus",
+            "characters": 20,
+            "bytesUtf8": 20,
+            "lines": 3,
+            "estimatedTokens": 5,
+            "percent": 0.024234786612703875
+          },
+          {
+            "section": "Progression Guardrails",
+            "characters": 83,
+            "bytesUtf8": 83,
+            "lines": 4,
+            "estimatedTokens": 21,
+            "percent": 0.10057436444272108
+          },
+          {
+            "section": "Methods / Definitions",
+            "characters": 263,
+            "bytesUtf8": 263,
+            "lines": 4,
+            "estimatedTokens": 66,
+            "percent": 0.31868744395705595
+          }
+        ],
+        "ranked": [
+          {
+            "section": "Training Exposure",
+            "characters": 44817,
+            "bytesUtf8": 44821,
+            "lines": 550,
+            "estimatedTokens": 11205,
+            "percent": 54.306521581077476
+          },
+          {
+            "section": "Recent Session Observations",
+            "characters": 24469,
+            "bytesUtf8": 24489,
+            "lines": 599,
+            "estimatedTokens": 6118,
+            "percent": 29.650049681312556
+          },
+          {
+            "section": "Programming Context",
+            "characters": 4809,
+            "bytesUtf8": 4865,
+            "lines": 82,
+            "estimatedTokens": 1203,
+            "percent": 5.827254441024647
+          },
+          {
+            "section": "Body / Recovery",
+            "characters": 1912,
+            "bytesUtf8": 1929,
+            "lines": 43,
+            "estimatedTokens": 478,
+            "percent": 2.3168456001744904
+          },
+          {
+            "section": "Comparable Strength Preservation",
+            "characters": 1830,
+            "bytesUtf8": 1848,
+            "lines": 10,
+            "estimatedTokens": 458,
+            "percent": 2.2174829750624045
+          },
+          {
+            "section": "Goals",
+            "characters": 1570,
+            "bytesUtf8": 1596,
+            "lines": 34,
+            "estimatedTokens": 393,
+            "percent": 1.9024307490972543
+          },
+          {
+            "section": "Current Context",
+            "characters": 1044,
+            "bytesUtf8": 1050,
+            "lines": 22,
+            "estimatedTokens": 261,
+            "percent": 1.2650558611831422
+          },
+          {
+            "section": "Performance",
+            "characters": 610,
+            "bytesUtf8": 611,
+            "lines": 11,
+            "estimatedTokens": 153,
+            "percent": 0.7391609916874682
+          },
+          {
+            "section": "Aerobic Base Exposure",
+            "characters": 281,
+            "bytesUtf8": 285,
+            "lines": 6,
+            "estimatedTokens": 71,
+            "percent": 0.34049875190848944
+          },
+          {
+            "section": "Methods / Definitions",
+            "characters": 263,
+            "bytesUtf8": 263,
+            "lines": 4,
+            "estimatedTokens": 66,
+            "percent": 0.31868744395705595
+          },
+          {
+            "section": "Training Exposure / Schedule",
+            "characters": 249,
+            "bytesUtf8": 260,
+            "lines": 7,
+            "estimatedTokens": 63,
+            "percent": 0.30172309332816327
+          },
+          {
+            "section": "Cardio",
+            "characters": 198,
+            "bytesUtf8": 198,
+            "lines": 7,
+            "estimatedTokens": 50,
+            "percent": 0.23992438746576836
+          },
+          {
+            "section": "Stimulus / Coverage",
+            "characters": 195,
+            "bytesUtf8": 195,
+            "lines": 8,
+            "estimatedTokens": 49,
+            "percent": 0.23628916947386278
+          },
+          {
+            "section": "Progression Guardrails",
+            "characters": 83,
+            "bytesUtf8": 83,
+            "lines": 4,
+            "estimatedTokens": 21,
+            "percent": 0.10057436444272108
+          },
+          {
+            "section": "IronForge Coach Export",
+            "characters": 58,
+            "bytesUtf8": 58,
+            "lines": 4,
+            "estimatedTokens": 15,
+            "percent": 0.07028088117684124
+          },
+          {
+            "section": "What's Working",
+            "characters": 46,
+            "bytesUtf8": 46,
+            "lines": 4,
+            "estimatedTokens": 12,
+            "percent": 0.05574000920921891
+          },
+          {
+            "section": "Training Signals (Recent Sessions)",
+            "characters": 36,
+            "bytesUtf8": 36,
+            "lines": 3,
+            "estimatedTokens": 9,
+            "percent": 0.04362261590286697
+          },
+          {
+            "section": "Watch Now",
+            "characters": 36,
+            "bytesUtf8": 36,
+            "lines": 4,
+            "estimatedTokens": 9,
+            "percent": 0.04362261590286697
+          },
+          {
+            "section": "Next Workout Focus",
+            "characters": 20,
+            "bytesUtf8": 20,
+            "lines": 3,
+            "estimatedTokens": 5,
+            "percent": 0.024234786612703875
+          }
+        ]
+      },
+      "copyBefore": {
+        "total": {
+          "characters": 102301,
+          "bytesUtf8": 102466,
+          "lines": 1331,
+          "estimatedTokens": 25576
+        },
+        "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+        "sections": [
+          {
+            "section": "IronForge Coach Export",
+            "characters": 58,
+            "bytesUtf8": 58,
+            "lines": 4,
+            "estimatedTokens": 15,
+            "percent": 0.05669543797225834
+          },
+          {
+            "section": "Current Context",
+            "characters": 1044,
+            "bytesUtf8": 1050,
+            "lines": 22,
+            "estimatedTokens": 261,
+            "percent": 1.02051788350065
+          },
+          {
+            "section": "Goals",
+            "characters": 1570,
+            "bytesUtf8": 1596,
+            "lines": 34,
+            "estimatedTokens": 393,
+            "percent": 1.5346868554559583
+          },
+          {
+            "section": "Performance",
+            "characters": 610,
+            "bytesUtf8": 611,
+            "lines": 11,
+            "estimatedTokens": 153,
+            "percent": 0.5962796062599584
+          },
+          {
+            "section": "Comparable Strength Preservation",
+            "characters": 1830,
+            "bytesUtf8": 1848,
+            "lines": 10,
+            "estimatedTokens": 458,
+            "percent": 1.7888388187798752
+          },
+          {
+            "section": "Recent Session Observations",
+            "characters": 24469,
+            "bytesUtf8": 24489,
+            "lines": 599,
+            "estimatedTokens": 6118,
+            "percent": 23.918632271434298
+          },
+          {
+            "section": "Body / Recovery",
+            "characters": 1938,
+            "bytesUtf8": 1957,
+            "lines": 43,
+            "estimatedTokens": 485,
+            "percent": 1.894409634314425
+          },
+          {
+            "section": "Training Signals (Recent Sessions)",
+            "characters": 36,
+            "bytesUtf8": 36,
+            "lines": 3,
+            "estimatedTokens": 9,
+            "percent": 0.035190271844850005
+          },
+          {
+            "section": "Stimulus / Coverage",
+            "characters": 195,
+            "bytesUtf8": 195,
+            "lines": 8,
+            "estimatedTokens": 49,
+            "percent": 0.19061397249293752
+          },
+          {
+            "section": "What's Working",
+            "characters": 46,
+            "bytesUtf8": 46,
+            "lines": 4,
+            "estimatedTokens": 12,
+            "percent": 0.04496534735730834
+          },
+          {
+            "section": "Watch Now",
+            "characters": 36,
+            "bytesUtf8": 36,
+            "lines": 4,
+            "estimatedTokens": 9,
+            "percent": 0.035190271844850005
+          },
+          {
+            "section": "Cardio",
+            "characters": 198,
+            "bytesUtf8": 198,
+            "lines": 7,
+            "estimatedTokens": 50,
+            "percent": 0.19354649514667502
+          },
+          {
+            "section": "Training Exposure / Schedule",
+            "characters": 249,
+            "bytesUtf8": 260,
+            "lines": 7,
+            "estimatedTokens": 63,
+            "percent": 0.24339938026021252
+          },
+          {
+            "section": "Training Exposure",
+            "characters": 64566,
+            "bytesUtf8": 64570,
+            "lines": 494,
+            "estimatedTokens": 16142,
+            "percent": 63.11375255373848
+          },
+          {
+            "section": "Aerobic Base Exposure",
+            "characters": 281,
+            "bytesUtf8": 285,
+            "lines": 6,
+            "estimatedTokens": 71,
+            "percent": 0.27467962190007916
+          },
+          {
+            "section": "Programming Context",
+            "characters": 4809,
+            "bytesUtf8": 4865,
+            "lines": 82,
+            "estimatedTokens": 1203,
+            "percent": 4.7008338139412125
+          },
+          {
+            "section": "Next Workout Focus",
+            "characters": 20,
+            "bytesUtf8": 20,
+            "lines": 3,
+            "estimatedTokens": 5,
+            "percent": 0.019550151024916668
+          },
+          {
+            "section": "Progression Guardrails",
+            "characters": 83,
+            "bytesUtf8": 83,
+            "lines": 4,
+            "estimatedTokens": 21,
+            "percent": 0.08113312675340417
+          },
+          {
+            "section": "Methods / Definitions",
+            "characters": 263,
+            "bytesUtf8": 263,
+            "lines": 4,
+            "estimatedTokens": 66,
+            "percent": 0.25708448597765415
+          }
+        ],
+        "ranked": [
+          {
+            "section": "Training Exposure",
+            "characters": 64566,
+            "bytesUtf8": 64570,
+            "lines": 494,
+            "estimatedTokens": 16142,
+            "percent": 63.11375255373848
+          },
+          {
+            "section": "Recent Session Observations",
+            "characters": 24469,
+            "bytesUtf8": 24489,
+            "lines": 599,
+            "estimatedTokens": 6118,
+            "percent": 23.918632271434298
+          },
+          {
+            "section": "Programming Context",
+            "characters": 4809,
+            "bytesUtf8": 4865,
+            "lines": 82,
+            "estimatedTokens": 1203,
+            "percent": 4.7008338139412125
+          },
+          {
+            "section": "Body / Recovery",
+            "characters": 1938,
+            "bytesUtf8": 1957,
+            "lines": 43,
+            "estimatedTokens": 485,
+            "percent": 1.894409634314425
+          },
+          {
+            "section": "Comparable Strength Preservation",
+            "characters": 1830,
+            "bytesUtf8": 1848,
+            "lines": 10,
+            "estimatedTokens": 458,
+            "percent": 1.7888388187798752
+          },
+          {
+            "section": "Goals",
+            "characters": 1570,
+            "bytesUtf8": 1596,
+            "lines": 34,
+            "estimatedTokens": 393,
+            "percent": 1.5346868554559583
+          },
+          {
+            "section": "Current Context",
+            "characters": 1044,
+            "bytesUtf8": 1050,
+            "lines": 22,
+            "estimatedTokens": 261,
+            "percent": 1.02051788350065
+          },
+          {
+            "section": "Performance",
+            "characters": 610,
+            "bytesUtf8": 611,
+            "lines": 11,
+            "estimatedTokens": 153,
+            "percent": 0.5962796062599584
+          },
+          {
+            "section": "Aerobic Base Exposure",
+            "characters": 281,
+            "bytesUtf8": 285,
+            "lines": 6,
+            "estimatedTokens": 71,
+            "percent": 0.27467962190007916
+          },
+          {
+            "section": "Methods / Definitions",
+            "characters": 263,
+            "bytesUtf8": 263,
+            "lines": 4,
+            "estimatedTokens": 66,
+            "percent": 0.25708448597765415
+          },
+          {
+            "section": "Training Exposure / Schedule",
+            "characters": 249,
+            "bytesUtf8": 260,
+            "lines": 7,
+            "estimatedTokens": 63,
+            "percent": 0.24339938026021252
+          },
+          {
+            "section": "Cardio",
+            "characters": 198,
+            "bytesUtf8": 198,
+            "lines": 7,
+            "estimatedTokens": 50,
+            "percent": 0.19354649514667502
+          },
+          {
+            "section": "Stimulus / Coverage",
+            "characters": 195,
+            "bytesUtf8": 195,
+            "lines": 8,
+            "estimatedTokens": 49,
+            "percent": 0.19061397249293752
+          },
+          {
+            "section": "Progression Guardrails",
+            "characters": 83,
+            "bytesUtf8": 83,
+            "lines": 4,
+            "estimatedTokens": 21,
+            "percent": 0.08113312675340417
+          },
+          {
+            "section": "IronForge Coach Export",
+            "characters": 58,
+            "bytesUtf8": 58,
+            "lines": 4,
+            "estimatedTokens": 15,
+            "percent": 0.05669543797225834
+          },
+          {
+            "section": "What's Working",
+            "characters": 46,
+            "bytesUtf8": 46,
+            "lines": 4,
+            "estimatedTokens": 12,
+            "percent": 0.04496534735730834
+          },
+          {
+            "section": "Training Signals (Recent Sessions)",
+            "characters": 36,
+            "bytesUtf8": 36,
+            "lines": 3,
+            "estimatedTokens": 9,
+            "percent": 0.035190271844850005
+          },
+          {
+            "section": "Watch Now",
+            "characters": 36,
+            "bytesUtf8": 36,
+            "lines": 4,
+            "estimatedTokens": 9,
+            "percent": 0.035190271844850005
+          },
+          {
+            "section": "Next Workout Focus",
+            "characters": 20,
+            "bytesUtf8": 20,
+            "lines": 3,
+            "estimatedTokens": 5,
+            "percent": 0.019550151024916668
+          }
+        ]
+      },
+      "copyAfter": {
+        "total": {
+          "characters": 82552,
+          "bytesUtf8": 82717,
+          "lines": 1387,
+          "estimatedTokens": 20638
+        },
+        "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+        "sections": [
+          {
+            "section": "IronForge Coach Export",
+            "characters": 58,
+            "bytesUtf8": 58,
+            "lines": 4,
+            "estimatedTokens": 15,
+            "percent": 0.07025874600251962
+          },
+          {
+            "section": "Current Context",
+            "characters": 1044,
+            "bytesUtf8": 1050,
+            "lines": 22,
+            "estimatedTokens": 261,
+            "percent": 1.2646574280453533
+          },
+          {
+            "section": "Goals",
+            "characters": 1570,
+            "bytesUtf8": 1596,
+            "lines": 34,
+            "estimatedTokens": 393,
+            "percent": 1.9018315728268242
+          },
+          {
+            "section": "Performance",
+            "characters": 610,
+            "bytesUtf8": 611,
+            "lines": 11,
+            "estimatedTokens": 153,
+            "percent": 0.7389281907161547
+          },
+          {
+            "section": "Comparable Strength Preservation",
+            "characters": 1830,
+            "bytesUtf8": 1848,
+            "lines": 10,
+            "estimatedTokens": 458,
+            "percent": 2.216784572148464
+          },
+          {
+            "section": "Recent Session Observations",
+            "characters": 24469,
+            "bytesUtf8": 24489,
+            "lines": 599,
+            "estimatedTokens": 6118,
+            "percent": 29.640711309235392
+          },
+          {
+            "section": "Body / Recovery",
+            "characters": 1938,
+            "bytesUtf8": 1957,
+            "lines": 43,
+            "estimatedTokens": 485,
+            "percent": 2.3476112026359144
+          },
+          {
+            "section": "Training Signals (Recent Sessions)",
+            "characters": 36,
+            "bytesUtf8": 36,
+            "lines": 3,
+            "estimatedTokens": 9,
+            "percent": 0.043608876829150114
+          },
+          {
+            "section": "Stimulus / Coverage",
+            "characters": 195,
+            "bytesUtf8": 195,
+            "lines": 8,
+            "estimatedTokens": 49,
+            "percent": 0.23621474949122978
+          },
+          {
+            "section": "What's Working",
+            "characters": 46,
+            "bytesUtf8": 46,
+            "lines": 4,
+            "estimatedTokens": 12,
+            "percent": 0.055722453726136253
+          },
+          {
+            "section": "Watch Now",
+            "characters": 36,
+            "bytesUtf8": 36,
+            "lines": 4,
+            "estimatedTokens": 9,
+            "percent": 0.043608876829150114
+          },
+          {
+            "section": "Cardio",
+            "characters": 198,
+            "bytesUtf8": 198,
+            "lines": 7,
+            "estimatedTokens": 50,
+            "percent": 0.2398488225603256
+          },
+          {
+            "section": "Training Exposure / Schedule",
+            "characters": 249,
+            "bytesUtf8": 260,
+            "lines": 7,
+            "estimatedTokens": 63,
+            "percent": 0.30162806473495496
+          },
+          {
+            "section": "Training Exposure",
+            "characters": 44817,
+            "bytesUtf8": 44821,
+            "lines": 550,
+            "estimatedTokens": 11205,
+            "percent": 54.28941757922279
+          },
+          {
+            "section": "Aerobic Base Exposure",
+            "characters": 281,
+            "bytesUtf8": 285,
+            "lines": 6,
+            "estimatedTokens": 71,
+            "percent": 0.3403915108053106
+          },
+          {
+            "section": "Programming Context",
+            "characters": 4809,
+            "bytesUtf8": 4865,
+            "lines": 82,
+            "estimatedTokens": 1203,
+            "percent": 5.825419129760636
+          },
+          {
+            "section": "Next Workout Focus",
+            "characters": 20,
+            "bytesUtf8": 20,
+            "lines": 3,
+            "estimatedTokens": 5,
+            "percent": 0.024227153793972285
+          },
+          {
+            "section": "Progression Guardrails",
+            "characters": 83,
+            "bytesUtf8": 83,
+            "lines": 4,
+            "estimatedTokens": 21,
+            "percent": 0.10054268824498498
+          },
+          {
+            "section": "Methods / Definitions",
+            "characters": 263,
+            "bytesUtf8": 263,
+            "lines": 4,
+            "estimatedTokens": 66,
+            "percent": 0.3185870723907355
+          }
+        ],
+        "ranked": [
+          {
+            "section": "Training Exposure",
+            "characters": 44817,
+            "bytesUtf8": 44821,
+            "lines": 550,
+            "estimatedTokens": 11205,
+            "percent": 54.28941757922279
+          },
+          {
+            "section": "Recent Session Observations",
+            "characters": 24469,
+            "bytesUtf8": 24489,
+            "lines": 599,
+            "estimatedTokens": 6118,
+            "percent": 29.640711309235392
+          },
+          {
+            "section": "Programming Context",
+            "characters": 4809,
+            "bytesUtf8": 4865,
+            "lines": 82,
+            "estimatedTokens": 1203,
+            "percent": 5.825419129760636
+          },
+          {
+            "section": "Body / Recovery",
+            "characters": 1938,
+            "bytesUtf8": 1957,
+            "lines": 43,
+            "estimatedTokens": 485,
+            "percent": 2.3476112026359144
+          },
+          {
+            "section": "Comparable Strength Preservation",
+            "characters": 1830,
+            "bytesUtf8": 1848,
+            "lines": 10,
+            "estimatedTokens": 458,
+            "percent": 2.216784572148464
+          },
+          {
+            "section": "Goals",
+            "characters": 1570,
+            "bytesUtf8": 1596,
+            "lines": 34,
+            "estimatedTokens": 393,
+            "percent": 1.9018315728268242
+          },
+          {
+            "section": "Current Context",
+            "characters": 1044,
+            "bytesUtf8": 1050,
+            "lines": 22,
+            "estimatedTokens": 261,
+            "percent": 1.2646574280453533
+          },
+          {
+            "section": "Performance",
+            "characters": 610,
+            "bytesUtf8": 611,
+            "lines": 11,
+            "estimatedTokens": 153,
+            "percent": 0.7389281907161547
+          },
+          {
+            "section": "Aerobic Base Exposure",
+            "characters": 281,
+            "bytesUtf8": 285,
+            "lines": 6,
+            "estimatedTokens": 71,
+            "percent": 0.3403915108053106
+          },
+          {
+            "section": "Methods / Definitions",
+            "characters": 263,
+            "bytesUtf8": 263,
+            "lines": 4,
+            "estimatedTokens": 66,
+            "percent": 0.3185870723907355
+          },
+          {
+            "section": "Training Exposure / Schedule",
+            "characters": 249,
+            "bytesUtf8": 260,
+            "lines": 7,
+            "estimatedTokens": 63,
+            "percent": 0.30162806473495496
+          },
+          {
+            "section": "Cardio",
+            "characters": 198,
+            "bytesUtf8": 198,
+            "lines": 7,
+            "estimatedTokens": 50,
+            "percent": 0.2398488225603256
+          },
+          {
+            "section": "Stimulus / Coverage",
+            "characters": 195,
+            "bytesUtf8": 195,
+            "lines": 8,
+            "estimatedTokens": 49,
+            "percent": 0.23621474949122978
+          },
+          {
+            "section": "Progression Guardrails",
+            "characters": 83,
+            "bytesUtf8": 83,
+            "lines": 4,
+            "estimatedTokens": 21,
+            "percent": 0.10054268824498498
+          },
+          {
+            "section": "IronForge Coach Export",
+            "characters": 58,
+            "bytesUtf8": 58,
+            "lines": 4,
+            "estimatedTokens": 15,
+            "percent": 0.07025874600251962
+          },
+          {
+            "section": "What's Working",
+            "characters": 46,
+            "bytesUtf8": 46,
+            "lines": 4,
+            "estimatedTokens": 12,
+            "percent": 0.055722453726136253
+          },
+          {
+            "section": "Training Signals (Recent Sessions)",
+            "characters": 36,
+            "bytesUtf8": 36,
+            "lines": 3,
+            "estimatedTokens": 9,
+            "percent": 0.043608876829150114
+          },
+          {
+            "section": "Watch Now",
+            "characters": 36,
+            "bytesUtf8": 36,
+            "lines": 4,
+            "estimatedTokens": 9,
+            "percent": 0.043608876829150114
+          },
+          {
+            "section": "Next Workout Focus",
+            "characters": 20,
+            "bytesUtf8": 20,
+            "lines": 3,
+            "estimatedTokens": 5,
+            "percent": 0.024227153793972285
+          }
+        ]
+      },
+      "canonicalExposureExact": true,
+      "allOtherSectionsLiteralExact": true,
+      "inputUnchanged": true
+    },
+    "iphone": {
+      "before": {
+        "total": {
+          "characters": 102275,
+          "bytesUtf8": 102438,
+          "lines": 1331,
+          "estimatedTokens": 25569
+        },
+        "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+        "sections": [
+          {
+            "section": "IronForge Coach Export",
+            "characters": 58,
+            "bytesUtf8": 58,
+            "lines": 4,
+            "estimatedTokens": 15,
+            "percent": 0.056709850892202394
+          },
+          {
+            "section": "Current Context",
+            "characters": 1044,
+            "bytesUtf8": 1050,
+            "lines": 22,
+            "estimatedTokens": 261,
+            "percent": 1.0207773160596432
+          },
+          {
+            "section": "Goals",
+            "characters": 1570,
+            "bytesUtf8": 1596,
+            "lines": 34,
+            "estimatedTokens": 393,
+            "percent": 1.535076998288927
+          },
+          {
+            "section": "Performance",
+            "characters": 610,
+            "bytesUtf8": 611,
+            "lines": 11,
+            "estimatedTokens": 153,
+            "percent": 0.5964311904179908
+          },
+          {
+            "section": "Comparable Strength Preservation",
+            "characters": 1830,
+            "bytesUtf8": 1848,
+            "lines": 10,
+            "estimatedTokens": 458,
+            "percent": 1.7892935712539721
+          },
+          {
+            "section": "Recent Session Observations",
+            "characters": 24469,
+            "bytesUtf8": 24489,
+            "lines": 599,
+            "estimatedTokens": 6118,
+            "percent": 23.924712784160352
+          },
+          {
+            "section": "Body / Recovery",
+            "characters": 1912,
+            "bytesUtf8": 1929,
+            "lines": 43,
+            "estimatedTokens": 478,
+            "percent": 1.869469567342948
+          },
+          {
+            "section": "Training Signals (Recent Sessions)",
+            "characters": 36,
+            "bytesUtf8": 36,
+            "lines": 3,
+            "estimatedTokens": 9,
+            "percent": 0.03519921779516011
+          },
+          {
+            "section": "Stimulus / Coverage",
+            "characters": 195,
+            "bytesUtf8": 195,
+            "lines": 8,
+            "estimatedTokens": 49,
+            "percent": 0.19066242972378392
+          },
+          {
+            "section": "What's Working",
+            "characters": 46,
+            "bytesUtf8": 46,
+            "lines": 4,
+            "estimatedTokens": 12,
+            "percent": 0.044976778293815696
+          },
+          {
+            "section": "Watch Now",
+            "characters": 36,
+            "bytesUtf8": 36,
+            "lines": 4,
+            "estimatedTokens": 9,
+            "percent": 0.03519921779516011
+          },
+          {
+            "section": "Cardio",
+            "characters": 198,
+            "bytesUtf8": 198,
+            "lines": 7,
+            "estimatedTokens": 50,
+            "percent": 0.1935956978733806
+          },
+          {
+            "section": "Training Exposure / Schedule",
+            "characters": 249,
+            "bytesUtf8": 260,
+            "lines": 7,
+            "estimatedTokens": 63,
+            "percent": 0.24346125641652408
+          },
+          {
+            "section": "Training Exposure",
+            "characters": 64566,
+            "bytesUtf8": 64570,
+            "lines": 494,
+            "estimatedTokens": 16142,
+            "percent": 63.12979711561965
+          },
+          {
+            "section": "Aerobic Base Exposure",
+            "characters": 281,
+            "bytesUtf8": 285,
+            "lines": 6,
+            "estimatedTokens": 71,
+            "percent": 0.27474945001222195
+          },
+          {
+            "section": "Programming Context",
+            "characters": 4809,
+            "bytesUtf8": 4865,
+            "lines": 82,
+            "estimatedTokens": 1203,
+            "percent": 4.702028843803471
+          },
+          {
+            "section": "Next Workout Focus",
+            "characters": 20,
+            "bytesUtf8": 20,
+            "lines": 3,
+            "estimatedTokens": 5,
+            "percent": 0.01955512099731117
+          },
+          {
+            "section": "Progression Guardrails",
+            "characters": 83,
+            "bytesUtf8": 83,
+            "lines": 4,
+            "estimatedTokens": 21,
+            "percent": 0.08115375213884136
+          },
+          {
+            "section": "Methods / Definitions",
+            "characters": 263,
+            "bytesUtf8": 263,
+            "lines": 4,
+            "estimatedTokens": 66,
+            "percent": 0.2571498411146419
+          }
+        ],
+        "ranked": [
+          {
+            "section": "Training Exposure",
+            "characters": 64566,
+            "bytesUtf8": 64570,
+            "lines": 494,
+            "estimatedTokens": 16142,
+            "percent": 63.12979711561965
+          },
+          {
+            "section": "Recent Session Observations",
+            "characters": 24469,
+            "bytesUtf8": 24489,
+            "lines": 599,
+            "estimatedTokens": 6118,
+            "percent": 23.924712784160352
+          },
+          {
+            "section": "Programming Context",
+            "characters": 4809,
+            "bytesUtf8": 4865,
+            "lines": 82,
+            "estimatedTokens": 1203,
+            "percent": 4.702028843803471
+          },
+          {
+            "section": "Body / Recovery",
+            "characters": 1912,
+            "bytesUtf8": 1929,
+            "lines": 43,
+            "estimatedTokens": 478,
+            "percent": 1.869469567342948
+          },
+          {
+            "section": "Comparable Strength Preservation",
+            "characters": 1830,
+            "bytesUtf8": 1848,
+            "lines": 10,
+            "estimatedTokens": 458,
+            "percent": 1.7892935712539721
+          },
+          {
+            "section": "Goals",
+            "characters": 1570,
+            "bytesUtf8": 1596,
+            "lines": 34,
+            "estimatedTokens": 393,
+            "percent": 1.535076998288927
+          },
+          {
+            "section": "Current Context",
+            "characters": 1044,
+            "bytesUtf8": 1050,
+            "lines": 22,
+            "estimatedTokens": 261,
+            "percent": 1.0207773160596432
+          },
+          {
+            "section": "Performance",
+            "characters": 610,
+            "bytesUtf8": 611,
+            "lines": 11,
+            "estimatedTokens": 153,
+            "percent": 0.5964311904179908
+          },
+          {
+            "section": "Aerobic Base Exposure",
+            "characters": 281,
+            "bytesUtf8": 285,
+            "lines": 6,
+            "estimatedTokens": 71,
+            "percent": 0.27474945001222195
+          },
+          {
+            "section": "Methods / Definitions",
+            "characters": 263,
+            "bytesUtf8": 263,
+            "lines": 4,
+            "estimatedTokens": 66,
+            "percent": 0.2571498411146419
+          },
+          {
+            "section": "Training Exposure / Schedule",
+            "characters": 249,
+            "bytesUtf8": 260,
+            "lines": 7,
+            "estimatedTokens": 63,
+            "percent": 0.24346125641652408
+          },
+          {
+            "section": "Cardio",
+            "characters": 198,
+            "bytesUtf8": 198,
+            "lines": 7,
+            "estimatedTokens": 50,
+            "percent": 0.1935956978733806
+          },
+          {
+            "section": "Stimulus / Coverage",
+            "characters": 195,
+            "bytesUtf8": 195,
+            "lines": 8,
+            "estimatedTokens": 49,
+            "percent": 0.19066242972378392
+          },
+          {
+            "section": "Progression Guardrails",
+            "characters": 83,
+            "bytesUtf8": 83,
+            "lines": 4,
+            "estimatedTokens": 21,
+            "percent": 0.08115375213884136
+          },
+          {
+            "section": "IronForge Coach Export",
+            "characters": 58,
+            "bytesUtf8": 58,
+            "lines": 4,
+            "estimatedTokens": 15,
+            "percent": 0.056709850892202394
+          },
+          {
+            "section": "What's Working",
+            "characters": 46,
+            "bytesUtf8": 46,
+            "lines": 4,
+            "estimatedTokens": 12,
+            "percent": 0.044976778293815696
+          },
+          {
+            "section": "Training Signals (Recent Sessions)",
+            "characters": 36,
+            "bytesUtf8": 36,
+            "lines": 3,
+            "estimatedTokens": 9,
+            "percent": 0.03519921779516011
+          },
+          {
+            "section": "Watch Now",
+            "characters": 36,
+            "bytesUtf8": 36,
+            "lines": 4,
+            "estimatedTokens": 9,
+            "percent": 0.03519921779516011
+          },
+          {
+            "section": "Next Workout Focus",
+            "characters": 20,
+            "bytesUtf8": 20,
+            "lines": 3,
+            "estimatedTokens": 5,
+            "percent": 0.01955512099731117
+          }
+        ]
+      },
+      "after": {
+        "total": {
+          "characters": 82526,
+          "bytesUtf8": 82689,
+          "lines": 1387,
+          "estimatedTokens": 20632
+        },
+        "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+        "sections": [
+          {
+            "section": "IronForge Coach Export",
+            "characters": 58,
+            "bytesUtf8": 58,
+            "lines": 4,
+            "estimatedTokens": 15,
+            "percent": 0.07028088117684124
+          },
+          {
+            "section": "Current Context",
+            "characters": 1044,
+            "bytesUtf8": 1050,
+            "lines": 22,
+            "estimatedTokens": 261,
+            "percent": 1.2650558611831422
+          },
+          {
+            "section": "Goals",
+            "characters": 1570,
+            "bytesUtf8": 1596,
+            "lines": 34,
+            "estimatedTokens": 393,
+            "percent": 1.9024307490972543
+          },
+          {
+            "section": "Performance",
+            "characters": 610,
+            "bytesUtf8": 611,
+            "lines": 11,
+            "estimatedTokens": 153,
+            "percent": 0.7391609916874682
+          },
+          {
+            "section": "Comparable Strength Preservation",
+            "characters": 1830,
+            "bytesUtf8": 1848,
+            "lines": 10,
+            "estimatedTokens": 458,
+            "percent": 2.2174829750624045
+          },
+          {
+            "section": "Recent Session Observations",
+            "characters": 24469,
+            "bytesUtf8": 24489,
+            "lines": 599,
+            "estimatedTokens": 6118,
+            "percent": 29.650049681312556
+          },
+          {
+            "section": "Body / Recovery",
+            "characters": 1912,
+            "bytesUtf8": 1929,
+            "lines": 43,
+            "estimatedTokens": 478,
+            "percent": 2.3168456001744904
+          },
+          {
+            "section": "Training Signals (Recent Sessions)",
+            "characters": 36,
+            "bytesUtf8": 36,
+            "lines": 3,
+            "estimatedTokens": 9,
+            "percent": 0.04362261590286697
+          },
+          {
+            "section": "Stimulus / Coverage",
+            "characters": 195,
+            "bytesUtf8": 195,
+            "lines": 8,
+            "estimatedTokens": 49,
+            "percent": 0.23628916947386278
+          },
+          {
+            "section": "What's Working",
+            "characters": 46,
+            "bytesUtf8": 46,
+            "lines": 4,
+            "estimatedTokens": 12,
+            "percent": 0.05574000920921891
+          },
+          {
+            "section": "Watch Now",
+            "characters": 36,
+            "bytesUtf8": 36,
+            "lines": 4,
+            "estimatedTokens": 9,
+            "percent": 0.04362261590286697
+          },
+          {
+            "section": "Cardio",
+            "characters": 198,
+            "bytesUtf8": 198,
+            "lines": 7,
+            "estimatedTokens": 50,
+            "percent": 0.23992438746576836
+          },
+          {
+            "section": "Training Exposure / Schedule",
+            "characters": 249,
+            "bytesUtf8": 260,
+            "lines": 7,
+            "estimatedTokens": 63,
+            "percent": 0.30172309332816327
+          },
+          {
+            "section": "Training Exposure",
+            "characters": 44817,
+            "bytesUtf8": 44821,
+            "lines": 550,
+            "estimatedTokens": 11205,
+            "percent": 54.306521581077476
+          },
+          {
+            "section": "Aerobic Base Exposure",
+            "characters": 281,
+            "bytesUtf8": 285,
+            "lines": 6,
+            "estimatedTokens": 71,
+            "percent": 0.34049875190848944
+          },
+          {
+            "section": "Programming Context",
+            "characters": 4809,
+            "bytesUtf8": 4865,
+            "lines": 82,
+            "estimatedTokens": 1203,
+            "percent": 5.827254441024647
+          },
+          {
+            "section": "Next Workout Focus",
+            "characters": 20,
+            "bytesUtf8": 20,
+            "lines": 3,
+            "estimatedTokens": 5,
+            "percent": 0.024234786612703875
+          },
+          {
+            "section": "Progression Guardrails",
+            "characters": 83,
+            "bytesUtf8": 83,
+            "lines": 4,
+            "estimatedTokens": 21,
+            "percent": 0.10057436444272108
+          },
+          {
+            "section": "Methods / Definitions",
+            "characters": 263,
+            "bytesUtf8": 263,
+            "lines": 4,
+            "estimatedTokens": 66,
+            "percent": 0.31868744395705595
+          }
+        ],
+        "ranked": [
+          {
+            "section": "Training Exposure",
+            "characters": 44817,
+            "bytesUtf8": 44821,
+            "lines": 550,
+            "estimatedTokens": 11205,
+            "percent": 54.306521581077476
+          },
+          {
+            "section": "Recent Session Observations",
+            "characters": 24469,
+            "bytesUtf8": 24489,
+            "lines": 599,
+            "estimatedTokens": 6118,
+            "percent": 29.650049681312556
+          },
+          {
+            "section": "Programming Context",
+            "characters": 4809,
+            "bytesUtf8": 4865,
+            "lines": 82,
+            "estimatedTokens": 1203,
+            "percent": 5.827254441024647
+          },
+          {
+            "section": "Body / Recovery",
+            "characters": 1912,
+            "bytesUtf8": 1929,
+            "lines": 43,
+            "estimatedTokens": 478,
+            "percent": 2.3168456001744904
+          },
+          {
+            "section": "Comparable Strength Preservation",
+            "characters": 1830,
+            "bytesUtf8": 1848,
+            "lines": 10,
+            "estimatedTokens": 458,
+            "percent": 2.2174829750624045
+          },
+          {
+            "section": "Goals",
+            "characters": 1570,
+            "bytesUtf8": 1596,
+            "lines": 34,
+            "estimatedTokens": 393,
+            "percent": 1.9024307490972543
+          },
+          {
+            "section": "Current Context",
+            "characters": 1044,
+            "bytesUtf8": 1050,
+            "lines": 22,
+            "estimatedTokens": 261,
+            "percent": 1.2650558611831422
+          },
+          {
+            "section": "Performance",
+            "characters": 610,
+            "bytesUtf8": 611,
+            "lines": 11,
+            "estimatedTokens": 153,
+            "percent": 0.7391609916874682
+          },
+          {
+            "section": "Aerobic Base Exposure",
+            "characters": 281,
+            "bytesUtf8": 285,
+            "lines": 6,
+            "estimatedTokens": 71,
+            "percent": 0.34049875190848944
+          },
+          {
+            "section": "Methods / Definitions",
+            "characters": 263,
+            "bytesUtf8": 263,
+            "lines": 4,
+            "estimatedTokens": 66,
+            "percent": 0.31868744395705595
+          },
+          {
+            "section": "Training Exposure / Schedule",
+            "characters": 249,
+            "bytesUtf8": 260,
+            "lines": 7,
+            "estimatedTokens": 63,
+            "percent": 0.30172309332816327
+          },
+          {
+            "section": "Cardio",
+            "characters": 198,
+            "bytesUtf8": 198,
+            "lines": 7,
+            "estimatedTokens": 50,
+            "percent": 0.23992438746576836
+          },
+          {
+            "section": "Stimulus / Coverage",
+            "characters": 195,
+            "bytesUtf8": 195,
+            "lines": 8,
+            "estimatedTokens": 49,
+            "percent": 0.23628916947386278
+          },
+          {
+            "section": "Progression Guardrails",
+            "characters": 83,
+            "bytesUtf8": 83,
+            "lines": 4,
+            "estimatedTokens": 21,
+            "percent": 0.10057436444272108
+          },
+          {
+            "section": "IronForge Coach Export",
+            "characters": 58,
+            "bytesUtf8": 58,
+            "lines": 4,
+            "estimatedTokens": 15,
+            "percent": 0.07028088117684124
+          },
+          {
+            "section": "What's Working",
+            "characters": 46,
+            "bytesUtf8": 46,
+            "lines": 4,
+            "estimatedTokens": 12,
+            "percent": 0.05574000920921891
+          },
+          {
+            "section": "Training Signals (Recent Sessions)",
+            "characters": 36,
+            "bytesUtf8": 36,
+            "lines": 3,
+            "estimatedTokens": 9,
+            "percent": 0.04362261590286697
+          },
+          {
+            "section": "Watch Now",
+            "characters": 36,
+            "bytesUtf8": 36,
+            "lines": 4,
+            "estimatedTokens": 9,
+            "percent": 0.04362261590286697
+          },
+          {
+            "section": "Next Workout Focus",
+            "characters": 20,
+            "bytesUtf8": 20,
+            "lines": 3,
+            "estimatedTokens": 5,
+            "percent": 0.024234786612703875
+          }
+        ]
+      },
+      "copyBefore": {
+        "total": {
+          "characters": 102301,
+          "bytesUtf8": 102466,
+          "lines": 1331,
+          "estimatedTokens": 25576
+        },
+        "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+        "sections": [
+          {
+            "section": "IronForge Coach Export",
+            "characters": 58,
+            "bytesUtf8": 58,
+            "lines": 4,
+            "estimatedTokens": 15,
+            "percent": 0.05669543797225834
+          },
+          {
+            "section": "Current Context",
+            "characters": 1044,
+            "bytesUtf8": 1050,
+            "lines": 22,
+            "estimatedTokens": 261,
+            "percent": 1.02051788350065
+          },
+          {
+            "section": "Goals",
+            "characters": 1570,
+            "bytesUtf8": 1596,
+            "lines": 34,
+            "estimatedTokens": 393,
+            "percent": 1.5346868554559583
+          },
+          {
+            "section": "Performance",
+            "characters": 610,
+            "bytesUtf8": 611,
+            "lines": 11,
+            "estimatedTokens": 153,
+            "percent": 0.5962796062599584
+          },
+          {
+            "section": "Comparable Strength Preservation",
+            "characters": 1830,
+            "bytesUtf8": 1848,
+            "lines": 10,
+            "estimatedTokens": 458,
+            "percent": 1.7888388187798752
+          },
+          {
+            "section": "Recent Session Observations",
+            "characters": 24469,
+            "bytesUtf8": 24489,
+            "lines": 599,
+            "estimatedTokens": 6118,
+            "percent": 23.918632271434298
+          },
+          {
+            "section": "Body / Recovery",
+            "characters": 1938,
+            "bytesUtf8": 1957,
+            "lines": 43,
+            "estimatedTokens": 485,
+            "percent": 1.894409634314425
+          },
+          {
+            "section": "Training Signals (Recent Sessions)",
+            "characters": 36,
+            "bytesUtf8": 36,
+            "lines": 3,
+            "estimatedTokens": 9,
+            "percent": 0.035190271844850005
+          },
+          {
+            "section": "Stimulus / Coverage",
+            "characters": 195,
+            "bytesUtf8": 195,
+            "lines": 8,
+            "estimatedTokens": 49,
+            "percent": 0.19061397249293752
+          },
+          {
+            "section": "What's Working",
+            "characters": 46,
+            "bytesUtf8": 46,
+            "lines": 4,
+            "estimatedTokens": 12,
+            "percent": 0.04496534735730834
+          },
+          {
+            "section": "Watch Now",
+            "characters": 36,
+            "bytesUtf8": 36,
+            "lines": 4,
+            "estimatedTokens": 9,
+            "percent": 0.035190271844850005
+          },
+          {
+            "section": "Cardio",
+            "characters": 198,
+            "bytesUtf8": 198,
+            "lines": 7,
+            "estimatedTokens": 50,
+            "percent": 0.19354649514667502
+          },
+          {
+            "section": "Training Exposure / Schedule",
+            "characters": 249,
+            "bytesUtf8": 260,
+            "lines": 7,
+            "estimatedTokens": 63,
+            "percent": 0.24339938026021252
+          },
+          {
+            "section": "Training Exposure",
+            "characters": 64566,
+            "bytesUtf8": 64570,
+            "lines": 494,
+            "estimatedTokens": 16142,
+            "percent": 63.11375255373848
+          },
+          {
+            "section": "Aerobic Base Exposure",
+            "characters": 281,
+            "bytesUtf8": 285,
+            "lines": 6,
+            "estimatedTokens": 71,
+            "percent": 0.27467962190007916
+          },
+          {
+            "section": "Programming Context",
+            "characters": 4809,
+            "bytesUtf8": 4865,
+            "lines": 82,
+            "estimatedTokens": 1203,
+            "percent": 4.7008338139412125
+          },
+          {
+            "section": "Next Workout Focus",
+            "characters": 20,
+            "bytesUtf8": 20,
+            "lines": 3,
+            "estimatedTokens": 5,
+            "percent": 0.019550151024916668
+          },
+          {
+            "section": "Progression Guardrails",
+            "characters": 83,
+            "bytesUtf8": 83,
+            "lines": 4,
+            "estimatedTokens": 21,
+            "percent": 0.08113312675340417
+          },
+          {
+            "section": "Methods / Definitions",
+            "characters": 263,
+            "bytesUtf8": 263,
+            "lines": 4,
+            "estimatedTokens": 66,
+            "percent": 0.25708448597765415
+          }
+        ],
+        "ranked": [
+          {
+            "section": "Training Exposure",
+            "characters": 64566,
+            "bytesUtf8": 64570,
+            "lines": 494,
+            "estimatedTokens": 16142,
+            "percent": 63.11375255373848
+          },
+          {
+            "section": "Recent Session Observations",
+            "characters": 24469,
+            "bytesUtf8": 24489,
+            "lines": 599,
+            "estimatedTokens": 6118,
+            "percent": 23.918632271434298
+          },
+          {
+            "section": "Programming Context",
+            "characters": 4809,
+            "bytesUtf8": 4865,
+            "lines": 82,
+            "estimatedTokens": 1203,
+            "percent": 4.7008338139412125
+          },
+          {
+            "section": "Body / Recovery",
+            "characters": 1938,
+            "bytesUtf8": 1957,
+            "lines": 43,
+            "estimatedTokens": 485,
+            "percent": 1.894409634314425
+          },
+          {
+            "section": "Comparable Strength Preservation",
+            "characters": 1830,
+            "bytesUtf8": 1848,
+            "lines": 10,
+            "estimatedTokens": 458,
+            "percent": 1.7888388187798752
+          },
+          {
+            "section": "Goals",
+            "characters": 1570,
+            "bytesUtf8": 1596,
+            "lines": 34,
+            "estimatedTokens": 393,
+            "percent": 1.5346868554559583
+          },
+          {
+            "section": "Current Context",
+            "characters": 1044,
+            "bytesUtf8": 1050,
+            "lines": 22,
+            "estimatedTokens": 261,
+            "percent": 1.02051788350065
+          },
+          {
+            "section": "Performance",
+            "characters": 610,
+            "bytesUtf8": 611,
+            "lines": 11,
+            "estimatedTokens": 153,
+            "percent": 0.5962796062599584
+          },
+          {
+            "section": "Aerobic Base Exposure",
+            "characters": 281,
+            "bytesUtf8": 285,
+            "lines": 6,
+            "estimatedTokens": 71,
+            "percent": 0.27467962190007916
+          },
+          {
+            "section": "Methods / Definitions",
+            "characters": 263,
+            "bytesUtf8": 263,
+            "lines": 4,
+            "estimatedTokens": 66,
+            "percent": 0.25708448597765415
+          },
+          {
+            "section": "Training Exposure / Schedule",
+            "characters": 249,
+            "bytesUtf8": 260,
+            "lines": 7,
+            "estimatedTokens": 63,
+            "percent": 0.24339938026021252
+          },
+          {
+            "section": "Cardio",
+            "characters": 198,
+            "bytesUtf8": 198,
+            "lines": 7,
+            "estimatedTokens": 50,
+            "percent": 0.19354649514667502
+          },
+          {
+            "section": "Stimulus / Coverage",
+            "characters": 195,
+            "bytesUtf8": 195,
+            "lines": 8,
+            "estimatedTokens": 49,
+            "percent": 0.19061397249293752
+          },
+          {
+            "section": "Progression Guardrails",
+            "characters": 83,
+            "bytesUtf8": 83,
+            "lines": 4,
+            "estimatedTokens": 21,
+            "percent": 0.08113312675340417
+          },
+          {
+            "section": "IronForge Coach Export",
+            "characters": 58,
+            "bytesUtf8": 58,
+            "lines": 4,
+            "estimatedTokens": 15,
+            "percent": 0.05669543797225834
+          },
+          {
+            "section": "What's Working",
+            "characters": 46,
+            "bytesUtf8": 46,
+            "lines": 4,
+            "estimatedTokens": 12,
+            "percent": 0.04496534735730834
+          },
+          {
+            "section": "Training Signals (Recent Sessions)",
+            "characters": 36,
+            "bytesUtf8": 36,
+            "lines": 3,
+            "estimatedTokens": 9,
+            "percent": 0.035190271844850005
+          },
+          {
+            "section": "Watch Now",
+            "characters": 36,
+            "bytesUtf8": 36,
+            "lines": 4,
+            "estimatedTokens": 9,
+            "percent": 0.035190271844850005
+          },
+          {
+            "section": "Next Workout Focus",
+            "characters": 20,
+            "bytesUtf8": 20,
+            "lines": 3,
+            "estimatedTokens": 5,
+            "percent": 0.019550151024916668
+          }
+        ]
+      },
+      "copyAfter": {
+        "total": {
+          "characters": 82552,
+          "bytesUtf8": 82717,
+          "lines": 1387,
+          "estimatedTokens": 20638
+        },
+        "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+        "sections": [
+          {
+            "section": "IronForge Coach Export",
+            "characters": 58,
+            "bytesUtf8": 58,
+            "lines": 4,
+            "estimatedTokens": 15,
+            "percent": 0.07025874600251962
+          },
+          {
+            "section": "Current Context",
+            "characters": 1044,
+            "bytesUtf8": 1050,
+            "lines": 22,
+            "estimatedTokens": 261,
+            "percent": 1.2646574280453533
+          },
+          {
+            "section": "Goals",
+            "characters": 1570,
+            "bytesUtf8": 1596,
+            "lines": 34,
+            "estimatedTokens": 393,
+            "percent": 1.9018315728268242
+          },
+          {
+            "section": "Performance",
+            "characters": 610,
+            "bytesUtf8": 611,
+            "lines": 11,
+            "estimatedTokens": 153,
+            "percent": 0.7389281907161547
+          },
+          {
+            "section": "Comparable Strength Preservation",
+            "characters": 1830,
+            "bytesUtf8": 1848,
+            "lines": 10,
+            "estimatedTokens": 458,
+            "percent": 2.216784572148464
+          },
+          {
+            "section": "Recent Session Observations",
+            "characters": 24469,
+            "bytesUtf8": 24489,
+            "lines": 599,
+            "estimatedTokens": 6118,
+            "percent": 29.640711309235392
+          },
+          {
+            "section": "Body / Recovery",
+            "characters": 1938,
+            "bytesUtf8": 1957,
+            "lines": 43,
+            "estimatedTokens": 485,
+            "percent": 2.3476112026359144
+          },
+          {
+            "section": "Training Signals (Recent Sessions)",
+            "characters": 36,
+            "bytesUtf8": 36,
+            "lines": 3,
+            "estimatedTokens": 9,
+            "percent": 0.043608876829150114
+          },
+          {
+            "section": "Stimulus / Coverage",
+            "characters": 195,
+            "bytesUtf8": 195,
+            "lines": 8,
+            "estimatedTokens": 49,
+            "percent": 0.23621474949122978
+          },
+          {
+            "section": "What's Working",
+            "characters": 46,
+            "bytesUtf8": 46,
+            "lines": 4,
+            "estimatedTokens": 12,
+            "percent": 0.055722453726136253
+          },
+          {
+            "section": "Watch Now",
+            "characters": 36,
+            "bytesUtf8": 36,
+            "lines": 4,
+            "estimatedTokens": 9,
+            "percent": 0.043608876829150114
+          },
+          {
+            "section": "Cardio",
+            "characters": 198,
+            "bytesUtf8": 198,
+            "lines": 7,
+            "estimatedTokens": 50,
+            "percent": 0.2398488225603256
+          },
+          {
+            "section": "Training Exposure / Schedule",
+            "characters": 249,
+            "bytesUtf8": 260,
+            "lines": 7,
+            "estimatedTokens": 63,
+            "percent": 0.30162806473495496
+          },
+          {
+            "section": "Training Exposure",
+            "characters": 44817,
+            "bytesUtf8": 44821,
+            "lines": 550,
+            "estimatedTokens": 11205,
+            "percent": 54.28941757922279
+          },
+          {
+            "section": "Aerobic Base Exposure",
+            "characters": 281,
+            "bytesUtf8": 285,
+            "lines": 6,
+            "estimatedTokens": 71,
+            "percent": 0.3403915108053106
+          },
+          {
+            "section": "Programming Context",
+            "characters": 4809,
+            "bytesUtf8": 4865,
+            "lines": 82,
+            "estimatedTokens": 1203,
+            "percent": 5.825419129760636
+          },
+          {
+            "section": "Next Workout Focus",
+            "characters": 20,
+            "bytesUtf8": 20,
+            "lines": 3,
+            "estimatedTokens": 5,
+            "percent": 0.024227153793972285
+          },
+          {
+            "section": "Progression Guardrails",
+            "characters": 83,
+            "bytesUtf8": 83,
+            "lines": 4,
+            "estimatedTokens": 21,
+            "percent": 0.10054268824498498
+          },
+          {
+            "section": "Methods / Definitions",
+            "characters": 263,
+            "bytesUtf8": 263,
+            "lines": 4,
+            "estimatedTokens": 66,
+            "percent": 0.3185870723907355
+          }
+        ],
+        "ranked": [
+          {
+            "section": "Training Exposure",
+            "characters": 44817,
+            "bytesUtf8": 44821,
+            "lines": 550,
+            "estimatedTokens": 11205,
+            "percent": 54.28941757922279
+          },
+          {
+            "section": "Recent Session Observations",
+            "characters": 24469,
+            "bytesUtf8": 24489,
+            "lines": 599,
+            "estimatedTokens": 6118,
+            "percent": 29.640711309235392
+          },
+          {
+            "section": "Programming Context",
+            "characters": 4809,
+            "bytesUtf8": 4865,
+            "lines": 82,
+            "estimatedTokens": 1203,
+            "percent": 5.825419129760636
+          },
+          {
+            "section": "Body / Recovery",
+            "characters": 1938,
+            "bytesUtf8": 1957,
+            "lines": 43,
+            "estimatedTokens": 485,
+            "percent": 2.3476112026359144
+          },
+          {
+            "section": "Comparable Strength Preservation",
+            "characters": 1830,
+            "bytesUtf8": 1848,
+            "lines": 10,
+            "estimatedTokens": 458,
+            "percent": 2.216784572148464
+          },
+          {
+            "section": "Goals",
+            "characters": 1570,
+            "bytesUtf8": 1596,
+            "lines": 34,
+            "estimatedTokens": 393,
+            "percent": 1.9018315728268242
+          },
+          {
+            "section": "Current Context",
+            "characters": 1044,
+            "bytesUtf8": 1050,
+            "lines": 22,
+            "estimatedTokens": 261,
+            "percent": 1.2646574280453533
+          },
+          {
+            "section": "Performance",
+            "characters": 610,
+            "bytesUtf8": 611,
+            "lines": 11,
+            "estimatedTokens": 153,
+            "percent": 0.7389281907161547
+          },
+          {
+            "section": "Aerobic Base Exposure",
+            "characters": 281,
+            "bytesUtf8": 285,
+            "lines": 6,
+            "estimatedTokens": 71,
+            "percent": 0.3403915108053106
+          },
+          {
+            "section": "Methods / Definitions",
+            "characters": 263,
+            "bytesUtf8": 263,
+            "lines": 4,
+            "estimatedTokens": 66,
+            "percent": 0.3185870723907355
+          },
+          {
+            "section": "Training Exposure / Schedule",
+            "characters": 249,
+            "bytesUtf8": 260,
+            "lines": 7,
+            "estimatedTokens": 63,
+            "percent": 0.30162806473495496
+          },
+          {
+            "section": "Cardio",
+            "characters": 198,
+            "bytesUtf8": 198,
+            "lines": 7,
+            "estimatedTokens": 50,
+            "percent": 0.2398488225603256
+          },
+          {
+            "section": "Stimulus / Coverage",
+            "characters": 195,
+            "bytesUtf8": 195,
+            "lines": 8,
+            "estimatedTokens": 49,
+            "percent": 0.23621474949122978
+          },
+          {
+            "section": "Progression Guardrails",
+            "characters": 83,
+            "bytesUtf8": 83,
+            "lines": 4,
+            "estimatedTokens": 21,
+            "percent": 0.10054268824498498
+          },
+          {
+            "section": "IronForge Coach Export",
+            "characters": 58,
+            "bytesUtf8": 58,
+            "lines": 4,
+            "estimatedTokens": 15,
+            "percent": 0.07025874600251962
+          },
+          {
+            "section": "What's Working",
+            "characters": 46,
+            "bytesUtf8": 46,
+            "lines": 4,
+            "estimatedTokens": 12,
+            "percent": 0.055722453726136253
+          },
+          {
+            "section": "Training Signals (Recent Sessions)",
+            "characters": 36,
+            "bytesUtf8": 36,
+            "lines": 3,
+            "estimatedTokens": 9,
+            "percent": 0.043608876829150114
+          },
+          {
+            "section": "Watch Now",
+            "characters": 36,
+            "bytesUtf8": 36,
+            "lines": 4,
+            "estimatedTokens": 9,
+            "percent": 0.043608876829150114
+          },
+          {
+            "section": "Next Workout Focus",
+            "characters": 20,
+            "bytesUtf8": 20,
+            "lines": 3,
+            "estimatedTokens": 5,
+            "percent": 0.024227153793972285
+          }
+        ]
+      },
+      "canonicalExposureExact": true,
+      "allOtherSectionsLiteralExact": true,
+      "inputUnchanged": true
+    },
+    "handoff": {
+      "chromium": {
+        "before": {
+          "characters": 104813,
+          "bytesUtf8": 104978,
+          "lines": 1380,
+          "estimatedTokens": 26204
+        },
+        "after": {
+          "characters": 85064,
+          "bytesUtf8": 85229,
+          "lines": 1436,
+          "estimatedTokens": 21266
+        },
+        "coachingInstructions": {
+          "characters": 1446,
+          "bytesUtf8": 1446,
+          "lines": 9,
+          "estimatedTokens": 362
+        },
+        "returnInstructions": {
+          "characters": 896,
+          "bytesUtf8": 896,
+          "lines": 21,
+          "estimatedTokens": 224
+        },
+        "today": {
+          "characters": 38,
+          "bytesUtf8": 38,
+          "lines": 2,
+          "estimatedTokens": 10
+        },
+        "wrapperOverheadCharacters": 2513,
+        "contextOnce": true,
+        "allWrapperTextExactlyUnchanged": true,
+        "coachingInstructionSha256": "058d26617c70d9aee157bc860708fd75ff787a20c467e509fa1bd41ee8fb1f4d",
+        "returnInstructionSha256": "82646ba891fa7d178688aa9937ae82a2d316d73bc69913dbf0939d5dc8c59b36",
+        "version1ReturnInstructionsPreserved": true,
+        "temporaryNoteIncluded": false
+      },
+      "iphone": {
+        "before": {
+          "characters": 104813,
+          "bytesUtf8": 104978,
+          "lines": 1380,
+          "estimatedTokens": 26204
+        },
+        "after": {
+          "characters": 85064,
+          "bytesUtf8": 85229,
+          "lines": 1436,
+          "estimatedTokens": 21266
+        },
+        "coachingInstructions": {
+          "characters": 1446,
+          "bytesUtf8": 1446,
+          "lines": 9,
+          "estimatedTokens": 362
+        },
+        "returnInstructions": {
+          "characters": 896,
+          "bytesUtf8": 896,
+          "lines": 21,
+          "estimatedTokens": 224
+        },
+        "today": {
+          "characters": 38,
+          "bytesUtf8": 38,
+          "lines": 2,
+          "estimatedTokens": 10
+        },
+        "wrapperOverheadCharacters": 2513,
+        "contextOnce": true,
+        "allWrapperTextExactlyUnchanged": true,
+        "coachingInstructionSha256": "058d26617c70d9aee157bc860708fd75ff787a20c467e509fa1bd41ee8fb1f4d",
+        "returnInstructionSha256": "82646ba891fa7d178688aa9937ae82a2d316d73bc69913dbf0939d5dc8c59b36",
+        "version1ReturnInstructionsPreserved": true,
+        "temporaryNoteIncluded": false
+      }
+    },
+    "redundancyInventory": "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e21-review/supplemental-redundancy-inventory.json",
+    "sharedCountTemplates": {
+      "count": 48,
+      "characters": 886
+    },
+    "maximumClassInheritanceDepth": 5,
+    "deltaCharacters": 19749,
+    "deltaBytesUtf8": 19749,
+    "acceptedCharacterReductionPercent": 19.309704228794917,
+    "actualCopyCharacterReductionPercent": 19.304796629553962,
+    "tokenEstimateMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+    "targetReached": false
+  },
+  "frozen": {
+    "chromium": {
+      "exactCanonicalMetricsStateReport": true,
+      "exactFull52WeekHistoryAndInputs": true,
+      "exactRestoredDatabase": true,
+      "sets": 5608,
+      "techniqueRecords": 89,
+      "techniqueQualifyingExposure": 0,
+      "controlExposure": 563,
+      "qualifyingCounts": [
+        18,
+        134,
+        152,
+        358,
+        1213,
+        3120
+      ],
+      "current": 5.328475006325869,
+      "prior": 9.764967901141615,
+      "delta": -4.436492894815746,
+      "contributorIdentities": 170,
+      "gymReferences": 569,
+      "prRecords": 223,
+      "prCandidates": 2698,
+      "prSessions": 298,
+      "status": "Watch",
+      "confidence": "Moderate",
+      "newMetadata": 0,
+      "canonicalProtectedSha256": "31116019314F10E745F3C03DC865692DA66994DB0E4297F149F47ECAAA861474",
+      "exposureSha256": "35B25DE12AE24807D25F7CD3D48F7D15235048D21434722493C8DD7BFDBCAE75",
+      "exerciseRows": 287,
+      "catalogRows": 34,
+      "rawObservationCount": 14,
+      "rawTextCharacters": 23848,
+      "rawEvidenceSha256": "88BECAD899B47AF1583A749E4B85B126AA8474DC0FB1D75F87163910DF0313F1"
+    },
+    "iphone": {
+      "exactCanonicalMetricsStateReport": true,
+      "exactFull52WeekHistoryAndInputs": true,
+      "exactRestoredDatabase": true,
+      "sets": 5608,
+      "techniqueRecords": 89,
+      "techniqueQualifyingExposure": 0,
+      "controlExposure": 563,
+      "qualifyingCounts": [
+        18,
+        134,
+        152,
+        358,
+        1213,
+        3120
+      ],
+      "current": 5.328475006325869,
+      "prior": 9.764967901141615,
+      "delta": -4.436492894815746,
+      "contributorIdentities": 170,
+      "gymReferences": 569,
+      "prRecords": 223,
+      "prCandidates": 2698,
+      "prSessions": 298,
+      "status": "Watch",
+      "confidence": "Moderate",
+      "newMetadata": 0,
+      "canonicalProtectedSha256": "31116019314F10E745F3C03DC865692DA66994DB0E4297F149F47ECAAA861474",
+      "exposureSha256": "35B25DE12AE24807D25F7CD3D48F7D15235048D21434722493C8DD7BFDBCAE75",
+      "exerciseRows": 287,
+      "catalogRows": 34,
+      "rawObservationCount": 14,
+      "rawTextCharacters": 23848,
+      "rawEvidenceSha256": "88BECAD899B47AF1583A749E4B85B126AA8474DC0FB1D75F87163910DF0313F1"
+    }
+  },
+  "reports": {
+    "mobile-final": {
+      "startTime": "2026-12-03T00:53:31.109Z",
+      "duration": 149417.58899999998,
+      "expected": 18,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "scenarios-final": {
+      "startTime": "2026-12-03T00:56:56.557Z",
+      "duration": 8311.33,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "exceptions": {
+      "startTime": "2026-12-03T00:58:07.343Z",
+      "duration": 7029.473999999999,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "handoff": {
+      "startTime": "2026-12-03T01:03:54.253Z",
+      "duration": 7146.691999999999,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "regression": {
+      "startTime": "2026-12-03T00:39:36.679Z",
+      "duration": 154638.51899999997,
+      "expected": 218,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "frozen": {
+      "startTime": "2026-12-03T00:34:09.515Z",
+      "duration": 523497.096,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "disabled": {
+      "startTime": "2026-12-03T00:46:49.150Z",
+      "duration": 14670.712000000001,
+      "expected": 6,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    }
+  },
+  "clipboard": {
+    "chromium": {
+      "api": {
+        "fixture": "complete_frozen_database",
+        "exactCompleteText": true,
+        "writeCount": 1,
+        "size": {
+          "characters": 82552,
+          "bytesUtf8": 82717,
+          "lines": 1387,
+          "estimatedTokens": 20638
+        },
+        "hash": "0ab6556a59d10794ad4aa14f0697622a26e119308e38ead207044ff9a4beacfc",
+        "boundary": "Instrumented navigator.clipboard.writeText argument; native OS clipboard tested separately."
+      },
+      "fallback": {
+        "fixture": "complete_frozen_database",
+        "exactCompleteText": true,
+        "writeCount": 1,
+        "size": {
+          "characters": 82552,
+          "bytesUtf8": 82717,
+          "lines": 1387,
+          "estimatedTokens": 20638
+        },
+        "hash": "0ab6556a59d10794ad4aa14f0697622a26e119308e38ead207044ff9a4beacfc",
+        "boundary": "Instrumented execCommand selected textarea; native OS clipboard not claimed."
+      },
+      "native": {
+        "write": {
+          "ok": true
+        },
+        "read": {
+          "exact": false,
+          "exactAfterNewlineNormalization": true,
+          "characters": 83938,
+          "crlfCount": 1386
+        },
+        "nativeRoundTripVerified": true,
+        "physicalChatGPTComposerVerified": false
+      }
+    },
+    "iphone": {
+      "api": {
+        "fixture": "small_history_large_verbatim_observation",
+        "exactCompleteText": true,
+        "writeCount": 1,
+        "size": {
+          "characters": 129677,
+          "bytesUtf8": 137214,
+          "lines": 2852,
+          "estimatedTokens": 32420
+        },
+        "hash": "0eda74abc907f5e823e17c0f4f4022c32aed09914e505c5535082eadc82a81ad",
+        "boundary": "Instrumented navigator.clipboard.writeText argument; native OS clipboard tested separately."
+      },
+      "fallback": {
+        "fixture": "small_history_large_verbatim_observation",
+        "exactCompleteText": true,
+        "writeCount": 1,
+        "size": {
+          "characters": 129677,
+          "bytesUtf8": 137214,
+          "lines": 2852,
+          "estimatedTokens": 32420
+        },
+        "hash": "0eda74abc907f5e823e17c0f4f4022c32aed09914e505c5535082eadc82a81ad",
+        "boundary": "Instrumented execCommand selected textarea; native OS clipboard not claimed."
+      },
+      "native": {
+        "write": {
+          "ok": true
+        },
+        "read": {
+          "error": "NotAllowedError: The request is not allowed by the user agent or the platform in the current context, possibly because the user denied permission."
+        },
+        "nativeRoundTripVerified": false,
+        "physicalChatGPTComposerVerified": false
+      }
+    }
+  },
+  "scenarios": {
+    "chromium": [
+      {
+        "name": "empty",
+        "before": {
+          "total": {
+            "characters": 17235,
+            "bytesUtf8": 17235,
+            "lines": 177,
+            "estimatedTokens": 4309
+          },
+          "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+          "sections": [
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.33652451407020595
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.8471134319698288
+            },
+            {
+              "section": "Training Exposure",
+              "characters": 17031,
+              "bytesUtf8": 17031,
+              "lines": 168,
+              "estimatedTokens": 4258,
+              "percent": 98.81636205395996
+            }
+          ],
+          "ranked": [
+            {
+              "section": "Training Exposure",
+              "characters": 17031,
+              "bytesUtf8": 17031,
+              "lines": 168,
+              "estimatedTokens": 4258,
+              "percent": 98.81636205395996
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.8471134319698288
+            },
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.33652451407020595
+            }
+          ]
+        },
+        "after": {
+          "total": {
+            "characters": 13562,
+            "bytesUtf8": 13562,
+            "lines": 187,
+            "estimatedTokens": 3391
+          },
+          "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+          "sections": [
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.4276655360566288
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 1.0765373838666863
+            },
+            {
+              "section": "Training Exposure",
+              "characters": 13358,
+              "bytesUtf8": 13358,
+              "lines": 178,
+              "estimatedTokens": 3340,
+              "percent": 98.49579708007668
+            }
+          ],
+          "ranked": [
+            {
+              "section": "Training Exposure",
+              "characters": 13358,
+              "bytesUtf8": 13358,
+              "lines": 178,
+              "estimatedTokens": 3340,
+              "percent": 98.49579708007668
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 1.0765373838666863
+            },
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.4276655360566288
+            }
+          ]
+        },
+        "canonicalRows": 0,
+        "catalogRows": 0,
+        "inputUnchanged": true,
+        "allOtherTextExact": true,
+        "rawObservationCount": 0,
+        "rawHashes": []
+      },
+      {
+        "name": "small",
+        "before": {
+          "total": {
+            "characters": 19545,
+            "bytesUtf8": 19592,
+            "lines": 197,
+            "estimatedTokens": 4887
+          },
+          "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+          "sections": [
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.2967510872345869
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.7469941161422359
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 198,
+              "bytesUtf8": 200,
+              "lines": 10,
+              "estimatedTokens": 50,
+              "percent": 1.0130468150422103
+            },
+            {
+              "section": "Training Exposure",
+              "characters": 19143,
+              "bytesUtf8": 19188,
+              "lines": 179,
+              "estimatedTokens": 4786,
+              "percent": 97.94320798158097
+            }
+          ],
+          "ranked": [
+            {
+              "section": "Training Exposure",
+              "characters": 19143,
+              "bytesUtf8": 19188,
+              "lines": 179,
+              "estimatedTokens": 4786,
+              "percent": 97.94320798158097
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 198,
+              "bytesUtf8": 200,
+              "lines": 10,
+              "estimatedTokens": 50,
+              "percent": 1.0130468150422103
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.7469941161422359
+            },
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.2967510872345869
+            }
+          ]
+        },
+        "after": {
+          "total": {
+            "characters": 15448,
+            "bytesUtf8": 15495,
+            "lines": 219,
+            "estimatedTokens": 3862
+          },
+          "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+          "sections": [
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.37545313309166234
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.9451061626100467
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 198,
+              "bytesUtf8": 200,
+              "lines": 10,
+              "estimatedTokens": 50,
+              "percent": 1.2817193164163645
+            },
+            {
+              "section": "Training Exposure",
+              "characters": 15046,
+              "bytesUtf8": 15091,
+              "lines": 201,
+              "estimatedTokens": 3762,
+              "percent": 97.39772138788193
+            }
+          ],
+          "ranked": [
+            {
+              "section": "Training Exposure",
+              "characters": 15046,
+              "bytesUtf8": 15091,
+              "lines": 201,
+              "estimatedTokens": 3762,
+              "percent": 97.39772138788193
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 198,
+              "bytesUtf8": 200,
+              "lines": 10,
+              "estimatedTokens": 50,
+              "percent": 1.2817193164163645
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.9451061626100467
+            },
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.37545313309166234
+            }
+          ]
+        },
+        "canonicalRows": 5,
+        "catalogRows": 5,
+        "inputUnchanged": true,
+        "allOtherTextExact": true,
+        "rawObservationCount": 2,
+        "rawHashes": [
+          "6e621b77c9eaaaeb491e49adb8cc4b069157c9184e84708a69f7c259622472cc",
+          "6e621b77c9eaaaeb491e49adb8cc4b069157c9184e84708a69f7c259622472cc"
+        ]
+      },
+      {
+        "name": "large_history",
+        "before": {
+          "total": {
+            "characters": 25745,
+            "bytesUtf8": 26467,
+            "lines": 270,
+            "estimatedTokens": 6437
+          },
+          "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+          "sections": [
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.2252864633909497
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.5671004078461838
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 198,
+              "bytesUtf8": 200,
+              "lines": 10,
+              "estimatedTokens": 50,
+              "percent": 0.7690813750242765
+            },
+            {
+              "section": "Training Exposure",
+              "characters": 25343,
+              "bytesUtf8": 26063,
+              "lines": 252,
+              "estimatedTokens": 6336,
+              "percent": 98.43853175373859
+            }
+          ],
+          "ranked": [
+            {
+              "section": "Training Exposure",
+              "characters": 25343,
+              "bytesUtf8": 26063,
+              "lines": 252,
+              "estimatedTokens": 6336,
+              "percent": 98.43853175373859
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 198,
+              "bytesUtf8": 200,
+              "lines": 10,
+              "estimatedTokens": 50,
+              "percent": 0.7690813750242765
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.5671004078461838
+            },
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.2252864633909497
+            }
+          ]
+        },
+        "after": {
+          "total": {
+            "characters": 20776,
+            "bytesUtf8": 21498,
+            "lines": 296,
+            "estimatedTokens": 5194
+          },
+          "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+          "sections": [
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.2791682710820177
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.7027339237581826
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 198,
+              "bytesUtf8": 200,
+              "lines": 10,
+              "estimatedTokens": 50,
+              "percent": 0.9530227185213708
+            },
+            {
+              "section": "Training Exposure",
+              "characters": 20374,
+              "bytesUtf8": 21094,
+              "lines": 278,
+              "estimatedTokens": 5094,
+              "percent": 98.06507508663843
+            }
+          ],
+          "ranked": [
+            {
+              "section": "Training Exposure",
+              "characters": 20374,
+              "bytesUtf8": 21094,
+              "lines": 278,
+              "estimatedTokens": 5094,
+              "percent": 98.06507508663843
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 198,
+              "bytesUtf8": 200,
+              "lines": 10,
+              "estimatedTokens": 50,
+              "percent": 0.9530227185213708
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.7027339237581826
+            },
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.2791682710820177
+            }
+          ]
+        },
+        "canonicalRows": 80,
+        "catalogRows": 80,
+        "inputUnchanged": true,
+        "allOtherTextExact": true,
+        "rawObservationCount": 2,
+        "rawHashes": [
+          "6e621b77c9eaaaeb491e49adb8cc4b069157c9184e84708a69f7c259622472cc",
+          "6e621b77c9eaaaeb491e49adb8cc4b069157c9184e84708a69f7c259622472cc"
+        ]
+      },
+      {
+        "name": "large_zero_catalog",
+        "before": {
+          "total": {
+            "characters": 96297,
+            "bytesUtf8": 105299,
+            "lines": 1190,
+            "estimatedTokens": 24075
+          },
+          "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+          "sections": [
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.06023032908605668
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.1516142766649013
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 198,
+              "bytesUtf8": 200,
+              "lines": 10,
+              "estimatedTokens": 50,
+              "percent": 0.2056138820524004
+            },
+            {
+              "section": "Training Exposure",
+              "characters": 95895,
+              "bytesUtf8": 104895,
+              "lines": 1172,
+              "estimatedTokens": 23974,
+              "percent": 99.58254151219664
+            }
+          ],
+          "ranked": [
+            {
+              "section": "Training Exposure",
+              "characters": 95895,
+              "bytesUtf8": 104895,
+              "lines": 1172,
+              "estimatedTokens": 23974,
+              "percent": 99.58254151219664
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 198,
+              "bytesUtf8": 200,
+              "lines": 10,
+              "estimatedTokens": 50,
+              "percent": 0.2056138820524004
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.1516142766649013
+            },
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.06023032908605668
+            }
+          ]
+        },
+        "after": {
+          "total": {
+            "characters": 83361,
+            "bytesUtf8": 92363,
+            "lines": 1205,
+            "estimatedTokens": 20841
+          },
+          "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+          "sections": [
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.06957690046904427
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.17514185290483558
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 198,
+              "bytesUtf8": 200,
+              "lines": 10,
+              "estimatedTokens": 50,
+              "percent": 0.23752114298053045
+            },
+            {
+              "section": "Training Exposure",
+              "characters": 82959,
+              "bytesUtf8": 91959,
+              "lines": 1187,
+              "estimatedTokens": 20740,
+              "percent": 99.51776010364559
+            }
+          ],
+          "ranked": [
+            {
+              "section": "Training Exposure",
+              "characters": 82959,
+              "bytesUtf8": 91959,
+              "lines": 1187,
+              "estimatedTokens": 20740,
+              "percent": 99.51776010364559
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 198,
+              "bytesUtf8": 200,
+              "lines": 10,
+              "estimatedTokens": 50,
+              "percent": 0.23752114298053045
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.17514185290483558
+            },
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.06957690046904427
+            }
+          ]
+        },
+        "canonicalRows": 120,
+        "catalogRows": 1000,
+        "inputUnchanged": true,
+        "allOtherTextExact": true,
+        "rawObservationCount": 2,
+        "rawHashes": [
+          "6e621b77c9eaaaeb491e49adb8cc4b069157c9184e84708a69f7c259622472cc",
+          "6e621b77c9eaaaeb491e49adb8cc4b069157c9184e84708a69f7c259622472cc"
+        ]
+      },
+      {
+        "name": "long_notes",
+        "before": {
+          "total": {
+            "characters": 359455,
+            "bytesUtf8": 359502,
+            "lines": 20197,
+            "estimatedTokens": 89864
+          },
+          "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+          "sections": [
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.016135538523598225
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.0406170452490576
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 340108,
+              "bytesUtf8": 340110,
+              "lines": 20010,
+              "estimatedTokens": 85027,
+              "percent": 94.61768510661975
+            },
+            {
+              "section": "Training Exposure",
+              "characters": 19143,
+              "bytesUtf8": 19188,
+              "lines": 179,
+              "estimatedTokens": 4786,
+              "percent": 5.325562309607601
+            }
+          ],
+          "ranked": [
+            {
+              "section": "Recent Session Observations",
+              "characters": 340108,
+              "bytesUtf8": 340110,
+              "lines": 20010,
+              "estimatedTokens": 85027,
+              "percent": 94.61768510661975
+            },
+            {
+              "section": "Training Exposure",
+              "characters": 19143,
+              "bytesUtf8": 19188,
+              "lines": 179,
+              "estimatedTokens": 4786,
+              "percent": 5.325562309607601
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.0406170452490576
+            },
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.016135538523598225
+            }
+          ]
+        },
+        "after": {
+          "total": {
+            "characters": 355358,
+            "bytesUtf8": 355405,
+            "lines": 20219,
+            "estimatedTokens": 88840
+          },
+          "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+          "sections": [
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.016321568671593154
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.04108532803538966
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 340108,
+              "bytesUtf8": 340110,
+              "lines": 20010,
+              "estimatedTokens": 85027,
+              "percent": 95.70855306479663
+            },
+            {
+              "section": "Training Exposure",
+              "characters": 15046,
+              "bytesUtf8": 15091,
+              "lines": 201,
+              "estimatedTokens": 3762,
+              "percent": 4.234040038496389
+            }
+          ],
+          "ranked": [
+            {
+              "section": "Recent Session Observations",
+              "characters": 340108,
+              "bytesUtf8": 340110,
+              "lines": 20010,
+              "estimatedTokens": 85027,
+              "percent": 95.70855306479663
+            },
+            {
+              "section": "Training Exposure",
+              "characters": 15046,
+              "bytesUtf8": 15091,
+              "lines": 201,
+              "estimatedTokens": 3762,
+              "percent": 4.234040038496389
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.04108532803538966
+            },
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.016321568671593154
+            }
+          ]
+        },
+        "canonicalRows": 5,
+        "catalogRows": 5,
+        "inputUnchanged": true,
+        "allOtherTextExact": true,
+        "rawObservationCount": 2,
+        "rawHashes": [
+          "4eba732343b415c0553223013d6493e204cdc1d74db24f797e08a141fcb6d7bc",
+          "4eba732343b415c0553223013d6493e204cdc1d74db24f797e08a141fcb6d7bc"
+        ]
+      },
+      {
+        "name": "mixed_activity",
+        "before": {
+          "total": {
+            "characters": 19410,
+            "bytesUtf8": 19520,
+            "lines": 204,
+            "estimatedTokens": 4853
+          },
+          "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+          "sections": [
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.29881504379185986
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.7521895929933025
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 198,
+              "bytesUtf8": 200,
+              "lines": 10,
+              "estimatedTokens": 50,
+              "percent": 1.0200927357032457
+            },
+            {
+              "section": "Training Exposure",
+              "characters": 19008,
+              "bytesUtf8": 19116,
+              "lines": 186,
+              "estimatedTokens": 4752,
+              "percent": 97.92890262751159
+            }
+          ],
+          "ranked": [
+            {
+              "section": "Training Exposure",
+              "characters": 19008,
+              "bytesUtf8": 19116,
+              "lines": 186,
+              "estimatedTokens": 4752,
+              "percent": 97.92890262751159
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 198,
+              "bytesUtf8": 200,
+              "lines": 10,
+              "estimatedTokens": 50,
+              "percent": 1.0200927357032457
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.7521895929933025
+            },
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.29881504379185986
+            }
+          ]
+        },
+        "after": {
+          "total": {
+            "characters": 16673,
+            "bytesUtf8": 16783,
+            "lines": 238,
+            "estimatedTokens": 4169
+          },
+          "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+          "sections": [
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.3478678102321118
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.8756672464463504
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 198,
+              "bytesUtf8": 200,
+              "lines": 10,
+              "estimatedTokens": 50,
+              "percent": 1.1875487314820368
+            },
+            {
+              "section": "Training Exposure",
+              "characters": 16271,
+              "bytesUtf8": 16379,
+              "lines": 220,
+              "estimatedTokens": 4068,
+              "percent": 97.5889162118395
+            }
+          ],
+          "ranked": [
+            {
+              "section": "Training Exposure",
+              "characters": 16271,
+              "bytesUtf8": 16379,
+              "lines": 220,
+              "estimatedTokens": 4068,
+              "percent": 97.5889162118395
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 198,
+              "bytesUtf8": 200,
+              "lines": 10,
+              "estimatedTokens": 50,
+              "percent": 1.1875487314820368
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.8756672464463504
+            },
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.3478678102321118
+            }
+          ]
+        },
+        "canonicalRows": 12,
+        "catalogRows": 12,
+        "inputUnchanged": true,
+        "allOtherTextExact": true,
+        "rawObservationCount": 2,
+        "rawHashes": [
+          "6e621b77c9eaaaeb491e49adb8cc4b069157c9184e84708a69f7c259622472cc",
+          "6e621b77c9eaaaeb491e49adb8cc4b069157c9184e84708a69f7c259622472cc"
+        ]
+      },
+      {
+        "name": "structured",
+        "before": {
+          "total": {
+            "characters": 19687,
+            "bytesUtf8": 19743,
+            "lines": 198,
+            "estimatedTokens": 4922
+          },
+          "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+          "sections": [
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.29461065677858483
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.7416061360288515
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 198,
+              "bytesUtf8": 200,
+              "lines": 10,
+              "estimatedTokens": 50,
+              "percent": 1.0057398283131
+            },
+            {
+              "section": "Training Exposure",
+              "characters": 19285,
+              "bytesUtf8": 19339,
+              "lines": 180,
+              "estimatedTokens": 4822,
+              "percent": 97.95804337887947
+            }
+          ],
+          "ranked": [
+            {
+              "section": "Training Exposure",
+              "characters": 19285,
+              "bytesUtf8": 19339,
+              "lines": 180,
+              "estimatedTokens": 4822,
+              "percent": 97.95804337887947
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 198,
+              "bytesUtf8": 200,
+              "lines": 10,
+              "estimatedTokens": 50,
+              "percent": 1.0057398283131
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.7416061360288515
+            },
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.29461065677858483
+            }
+          ]
+        },
+        "after": {
+          "total": {
+            "characters": 15945,
+            "bytesUtf8": 16001,
+            "lines": 230,
+            "estimatedTokens": 3987
+          },
+          "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+          "sections": [
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.36375039197240516
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.9156475384132957
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 198,
+              "bytesUtf8": 200,
+              "lines": 10,
+              "estimatedTokens": 50,
+              "percent": 1.2417685794920037
+            },
+            {
+              "section": "Training Exposure",
+              "characters": 15543,
+              "bytesUtf8": 15597,
+              "lines": 212,
+              "estimatedTokens": 3886,
+              "percent": 97.4788334901223
+            }
+          ],
+          "ranked": [
+            {
+              "section": "Training Exposure",
+              "characters": 15543,
+              "bytesUtf8": 15597,
+              "lines": 212,
+              "estimatedTokens": 3886,
+              "percent": 97.4788334901223
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 198,
+              "bytesUtf8": 200,
+              "lines": 10,
+              "estimatedTokens": 50,
+              "percent": 1.2417685794920037
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.9156475384132957
+            },
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.36375039197240516
+            }
+          ]
+        },
+        "canonicalRows": 6,
+        "catalogRows": 6,
+        "inputUnchanged": true,
+        "allOtherTextExact": true,
+        "rawObservationCount": 2,
+        "rawHashes": [
+          "6e621b77c9eaaaeb491e49adb8cc4b069157c9184e84708a69f7c259622472cc",
+          "6e621b77c9eaaaeb491e49adb8cc4b069157c9184e84708a69f7c259622472cc"
+        ]
+      },
+      {
+        "name": "partial",
+        "before": {
+          "total": {
+            "characters": 19134,
+            "bytesUtf8": 19190,
+            "lines": 197,
+            "estimatedTokens": 4784
+          },
+          "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+          "sections": [
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.303125326643671
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.7630396153444131
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 198,
+              "bytesUtf8": 200,
+              "lines": 10,
+              "estimatedTokens": 50,
+              "percent": 1.0348071495766697
+            },
+            {
+              "section": "Training Exposure",
+              "characters": 18732,
+              "bytesUtf8": 18786,
+              "lines": 179,
+              "estimatedTokens": 4683,
+              "percent": 97.89902790843524
+            }
+          ],
+          "ranked": [
+            {
+              "section": "Training Exposure",
+              "characters": 18732,
+              "bytesUtf8": 18786,
+              "lines": 179,
+              "estimatedTokens": 4683,
+              "percent": 97.89902790843524
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 198,
+              "bytesUtf8": 200,
+              "lines": 10,
+              "estimatedTokens": 50,
+              "percent": 1.0348071495766697
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.7630396153444131
+            },
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.303125326643671
+            }
+          ]
+        },
+        "after": {
+          "total": {
+            "characters": 15321,
+            "bytesUtf8": 15377,
+            "lines": 217,
+            "estimatedTokens": 3831
+          },
+          "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+          "sections": [
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.37856536779583577
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.9529404085895177
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 198,
+              "bytesUtf8": 200,
+              "lines": 10,
+              "estimatedTokens": 50,
+              "percent": 1.2923438417857842
+            },
+            {
+              "section": "Training Exposure",
+              "characters": 14919,
+              "bytesUtf8": 14973,
+              "lines": 199,
+              "estimatedTokens": 3730,
+              "percent": 97.37615038182886
+            }
+          ],
+          "ranked": [
+            {
+              "section": "Training Exposure",
+              "characters": 14919,
+              "bytesUtf8": 14973,
+              "lines": 199,
+              "estimatedTokens": 3730,
+              "percent": 97.37615038182886
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 198,
+              "bytesUtf8": 200,
+              "lines": 10,
+              "estimatedTokens": 50,
+              "percent": 1.2923438417857842
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.9529404085895177
+            },
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.37856536779583577
+            }
+          ]
+        },
+        "canonicalRows": 3,
+        "catalogRows": 6,
+        "inputUnchanged": true,
+        "allOtherTextExact": true,
+        "rawObservationCount": 2,
+        "rawHashes": [
+          "6e621b77c9eaaaeb491e49adb8cc4b069157c9184e84708a69f7c259622472cc",
+          "6e621b77c9eaaaeb491e49adb8cc4b069157c9184e84708a69f7c259622472cc"
+        ]
+      },
+      {
+        "name": "unicode_multiline",
+        "before": {
+          "total": {
+            "characters": 19894,
+            "bytesUtf8": 19968,
+            "lines": 204,
+            "estimatedTokens": 4974
+          },
+          "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+          "sections": [
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.2915451895043732
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.7338896149592842
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 286,
+              "bytesUtf8": 306,
+              "lines": 16,
+              "estimatedTokens": 72,
+              "percent": 1.437619382728461
+            },
+            {
+              "section": "Training Exposure",
+              "characters": 19404,
+              "bytesUtf8": 19458,
+              "lines": 180,
+              "estimatedTokens": 4851,
+              "percent": 97.53694581280789
+            }
+          ],
+          "ranked": [
+            {
+              "section": "Training Exposure",
+              "characters": 19404,
+              "bytesUtf8": 19458,
+              "lines": 180,
+              "estimatedTokens": 4851,
+              "percent": 97.53694581280789
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 286,
+              "bytesUtf8": 306,
+              "lines": 16,
+              "estimatedTokens": 72,
+              "percent": 1.437619382728461
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.7338896149592842
+            },
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.2915451895043732
+            }
+          ]
+        },
+        "after": {
+          "total": {
+            "characters": 15599,
+            "bytesUtf8": 15673,
+            "lines": 225,
+            "estimatedTokens": 3900
+          },
+          "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+          "sections": [
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.37181870632732866
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.9359574331687929
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 286,
+              "bytesUtf8": 306,
+              "lines": 16,
+              "estimatedTokens": 72,
+              "percent": 1.8334508622347587
+            },
+            {
+              "section": "Training Exposure",
+              "characters": 15109,
+              "bytesUtf8": 15163,
+              "lines": 201,
+              "estimatedTokens": 3778,
+              "percent": 96.85877299826912
+            }
+          ],
+          "ranked": [
+            {
+              "section": "Training Exposure",
+              "characters": 15109,
+              "bytesUtf8": 15163,
+              "lines": 201,
+              "estimatedTokens": 3778,
+              "percent": 96.85877299826912
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 286,
+              "bytesUtf8": 306,
+              "lines": 16,
+              "estimatedTokens": 72,
+              "percent": 1.8334508622347587
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.9359574331687929
+            },
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.37181870632732866
+            }
+          ]
+        },
+        "canonicalRows": 6,
+        "catalogRows": 6,
+        "inputUnchanged": true,
+        "allOtherTextExact": true,
+        "rawObservationCount": 2,
+        "rawHashes": [
+          "45cec3dca1c25aa7a917a6e8f381d673042852eec24fc4117c1f9d00f322e9b0",
+          "45cec3dca1c25aa7a917a6e8f381d673042852eec24fc4117c1f9d00f322e9b0"
+        ]
+      }
+    ],
+    "iphone": [
+      {
+        "name": "empty",
+        "before": {
+          "total": {
+            "characters": 17235,
+            "bytesUtf8": 17235,
+            "lines": 177,
+            "estimatedTokens": 4309
+          },
+          "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+          "sections": [
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.33652451407020595
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.8471134319698288
+            },
+            {
+              "section": "Training Exposure",
+              "characters": 17031,
+              "bytesUtf8": 17031,
+              "lines": 168,
+              "estimatedTokens": 4258,
+              "percent": 98.81636205395996
+            }
+          ],
+          "ranked": [
+            {
+              "section": "Training Exposure",
+              "characters": 17031,
+              "bytesUtf8": 17031,
+              "lines": 168,
+              "estimatedTokens": 4258,
+              "percent": 98.81636205395996
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.8471134319698288
+            },
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.33652451407020595
+            }
+          ]
+        },
+        "after": {
+          "total": {
+            "characters": 13562,
+            "bytesUtf8": 13562,
+            "lines": 187,
+            "estimatedTokens": 3391
+          },
+          "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+          "sections": [
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.4276655360566288
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 1.0765373838666863
+            },
+            {
+              "section": "Training Exposure",
+              "characters": 13358,
+              "bytesUtf8": 13358,
+              "lines": 178,
+              "estimatedTokens": 3340,
+              "percent": 98.49579708007668
+            }
+          ],
+          "ranked": [
+            {
+              "section": "Training Exposure",
+              "characters": 13358,
+              "bytesUtf8": 13358,
+              "lines": 178,
+              "estimatedTokens": 3340,
+              "percent": 98.49579708007668
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 1.0765373838666863
+            },
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.4276655360566288
+            }
+          ]
+        },
+        "canonicalRows": 0,
+        "catalogRows": 0,
+        "inputUnchanged": true,
+        "allOtherTextExact": true,
+        "rawObservationCount": 0,
+        "rawHashes": []
+      },
+      {
+        "name": "small",
+        "before": {
+          "total": {
+            "characters": 19545,
+            "bytesUtf8": 19592,
+            "lines": 197,
+            "estimatedTokens": 4887
+          },
+          "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+          "sections": [
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.2967510872345869
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.7469941161422359
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 198,
+              "bytesUtf8": 200,
+              "lines": 10,
+              "estimatedTokens": 50,
+              "percent": 1.0130468150422103
+            },
+            {
+              "section": "Training Exposure",
+              "characters": 19143,
+              "bytesUtf8": 19188,
+              "lines": 179,
+              "estimatedTokens": 4786,
+              "percent": 97.94320798158097
+            }
+          ],
+          "ranked": [
+            {
+              "section": "Training Exposure",
+              "characters": 19143,
+              "bytesUtf8": 19188,
+              "lines": 179,
+              "estimatedTokens": 4786,
+              "percent": 97.94320798158097
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 198,
+              "bytesUtf8": 200,
+              "lines": 10,
+              "estimatedTokens": 50,
+              "percent": 1.0130468150422103
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.7469941161422359
+            },
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.2967510872345869
+            }
+          ]
+        },
+        "after": {
+          "total": {
+            "characters": 15448,
+            "bytesUtf8": 15495,
+            "lines": 219,
+            "estimatedTokens": 3862
+          },
+          "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+          "sections": [
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.37545313309166234
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.9451061626100467
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 198,
+              "bytesUtf8": 200,
+              "lines": 10,
+              "estimatedTokens": 50,
+              "percent": 1.2817193164163645
+            },
+            {
+              "section": "Training Exposure",
+              "characters": 15046,
+              "bytesUtf8": 15091,
+              "lines": 201,
+              "estimatedTokens": 3762,
+              "percent": 97.39772138788193
+            }
+          ],
+          "ranked": [
+            {
+              "section": "Training Exposure",
+              "characters": 15046,
+              "bytesUtf8": 15091,
+              "lines": 201,
+              "estimatedTokens": 3762,
+              "percent": 97.39772138788193
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 198,
+              "bytesUtf8": 200,
+              "lines": 10,
+              "estimatedTokens": 50,
+              "percent": 1.2817193164163645
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.9451061626100467
+            },
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.37545313309166234
+            }
+          ]
+        },
+        "canonicalRows": 5,
+        "catalogRows": 5,
+        "inputUnchanged": true,
+        "allOtherTextExact": true,
+        "rawObservationCount": 2,
+        "rawHashes": [
+          "6e621b77c9eaaaeb491e49adb8cc4b069157c9184e84708a69f7c259622472cc",
+          "6e621b77c9eaaaeb491e49adb8cc4b069157c9184e84708a69f7c259622472cc"
+        ]
+      },
+      {
+        "name": "large_history",
+        "before": {
+          "total": {
+            "characters": 25745,
+            "bytesUtf8": 26467,
+            "lines": 270,
+            "estimatedTokens": 6437
+          },
+          "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+          "sections": [
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.2252864633909497
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.5671004078461838
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 198,
+              "bytesUtf8": 200,
+              "lines": 10,
+              "estimatedTokens": 50,
+              "percent": 0.7690813750242765
+            },
+            {
+              "section": "Training Exposure",
+              "characters": 25343,
+              "bytesUtf8": 26063,
+              "lines": 252,
+              "estimatedTokens": 6336,
+              "percent": 98.43853175373859
+            }
+          ],
+          "ranked": [
+            {
+              "section": "Training Exposure",
+              "characters": 25343,
+              "bytesUtf8": 26063,
+              "lines": 252,
+              "estimatedTokens": 6336,
+              "percent": 98.43853175373859
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 198,
+              "bytesUtf8": 200,
+              "lines": 10,
+              "estimatedTokens": 50,
+              "percent": 0.7690813750242765
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.5671004078461838
+            },
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.2252864633909497
+            }
+          ]
+        },
+        "after": {
+          "total": {
+            "characters": 20776,
+            "bytesUtf8": 21498,
+            "lines": 296,
+            "estimatedTokens": 5194
+          },
+          "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+          "sections": [
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.2791682710820177
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.7027339237581826
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 198,
+              "bytesUtf8": 200,
+              "lines": 10,
+              "estimatedTokens": 50,
+              "percent": 0.9530227185213708
+            },
+            {
+              "section": "Training Exposure",
+              "characters": 20374,
+              "bytesUtf8": 21094,
+              "lines": 278,
+              "estimatedTokens": 5094,
+              "percent": 98.06507508663843
+            }
+          ],
+          "ranked": [
+            {
+              "section": "Training Exposure",
+              "characters": 20374,
+              "bytesUtf8": 21094,
+              "lines": 278,
+              "estimatedTokens": 5094,
+              "percent": 98.06507508663843
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 198,
+              "bytesUtf8": 200,
+              "lines": 10,
+              "estimatedTokens": 50,
+              "percent": 0.9530227185213708
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.7027339237581826
+            },
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.2791682710820177
+            }
+          ]
+        },
+        "canonicalRows": 80,
+        "catalogRows": 80,
+        "inputUnchanged": true,
+        "allOtherTextExact": true,
+        "rawObservationCount": 2,
+        "rawHashes": [
+          "6e621b77c9eaaaeb491e49adb8cc4b069157c9184e84708a69f7c259622472cc",
+          "6e621b77c9eaaaeb491e49adb8cc4b069157c9184e84708a69f7c259622472cc"
+        ]
+      },
+      {
+        "name": "large_zero_catalog",
+        "before": {
+          "total": {
+            "characters": 96297,
+            "bytesUtf8": 105299,
+            "lines": 1190,
+            "estimatedTokens": 24075
+          },
+          "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+          "sections": [
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.06023032908605668
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.1516142766649013
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 198,
+              "bytesUtf8": 200,
+              "lines": 10,
+              "estimatedTokens": 50,
+              "percent": 0.2056138820524004
+            },
+            {
+              "section": "Training Exposure",
+              "characters": 95895,
+              "bytesUtf8": 104895,
+              "lines": 1172,
+              "estimatedTokens": 23974,
+              "percent": 99.58254151219664
+            }
+          ],
+          "ranked": [
+            {
+              "section": "Training Exposure",
+              "characters": 95895,
+              "bytesUtf8": 104895,
+              "lines": 1172,
+              "estimatedTokens": 23974,
+              "percent": 99.58254151219664
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 198,
+              "bytesUtf8": 200,
+              "lines": 10,
+              "estimatedTokens": 50,
+              "percent": 0.2056138820524004
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.1516142766649013
+            },
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.06023032908605668
+            }
+          ]
+        },
+        "after": {
+          "total": {
+            "characters": 83361,
+            "bytesUtf8": 92363,
+            "lines": 1205,
+            "estimatedTokens": 20841
+          },
+          "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+          "sections": [
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.06957690046904427
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.17514185290483558
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 198,
+              "bytesUtf8": 200,
+              "lines": 10,
+              "estimatedTokens": 50,
+              "percent": 0.23752114298053045
+            },
+            {
+              "section": "Training Exposure",
+              "characters": 82959,
+              "bytesUtf8": 91959,
+              "lines": 1187,
+              "estimatedTokens": 20740,
+              "percent": 99.51776010364559
+            }
+          ],
+          "ranked": [
+            {
+              "section": "Training Exposure",
+              "characters": 82959,
+              "bytesUtf8": 91959,
+              "lines": 1187,
+              "estimatedTokens": 20740,
+              "percent": 99.51776010364559
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 198,
+              "bytesUtf8": 200,
+              "lines": 10,
+              "estimatedTokens": 50,
+              "percent": 0.23752114298053045
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.17514185290483558
+            },
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.06957690046904427
+            }
+          ]
+        },
+        "canonicalRows": 120,
+        "catalogRows": 1000,
+        "inputUnchanged": true,
+        "allOtherTextExact": true,
+        "rawObservationCount": 2,
+        "rawHashes": [
+          "6e621b77c9eaaaeb491e49adb8cc4b069157c9184e84708a69f7c259622472cc",
+          "6e621b77c9eaaaeb491e49adb8cc4b069157c9184e84708a69f7c259622472cc"
+        ]
+      },
+      {
+        "name": "long_notes",
+        "before": {
+          "total": {
+            "characters": 359455,
+            "bytesUtf8": 359502,
+            "lines": 20197,
+            "estimatedTokens": 89864
+          },
+          "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+          "sections": [
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.016135538523598225
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.0406170452490576
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 340108,
+              "bytesUtf8": 340110,
+              "lines": 20010,
+              "estimatedTokens": 85027,
+              "percent": 94.61768510661975
+            },
+            {
+              "section": "Training Exposure",
+              "characters": 19143,
+              "bytesUtf8": 19188,
+              "lines": 179,
+              "estimatedTokens": 4786,
+              "percent": 5.325562309607601
+            }
+          ],
+          "ranked": [
+            {
+              "section": "Recent Session Observations",
+              "characters": 340108,
+              "bytesUtf8": 340110,
+              "lines": 20010,
+              "estimatedTokens": 85027,
+              "percent": 94.61768510661975
+            },
+            {
+              "section": "Training Exposure",
+              "characters": 19143,
+              "bytesUtf8": 19188,
+              "lines": 179,
+              "estimatedTokens": 4786,
+              "percent": 5.325562309607601
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.0406170452490576
+            },
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.016135538523598225
+            }
+          ]
+        },
+        "after": {
+          "total": {
+            "characters": 355358,
+            "bytesUtf8": 355405,
+            "lines": 20219,
+            "estimatedTokens": 88840
+          },
+          "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+          "sections": [
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.016321568671593154
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.04108532803538966
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 340108,
+              "bytesUtf8": 340110,
+              "lines": 20010,
+              "estimatedTokens": 85027,
+              "percent": 95.70855306479663
+            },
+            {
+              "section": "Training Exposure",
+              "characters": 15046,
+              "bytesUtf8": 15091,
+              "lines": 201,
+              "estimatedTokens": 3762,
+              "percent": 4.234040038496389
+            }
+          ],
+          "ranked": [
+            {
+              "section": "Recent Session Observations",
+              "characters": 340108,
+              "bytesUtf8": 340110,
+              "lines": 20010,
+              "estimatedTokens": 85027,
+              "percent": 95.70855306479663
+            },
+            {
+              "section": "Training Exposure",
+              "characters": 15046,
+              "bytesUtf8": 15091,
+              "lines": 201,
+              "estimatedTokens": 3762,
+              "percent": 4.234040038496389
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.04108532803538966
+            },
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.016321568671593154
+            }
+          ]
+        },
+        "canonicalRows": 5,
+        "catalogRows": 5,
+        "inputUnchanged": true,
+        "allOtherTextExact": true,
+        "rawObservationCount": 2,
+        "rawHashes": [
+          "4eba732343b415c0553223013d6493e204cdc1d74db24f797e08a141fcb6d7bc",
+          "4eba732343b415c0553223013d6493e204cdc1d74db24f797e08a141fcb6d7bc"
+        ]
+      },
+      {
+        "name": "mixed_activity",
+        "before": {
+          "total": {
+            "characters": 19410,
+            "bytesUtf8": 19520,
+            "lines": 204,
+            "estimatedTokens": 4853
+          },
+          "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+          "sections": [
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.29881504379185986
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.7521895929933025
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 198,
+              "bytesUtf8": 200,
+              "lines": 10,
+              "estimatedTokens": 50,
+              "percent": 1.0200927357032457
+            },
+            {
+              "section": "Training Exposure",
+              "characters": 19008,
+              "bytesUtf8": 19116,
+              "lines": 186,
+              "estimatedTokens": 4752,
+              "percent": 97.92890262751159
+            }
+          ],
+          "ranked": [
+            {
+              "section": "Training Exposure",
+              "characters": 19008,
+              "bytesUtf8": 19116,
+              "lines": 186,
+              "estimatedTokens": 4752,
+              "percent": 97.92890262751159
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 198,
+              "bytesUtf8": 200,
+              "lines": 10,
+              "estimatedTokens": 50,
+              "percent": 1.0200927357032457
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.7521895929933025
+            },
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.29881504379185986
+            }
+          ]
+        },
+        "after": {
+          "total": {
+            "characters": 16673,
+            "bytesUtf8": 16783,
+            "lines": 238,
+            "estimatedTokens": 4169
+          },
+          "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+          "sections": [
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.3478678102321118
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.8756672464463504
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 198,
+              "bytesUtf8": 200,
+              "lines": 10,
+              "estimatedTokens": 50,
+              "percent": 1.1875487314820368
+            },
+            {
+              "section": "Training Exposure",
+              "characters": 16271,
+              "bytesUtf8": 16379,
+              "lines": 220,
+              "estimatedTokens": 4068,
+              "percent": 97.5889162118395
+            }
+          ],
+          "ranked": [
+            {
+              "section": "Training Exposure",
+              "characters": 16271,
+              "bytesUtf8": 16379,
+              "lines": 220,
+              "estimatedTokens": 4068,
+              "percent": 97.5889162118395
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 198,
+              "bytesUtf8": 200,
+              "lines": 10,
+              "estimatedTokens": 50,
+              "percent": 1.1875487314820368
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.8756672464463504
+            },
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.3478678102321118
+            }
+          ]
+        },
+        "canonicalRows": 12,
+        "catalogRows": 12,
+        "inputUnchanged": true,
+        "allOtherTextExact": true,
+        "rawObservationCount": 2,
+        "rawHashes": [
+          "6e621b77c9eaaaeb491e49adb8cc4b069157c9184e84708a69f7c259622472cc",
+          "6e621b77c9eaaaeb491e49adb8cc4b069157c9184e84708a69f7c259622472cc"
+        ]
+      },
+      {
+        "name": "structured",
+        "before": {
+          "total": {
+            "characters": 19687,
+            "bytesUtf8": 19743,
+            "lines": 198,
+            "estimatedTokens": 4922
+          },
+          "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+          "sections": [
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.29461065677858483
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.7416061360288515
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 198,
+              "bytesUtf8": 200,
+              "lines": 10,
+              "estimatedTokens": 50,
+              "percent": 1.0057398283131
+            },
+            {
+              "section": "Training Exposure",
+              "characters": 19285,
+              "bytesUtf8": 19339,
+              "lines": 180,
+              "estimatedTokens": 4822,
+              "percent": 97.95804337887947
+            }
+          ],
+          "ranked": [
+            {
+              "section": "Training Exposure",
+              "characters": 19285,
+              "bytesUtf8": 19339,
+              "lines": 180,
+              "estimatedTokens": 4822,
+              "percent": 97.95804337887947
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 198,
+              "bytesUtf8": 200,
+              "lines": 10,
+              "estimatedTokens": 50,
+              "percent": 1.0057398283131
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.7416061360288515
+            },
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.29461065677858483
+            }
+          ]
+        },
+        "after": {
+          "total": {
+            "characters": 15945,
+            "bytesUtf8": 16001,
+            "lines": 230,
+            "estimatedTokens": 3987
+          },
+          "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+          "sections": [
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.36375039197240516
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.9156475384132957
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 198,
+              "bytesUtf8": 200,
+              "lines": 10,
+              "estimatedTokens": 50,
+              "percent": 1.2417685794920037
+            },
+            {
+              "section": "Training Exposure",
+              "characters": 15543,
+              "bytesUtf8": 15597,
+              "lines": 212,
+              "estimatedTokens": 3886,
+              "percent": 97.4788334901223
+            }
+          ],
+          "ranked": [
+            {
+              "section": "Training Exposure",
+              "characters": 15543,
+              "bytesUtf8": 15597,
+              "lines": 212,
+              "estimatedTokens": 3886,
+              "percent": 97.4788334901223
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 198,
+              "bytesUtf8": 200,
+              "lines": 10,
+              "estimatedTokens": 50,
+              "percent": 1.2417685794920037
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.9156475384132957
+            },
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.36375039197240516
+            }
+          ]
+        },
+        "canonicalRows": 6,
+        "catalogRows": 6,
+        "inputUnchanged": true,
+        "allOtherTextExact": true,
+        "rawObservationCount": 2,
+        "rawHashes": [
+          "6e621b77c9eaaaeb491e49adb8cc4b069157c9184e84708a69f7c259622472cc",
+          "6e621b77c9eaaaeb491e49adb8cc4b069157c9184e84708a69f7c259622472cc"
+        ]
+      },
+      {
+        "name": "partial",
+        "before": {
+          "total": {
+            "characters": 19134,
+            "bytesUtf8": 19190,
+            "lines": 197,
+            "estimatedTokens": 4784
+          },
+          "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+          "sections": [
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.303125326643671
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.7630396153444131
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 198,
+              "bytesUtf8": 200,
+              "lines": 10,
+              "estimatedTokens": 50,
+              "percent": 1.0348071495766697
+            },
+            {
+              "section": "Training Exposure",
+              "characters": 18732,
+              "bytesUtf8": 18786,
+              "lines": 179,
+              "estimatedTokens": 4683,
+              "percent": 97.89902790843524
+            }
+          ],
+          "ranked": [
+            {
+              "section": "Training Exposure",
+              "characters": 18732,
+              "bytesUtf8": 18786,
+              "lines": 179,
+              "estimatedTokens": 4683,
+              "percent": 97.89902790843524
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 198,
+              "bytesUtf8": 200,
+              "lines": 10,
+              "estimatedTokens": 50,
+              "percent": 1.0348071495766697
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.7630396153444131
+            },
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.303125326643671
+            }
+          ]
+        },
+        "after": {
+          "total": {
+            "characters": 15321,
+            "bytesUtf8": 15377,
+            "lines": 217,
+            "estimatedTokens": 3831
+          },
+          "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+          "sections": [
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.37856536779583577
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.9529404085895177
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 198,
+              "bytesUtf8": 200,
+              "lines": 10,
+              "estimatedTokens": 50,
+              "percent": 1.2923438417857842
+            },
+            {
+              "section": "Training Exposure",
+              "characters": 14919,
+              "bytesUtf8": 14973,
+              "lines": 199,
+              "estimatedTokens": 3730,
+              "percent": 97.37615038182886
+            }
+          ],
+          "ranked": [
+            {
+              "section": "Training Exposure",
+              "characters": 14919,
+              "bytesUtf8": 14973,
+              "lines": 199,
+              "estimatedTokens": 3730,
+              "percent": 97.37615038182886
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 198,
+              "bytesUtf8": 200,
+              "lines": 10,
+              "estimatedTokens": 50,
+              "percent": 1.2923438417857842
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.9529404085895177
+            },
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.37856536779583577
+            }
+          ]
+        },
+        "canonicalRows": 3,
+        "catalogRows": 6,
+        "inputUnchanged": true,
+        "allOtherTextExact": true,
+        "rawObservationCount": 2,
+        "rawHashes": [
+          "6e621b77c9eaaaeb491e49adb8cc4b069157c9184e84708a69f7c259622472cc",
+          "6e621b77c9eaaaeb491e49adb8cc4b069157c9184e84708a69f7c259622472cc"
+        ]
+      },
+      {
+        "name": "unicode_multiline",
+        "before": {
+          "total": {
+            "characters": 19894,
+            "bytesUtf8": 19968,
+            "lines": 204,
+            "estimatedTokens": 4974
+          },
+          "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+          "sections": [
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.2915451895043732
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.7338896149592842
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 286,
+              "bytesUtf8": 306,
+              "lines": 16,
+              "estimatedTokens": 72,
+              "percent": 1.437619382728461
+            },
+            {
+              "section": "Training Exposure",
+              "characters": 19404,
+              "bytesUtf8": 19458,
+              "lines": 180,
+              "estimatedTokens": 4851,
+              "percent": 97.53694581280789
+            }
+          ],
+          "ranked": [
+            {
+              "section": "Training Exposure",
+              "characters": 19404,
+              "bytesUtf8": 19458,
+              "lines": 180,
+              "estimatedTokens": 4851,
+              "percent": 97.53694581280789
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 286,
+              "bytesUtf8": 306,
+              "lines": 16,
+              "estimatedTokens": 72,
+              "percent": 1.437619382728461
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.7338896149592842
+            },
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.2915451895043732
+            }
+          ]
+        },
+        "after": {
+          "total": {
+            "characters": 15599,
+            "bytesUtf8": 15673,
+            "lines": 225,
+            "estimatedTokens": 3900
+          },
+          "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+          "sections": [
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.37181870632732866
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.9359574331687929
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 286,
+              "bytesUtf8": 306,
+              "lines": 16,
+              "estimatedTokens": 72,
+              "percent": 1.8334508622347587
+            },
+            {
+              "section": "Training Exposure",
+              "characters": 15109,
+              "bytesUtf8": 15163,
+              "lines": 201,
+              "estimatedTokens": 3778,
+              "percent": 96.85877299826912
+            }
+          ],
+          "ranked": [
+            {
+              "section": "Training Exposure",
+              "characters": 15109,
+              "bytesUtf8": 15163,
+              "lines": 201,
+              "estimatedTokens": 3778,
+              "percent": 96.85877299826912
+            },
+            {
+              "section": "Recent Session Observations",
+              "characters": 286,
+              "bytesUtf8": 306,
+              "lines": 16,
+              "estimatedTokens": 72,
+              "percent": 1.8334508622347587
+            },
+            {
+              "section": "Current Context",
+              "characters": 146,
+              "bytesUtf8": 146,
+              "lines": 7,
+              "estimatedTokens": 37,
+              "percent": 0.9359574331687929
+            },
+            {
+              "section": "IronForge Coach Export",
+              "characters": 58,
+              "bytesUtf8": 58,
+              "lines": 4,
+              "estimatedTokens": 15,
+              "percent": 0.37181870632732866
+            }
+          ]
+        },
+        "canonicalRows": 6,
+        "catalogRows": 6,
+        "inputUnchanged": true,
+        "allOtherTextExact": true,
+        "rawObservationCount": 2,
+        "rawHashes": [
+          "45cec3dca1c25aa7a917a6e8f381d673042852eec24fc4117c1f9d00f322e9b0",
+          "45cec3dca1c25aa7a917a6e8f381d673042852eec24fc4117c1f9d00f322e9b0"
+        ]
+      }
+    ]
+  },
+  "typeScript": {
+    "baseline": 230,
+    "current": 230,
+    "normalizedDiagnosticMultisetEqual": true
+  },
+  "productionBuildPassed": true,
+  "whitespacePassed": true,
+  "screenshots": [
+    "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e21-review/copy-api-chromium.png",
+    "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e21-review/copy-fallback-chromium.png",
+    "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e21-review/copy-api-iphone.png",
+    "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e21-review/copy-fallback-iphone.png"
+  ],
+  "screenshotsVisuallyReviewed": true,
+  "artifacts": [
+    "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e21-review/frozen-before-chromium.txt",
+    "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e21-review/frozen-after-chromium.txt",
+    "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e21-review/copy-before-chromium.txt",
+    "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e21-review/copy-after-chromium.txt",
+    "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e21-review/handoff-before-chromium.txt",
+    "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e21-review/handoff-after-chromium.txt",
+    "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e21-review/frozen-before-iphone.txt",
+    "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e21-review/frozen-after-iphone.txt",
+    "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e21-review/copy-before-iphone.txt",
+    "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e21-review/copy-after-iphone.txt",
+    "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e21-review/handoff-before-iphone.txt",
+    "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e21-review/handoff-after-iphone.txt"
+  ],
+  "changedFiles": [
+    "src/lib/coachReport/formatTrainingExposureEvidence.ts",
+    "tests/helpers/decodeCompactTrainingExposure.ts",
+    "tests/structured-personal-records-production.spec.ts",
+    "tests/training-exposure-compact.spec.ts"
+  ],
+  "addedFiles": [
+    "docs/coach-export-compact-format-reference.txt",
+    "docs/coach-export-mobile-optimization.txt",
+    "docs/verification/i7e21-summary.json",
+    "scripts/coach-export-size-inventory.mjs",
+    "scripts/prepare-i7e21-baseline.mjs",
+    "scripts/summarize-i7e21-verification.mjs",
+    "src/lib/coachReport/compactExposureTables.ts",
+    "tests/coach-export-compact-exceptions.spec.ts",
+    "tests/coach-export-mobile-handoff.spec.ts",
+    "tests/coach-export-mobile.spec.ts",
+    "tests/helpers/expandCompactExposureTables.ts"
+  ],
+  "semanticEquivalence": {
+    "completeCanonicalExposure": true,
+    "literalAllOtherExportSections": true,
+    "rawHumanTextVerbatim": true,
+    "allSourceRelationshipsPreserved": true,
+    "requiredInstructionsUnchanged": true,
+    "onlyUnreconstructedPresentation": [
+      "Markdown cell padding",
+      "JSON property order"
+    ]
+  },
+  "baselineFailures": [
+    {
+      "engine": "iphone",
+      "case": "Full frozen database normal Progress export preparation",
+      "classification": "Reproduced with committed E.1 formatter; existing full-backup UI preparation exceeds original 120-second fixture budget before copy.",
+      "reproduction": "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e21-review/baseline-frozen-ui-tests.json",
+      "oldFormatterSource": "coverage/i7e21-baseline/formatTrainingExposureEvidence.ts",
+      "timeoutExtended": false,
+      "coverage": "Full frozen analytical/text audits pass; normal current copy handler additionally passes with 129677-character complete synthetic export.",
+      "nativeComposerConclusion": "None"
+    }
+  ],
+  "resolvedDevelopmentFindings": [
+    "Corrected the new synthetic objective token to accepted technique_development; canonical invalid-intent guards were retained.",
+    "Supplied completed occurrence graph in structured fixture; canonical exposure remains fail-closed without it, with 10 productive ordinary/technique observations verified once valid.",
+    "Fixed size-inventory handling of reports with no observation section; complete partition assertions retained.",
+    "Corrected fallback instrumentation to inspect the actual selected offscreen textarea rather than assume DOM focus.",
+    "Asserted native Windows clipboard equality after explicit LF/CRLF normalization and recorded raw inequality/counts.",
+    "Changed the directly affected old empty-coverage text assertion to inspect deterministic expanded text; complete canonical equality retained."
+  ],
+  "introducedFailuresRemaining": [],
+  "physicalIPhoneAcceptance": "Pending user paste AND successful submission in native ChatGPT app",
+  "nativeChatGPTAccountAccessed": false,
+  "productionStructuredCapabilitiesActivated": false,
+  "version2ReturnInstructionsAdded": false,
+  "multipartImplemented": false,
+  "fileAttachmentWorkflowAdded": false,
+  "committed": false,
+  "pushed": false,
+  "deployed": false,
+  "privateArtifacts": "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e21-review"
+}
