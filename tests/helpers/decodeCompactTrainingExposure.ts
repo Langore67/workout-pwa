@@ -101,5 +101,6 @@ export function decodeCompactTrainingExposure(text: string): any {
     return { ...(canonicalExerciseId === null ? {} : { canonicalExerciseId }), ...(sourceExerciseId === null ? {} : { sourceExerciseId }), name: exerciseName, ...metadata, windows };
   });
   for (const [index, id, name, laterality] of table('Catalog-only laterality (catalog-wide; no period exposure inferred)')) catalogLaterality[Number(index)] = { id: JSON.parse(id), name: JSON.parse(name), laterality: JSON.parse(laterality) };
-  return { comparisons, catalogLaterality, exercises };
+  const scope = /^Exposure scope: daily_5_windows_v1\./m.test(text) ? { scope: 'daily_5_windows_v1' } : {};
+  return { ...scope, comparisons, catalogLaterality, exercises };
 }

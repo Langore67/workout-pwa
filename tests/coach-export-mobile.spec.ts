@@ -3,9 +3,10 @@ import fs from 'node:fs';
 import { decodeCompactTrainingExposure } from './helpers/decodeCompactTrainingExposure';
 import { inventory } from '../scripts/coach-export-size-inventory.mjs';
 import { createHash } from 'node:crypto';
-const DIR='C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e21-review';
+import { expectedDaily } from './helpers/dailyExposureOracle';
+const DIR='C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e21a-review';
 const frozen=JSON.parse(fs.readFileSync('C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e1-review/after-chromium.json','utf8')).protectedEvidence;
-test('complete frozen text and canonical exposure reconstruct exactly',async({page},info)=>{
+test('frozen export preserves other sections and projected exposure reconstructs exactly',async({page},info)=>{
   await page.goto('/');
   const result=await page.evaluate(async input=>{
     const oldReport=await import('/coverage/i7e21-baseline/formatCoachReportText.ts');
@@ -17,17 +18,17 @@ test('complete frozen text and canonical exposure reconstruct exactly',async({pa
   },frozen);
   expect(result.old).toBe(frozen.text);expect(result.old).toHaveLength(102275);expect(result.unchanged).toBe(true);
   const section=(s:string)=>s.slice(s.indexOf('\nTraining Exposure\n')+1,s.indexOf('\nAerobic Base Exposure\n'));
-  expect(decodeCompactTrainingExposure(section(result.text))).toEqual(frozen.metrics.trainingExposureEvidence);
+  expect(decodeCompactTrainingExposure(section(result.text))).toEqual({scope:'daily_5_windows_v1',...expectedDaily(frozen.metrics.trainingExposureEvidence,frozen.report)});
   expect(result.text.replace(section(result.text),'EXPOSURE')).toBe(result.old.replace(section(result.old),'EXPOSURE'));
   expect(result.copyAfter.replace(section(result.copyAfter),'EXPOSURE')).toBe(result.copyBefore.replace(section(result.copyBefore),'EXPOSURE'));
-  const evidence={before:inventory(result.old),after:inventory(result.text),copyBefore:inventory(result.copyBefore),copyAfter:inventory(result.copyAfter),canonicalExposureExact:true,allOtherSectionsLiteralExact:true,inputUnchanged:result.unchanged};
-  fs.writeFileSync(`${DIR}/frozen-before-${info.project.name}.txt`,result.old);fs.writeFileSync(`${DIR}/frozen-after-${info.project.name}.txt`,result.text);
-  fs.writeFileSync(`${DIR}/copy-before-${info.project.name}.txt`,result.copyBefore);fs.writeFileSync(`${DIR}/copy-after-${info.project.name}.txt`,result.copyAfter);
-  fs.writeFileSync(`${DIR}/section-sizes-${info.project.name}.json`,JSON.stringify(evidence,null,2));
+  const evidence={before:inventory(result.old),after:inventory(result.text),copyBefore:inventory(result.copyBefore),copyAfter:inventory(result.copyAfter),projectedExposureExact:true,allOtherSectionsLiteralExact:true,inputUnchanged:result.unchanged};
+  fs.writeFileSync(`${DIR}/legacy-format-before-${info.project.name}.txt`,result.old);fs.writeFileSync(`${DIR}/frozen-after-${info.project.name}.txt`,result.text);
+  fs.writeFileSync(`${DIR}/legacy-copy-before-${info.project.name}.txt`,result.copyBefore);fs.writeFileSync(`${DIR}/copy-after-${info.project.name}.txt`,result.copyAfter);
+  fs.writeFileSync(`${DIR}/legacy-section-sizes-${info.project.name}.json`,JSON.stringify(evidence,null,2));
   console.log(JSON.stringify({engine:info.project.name,before:result.old.length,after:result.text.length,copyBefore:result.copyBefore.length,copyAfter:result.copyAfter.length}));
 });
 
-test('size growth scenarios preserve every canonical row and literal human observation',async({page},info)=>{
+test('size growth scenarios preserve projected evidence and literal human observations',async({page},info)=>{
   await page.route('**/__export-scenarios',r=>r.fulfill({contentType:'text/html',body:'<meta name="viewport" content="width=device-width,initial-scale=1">'}));
   await page.goto('/__export-scenarios');
   const rows=await page.evaluate(async()=>{
@@ -37,6 +38,7 @@ test('size growth scenarios preserve every canonical row and literal human obser
     const old=await import('/coverage/i7e21-baseline/formatCoachReportText.ts');
     const oldExposure=await import('/coverage/i7e21-baseline/formatTrainingExposureEvidence.ts');
     const {formatTrainingExposureEvidence}=await import('/src/lib/coachReport/formatTrainingExposureEvidence.ts');
+    const {projectDailyTrainingExposure}=await import('/src/lib/coachReport/dailyTrainingExposure.ts');
     const now=Date.parse('2026-11-27T13:51:00Z'),day=86400000;
     const variants=[['empty',0,0],['small',5,3],['large_history',80,400],['large_zero_catalog',1000,120],['long_notes',5,3],['mixed_activity',12,30],['structured',6,5],['partial',6,1],['unicode_multiline',6,4]] as const;
     return variants.map(([name,exerciseCount,sessionCount])=>{
@@ -56,14 +58,14 @@ test('size growth scenarios preserve every canonical row and literal human obser
       const observations=name==='empty'?[]:[0,1].map(i=>({evidenceId:`human-${i}`,sessionId:`human-session-${i}`,occurredAt:now-i*day,sessionName:`Session ${i}`,sourceKind:'session_note',rawText:raw}));
       const report:any={generatedAt:new Date(now).toLocaleString(),snapshot:{status:'Watch',confidence:'Moderate',why:'Synthetic format scenario; canonical exposure below.',today:'User decides'},trainingExposureEvidence:evidence,recentSessionObservations:observations};
       const before=JSON.stringify(report),text=formatCoachReportText(report),original=old.formatCoachReportText(report);
-      const block=formatTrainingExposureEvidence(evidence).join('\n'),oldBlock=oldExposure.formatTrainingExposureEvidence(evidence).join('\n');
+      const block=formatTrainingExposureEvidence(projectDailyTrainingExposure(evidence,report)).join('\n'),oldBlock=oldExposure.formatTrainingExposureEvidence(evidence).join('\n');
       const without=(s:string,b:string)=>{const i=s.lastIndexOf(b);if(i<0)throw Error('Missing exposure');return s.slice(0,i)+'EXPOSURE'+s.slice(i+b.length)};
       return{name,evidence,text,original,block,oldBlock,without:without(text,block),oldWithout:without(original,oldBlock),unchanged:before===JSON.stringify(report),rawTexts:observations.map(o=>o.rawText),exerciseCount,sessionCount};
     });
   });
   for(const row of rows) {
     expect(row.unchanged,row.name).toBe(true);expect(row.without,row.name).toBe(row.oldWithout);
-    expect(decodeCompactTrainingExposure(row.block),row.name).toEqual(row.evidence);
+    expect(decodeCompactTrainingExposure(row.block),row.name).toEqual({scope:'daily_5_windows_v1',...expectedDaily(row.evidence)});
     expect(decodeCompactTrainingExposure(row.oldBlock),row.name).toEqual(row.evidence);
     if(row.name==='structured')expect(row.evidence.comparisons.windows.rolling_14_days.current.observedCounts.qualifyingSets).toBe(10);
     for(const raw of row.rawTexts)expect(row.text.split(`  "${raw}"`).length-1,row.name).toBe(row.rawTexts.length);
@@ -106,13 +108,13 @@ for(const fallback of [false,true])test(`normal Copy Coach Export transfers exac
     const {db}=await import('/src/db.ts');await db.open();
     await db.transaction('rw',db.tables,async()=>{for(const table of db.tables){await table.clear();const rows=backup.tables[table.name]??[];for(let i=0;i<rows.length;i+=200)await table.bulkPut(rows.slice(i,i+200));}});
   },backup);
-  const expected=full?fs.readFileSync(`${DIR}/copy-${baseline?'before':'after'}-${info.project.name}.txt`,'utf8'):await page.evaluate(async()=>{
+  const expected=full?fs.readFileSync(`${DIR}/${baseline?'legacy-copy-before':'scenario-B-copy'}-${info.project.name}.txt`,'utf8'):await page.evaluate(async()=>{
     const {buildCoachExportMetrics}=await import('/src/lib/coachExport/buildCoachExportMetrics.ts');
     const {formatCoachExportText}=await import('/src/lib/coachExport/formatCoachExportText.ts');
     const {loadPersistedCoachComparisonSnapshot}=await import('/src/lib/coachState/coachComparisonPersistence.ts');
     const [metrics,prior]=await Promise.all([buildCoachExportMetrics(),loadPersistedCoachComparisonSnapshot()]);return formatCoachExportText(metrics,prior);
   });
-  expect(expected.length).toBeGreaterThanOrEqual(82552);
+  expect(expected.length).toBeGreaterThan(0); // Full text equality below governs completeness, independently of authorized scope reduction.
   await page.goto('/progress');
   await page.getByRole('button',{name:'Copy Coach Export',exact:true}).click();
   await expect(page.getByText('Coach export copied.',{exact:true})).toBeVisible();
@@ -127,7 +129,7 @@ for(const fallback of [false,true])test(`normal Copy Coach Export transfers exac
 test('native browser clipboard probe preserves complete text where engine permissions allow',async({page,context},info)=>{
   if(info.project.name==='chromium')await context.grantPermissions(['clipboard-read','clipboard-write']);
   await page.goto('/');
-  const expected=fs.readFileSync(`${DIR}/copy-after-${info.project.name}.txt`,'utf8');
+  const expected=fs.readFileSync(`${DIR}/scenario-B-copy-${info.project.name}.txt`,'utf8');
   await page.evaluate(text=>{
     const button=document.createElement('button');button.textContent='Private native copy probe';
     button.onclick=()=>{void(async()=>{

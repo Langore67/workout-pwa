@@ -1,4 +1,4 @@
-IronForge complete Coach Export format 2 — I.7.E.2.1
+IronForge Coach Export format 2 — daily scope I.7.E.2.1a
 
 Scope and interpretation
 Each export is independent. No external dictionary, program or prior export is
@@ -25,15 +25,17 @@ In canonical exercise rows, an empty Source ID means the same canonical ID (the
 base notation '='). A JSON null Source ID stays unknown. An empty Catalog means
 no catalog entry (the base '-'), not unknown laterality. Explicit catalog @i uses
 that row's identity/name and classification exercise laterality for catalog-wide
-entry i; @i:value overrides catalog laterality. Original catalog order is preserved
-by index. Catalog-only entries are printed separately, never treated as period
+entry i; @i:value overrides catalog laterality. Relative source catalog order is
+preserved; the daily projection rebuilds export-local indices. Catalog-only entries
+are printed separately, never treated as period
 exposure. Equal names, counts or notes do not merge identities or observations.
 
 Count-column defaults (summary and exercise tables only)
 Empty count cells, including omitted trailing columns, expand to '.'. This default
 applies only after the first count column named in that table's header. A literal
 '=' repeats the preceding COUNT cell in the same row. It cannot start a count row.
-Every identity/metric row is retained, including measured-zero rows. Period-boundary
+Every identity/metric row supplied to the encoder is retained, including measured-zero
+rows. The authorized daily projection described below precedes encoding. Period-boundary
 and catalog tables do not use count defaults.
 
 V1, V2, ... are exact shared COUNT-CELL templates, defined in the same export as
@@ -43,14 +45,15 @@ References are printed only when the complete definition plus uses saves space.
 They do not select, rank, combine or drop evidence. IDs are local to this export.
 
 Reporting periods and coverage
-The six named columns are WTD (week to date), PFW (previous complete/full week),
+The complete internal representation's six columns are WTD (week to date), PFW (previous complete/full week),
 R14/R28/R90 (rolling 14/28/90 local-day windows) and ALL (all history). Weeks start
 Monday. Each export prints exact UTC endpoints, endpoint inclusivity, local dates,
 elapsed milliseconds, coverage and comparison semantics for current and previous
 periods. [a,b] includes both endpoints; [a,b) excludes the end. Starts are inclusive.
 Equivalent local progress is preserved across DST; equal elapsed milliseconds
 must not be assumed. ALL has no preceding comparison. These boundaries are literal
-canonical values, not calculated by the compact formatter.
+canonical values, not calculated by the compact formatter. Daily scope omits ALL
+and uses only the five named columns, as specified below.
 
 Hn definitions contain exact coverage objects; history coverage basis is printed.
 L references preserve canonical comparison limitations. D references preserve exact
@@ -138,10 +141,63 @@ Exposure retain their original literal wording. The default coaching protocol,
 customized instructions, handoff composition and Version 1 completion/return
 instructions are unchanged; no Version 2 return grammar is introduced.
 
+Daily historical-scope declaration (additive to representation format 2)
+Normal Coach Export and Start-page handoff now declare:
+  Exposure scope: daily_5_windows_v1.
+This identifier distinguishes five-window daily evidence from the complete
+six-window representation, which remains supported internally. It is not a new
+measurement format or a change to analytical eligibility. Codec rules above
+apply unchanged, but read the actual named columns: daily tables contain only
+WTD, PFW, R14, R28 and R90. There is no ALL column, boundary, summary or exercise
+comparison in this scope. The six-column example above describes the complete
+internal representation; remove ALL and its separator cell to read its daily
+equivalent. Omitted trailing cells default only within the columns actually named.
+
+Every retained comparison, boundary, UTC/local endpoint, coverage value, count,
+denominator, nullable value and delta is copied literally from canonical evidence.
+Monday weeks, local-day rolling windows and DST handling remain canonical. The
+previous R90 interval is included; no independent 180-day cutoff is calculated.
+Internal dashboards, Metrics, State and Report retain all six canonical windows.
+
+Exercise selection is deterministic and precedes encoding. Keep every exercise
+with any nonzero recorded qualifying/control/side-specific count on either side
+of any retained comparison. Also keep unresolved identities, missing/incomplete
+window context, unavailable comparisons, partial recorded evidence and exceptional
+comparison fields. Exclude a resolved exercise only when ALL four measurement
+fields in ALL five windows prove zero for observed current, observed previous,
+available current, available previous and delta. Missing or unavailable is never
+zero. Classification alone on a proven older-only zero row does not create new
+retained-window exposure; relevant missing/invalid/conflicting classification is
+preserved with its row. No ranking, name-based exposure selection or top-N limit.
+An omitted historical exercise was not necessarily never performed. Historical
+best performance, PRs, benchmarks and their freshness have independent scopes.
+
+Catalog projection retains entries referenced by retained canonical/source IDs,
+explicit programming goal/progression exercise IDs, or exact exercise-name fields
+already present in programming anchors, roles or current performance movement.
+Name-only associations preserve ALL matching catalog identities without resolving
+or merging them; they never select exposure rows. Unrelated catalog-only entries
+are omitted. Catalog metadata does not assert performed exposure. Relative source
+catalog ordering is preserved, then export-local indices are rebuilt. Accordingly
+'catalog-wide' and '@i' within a daily export refer to its self-contained projected
+catalog, not all database exercises. Referenced programming metadata can be older
+than the exposure periods. Frozen evidence retains all 34 catalog entries and no
+catalog-only rows; catalog removal therefore contributes no frozen size savings.
+
+C/D/H/V definitions, classification defaults/inheritance and count templates are
+regenerated from the projection. Unreferenced classes/templates disappear; no
+references depend on an earlier export. Shared canonical comparison limitations
+remain because all three existing limitations also apply to retained windows.
+Raw observations keep their existing 21-day scope and verbatim text.
+
 Verification scope
 The independent test decoder expands this notation into the existing format-1
-decoder, then compares the COMPLETE canonical exposure object. Outside Training
-Exposure, full text equality is required. JSON property order and table padding
+decoder, then compares the exact authorized projection for daily_5_windows_v1;
+complete six-window inputs still reconstruct to the complete canonical object.
+Separate checks prove complete canonical analytical invariance, independently
+prove exclusion criteria, and compare every retained field and population.
+This is intentionally NOT equivalence to the previous six-window export.
+Outside Training Exposure, full text equality is required. JSON property order and table padding
 are presentation only; their original whitespace/order is not reconstructed.
-All original field meanings and displayed evidence remain recoverable. The decoder
+All retained field meanings and displayed evidence remain recoverable. The decoder
 is a verification tool, not a prerequisite for Gym Coach operation.

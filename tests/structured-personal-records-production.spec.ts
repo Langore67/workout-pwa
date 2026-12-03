@@ -2,14 +2,16 @@ import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import { decodeCompactTrainingExposure } from './helpers/decodeCompactTrainingExposure';
+import { expectedDaily } from './helpers/dailyExposureOracle';
 const NOW = Date.parse('2026-11-27T13:51:00.000Z');
 const FILE = 'C:/Users/jeffa/Downloads/workoutapp_backup_2026-11-28_090027.json';
 const HASH = '2FD4B08B5A22A58D7A4924A7FBCF74F87E223044B38F84E154632CA813739B39';
 const E21 = !!process.env.IRONFORGE_I7E21_AUDIT;
-const DIRECTORY = `C:/Users/jeffa/AppData/Local/Temp/ironforge-${E21 ? 'i7e21' : 'i7e1'}-review`;
+const E21A = !!process.env.IRONFORGE_I7E21A_AUDIT;
+const DIRECTORY = `C:/Users/jeffa/AppData/Local/Temp/ironforge-${E21A ? 'i7e21a' : E21 ? 'i7e21' : 'i7e1'}-review`;
 const hash = () => createHash('sha256').update(fs.readFileSync(FILE)).digest('hex').toUpperCase();
 test('frozen contributor identity reconciliation and protected analytical evidence', async ({ page }, info) => {
-  test.skip(!process.env.IRONFORGE_I7E1_AUDIT && !E21, 'Opt-in private backup audit.');
+  test.skip(!process.env.IRONFORGE_I7E1_AUDIT && !E21 && !E21A, 'Opt-in private backup audit.');
   test.setTimeout(900000); expect(hash()).toBe(HASH);
   const phase = 'after';
   await page.route('**/__d41', r => r.fulfill({ contentType: 'text/html', body: '<html>Isolated contributor audit</html>' }));
@@ -93,16 +95,16 @@ test('frozen contributor identity reconciliation and protected analytical eviden
   expect(result.ids.slice().sort()).toEqual((phase === 'before' ? result.oldIds : result.ledger.observations.map((row: any) => row.setId)).slice().sort());
   expect(result.recordsUnchanged).toBe(true); expect(result.historicalSetCount).toBe(5608); expect(result.techniqueRecords).toBe(89); expect(result.newMetadata).toBe(0);
   if (phase === 'after') {
-    const baseline = JSON.parse(fs.readFileSync(`C:/Users/jeffa/AppData/Local/Temp/ironforge-${E21 ? 'i7e1' : 'i7d44'}-review/after-${info.project.name}.json`, 'utf8'));
-    if (E21) {
+    const baseline = JSON.parse(fs.readFileSync(`C:/Users/jeffa/AppData/Local/Temp/ironforge-${E21A ? 'i7e21' : E21 ? 'i7e1' : 'i7d44'}-review/after-${info.project.name}.json`, 'utf8'));
+    if (E21 || E21A) {
       const { text: currentText, ...currentEvidence } = result.protectedEvidence;
       const { text: baselineText, ...baselineEvidence } = baseline.protectedEvidence;
       expect(currentEvidence).toEqual(baselineEvidence);
       const section = (text: string) => text.slice(text.lastIndexOf('\nTraining Exposure\n') + 1, text.lastIndexOf('\nAerobic Base Exposure\n'));
-      expect(decodeCompactTrainingExposure(section(currentText))).toEqual(baselineEvidence.metrics.trainingExposureEvidence);
+      expect(decodeCompactTrainingExposure(section(currentText))).toEqual(E21A ? {scope:'daily_5_windows_v1',...expectedDaily(baselineEvidence.metrics.trainingExposureEvidence,baselineEvidence.report)} : baselineEvidence.metrics.trainingExposureEvidence);
       expect(decodeCompactTrainingExposure(section(baselineText))).toEqual(baselineEvidence.metrics.trainingExposureEvidence);
       expect(currentText.replace(section(currentText), 'EXPOSURE')).toBe(baselineText.replace(section(baselineText), 'EXPOSURE'));
-      expect(baselineText).toHaveLength(102275);
+      expect(baselineText).toHaveLength(E21A ? 82526 : 102275);
     } else expect(result.protectedEvidence).toEqual(baseline.protectedEvidence);
     expect(result.score).toEqual(baseline.score); expect(result.ledger).toEqual(baseline.ledger);
     expect(result.display).toEqual(baseline.display); expect(result.ids).toEqual(baseline.ids);

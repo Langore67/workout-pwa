@@ -1,0 +1,450 @@
+{
+  "slice": "I.7.E.2.1a",
+  "baseline": {
+    "commit": "1dc874e",
+    "cleanAtStart": true,
+    "backupSha256Before": "2FD4B08B5A22A58D7A4924A7FBCF74F87E223044B38F84E154632CA813739B39",
+    "backupSha256After": "2FD4B08B5A22A58D7A4924A7FBCF74F87E223044B38F84E154632CA813739B39",
+    "frozenAt": "2026-11-27T13:51:00.000Z",
+    "timeZone": "America/New_York"
+  },
+  "implementedScenario": "B",
+  "scope": "daily_5_windows_v1",
+  "before": {
+    "characters": 82526,
+    "bytesUtf8": 82689,
+    "lines": 1387,
+    "estimatedTokens": 20632
+  },
+  "after": {
+    "characters": 76644,
+    "bytesUtf8": 76807,
+    "lines": 1328,
+    "estimatedTokens": 19161
+  },
+  "reduction": {
+    "characters": 5882,
+    "percent": 7.12745074279621,
+    "bytesUtf8": 5882,
+    "estimatedTokens": 1471
+  },
+  "actualCopiedExport": {
+    "characters": 76670,
+    "bytesUtf8": 76835,
+    "lines": 1328,
+    "estimatedTokens": 19168
+  },
+  "completeStartHandoff": {
+    "before": {
+      "characters": 85064,
+      "bytesUtf8": 85229,
+      "lines": 1436,
+      "estimatedTokens": 21266
+    },
+    "after": {
+      "characters": 79182,
+      "bytesUtf8": 79347,
+      "lines": 1377,
+      "estimatedTokens": 19796
+    },
+    "reductionCharacters": 5882,
+    "percentReduction": 6.9147935671964635
+  },
+  "scenarios": [
+    {
+      "scenario": "A",
+      "scopeDifference": "Remove ALL only; retain all exercise/catalog rows.",
+      "total": {
+        "characters": 79976,
+        "bytesUtf8": 80139,
+        "lines": 1377,
+        "estimatedTokens": 19994
+      },
+      "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+      "actualCopy": {
+        "characters": 80002,
+        "bytesUtf8": 80167,
+        "lines": 1377,
+        "estimatedTokens": 20001
+      },
+      "completeHandoff": {
+        "characters": 82514,
+        "bytesUtf8": 82679,
+        "lines": 1426,
+        "estimatedTokens": 20629
+      },
+      "exposureSection": {
+        "section": "Training Exposure",
+        "characters": 42267,
+        "bytesUtf8": 42271,
+        "lines": 540,
+        "estimatedTokens": 10567,
+        "percent": 52.84960488146444
+      },
+      "rawObservations": {
+        "section": "Recent Session Observations",
+        "characters": 24469,
+        "bytesUtf8": 24489,
+        "lines": 599,
+        "estimatedTokens": 6118,
+        "percent": 30.595428628588575
+      },
+      "rawObservationEntries": 14,
+      "rawTextCharacters": 23848,
+      "exerciseRows": 287,
+      "excludedRows": 0,
+      "catalogEntries": 34,
+      "classifications": 33,
+      "percentReduction": 3.089935293119744
+    },
+    {
+      "scenario": "B",
+      "scopeDifference": "Remove ALL; retain recorded or unresolved retained-window evidence and referenced/programming catalog metadata. IMPLEMENTED.",
+      "total": {
+        "characters": 76644,
+        "bytesUtf8": 76807,
+        "lines": 1328,
+        "estimatedTokens": 19161
+      },
+      "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+      "actualCopy": {
+        "characters": 76670,
+        "bytesUtf8": 76835,
+        "lines": 1328,
+        "estimatedTokens": 19168
+      },
+      "completeHandoff": {
+        "characters": 79182,
+        "bytesUtf8": 79347,
+        "lines": 1377,
+        "estimatedTokens": 19796
+      },
+      "exposureSection": {
+        "section": "Training Exposure",
+        "characters": 38935,
+        "bytesUtf8": 38939,
+        "lines": 491,
+        "estimatedTokens": 9734,
+        "percent": 50.79980168049684
+      },
+      "rawObservations": {
+        "section": "Recent Session Observations",
+        "characters": 24469,
+        "bytesUtf8": 24489,
+        "lines": 599,
+        "estimatedTokens": 6118,
+        "percent": 31.92552580763008
+      },
+      "rawObservationEntries": 14,
+      "rawTextCharacters": 23848,
+      "exerciseRows": 242,
+      "excludedRows": 45,
+      "catalogEntries": 34,
+      "classifications": 30,
+      "percentReduction": 7.12745074279621
+    },
+    {
+      "scenario": "C",
+      "scopeDifference": "B plus omit R90 exercise detail; keep R90 summary. MEASURED ONLY.",
+      "total": {
+        "characters": 74725,
+        "bytesUtf8": 74888,
+        "lines": 1320,
+        "estimatedTokens": 18682
+      },
+      "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+      "actualCopy": {
+        "characters": 74751,
+        "bytesUtf8": 74916,
+        "lines": 1320,
+        "estimatedTokens": 18688
+      },
+      "completeHandoff": {
+        "characters": 77263,
+        "bytesUtf8": 77428,
+        "lines": 1369,
+        "estimatedTokens": 19316
+      },
+      "exposureSection": {
+        "section": "Training Exposure",
+        "characters": 37016,
+        "bytesUtf8": 37020,
+        "lines": 483,
+        "estimatedTokens": 9254,
+        "percent": 49.53629976580796
+      },
+      "rawObservations": {
+        "section": "Recent Session Observations",
+        "characters": 24469,
+        "bytesUtf8": 24489,
+        "lines": 599,
+        "estimatedTokens": 6118,
+        "percent": 32.74539979926397
+      },
+      "rawObservationEntries": 14,
+      "rawTextCharacters": 23848,
+      "exerciseRows": 242,
+      "excludedRows": 45,
+      "catalogEntries": 34,
+      "classifications": 30,
+      "percentReduction": 9.452778518285147
+    },
+    {
+      "scenario": "D",
+      "scopeDifference": "B plus 14-day raw observation projection. MEASURED ONLY; production remains 21 days.",
+      "total": {
+        "characters": 66322,
+        "bytesUtf8": 66477,
+        "lines": 1124,
+        "estimatedTokens": 16581
+      },
+      "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+      "actualCopy": {
+        "characters": 66348,
+        "bytesUtf8": 66505,
+        "lines": 1124,
+        "estimatedTokens": 16587
+      },
+      "completeHandoff": {
+        "characters": 68860,
+        "bytesUtf8": 69017,
+        "lines": 1173,
+        "estimatedTokens": 17215
+      },
+      "exposureSection": {
+        "section": "Training Exposure",
+        "characters": 38935,
+        "bytesUtf8": 38939,
+        "lines": 491,
+        "estimatedTokens": 9734,
+        "percent": 58.706010072072615
+      },
+      "rawObservations": {
+        "section": "Recent Session Observations",
+        "characters": 14147,
+        "bytesUtf8": 14159,
+        "lines": 395,
+        "estimatedTokens": 3537,
+        "percent": 21.330780133289103
+      },
+      "rawObservationEntries": 6,
+      "rawTextCharacters": 13879,
+      "exerciseRows": 242,
+      "excludedRows": 45,
+      "catalogEntries": 34,
+      "classifications": 30,
+      "percentReduction": 19.63502411361268
+    }
+  ],
+  "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+  "exercisePopulation": {
+    "before": 287,
+    "retained": 242,
+    "excluded": 45,
+    "exactIdentitiesPrivate": "retained-excluded-{engine}.json"
+  },
+  "catalog": {
+    "before": 34,
+    "after": 30,
+    "catalogOnlyAfter": 0,
+    "classificationDefinitionsBefore": 33
+  },
+  "rawObservations": {
+    "lookbackDays": 21,
+    "entries": 14,
+    "characters": 23848,
+    "sectionCharacters": 24469,
+    "literalExact": true
+  },
+  "canonical": {
+    "historicalSets": 5608,
+    "techniqueRecords": 89,
+    "techniqueQualifyingExposure": 0,
+    "controlExposure": 563,
+    "sixQualifyingCounts": [
+      18,
+      134,
+      152,
+      358,
+      1213,
+      3120
+    ],
+    "strengthSignal": 5.328475006325869,
+    "priorStrengthSignal": 9.764967901141615,
+    "delta14d": -4.436492894815746,
+    "contributorIdentities": 170,
+    "gymReferences": 569,
+    "prRecords": 223,
+    "prCandidateObservations": 2698,
+    "prSessions": 298,
+    "coachStatus": "Watch",
+    "coachConfidence": "Moderate",
+    "newMetadata": 0,
+    "allEvidenceExact": true,
+    "allDatabaseRecordsUnchanged": true,
+    "allSixInternalWindowsUnchanged": true
+  },
+  "tests": {
+    "scenarios": {
+      "startTime": "2026-12-03T01:50:19.163Z",
+      "duration": 20791.82,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": []
+    },
+    "workflows": {
+      "startTime": "2026-12-03T01:45:13.654Z",
+      "duration": 88679.54,
+      "expected": 16,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": []
+    },
+    "projection": {
+      "startTime": "2026-12-03T01:51:27.167Z",
+      "duration": 13004.394,
+      "expected": 4,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": []
+    },
+    "decoder": {
+      "startTime": "2026-12-03T01:55:06.999Z",
+      "duration": 22781.831000000002,
+      "expected": 14,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": []
+    },
+    "frozen": {
+      "startTime": "2026-12-03T01:41:14.686Z",
+      "duration": 530001.1819999999,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": []
+    },
+    "gates": {
+      "startTime": "2026-12-03T01:46:00.924Z",
+      "duration": 28092.93,
+      "expected": 6,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": []
+    },
+    "regression": {
+      "startTime": "2026-12-03T01:46:49.558Z",
+      "duration": 187143.47499999998,
+      "expected": 240,
+      "skipped": 0,
+      "unexpected": 4,
+      "flaky": 0,
+      "failures": [
+        {
+          "file": "training-exposure-export.spec.ts",
+          "title": "export shares dashboard counts, preserves pattern/family separation and intent, provenance and laterality",
+          "project": "chromium",
+          "message": "Error: expect(received).toContain(expected) // indexOf\n\nExpected substring: \"| Anti-rotation [specificPatterns.anti_rotation] | .\"\nReceived string:    \"Training Exposure\nAs of: 2026-11-27T13:51:00.000Z | Timezone: \\\"America/New_York\\\" | Taxonomy contract: 1.1.0\nWindows: WTD = week to date; PFW = pre"
+        },
+        {
+          "file": "training-exposure-export.spec.ts",
+          "title": "empty, partial history and unknown identities never become measured zero comparisons",
+          "project": "chromium",
+          "message": "Error: expect(received).toContain(expected) // indexOf\n\nExpected substring: \"~0/~0/-\"\nReceived string:    \"Training Exposure\nAs of: 2026-11-27T13:51:00.000Z | Timezone: \\\"America/New_York\\\" | Taxonomy contract: 1.1.0\nWindows: WTD = week to date; PFW = previous full week; R14/R28/R90 = rolling 14/28/"
+        },
+        {
+          "file": "training-exposure-export.spec.ts",
+          "title": "export shares dashboard counts, preserves pattern/family separation and intent, provenance and laterality",
+          "project": "iphone",
+          "message": "Error: expect(received).toContain(expected) // indexOf\n\nExpected substring: \"| Anti-rotation [specificPatterns.anti_rotation] | .\"\nReceived string:    \"Training Exposure\nAs of: 2026-11-27T13:51:00.000Z | Timezone: \\\"America/New_York\\\" | Taxonomy contract: 1.1.0\nWindows: WTD = week to date; PFW = pre"
+        },
+        {
+          "file": "training-exposure-export.spec.ts",
+          "title": "empty, partial history and unknown identities never become measured zero comparisons",
+          "project": "iphone",
+          "message": "Error: expect(received).toContain(expected) // indexOf\n\nExpected substring: \"~0/~0/-\"\nReceived string:    \"Training Exposure\nAs of: 2026-11-27T13:51:00.000Z | Timezone: \\\"America/New_York\\\" | Taxonomy contract: 1.1.0\nWindows: WTD = week to date; PFW = previous full week; R14/R28/R90 = rolling 14/28/"
+        }
+      ]
+    },
+    "baseline-failures": {
+      "startTime": "2026-12-03T01:49:22.339Z",
+      "duration": 23344.132,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 4,
+      "flaky": 0,
+      "failures": [
+        {
+          "file": "training-exposure-export.spec.ts",
+          "title": "export shares dashboard counts, preserves pattern/family separation and intent, provenance and laterality",
+          "project": "chromium",
+          "message": "Error: expect(received).toContain(expected) // indexOf\n\nExpected substring: \"| Anti-rotation [specificPatterns.anti_rotation] | .\"\nReceived string:    \"Training Exposure\nAs of: 2026-11-27T13:51:00.000Z | Timezone: \\\"America/New_York\\\" | Taxonomy contract: 1.1.0\nWindows: WTD = week to date; PFW = pre"
+        },
+        {
+          "file": "training-exposure-export.spec.ts",
+          "title": "empty, partial history and unknown identities never become measured zero comparisons",
+          "project": "chromium",
+          "message": "Error: expect(received).toContain(expected) // indexOf\n\nExpected substring: \"~0/~0/-\"\nReceived string:    \"Training Exposure\nAs of: 2026-11-27T13:51:00.000Z | Timezone: \\\"America/New_York\\\" | Taxonomy contract: 1.1.0\nWindows: WTD = week to date; PFW = previous full week; R14/R28/R90 = rolling 14/28/"
+        },
+        {
+          "file": "training-exposure-export.spec.ts",
+          "title": "export shares dashboard counts, preserves pattern/family separation and intent, provenance and laterality",
+          "project": "iphone",
+          "message": "Error: expect(received).toContain(expected) // indexOf\n\nExpected substring: \"| Anti-rotation [specificPatterns.anti_rotation] | .\"\nReceived string:    \"Training Exposure\nAs of: 2026-11-27T13:51:00.000Z | Timezone: \\\"America/New_York\\\" | Taxonomy contract: 1.1.0\nWindows: WTD = week to date; PFW = pre"
+        },
+        {
+          "file": "training-exposure-export.spec.ts",
+          "title": "empty, partial history and unknown identities never become measured zero comparisons",
+          "project": "iphone",
+          "message": "Error: expect(received).toContain(expected) // indexOf\n\nExpected substring: \"~0/~0/-\"\nReceived string:    \"Training Exposure\nAs of: 2026-11-27T13:51:00.000Z | Timezone: \\\"America/New_York\\\" | Taxonomy contract: 1.1.0\nWindows: WTD = week to date; PFW = previous full week; R14/R28/R90 = rolling 14/28/"
+        }
+      ]
+    }
+  },
+  "build": {
+    "passed": true,
+    "log": "coverage/i7e21a-build.txt",
+    "baselineWarningsOnly": true
+  },
+  "typescript": {
+    "baseline": 230,
+    "current": 230,
+    "normalizedMultisetExact": true,
+    "introduced": 0
+  },
+  "whitespace": {
+    "passed": true
+  },
+  "sourceInvariance": [
+    "src/db.ts",
+    "src/dbBackup.ts",
+    "src/prs.ts",
+    "src/finalizeSession.ts",
+    "src/domain/import/ifWorkoutV2.ts",
+    "src/domain/training/trainingExposureEvidence.ts",
+    "src/domain/training/trainingExposureComparisons.ts",
+    "src/lib/coachExport/buildCoachExportMetrics.ts",
+    "src/lib/coachState/buildCoachState.ts",
+    "src/lib/coachReport/buildCoachReport.ts",
+    "src/lib/coachReport/compactExposureTables.ts",
+    "src/domain/coaching/recentSessionNotes.ts",
+    "src/domain/coaching/gymCoachHandoff.ts",
+    "src/domain/import/ironForgeFormattingHelp.ts"
+  ],
+  "productionActivation": false,
+  "physicalIphonePasteSubmit": "Pending user physical acceptance; browser emulation does not verify native ChatGPT composer.",
+  "knownLimitations": [
+    "Above provisional 50000–60000 character objective; no additional scope removal authorized.",
+    "WebKit native clipboard read blocked by browser/platform permission; exact API and fallback payloads verified.",
+    "Full-backup Progress-page WebKit preparation timeout reproduced before this slice; not rerun or reclassified as truncation.",
+    "Four legacy format-1 assertion failures reproduced against committed E.2.1; assertions left unchanged."
+  ],
+  "privateArtifacts": "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e21a-review"
+}

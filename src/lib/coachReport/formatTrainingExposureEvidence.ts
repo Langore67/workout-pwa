@@ -2,8 +2,9 @@ import type { TrainingExposureEvidence } from '../../domain/training/trainingExp
 import type { ExposureCountDifference, ExposurePeriodCounts, ExposureComparisonPeriod } from '../../domain/training/trainingExposureComparisons';
 import { MOVEMENT_TAXONOMY_VERSION } from '../../domain/training/movementTaxonomyContract';
 import { compactExposureTables } from './compactExposureTables';
+import type { DailyTrainingExposureEvidence } from './dailyTrainingExposure';
 
-const periods = [['week_to_date', 'WTD'], ['previous_complete_week', 'PFW'], ['rolling_14_days', 'R14'], ['rolling_28_days', 'R28'], ['rolling_90_days', 'R90'], ['all_history', 'ALL']] as const;
+const allPeriods = [['week_to_date', 'WTD'], ['previous_complete_week', 'PFW'], ['rolling_14_days', 'R14'], ['rolling_28_days', 'R28'], ['rolling_90_days', 'R90'], ['all_history', 'ALL']] as const;
 const label = (value: string) => value === 'anti_rotation' ? 'Anti-rotation' : value.replace(/([a-z])([A-Z])/g, '$1 $2').replaceAll('_', ' ').replace(/^./, c => c.toUpperCase());
 // Preserve pipes, line breaks and exceptional diagnostic text without normalizing it.
 const json = (value: unknown) => JSON.stringify(value).replaceAll('|', '\\u007c');
@@ -19,9 +20,11 @@ function countCell(c: number, p: number | undefined, delta: ExposureCountDiffere
 }
 
 /** Formatting only: no comparison, eligibility, or classification is recomputed. */
-export function formatTrainingExposureEvidence(evidence: TrainingExposureEvidence): string[] {
+export function formatTrainingExposureEvidence(evidence: TrainingExposureEvidence | DailyTrainingExposureEvidence): string[] {
   const { comparisons } = evidence;
-  const windows = periods.map(([key]) => comparisons.windows[key]);
+  const daily = 'scope' in evidence;
+  const periods = daily ? allPeriods.slice(0, 5) : allPeriods;
+  const windows = periods.map(([key]) => comparisons.windows[key as keyof typeof comparisons.windows]);
   const columns = ['Metric [canonical field]', ...periods.map(([, short]) => short)];
   const coverage: string[] = [];
   const reference = (values: string[], value: string, prefix: string) => {
@@ -53,7 +56,8 @@ export function formatTrainingExposureEvidence(evidence: TrainingExposureEvidenc
   const lines = [
     'Training Exposure',
     `As of: ${new Date(comparisons.generatedAt).toISOString()} | Timezone: ${json(comparisons.timeZone)} | Taxonomy contract: ${MOVEMENT_TAXONOMY_VERSION}`,
-    'Windows: WTD = week to date; PFW = previous full week; R14/R28/R90 = rolling 14/28/90 days; ALL = all history (no preceding comparison). Weeks start Monday; equivalent rolling comparisons preserve local final-day progress, not equal milliseconds across DST.',
+    ...(daily ? ['Exposure scope: daily_5_windows_v1. WTD/PFW/R14/R28/R90 and prior comparisons; all-time stays in IronForge. Rows retain recorded-window exposure or unresolved evidence. Omitted history does not mean never performed; missing is not zero. Historical best performance is independent.'] : []),
+    `Windows: WTD = week to date; PFW = previous full week; R14/R28/R90 = rolling 14/28/90 days${daily ? '' : '; ALL = all history (no preceding comparison)'}. Weeks start Monday; equivalent rolling comparisons preserve local final-day progress, not equal milliseconds across DST.`,
     'Summary cells: current/previous/signed difference; . = measured 0/0/0; - = unavailable (never zero); ~N = N recorded observations with unavailable/partial period coverage. NofD retains an explicit numerator and denominator. See boundaries/coverage and legends below.',
     '',
     ...table('Period boundaries', ['Window', 'Current UTC', 'Previous UTC', 'Local dates C > P', 'Elapsed ms C/P', 'Coverage C/P', 'Comparison availability / semantics'], windows.map((p, i) => [periods[i][0], interval(p.current), p.previous ? interval(p.previous) : '-', `${dates(p.current)} > ${p.previous ? dates(p.previous) : '-'}`, `${p.current.boundary.elapsedMilliseconds}/${p.previous ? p.previous.boundary.elapsedMilliseconds : '-'}`, `${coverageRef(p.current)}/${p.previous ? coverageRef(p.previous) : '-'}`, `${p.availability}/${p.semantics}`])),
@@ -102,7 +106,7 @@ export function formatTrainingExposureEvidence(evidence: TrainingExposureEvidenc
       catalog = `@${catalogIndex}${laterality === e.classification?.laterality.exercise ? '' : `:${laterality}`}`;
     }
     return [json(e.canonicalExerciseId ?? null), json(e.name), e.sourceExerciseId === e.canonicalExerciseId ? '=' : json(e.sourceExerciseId ?? null), ref, catalog, ...periods.map(([key]) => {
-      const p = e.windows[key];
+      const p = e.windows[key as keyof typeof e.windows];
       const c = vector(exerciseKeys.map(k => observation(p.current[k], p.differences[k].current)));
       const previous = p.previous ? vector(exerciseKeys.map(k => observation(p.previous![k], p.differences[k].previous))) : '-';
       const delta = vector(exerciseKeys.map(k => signed(p.differences[k].difference)));
