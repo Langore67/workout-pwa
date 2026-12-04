@@ -1,0 +1,1548 @@
+{
+  "slice": "I.7.E.2.2a actual Gym Coach Test 4",
+  "status": "Passed in Chromium and iPhone WebKit",
+  "response": {
+    "file": "C:\\Users\\jeffa\\AppData\\Local\\Temp\\ironforge-i7e22a-review\\test4-actual-response.txt",
+    "verbatimArchive": "C:\\Users\\jeffa\\AppData\\Local\\Temp\\ironforge-i7e22a-review\\test4-actual-response-dfc87b356647.txt",
+    "sha256Before": "DFC87B356647DDBEA488AE9138A3139D92B92C67425A997D4136F557D85A3CC8",
+    "sha256After": "DFC87B356647DDBEA488AE9138A3139D92B92C67425A997D4136F557D85A3CC8",
+    "matchedUserConfirmedHash": true,
+    "characters": 955,
+    "utf8Bytes": 960,
+    "noteSuffixCodepoints": [
+      "U+00E9",
+      "U+1F642"
+    ],
+    "manuallyRepaired": false
+  },
+  "captureResolution": "User captured original response directly from Windows clipboard with exact UTF-8 read-back verification. Earlier assistant-transferred copy omitted U+1F642. No manual response or assertion repair; source of earlier upstream loss is not established by these tests.",
+  "runs": [
+    {
+      "mode": "preview",
+      "file": "coverage/i7e22a-test4-unicode-preserved-preview-tests.json",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "mode": "import",
+      "file": "coverage/i7e22a-test4-unicode-preserved-import-tests.json",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
+  "engines": {
+    "chromium": {
+      "status": "Passed",
+      "readOnlyPreview": true,
+      "explicitBindings": true,
+      "completedSets": 12,
+      "exactMeasurementsAbsenceAndNotes": true,
+      "intentDirectivesAndSingleSetOverride": true,
+      "knownCohortAndUnknownReset": true,
+      "completedSnapshots": true,
+      "rollback": {
+        "injectedFailure": "Error: Test4 injected session PR evidence failure",
+        "completeSeededDatabaseStateRestored": true,
+        "stage": "session.prsJson write after PR persistence"
+      },
+      "successfulRetry": true,
+      "duplicate": {
+        "error": "V2ImportError: Line 1: Duplicate session; import refused.",
+        "completeDatabaseStateUnchanged": true
+      },
+      "sessionId": "22bb535b-61da-48ac-9a41-648f570533d3",
+      "committedPR": {
+        "trackId": "bench",
+        "updatedAt": 1796347302955,
+        "bestVolumeValue": 1200,
+        "bestVolumeWeight": 150,
+        "bestVolumeReps": 8,
+        "bestVolumeAt": 1795791600006,
+        "bestVolumeSessionId": "22bb535b-61da-48ac-9a41-648f570533d3",
+        "bestWeightValue": 150,
+        "bestWeightReps": 8,
+        "bestWeightAt": 1795791600006,
+        "bestWeightSessionId": "22bb535b-61da-48ac-9a41-648f570533d3",
+        "bestE1RMValue": 190,
+        "bestE1RMWeight": 150,
+        "bestE1RMReps": 8,
+        "bestE1RMAt": 1795791600006,
+        "bestE1RMSessionId": "22bb535b-61da-48ac-9a41-648f570533d3"
+      },
+      "sessionPrEvidence": [
+        {
+          "trackId": "bench",
+          "trackName": "Bench Press",
+          "hits": [
+            "volume",
+            "weight",
+            "e1rm"
+          ],
+          "volume": {
+            "weight": 150,
+            "reps": 8,
+            "value": 1200
+          },
+          "weight": {
+            "weight": 150,
+            "reps": 8
+          },
+          "e1rm": {
+            "weight": 150,
+            "reps": 8,
+            "value": 190
+          }
+        }
+      ],
+      "prCandidateAndComparisonEvidence": {
+        "candidates": [
+          {
+            "setId": "06179606-10b5-45e3-87b9-f682fd221302",
+            "trackId": "bench",
+            "structured": true,
+            "eligible": false,
+            "reasons": [
+              "nonproductive_not_ordinary_pr"
+            ],
+            "context": {
+              "source": "structured",
+              "resolution": {
+                "contractVersion": "1.0.0",
+                "state": "resolved",
+                "exerciseId": "bench",
+                "setType": "working",
+                "objective": "ordinary",
+                "executionStandard": {
+                  "kind": "unknown"
+                },
+                "provenance": {
+                  "objective": "performed_exercise",
+                  "exposure": "set_override",
+                  "executionStandard": "performed_exercise"
+                },
+                "legacy": {
+                  "intent": "working",
+                  "provenance": "legacy_track",
+                  "exactTokens": [],
+                  "issues": []
+                },
+                "issues": [],
+                "exposure": "control"
+              }
+            },
+            "identity": {
+              "exerciseId": "bench",
+              "structured": true,
+              "executionStandard": {
+                "kind": "unknown"
+              }
+            }
+          },
+          {
+            "setId": "225e65a0-405c-47f7-908e-a48ef7f1876a",
+            "trackId": "bench",
+            "structured": true,
+            "eligible": false,
+            "reasons": [
+              "existing_pr_set_type_gate"
+            ],
+            "context": {
+              "source": "structured",
+              "resolution": {
+                "contractVersion": "1.0.0",
+                "state": "resolved",
+                "exerciseId": "bench",
+                "setType": "drop",
+                "objective": "ordinary",
+                "executionStandard": {
+                  "kind": "unknown"
+                },
+                "provenance": {
+                  "objective": "performed_exercise",
+                  "exposure": "performed_exercise",
+                  "executionStandard": "performed_exercise"
+                },
+                "legacy": {
+                  "intent": "drop",
+                  "provenance": "legacy_set_type",
+                  "exactTokens": [],
+                  "issues": []
+                },
+                "issues": [],
+                "exposure": "productive"
+              }
+            },
+            "identity": {
+              "exerciseId": "bench",
+              "structured": true,
+              "executionStandard": {
+                "kind": "unknown"
+              }
+            }
+          },
+          {
+            "setId": "444f25c8-d921-447b-8543-f6f04f47b6d1",
+            "trackId": "bench",
+            "structured": true,
+            "eligible": true,
+            "reasons": [
+              "ordinary_pr_candidate"
+            ],
+            "context": {
+              "source": "structured",
+              "resolution": {
+                "contractVersion": "1.0.0",
+                "state": "resolved",
+                "exerciseId": "bench",
+                "setType": "working",
+                "objective": "ordinary",
+                "executionStandard": {
+                  "kind": "unknown"
+                },
+                "provenance": {
+                  "objective": "set_override",
+                  "exposure": "performed_exercise",
+                  "executionStandard": "performed_exercise"
+                },
+                "legacy": {
+                  "intent": "working",
+                  "provenance": "legacy_track",
+                  "exactTokens": [],
+                  "issues": []
+                },
+                "issues": [],
+                "exposure": "productive"
+              }
+            },
+            "identity": {
+              "exerciseId": "bench",
+              "structured": true,
+              "executionStandard": {
+                "kind": "unknown"
+              }
+            }
+          },
+          {
+            "setId": "76a5e669-f496-4948-b78e-559be9e0aca6",
+            "trackId": "assisted",
+            "structured": true,
+            "eligible": false,
+            "reasons": [
+              "unsupported_structured_pr_measurement"
+            ],
+            "context": {
+              "source": "structured",
+              "resolution": {
+                "contractVersion": "1.0.0",
+                "state": "resolved",
+                "exerciseId": "assisted",
+                "setType": "working",
+                "objective": "ordinary",
+                "executionStandard": {
+                  "kind": "unknown"
+                },
+                "provenance": {
+                  "objective": "performed_exercise",
+                  "exposure": "performed_exercise",
+                  "executionStandard": "performed_exercise"
+                },
+                "legacy": {
+                  "intent": "working",
+                  "provenance": "legacy_track",
+                  "exactTokens": [],
+                  "issues": []
+                },
+                "issues": [],
+                "exposure": "productive"
+              }
+            },
+            "identity": {
+              "exerciseId": "assisted",
+              "structured": true,
+              "executionStandard": {
+                "kind": "unknown"
+              }
+            }
+          },
+          {
+            "setId": "80831046-ffe3-4482-82cf-a60433449c02",
+            "trackId": "bench",
+            "structured": true,
+            "eligible": true,
+            "reasons": [
+              "ordinary_pr_candidate"
+            ],
+            "context": {
+              "source": "structured",
+              "resolution": {
+                "contractVersion": "1.0.0",
+                "state": "resolved",
+                "exerciseId": "bench",
+                "setType": "working",
+                "objective": "unspecified",
+                "executionStandard": {
+                  "kind": "unknown"
+                },
+                "provenance": {
+                  "objective": "performed_exercise",
+                  "exposure": "performed_exercise",
+                  "executionStandard": "performed_exercise"
+                },
+                "legacy": {
+                  "intent": "working",
+                  "provenance": "legacy_track",
+                  "exactTokens": [],
+                  "issues": []
+                },
+                "issues": [],
+                "exposure": "productive"
+              }
+            },
+            "identity": {
+              "exerciseId": "bench",
+              "structured": true,
+              "executionStandard": {
+                "kind": "unknown"
+              }
+            }
+          },
+          {
+            "setId": "916114c0-bde3-46fc-a61b-80e9cbee30fe",
+            "trackId": "bench",
+            "structured": true,
+            "eligible": true,
+            "reasons": [
+              "ordinary_pr_candidate"
+            ],
+            "context": {
+              "source": "structured",
+              "resolution": {
+                "contractVersion": "1.0.0",
+                "state": "resolved",
+                "exerciseId": "bench",
+                "setType": "working",
+                "objective": "ordinary",
+                "executionStandard": {
+                  "kind": "unknown"
+                },
+                "provenance": {
+                  "objective": "performed_exercise",
+                  "exposure": "performed_exercise",
+                  "executionStandard": "performed_exercise"
+                },
+                "legacy": {
+                  "intent": "working",
+                  "provenance": "legacy_track",
+                  "exactTokens": [],
+                  "issues": []
+                },
+                "issues": [],
+                "exposure": "productive"
+              }
+            },
+            "identity": {
+              "exerciseId": "bench",
+              "structured": true,
+              "executionStandard": {
+                "kind": "unknown"
+              }
+            }
+          },
+          {
+            "setId": "94fb1e67-5a14-4a72-b00e-6ed2aeefa579",
+            "trackId": "bench",
+            "structured": true,
+            "eligible": false,
+            "reasons": [
+              "existing_pr_set_type_gate"
+            ],
+            "context": {
+              "source": "structured",
+              "resolution": {
+                "contractVersion": "1.0.0",
+                "state": "resolved",
+                "exerciseId": "bench",
+                "setType": "warmup",
+                "objective": "ordinary",
+                "executionStandard": {
+                  "kind": "unknown"
+                },
+                "provenance": {
+                  "objective": "performed_exercise",
+                  "exposure": "performed_exercise",
+                  "executionStandard": "performed_exercise"
+                },
+                "legacy": {
+                  "intent": "warmup",
+                  "provenance": "legacy_set_type",
+                  "exactTokens": [],
+                  "issues": []
+                },
+                "issues": [],
+                "exposure": "productive"
+              }
+            },
+            "identity": {
+              "exerciseId": "bench",
+              "structured": true,
+              "executionStandard": {
+                "kind": "unknown"
+              }
+            }
+          },
+          {
+            "setId": "b210c8a6-730d-42d5-a1c5-8f1377d02131",
+            "trackId": "plank",
+            "structured": true,
+            "eligible": false,
+            "reasons": [
+              "existing_pr_track_or_metric_gate"
+            ],
+            "context": {
+              "source": "structured",
+              "resolution": {
+                "contractVersion": "1.0.0",
+                "state": "resolved",
+                "exerciseId": "plank",
+                "setType": "working",
+                "objective": "ordinary",
+                "executionStandard": {
+                  "kind": "unknown"
+                },
+                "provenance": {
+                  "objective": "performed_exercise",
+                  "exposure": "performed_exercise",
+                  "executionStandard": "performed_exercise"
+                },
+                "legacy": {
+                  "intent": "working",
+                  "provenance": "legacy_track",
+                  "exactTokens": [],
+                  "issues": []
+                },
+                "issues": [],
+                "exposure": "productive"
+              }
+            },
+            "identity": {
+              "exerciseId": "plank",
+              "structured": true,
+              "executionStandard": {
+                "kind": "unknown"
+              }
+            }
+          },
+          {
+            "setId": "b49fd266-06be-4fe8-a727-77d6c1db17ca",
+            "trackId": "bench",
+            "structured": true,
+            "eligible": false,
+            "reasons": [
+              "technique_not_ordinary_pr"
+            ],
+            "context": {
+              "source": "structured",
+              "resolution": {
+                "contractVersion": "1.0.0",
+                "state": "resolved",
+                "exerciseId": "bench",
+                "setType": "working",
+                "objective": "technique_development",
+                "executionStandard": {
+                  "kind": "unknown"
+                },
+                "provenance": {
+                  "objective": "set_override",
+                  "exposure": "set_override",
+                  "executionStandard": "performed_exercise"
+                },
+                "legacy": {
+                  "intent": "working",
+                  "provenance": "legacy_track",
+                  "exactTokens": [],
+                  "issues": []
+                },
+                "issues": [],
+                "exposure": "practice"
+              }
+            },
+            "identity": {
+              "exerciseId": "bench",
+              "structured": true,
+              "executionStandard": {
+                "kind": "unknown"
+              }
+            }
+          },
+          {
+            "setId": "bfe36626-305e-4e8b-97ec-0c9ad1597e13",
+            "trackId": "carry",
+            "structured": true,
+            "eligible": false,
+            "reasons": [
+              "existing_pr_track_or_metric_gate"
+            ],
+            "context": {
+              "source": "structured",
+              "resolution": {
+                "contractVersion": "1.0.0",
+                "state": "resolved",
+                "exerciseId": "carry",
+                "setType": "working",
+                "objective": "ordinary",
+                "executionStandard": {
+                  "kind": "unknown"
+                },
+                "provenance": {
+                  "objective": "performed_exercise",
+                  "exposure": "performed_exercise",
+                  "executionStandard": "performed_exercise"
+                },
+                "legacy": {
+                  "intent": "working",
+                  "provenance": "legacy_track",
+                  "exactTokens": [],
+                  "issues": []
+                },
+                "issues": [],
+                "exposure": "productive"
+              }
+            },
+            "identity": {
+              "exerciseId": "carry",
+              "structured": true,
+              "executionStandard": {
+                "kind": "unknown"
+              }
+            }
+          },
+          {
+            "setId": "d3067880-0f68-4b5d-aa66-26ac9b2cd59e",
+            "trackId": "bench",
+            "structured": true,
+            "eligible": true,
+            "reasons": [
+              "ordinary_pr_candidate"
+            ],
+            "context": {
+              "source": "structured",
+              "resolution": {
+                "contractVersion": "1.0.0",
+                "state": "resolved",
+                "exerciseId": "bench",
+                "setType": "working",
+                "objective": "ordinary",
+                "executionStandard": {
+                  "kind": "cohort",
+                  "exerciseId": "bench",
+                  "cohortId": "confirmed"
+                },
+                "provenance": {
+                  "objective": "performed_exercise",
+                  "exposure": "performed_exercise",
+                  "executionStandard": "performed_exercise"
+                },
+                "legacy": {
+                  "intent": "working",
+                  "provenance": "legacy_track",
+                  "exactTokens": [],
+                  "issues": []
+                },
+                "issues": [],
+                "exposure": "productive"
+              }
+            },
+            "identity": {
+              "exerciseId": "bench",
+              "structured": true,
+              "executionStandard": {
+                "kind": "cohort",
+                "exerciseId": "bench",
+                "cohortId": "confirmed"
+              }
+            }
+          },
+          {
+            "setId": "fbd8df4e-99e9-4eb9-83c1-b8c335ef5153",
+            "trackId": "bench",
+            "structured": true,
+            "eligible": false,
+            "reasons": [
+              "technique_not_ordinary_pr"
+            ],
+            "context": {
+              "source": "structured",
+              "resolution": {
+                "contractVersion": "1.0.0",
+                "state": "resolved",
+                "exerciseId": "bench",
+                "setType": "working",
+                "objective": "technique_development",
+                "executionStandard": {
+                  "kind": "unknown"
+                },
+                "provenance": {
+                  "objective": "performed_exercise",
+                  "exposure": "performed_exercise",
+                  "executionStandard": "performed_exercise"
+                },
+                "legacy": {
+                  "intent": "working",
+                  "provenance": "legacy_track",
+                  "exactTokens": [],
+                  "issues": []
+                },
+                "issues": [],
+                "exposure": "productive"
+              }
+            },
+            "identity": {
+              "exerciseId": "bench",
+              "structured": true,
+              "executionStandard": {
+                "kind": "unknown"
+              }
+            }
+          }
+        ],
+        "comparisons": [
+          {
+            "setId": "444f25c8-d921-447b-8543-f6f04f47b6d1",
+            "metric": "volume",
+            "compatible": true,
+            "reasons": [
+              "execution_standard_equivalence_unverified"
+            ]
+          },
+          {
+            "setId": "444f25c8-d921-447b-8543-f6f04f47b6d1",
+            "metric": "weight",
+            "compatible": true,
+            "reasons": [
+              "execution_standard_equivalence_unverified"
+            ]
+          },
+          {
+            "setId": "444f25c8-d921-447b-8543-f6f04f47b6d1",
+            "metric": "e1rm",
+            "compatible": true,
+            "reasons": [
+              "execution_standard_equivalence_unverified"
+            ]
+          },
+          {
+            "setId": "80831046-ffe3-4482-82cf-a60433449c02",
+            "metric": "volume",
+            "compatible": true,
+            "reasons": [
+              "execution_standard_equivalence_unverified"
+            ]
+          },
+          {
+            "setId": "80831046-ffe3-4482-82cf-a60433449c02",
+            "metric": "weight",
+            "compatible": true,
+            "reasons": [
+              "execution_standard_equivalence_unverified"
+            ]
+          },
+          {
+            "setId": "80831046-ffe3-4482-82cf-a60433449c02",
+            "metric": "e1rm",
+            "compatible": true,
+            "reasons": [
+              "execution_standard_equivalence_unverified"
+            ]
+          },
+          {
+            "setId": "916114c0-bde3-46fc-a61b-80e9cbee30fe",
+            "metric": "volume",
+            "compatible": true,
+            "reasons": [
+              "execution_standard_equivalence_unverified"
+            ]
+          },
+          {
+            "setId": "916114c0-bde3-46fc-a61b-80e9cbee30fe",
+            "metric": "weight",
+            "compatible": true,
+            "reasons": [
+              "execution_standard_equivalence_unverified"
+            ]
+          },
+          {
+            "setId": "916114c0-bde3-46fc-a61b-80e9cbee30fe",
+            "metric": "e1rm",
+            "compatible": true,
+            "reasons": [
+              "execution_standard_equivalence_unverified"
+            ]
+          },
+          {
+            "setId": "d3067880-0f68-4b5d-aa66-26ac9b2cd59e",
+            "metric": "volume",
+            "compatible": false,
+            "reasons": [
+              "track_pr_cannot_preserve_execution_cohort"
+            ]
+          },
+          {
+            "setId": "d3067880-0f68-4b5d-aa66-26ac9b2cd59e",
+            "metric": "weight",
+            "compatible": false,
+            "reasons": [
+              "track_pr_cannot_preserve_execution_cohort"
+            ]
+          },
+          {
+            "setId": "d3067880-0f68-4b5d-aa66-26ac9b2cd59e",
+            "metric": "e1rm",
+            "compatible": false,
+            "reasons": [
+              "track_pr_cannot_preserve_execution_cohort"
+            ]
+          }
+        ],
+        "hits": [
+          {
+            "trackId": "bench",
+            "trackName": "Bench Press",
+            "hits": [
+              "volume",
+              "weight",
+              "e1rm"
+            ],
+            "volume": {
+              "weight": 150,
+              "reps": 8,
+              "value": 1200
+            },
+            "weight": {
+              "weight": 150,
+              "reps": 8
+            },
+            "e1rm": {
+              "weight": 150,
+              "reps": 8,
+              "value": 190
+            }
+          }
+        ],
+        "proposedRecords": [
+          {
+            "trackId": "bench",
+            "updatedAt": 1796347302955,
+            "bestVolumeValue": 1200,
+            "bestVolumeWeight": 150,
+            "bestVolumeReps": 8,
+            "bestVolumeAt": 1795791600006,
+            "bestVolumeSessionId": "22bb535b-61da-48ac-9a41-648f570533d3",
+            "bestWeightValue": 150,
+            "bestWeightReps": 8,
+            "bestWeightAt": 1795791600006,
+            "bestWeightSessionId": "22bb535b-61da-48ac-9a41-648f570533d3",
+            "bestE1RMValue": 190,
+            "bestE1RMWeight": 150,
+            "bestE1RMReps": 8,
+            "bestE1RMAt": 1795791600006,
+            "bestE1RMSessionId": "22bb535b-61da-48ac-9a41-648f570533d3"
+          }
+        ]
+      },
+      "committedTablesCounts": {
+        "exercises": 4,
+        "tracks": 4,
+        "templates": 0,
+        "templateItems": 0,
+        "sessions": 2,
+        "sets": 13,
+        "walks": 0,
+        "trackPrs": 1,
+        "folders": 0,
+        "exerciseVariants": 0,
+        "sessionItems": 4,
+        "bodyMetrics": 0,
+        "app_meta": 0,
+        "appLogs": 0,
+        "bodyMeasurements": 0,
+        "fitnessTestResults": 0
+      },
+      "evidence": {
+        "preview": "C:\\Users\\jeffa\\AppData\\Local\\Temp\\ironforge-i7e22a-review\\test4-actual-consumer-preview-chromium.json",
+        "import": "C:\\Users\\jeffa\\AppData\\Local\\Temp\\ironforge-i7e22a-review\\test4-actual-consumer-import-chromium.json"
+      }
+    },
+    "iphone": {
+      "status": "Passed",
+      "readOnlyPreview": true,
+      "explicitBindings": true,
+      "completedSets": 12,
+      "exactMeasurementsAbsenceAndNotes": true,
+      "intentDirectivesAndSingleSetOverride": true,
+      "knownCohortAndUnknownReset": true,
+      "completedSnapshots": true,
+      "rollback": {
+        "injectedFailure": "Error: Test4 injected session PR evidence failure",
+        "completeSeededDatabaseStateRestored": true,
+        "stage": "session.prsJson write after PR persistence"
+      },
+      "successfulRetry": true,
+      "duplicate": {
+        "error": "V2ImportError: Line 1: Duplicate session; import refused.",
+        "completeDatabaseStateUnchanged": true
+      },
+      "sessionId": "6a0099b6-bfc7-468c-b2df-24e1ade3ed11",
+      "committedPR": {
+        "trackId": "bench",
+        "updatedAt": 1796347318018,
+        "bestVolumeValue": 1200,
+        "bestVolumeWeight": 150,
+        "bestVolumeReps": 8,
+        "bestVolumeAt": 1795791600006,
+        "bestVolumeSessionId": "6a0099b6-bfc7-468c-b2df-24e1ade3ed11",
+        "bestWeightValue": 150,
+        "bestWeightReps": 8,
+        "bestWeightAt": 1795791600006,
+        "bestWeightSessionId": "6a0099b6-bfc7-468c-b2df-24e1ade3ed11",
+        "bestE1RMValue": 190,
+        "bestE1RMWeight": 150,
+        "bestE1RMReps": 8,
+        "bestE1RMAt": 1795791600006,
+        "bestE1RMSessionId": "6a0099b6-bfc7-468c-b2df-24e1ade3ed11"
+      },
+      "sessionPrEvidence": [
+        {
+          "trackId": "bench",
+          "trackName": "Bench Press",
+          "hits": [
+            "volume",
+            "weight",
+            "e1rm"
+          ],
+          "volume": {
+            "weight": 150,
+            "reps": 8,
+            "value": 1200
+          },
+          "weight": {
+            "weight": 150,
+            "reps": 8
+          },
+          "e1rm": {
+            "weight": 150,
+            "reps": 8,
+            "value": 190
+          }
+        }
+      ],
+      "prCandidateAndComparisonEvidence": {
+        "candidates": [
+          {
+            "setId": "1bac199e-99f3-4b5a-adc4-7ad4e69148f8",
+            "trackId": "carry",
+            "structured": true,
+            "eligible": false,
+            "reasons": [
+              "existing_pr_track_or_metric_gate"
+            ],
+            "context": {
+              "source": "structured",
+              "resolution": {
+                "contractVersion": "1.0.0",
+                "state": "resolved",
+                "exerciseId": "carry",
+                "setType": "working",
+                "objective": "ordinary",
+                "executionStandard": {
+                  "kind": "unknown"
+                },
+                "provenance": {
+                  "objective": "performed_exercise",
+                  "exposure": "performed_exercise",
+                  "executionStandard": "performed_exercise"
+                },
+                "legacy": {
+                  "intent": "working",
+                  "provenance": "legacy_track",
+                  "exactTokens": [],
+                  "issues": []
+                },
+                "issues": [],
+                "exposure": "productive"
+              }
+            },
+            "identity": {
+              "exerciseId": "carry",
+              "structured": true,
+              "executionStandard": {
+                "kind": "unknown"
+              }
+            }
+          },
+          {
+            "setId": "240b76c6-8e58-4706-8f86-ed0ed054c550",
+            "trackId": "bench",
+            "structured": true,
+            "eligible": false,
+            "reasons": [
+              "existing_pr_set_type_gate"
+            ],
+            "context": {
+              "source": "structured",
+              "resolution": {
+                "contractVersion": "1.0.0",
+                "state": "resolved",
+                "exerciseId": "bench",
+                "setType": "drop",
+                "objective": "ordinary",
+                "executionStandard": {
+                  "kind": "unknown"
+                },
+                "provenance": {
+                  "objective": "performed_exercise",
+                  "exposure": "performed_exercise",
+                  "executionStandard": "performed_exercise"
+                },
+                "legacy": {
+                  "intent": "drop",
+                  "provenance": "legacy_set_type",
+                  "exactTokens": [],
+                  "issues": []
+                },
+                "issues": [],
+                "exposure": "productive"
+              }
+            },
+            "identity": {
+              "exerciseId": "bench",
+              "structured": true,
+              "executionStandard": {
+                "kind": "unknown"
+              }
+            }
+          },
+          {
+            "setId": "26190c91-8ed2-461a-ae82-7333c4aeed67",
+            "trackId": "bench",
+            "structured": true,
+            "eligible": true,
+            "reasons": [
+              "ordinary_pr_candidate"
+            ],
+            "context": {
+              "source": "structured",
+              "resolution": {
+                "contractVersion": "1.0.0",
+                "state": "resolved",
+                "exerciseId": "bench",
+                "setType": "working",
+                "objective": "ordinary",
+                "executionStandard": {
+                  "kind": "cohort",
+                  "exerciseId": "bench",
+                  "cohortId": "confirmed"
+                },
+                "provenance": {
+                  "objective": "performed_exercise",
+                  "exposure": "performed_exercise",
+                  "executionStandard": "performed_exercise"
+                },
+                "legacy": {
+                  "intent": "working",
+                  "provenance": "legacy_track",
+                  "exactTokens": [],
+                  "issues": []
+                },
+                "issues": [],
+                "exposure": "productive"
+              }
+            },
+            "identity": {
+              "exerciseId": "bench",
+              "structured": true,
+              "executionStandard": {
+                "kind": "cohort",
+                "exerciseId": "bench",
+                "cohortId": "confirmed"
+              }
+            }
+          },
+          {
+            "setId": "30600c57-f5a0-45aa-b314-edc8e94ea67a",
+            "trackId": "bench",
+            "structured": true,
+            "eligible": false,
+            "reasons": [
+              "technique_not_ordinary_pr"
+            ],
+            "context": {
+              "source": "structured",
+              "resolution": {
+                "contractVersion": "1.0.0",
+                "state": "resolved",
+                "exerciseId": "bench",
+                "setType": "working",
+                "objective": "technique_development",
+                "executionStandard": {
+                  "kind": "unknown"
+                },
+                "provenance": {
+                  "objective": "set_override",
+                  "exposure": "set_override",
+                  "executionStandard": "performed_exercise"
+                },
+                "legacy": {
+                  "intent": "working",
+                  "provenance": "legacy_track",
+                  "exactTokens": [],
+                  "issues": []
+                },
+                "issues": [],
+                "exposure": "practice"
+              }
+            },
+            "identity": {
+              "exerciseId": "bench",
+              "structured": true,
+              "executionStandard": {
+                "kind": "unknown"
+              }
+            }
+          },
+          {
+            "setId": "4e5cbe7b-e9b5-4f1f-b51a-3685ca43e961",
+            "trackId": "assisted",
+            "structured": true,
+            "eligible": false,
+            "reasons": [
+              "unsupported_structured_pr_measurement"
+            ],
+            "context": {
+              "source": "structured",
+              "resolution": {
+                "contractVersion": "1.0.0",
+                "state": "resolved",
+                "exerciseId": "assisted",
+                "setType": "working",
+                "objective": "ordinary",
+                "executionStandard": {
+                  "kind": "unknown"
+                },
+                "provenance": {
+                  "objective": "performed_exercise",
+                  "exposure": "performed_exercise",
+                  "executionStandard": "performed_exercise"
+                },
+                "legacy": {
+                  "intent": "working",
+                  "provenance": "legacy_track",
+                  "exactTokens": [],
+                  "issues": []
+                },
+                "issues": [],
+                "exposure": "productive"
+              }
+            },
+            "identity": {
+              "exerciseId": "assisted",
+              "structured": true,
+              "executionStandard": {
+                "kind": "unknown"
+              }
+            }
+          },
+          {
+            "setId": "4e766761-b3c0-4d33-b73f-ca0452af76f2",
+            "trackId": "bench",
+            "structured": true,
+            "eligible": true,
+            "reasons": [
+              "ordinary_pr_candidate"
+            ],
+            "context": {
+              "source": "structured",
+              "resolution": {
+                "contractVersion": "1.0.0",
+                "state": "resolved",
+                "exerciseId": "bench",
+                "setType": "working",
+                "objective": "ordinary",
+                "executionStandard": {
+                  "kind": "unknown"
+                },
+                "provenance": {
+                  "objective": "performed_exercise",
+                  "exposure": "performed_exercise",
+                  "executionStandard": "performed_exercise"
+                },
+                "legacy": {
+                  "intent": "working",
+                  "provenance": "legacy_track",
+                  "exactTokens": [],
+                  "issues": []
+                },
+                "issues": [],
+                "exposure": "productive"
+              }
+            },
+            "identity": {
+              "exerciseId": "bench",
+              "structured": true,
+              "executionStandard": {
+                "kind": "unknown"
+              }
+            }
+          },
+          {
+            "setId": "62400dc4-5dc6-4e67-91af-753652401c77",
+            "trackId": "bench",
+            "structured": true,
+            "eligible": true,
+            "reasons": [
+              "ordinary_pr_candidate"
+            ],
+            "context": {
+              "source": "structured",
+              "resolution": {
+                "contractVersion": "1.0.0",
+                "state": "resolved",
+                "exerciseId": "bench",
+                "setType": "working",
+                "objective": "ordinary",
+                "executionStandard": {
+                  "kind": "unknown"
+                },
+                "provenance": {
+                  "objective": "set_override",
+                  "exposure": "performed_exercise",
+                  "executionStandard": "performed_exercise"
+                },
+                "legacy": {
+                  "intent": "working",
+                  "provenance": "legacy_track",
+                  "exactTokens": [],
+                  "issues": []
+                },
+                "issues": [],
+                "exposure": "productive"
+              }
+            },
+            "identity": {
+              "exerciseId": "bench",
+              "structured": true,
+              "executionStandard": {
+                "kind": "unknown"
+              }
+            }
+          },
+          {
+            "setId": "88e0d76f-a9c1-4185-b64e-351f3508ce2f",
+            "trackId": "bench",
+            "structured": true,
+            "eligible": false,
+            "reasons": [
+              "nonproductive_not_ordinary_pr"
+            ],
+            "context": {
+              "source": "structured",
+              "resolution": {
+                "contractVersion": "1.0.0",
+                "state": "resolved",
+                "exerciseId": "bench",
+                "setType": "working",
+                "objective": "ordinary",
+                "executionStandard": {
+                  "kind": "unknown"
+                },
+                "provenance": {
+                  "objective": "performed_exercise",
+                  "exposure": "set_override",
+                  "executionStandard": "performed_exercise"
+                },
+                "legacy": {
+                  "intent": "working",
+                  "provenance": "legacy_track",
+                  "exactTokens": [],
+                  "issues": []
+                },
+                "issues": [],
+                "exposure": "control"
+              }
+            },
+            "identity": {
+              "exerciseId": "bench",
+              "structured": true,
+              "executionStandard": {
+                "kind": "unknown"
+              }
+            }
+          },
+          {
+            "setId": "89f3ba61-ce4b-4d9d-80e3-3203713b2d81",
+            "trackId": "bench",
+            "structured": true,
+            "eligible": false,
+            "reasons": [
+              "technique_not_ordinary_pr"
+            ],
+            "context": {
+              "source": "structured",
+              "resolution": {
+                "contractVersion": "1.0.0",
+                "state": "resolved",
+                "exerciseId": "bench",
+                "setType": "working",
+                "objective": "technique_development",
+                "executionStandard": {
+                  "kind": "unknown"
+                },
+                "provenance": {
+                  "objective": "performed_exercise",
+                  "exposure": "performed_exercise",
+                  "executionStandard": "performed_exercise"
+                },
+                "legacy": {
+                  "intent": "working",
+                  "provenance": "legacy_track",
+                  "exactTokens": [],
+                  "issues": []
+                },
+                "issues": [],
+                "exposure": "productive"
+              }
+            },
+            "identity": {
+              "exerciseId": "bench",
+              "structured": true,
+              "executionStandard": {
+                "kind": "unknown"
+              }
+            }
+          },
+          {
+            "setId": "af56aca9-083b-4fb2-b939-d50351622767",
+            "trackId": "bench",
+            "structured": true,
+            "eligible": true,
+            "reasons": [
+              "ordinary_pr_candidate"
+            ],
+            "context": {
+              "source": "structured",
+              "resolution": {
+                "contractVersion": "1.0.0",
+                "state": "resolved",
+                "exerciseId": "bench",
+                "setType": "working",
+                "objective": "unspecified",
+                "executionStandard": {
+                  "kind": "unknown"
+                },
+                "provenance": {
+                  "objective": "performed_exercise",
+                  "exposure": "performed_exercise",
+                  "executionStandard": "performed_exercise"
+                },
+                "legacy": {
+                  "intent": "working",
+                  "provenance": "legacy_track",
+                  "exactTokens": [],
+                  "issues": []
+                },
+                "issues": [],
+                "exposure": "productive"
+              }
+            },
+            "identity": {
+              "exerciseId": "bench",
+              "structured": true,
+              "executionStandard": {
+                "kind": "unknown"
+              }
+            }
+          },
+          {
+            "setId": "eb79f9db-b98a-4ba8-a748-329a51febd3a",
+            "trackId": "plank",
+            "structured": true,
+            "eligible": false,
+            "reasons": [
+              "existing_pr_track_or_metric_gate"
+            ],
+            "context": {
+              "source": "structured",
+              "resolution": {
+                "contractVersion": "1.0.0",
+                "state": "resolved",
+                "exerciseId": "plank",
+                "setType": "working",
+                "objective": "ordinary",
+                "executionStandard": {
+                  "kind": "unknown"
+                },
+                "provenance": {
+                  "objective": "performed_exercise",
+                  "exposure": "performed_exercise",
+                  "executionStandard": "performed_exercise"
+                },
+                "legacy": {
+                  "intent": "working",
+                  "provenance": "legacy_track",
+                  "exactTokens": [],
+                  "issues": []
+                },
+                "issues": [],
+                "exposure": "productive"
+              }
+            },
+            "identity": {
+              "exerciseId": "plank",
+              "structured": true,
+              "executionStandard": {
+                "kind": "unknown"
+              }
+            }
+          },
+          {
+            "setId": "f4f80b01-1bce-41c2-bbef-3f58c1670ba4",
+            "trackId": "bench",
+            "structured": true,
+            "eligible": false,
+            "reasons": [
+              "existing_pr_set_type_gate"
+            ],
+            "context": {
+              "source": "structured",
+              "resolution": {
+                "contractVersion": "1.0.0",
+                "state": "resolved",
+                "exerciseId": "bench",
+                "setType": "warmup",
+                "objective": "ordinary",
+                "executionStandard": {
+                  "kind": "unknown"
+                },
+                "provenance": {
+                  "objective": "performed_exercise",
+                  "exposure": "performed_exercise",
+                  "executionStandard": "performed_exercise"
+                },
+                "legacy": {
+                  "intent": "warmup",
+                  "provenance": "legacy_set_type",
+                  "exactTokens": [],
+                  "issues": []
+                },
+                "issues": [],
+                "exposure": "productive"
+              }
+            },
+            "identity": {
+              "exerciseId": "bench",
+              "structured": true,
+              "executionStandard": {
+                "kind": "unknown"
+              }
+            }
+          }
+        ],
+        "comparisons": [
+          {
+            "setId": "26190c91-8ed2-461a-ae82-7333c4aeed67",
+            "metric": "volume",
+            "compatible": false,
+            "reasons": [
+              "track_pr_cannot_preserve_execution_cohort"
+            ]
+          },
+          {
+            "setId": "26190c91-8ed2-461a-ae82-7333c4aeed67",
+            "metric": "weight",
+            "compatible": false,
+            "reasons": [
+              "track_pr_cannot_preserve_execution_cohort"
+            ]
+          },
+          {
+            "setId": "26190c91-8ed2-461a-ae82-7333c4aeed67",
+            "metric": "e1rm",
+            "compatible": false,
+            "reasons": [
+              "track_pr_cannot_preserve_execution_cohort"
+            ]
+          },
+          {
+            "setId": "4e766761-b3c0-4d33-b73f-ca0452af76f2",
+            "metric": "volume",
+            "compatible": true,
+            "reasons": [
+              "execution_standard_equivalence_unverified"
+            ]
+          },
+          {
+            "setId": "4e766761-b3c0-4d33-b73f-ca0452af76f2",
+            "metric": "weight",
+            "compatible": true,
+            "reasons": [
+              "execution_standard_equivalence_unverified"
+            ]
+          },
+          {
+            "setId": "4e766761-b3c0-4d33-b73f-ca0452af76f2",
+            "metric": "e1rm",
+            "compatible": true,
+            "reasons": [
+              "execution_standard_equivalence_unverified"
+            ]
+          },
+          {
+            "setId": "62400dc4-5dc6-4e67-91af-753652401c77",
+            "metric": "volume",
+            "compatible": true,
+            "reasons": [
+              "execution_standard_equivalence_unverified"
+            ]
+          },
+          {
+            "setId": "62400dc4-5dc6-4e67-91af-753652401c77",
+            "metric": "weight",
+            "compatible": true,
+            "reasons": [
+              "execution_standard_equivalence_unverified"
+            ]
+          },
+          {
+            "setId": "62400dc4-5dc6-4e67-91af-753652401c77",
+            "metric": "e1rm",
+            "compatible": true,
+            "reasons": [
+              "execution_standard_equivalence_unverified"
+            ]
+          },
+          {
+            "setId": "af56aca9-083b-4fb2-b939-d50351622767",
+            "metric": "volume",
+            "compatible": true,
+            "reasons": [
+              "execution_standard_equivalence_unverified"
+            ]
+          },
+          {
+            "setId": "af56aca9-083b-4fb2-b939-d50351622767",
+            "metric": "weight",
+            "compatible": true,
+            "reasons": [
+              "execution_standard_equivalence_unverified"
+            ]
+          },
+          {
+            "setId": "af56aca9-083b-4fb2-b939-d50351622767",
+            "metric": "e1rm",
+            "compatible": true,
+            "reasons": [
+              "execution_standard_equivalence_unverified"
+            ]
+          }
+        ],
+        "hits": [
+          {
+            "trackId": "bench",
+            "trackName": "Bench Press",
+            "hits": [
+              "volume",
+              "weight",
+              "e1rm"
+            ],
+            "volume": {
+              "weight": 150,
+              "reps": 8,
+              "value": 1200
+            },
+            "weight": {
+              "weight": 150,
+              "reps": 8
+            },
+            "e1rm": {
+              "weight": 150,
+              "reps": 8,
+              "value": 190
+            }
+          }
+        ],
+        "proposedRecords": [
+          {
+            "trackId": "bench",
+            "updatedAt": 1796347318018,
+            "bestVolumeValue": 1200,
+            "bestVolumeWeight": 150,
+            "bestVolumeReps": 8,
+            "bestVolumeAt": 1795791600006,
+            "bestVolumeSessionId": "6a0099b6-bfc7-468c-b2df-24e1ade3ed11",
+            "bestWeightValue": 150,
+            "bestWeightReps": 8,
+            "bestWeightAt": 1795791600006,
+            "bestWeightSessionId": "6a0099b6-bfc7-468c-b2df-24e1ade3ed11",
+            "bestE1RMValue": 190,
+            "bestE1RMWeight": 150,
+            "bestE1RMReps": 8,
+            "bestE1RMAt": 1795791600006,
+            "bestE1RMSessionId": "6a0099b6-bfc7-468c-b2df-24e1ade3ed11"
+          }
+        ]
+      },
+      "committedTablesCounts": {
+        "exercises": 4,
+        "tracks": 4,
+        "templates": 0,
+        "templateItems": 0,
+        "sessions": 2,
+        "sets": 13,
+        "walks": 0,
+        "trackPrs": 1,
+        "folders": 0,
+        "exerciseVariants": 0,
+        "sessionItems": 4,
+        "bodyMetrics": 0,
+        "app_meta": 0,
+        "appLogs": 0,
+        "bodyMeasurements": 0,
+        "fitnessTestResults": 0
+      },
+      "evidence": {
+        "preview": "C:\\Users\\jeffa\\AppData\\Local\\Temp\\ironforge-i7e22a-review\\test4-actual-consumer-preview-iphone.json",
+        "import": "C:\\Users\\jeffa\\AppData\\Local\\Temp\\ironforge-i7e22a-review\\test4-actual-consumer-import-iphone.json"
+      }
+    }
+  },
+  "discrepancies": [],
+  "supportedAwards": {
+    "trackId": "bench",
+    "maxRawLoad": 150,
+    "repetitions": 8,
+    "maxSingleSetVolume": 1200,
+    "cappedEpleyE1RM": 190
+  },
+  "unsupportedCases": "Productive technique, practice/control, warmup/drop, explicit known-cohort and assisted/time/distance observations remain non-awarding. Unspecified productive intent retains accepted practical eligibility. Unknown execution equivalence remains unverified.",
+  "acceptance": {
+    "actualGymCoachGeneration": "User-supplied actual response; exact original clipboard hash confirmed",
+    "actualParserBindingAndImport": "Passed",
+    "tests1to3": "Previously passed per user",
+    "physicalIphonePasteSubmit": "Still requires explicit physical-device confirmation; iPhone WebKit is emulation",
+    "productionActivation": "Disabled; separate E.3 approval required",
+    "E23": "Not started"
+  },
+  "isolation": {
+    "database": "Fresh Playwright fixture database per engine/run, disposed afterwards",
+    "normalApplicationDatabaseTouched": false,
+    "productionCapabilitiesEnabled": false,
+    "publicV1ParserChanged": false,
+    "sourceChanged": false,
+    "responseEdited": false,
+    "assertionsWeakened": false,
+    "committed": false,
+    "existingDevServer": "Verified isolated DEV=true and VITE_E2E=1; pre-existing server left running"
+  },
+  "previousAttemptArchived": "C:\\Users\\jeffa\\AppData\\Local\\Temp\\ironforge-i7e22a-review\\test4-earlier-transfer-failure-report.json"
+}

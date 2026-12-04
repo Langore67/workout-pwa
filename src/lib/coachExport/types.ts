@@ -275,6 +275,7 @@ export type CoachProgrammingContext = {
 };
 
 export type CoachExportMetrics = {
+  structuredTrainingEvidence?: import('./structuredTrainingEvidence').StructuredTrainingEvidence;
   trainingExposureEvidence?: import('../../domain/training/trainingExposureEvidence').TrainingExposureEvidence;
   generatedAt: number;
   currentPhase: CurrentPhase;

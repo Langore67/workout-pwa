@@ -1,0 +1,218 @@
+IronForge I.7.E.2.2a — Lossless Structured Evidence Optimization
+
+2026-12-03 consumer follow-up
+Actual Gym Coach Tests 1, 2 and 3 passed per the user, including full historical
+structured evidence interpretation and practical coaching benefit. Actual V2
+generation/explicit binding/import Test 4 also PASSED in Chromium and iPhone WebKit
+after original clipboard capture preserved the exact Unicode note. All 12 factual
+observations, supported committed awards, session evidence, full rollback, retry
+and duplicate refusal were verified. See verification/i7e22a-test4-actual.json and
+coach-consumer-test4.txt
+for the baseline/probe reconciliation, zero-load verification, -29-character
+section-local legend correction, deferred E.2.3 findings and exact Test 4 procedure.
+The sizes below document the pre-follow-up optimization measurements, not revised
+legend sizes. No production activation or additional architectural slice.
+
+Implementation and baseline
+Branch feature/coach-export-tightening, committed baseline31fc14c plus preserved,
+uncommitted E.2.2 implementation. The initial tree was intentionally not clean.
+No commit, merge, push, deploy or production activation. E.2.3 is not implemented.
+Only the E.2.2 wire formatter and isolated V2 instruction wording change in product
+source. Canonical factual adapter, Metrics/State/Report flow, eligibility consumers,
+PR kernel/transactions, schema, restore, raw notes and saved coaching protocol stay
+unchanged. Production still selects V1 and emits no structured extension.
+
+Files for this slice
+src/lib/coachReport/formatStructuredTrainingEvidence.ts
+src/domain/coaching/isolatedWorkoutReturnInstructions.ts
+tests/helpers/decodeStructuredTrainingEvidence.ts
+tests/structured-coach-compact.spec.ts (new)
+tests/structured-coach-handoff.spec.ts (SN tuple assertion; artifact destination)
+tests/structured-coach-export-size.spec.ts (artifact destination only)
+tests/structured-coach-production-build.spec.ts (artifact destination only)
+tests/structured-personal-records-production.spec.ts (artifact destination only)
+scripts/verify-i7e22a-codec.mjs (new)
+scripts/report-i7e22a-verification.mjs (new)
+docs/coach-export-compact-format-reference.txt
+docs/technique-coach-handoff-optimization.txt (this report)
+docs/verification/i7e22a-summary.json
+Other uncommitted E.2.2 files predate this slice and are preserved.
+
+Architecture and factual preservation
+The same structured_training_v1 object is serialized with an explicit
+encoding=structured_compact_2 declaration. Named ordered schemas live in every
+nonempty export. Stable context, eligibility, reason, execution and frozen snapshot
+components share exact-value references. Event identities and timestamps no longer
+fragment the context dictionary. Occurrences remain individually referenced;
+capture time, operation, source creation time, set identity and overrides survive.
+Only equal event/capture times may explicitly reference that row's completion time;
+otherwise the exact literal is stored, including zero/null. No current default is
+substituted for a snapshot. Missing measurement/override properties are preserved
+through explicit present-field schemas or literal designation objects. Invalid
+snapshot shapes and diagnostics are not repaired. Value sharing never merges rows
+or the independent eligibility roles. Map lookups replace array indexOf searches;
+note lookup also preserves the original first matching source identity.
+
+Measurements (section totals, not handoff increments)
+zero: 0 -> 0; saved 0 (0.00%); Measured empty formatter
+seven: 11980 -> 8343; saved 3637 (30.36%); Measured existing diagnostic fixture
+six: 10813 -> 7644; saved 3169 (29.31%); Measured fixture projection
+workout: 29355 -> 9841; saved 19514 (66.48%); Modeled 18-set/6-exercise workout
+week: 130483 -> 21633; saved 108850 (83.42%); Modeled 5-workout/90-set week
+lookback: 3275393 -> 393107; saved 2882286 (88.00%); Modeled 129-workout/2322-set lookback
+Nonempty section insertion adds one separator newline. Empty output costs zero.
+The explicit fixed schema/legend is 3348 characters, versus2477 previously;
+this readable self-contained definition cost is deliberately retained. The modeled
+week and full lookback each have3 CX context and3 EL eligibility definitions,
+versus90 and2322 combined SC definitions. Both have6 FC frozen-context and6 SO
+snapshot-operation definitions; occurrences grow30 ->774, preserving identity.
+The modeled week/full lookback share1 EX execution definition and6 reason lists.
+Long-run marginal growth over90 ->2322 rows: 1409.01 ->
+166.43 chars/observation, including session/occurrence growth.
+The six-row and seven-row figures are measured fixtures; 18/90/2322-row figures
+use the acceptance review's identical modeled assumptions, not inferred user history.
+Their source facts reconstruct exactly before and after, without source mutation.
+Runtime medians (7 warmed runs), UTF-8 sizes, references and rough token estimates
+are in codec-verification.json. Small fixtures may cost more CPU due to explicit
+dictionary reconstruction; runtime measurements are local, not device guarantees.
+No suitable model tokenizer is installed. ceil(chars/4) is an estimate only.
+
+V2 instructions
+6171 -> 5431 chars, saving740. Public V1 remains896
+chars and is not changed. The complete isolated contract retains factual authority,
+no inference, fields, explicit bindings, per-exercise defaults, prospective
+directives, prefixes/overrides, all measurement families/units, snapshots, PR and
+comparison limitations, atomic preview/import behavior and duplicate refusal.
+Both complete examples remain validated by the actual parser and explicit bindings.
+Saved user instructions are not used to fill missing contract obligations.
+
+Complete consumer artifacts (UTF-8, final newline included)
+diagnostic: 38575 -> 34198 characters; C:\Users\jeffa\AppData\Local\Temp\ironforge-i7e22a-review\consumer-diagnostic-chromium.txt
+representative: 63130 -> 44999 characters; C:\Users\jeffa\AppData\Local\Temp\ironforge-i7e22a-review\consumer-representative-chromium.txt
+historical: 118224 -> 100069 characters; C:\Users\jeffa\AppData\Local\Temp\ironforge-i7e22a-review\consumer-historical-chromium.txt
+Before variants sit beside each file as consumer-NAME-before-chromium.txt. Both
+versions reconstruct to the same actual persisted canonical evidence. The historical
+fixture contains all restored production history plus18 explicitly synthetic light
+0lb/1rep probe sets, chosen to leave all223 historical PRs untouched. It is a
+real historical dataset, not a claim that those probe sets are the user's workout.
+The representative fixture uses18 synthetic working sets across6 explicitly bound
+existing tracks, with ordinary, productive technique, practice/control and notes.
+Diagnostic fixture uses its preserved test customization; the other two preserve
+the backup's saved coaching instructions. Do not treat synthetic work as real history.
+
+Representative literal optimized excerpt
+CX1 = ["structured","resolved","ordinary","productive","EX1","CP1","DG1"]
+EL1 = ["IP1","GP1","unknown","GP2","KP1","external_load"]
+FC1 = ["bench","working","TR1","DS1",null]
+SO1 = ["completion","FC1"]
+|"ordinary"|SS1|ST1|1795787460000|["MF1",135,8,2,"working"]|"CX1"|EL1|["EV1"]|["OC1",1795785660000,["SO1"]]|["SN1"]|
+MF supplies present measurement names; CX and EL name independent decisions;
+EV1's omitted time equals this row completion. OC1 is its source occurrence and
+SO1 its operation/frozen context; omitted capture time has the same explicit rule.
+The export contains all these definitions and raw-note entry references itself.
+
+Verification and limitations
+Exact independent reconstruction covers all scenarios plus19 adversarial cases:
+absent/null/zero measurements, missing RIR, absent/null/explicit overrides, invalid
+snapshot designation, null context, different identities with equal measurements,
+distinct capture/operation/event facts, ordered duplicate reasons, Unicode/pipes
+and multiline values. Determinism and source immutability are asserted.
+focused: 6 passed, 0 unexpected, 0 skipped, 0 runner-flaky.
+sizes: 2 passed, 0 unexpected, 0 skipped, 0 runner-flaky.
+gates: 8 passed, 0 unexpected, 0 skipped, 0 runner-flaky.
+production: 2 passed, 0 unexpected, 0 skipped, 0 runner-flaky.
+importPR: 47 passed, 1 unexpected, 0 skipped, 0 runner-flaky.
+keypadRetry: 1 passed, 0 unexpected, 0 skipped, 0 runner-flaky.
+exportRegressions: 228 passed, 0 unexpected, 2 skipped, 0 runner-flaky.
+frozen: 2 passed, 0 unexpected, 0 skipped, 0 runner-flaky.
+consumer: 5 passed, 1 unexpected, 0 skipped, 0 runner-flaky.
+consumerBaseline: 0 passed, 1 unexpected, 0 skipped, 0 runner-flaky.
+codecFinal: 2 passed, 0 unexpected, 0 skipped, 0 runner-flaky.
+contractFinal: 2 passed, 0 unexpected, 0 skipped, 0 runner-flaky.
+currentRoundtrip: 2 passed, 0 unexpected, 0 skipped, 0 runner-flaky.
+The initial Chromium keypad timeout passed unchanged on isolated rerun; it is not
+reported as a clean initial run. The full-history WebKit consumer preparation
+limitation and preserved-E.2.2 comparison are recorded separately in summary JSON.
+No timeouts or analytical assertions are weakened to conceal it. The full frozen
+audit passes in both engines and its ENTIRE JSON equals the immediate E.2.2 audit,
+including every restored record,223 PRs,52 Strength Signal values and inputs,
+contributors, six internal exposure windows, benchmarks/goals/Gym references,
+raw observations and complete Metrics/State/Report evidence. The frozen bare export
+stays76644; copied export76670. Only isolated return-contract length changes the
+legacy frozen handoff (original isolated84457 -> 83717).
+Backup SHA-256 before/after 2FD4B08B5A22A58D7A4924A7FBCF74F87E223044B38F84E154632CA813739B39.
+Production build passed with VITE_E2E=1; compiled isolated instruction marker absent;
+actual Chromium/WebKit production and URL/storage bypass tests passed. The exact
+normalized TypeScript diagnostic multiset remains230; no introduced/removed errors.
+Git whitespace checks pass. No unrelated exhaustive suite or formula remediation.
+
+Original Tests 1-3 procedure — now passed
+The user confirms actual Gym Coach structured-evidence acceptance for all three
+handoffs below. Actual V2 generation and import remains separate Test 4.
+Copy complete files directly (no attachment or multipart workflow):
+Get-Content -LiteralPath 'C:\Users\jeffa\AppData\Local\Temp\ironforge-i7e22a-review\consumer-diagnostic-chromium.txt' -Raw -Encoding UTF8 | Set-Clipboard
+Get-Content -LiteralPath 'C:\Users\jeffa\AppData\Local\Temp\ironforge-i7e22a-review\consumer-representative-chromium.txt' -Raw -Encoding UTF8 | Set-Clipboard
+Get-Content -LiteralPath 'C:\Users\jeffa\AppData\Local\Temp\ironforge-i7e22a-review\consumer-historical-chromium.txt' -Raw -Encoding UTF8 | Set-Clipboard
+Encoding UTF8 is required to preserve Unicode on Windows PowerShell. Submit each
+complete handoff manually to the real Gym Coach, identifying the added probe as
+synthetic. Do not automate ChatGPT or import a directly Gym-logged workout twice.
+
+Manual generation in the isolated app
+In PowerShell at repository root:
+$env:VITE_E2E='1'
+npm run dev -- --host 127.0.0.1 --port 5192 --strictPort
+Open
+http://127.0.0.1:5192 in a disposable browser profile. Restore only that test DB via
+/export -> Restore DB if historical context is needed. Use existing tracks, record
+a new explicitly synthetic session, select Exercise objective and Set intent and
+exceptions before completion, then Finish Session. In Start -> Gym Coach Handoff
+-> Advanced / Preview verify the structured_compact_2 declaration and isolated V2
+contract, then Copy Gym Coach Handoff. Saved instructions remain intact. UI alone
+does not author all invalid/cohort diagnostic fixture cases; use the supplied full
+diagnostic artifact for those. Public Paste Workout stays V1; actual returned V2
+text must be checked with the isolated parser/explicit binding harness first.
+Automated reproduction: set IRONFORGE_I7E22_DIRECTORY to the private directory,
+run node scripts/verify-i7e22a-codec.mjs, then npx playwright test
+tests/structured-coach-handoff.spec.ts tests/structured-coach-compact.spec.ts
+--config=playwright.technique-pr.config.ts --workers=1 (run handoff fixture first).
+Frozen manual examples use2026-11-27; current-date manual exports naturally differ.
+
+Actual consumer checklist
+[ ] Resolve references and named schemas without external tools or guessing.
+[ ] Separate stored measurements, effective objective, source provenance and gates.
+[ ] Ordinary productive work may qualify; productive technique can supply exposure
+    without ordinary strength/PR eligibility; practice/control remains distinct.
+[ ] Preserve unspecified/invalid states and missing-versus-zero distinctions.
+[ ] Respect canonical identity and known/unknown/same/different cohort comparisons;
+    unknown equivalence remains unverified, not proof of execution quality.
+[ ] Distinguish PR candidate/cohort checks from source reconciliation and awards;
+    retain assisted/known-cohort/duration/distance limitations.
+[ ] Use frozen completed snapshots/overrides despite later default changes.
+[ ] Return only separately confirmed completed facts in parser-compatible V2;
+    request explicit existing exerciseId/trackId binding per exerciseIndex.
+[ ] Do not infer cohort ownership, historical intent or identity from names/notes.
+[ ] Refuse duplicate re-import of work already logged in Gym.
+[ ] Validate actual returned text through the parser and explicit bindings before
+    any isolated import; deterministic fixture returns are not actual model proof.
+
+Physical iPhone paste-and-submit
+Use Safari on the actual phone with a reachable private isolated development URL
+(if needed start the same DEV/E2E server with --host 0.0.0.0 --port 5192;
+use the PC's private LAN IP, not phone localhost). Its origin/test DB
+is separate from production. Prepare test data there and use the existing Start
+copy action; confirm complete preview/copy and record the actual handoff size.
+Paste into native ChatGPT Gym Coach and submit; verify the final contract/example
+and closing example code fence arrive. Report clipboard failure, paste truncation,
+composer refusal and model misinterpretation separately. Browser emulation and
+desktop clipboard capture establish none of these physical outcomes. No attachment,
+download or multipart handoff is substituted. Historical backup restore is only
+disposable-test setup, not a new daily coaching transfer workflow.
+
+Readiness and stop gate
+Structured-evidence consumer Tests 1-3 and actual V2 Test 4 passed. The historical
+WebKit full-history preparation limitation remains separately recorded. Physical iPhone
+paste-and-submit acceptance remains separately recorded.
+The full modeled lossless section still exceeds390k characters. More unique facts
+still require linear output; further scope reduction is not authorized. E.2.3 may
+address broader presentation after contract feedback; E.3 activation and Q.2 PR
+dependencies remain separate approvals. No E.2.3 work or production activation.

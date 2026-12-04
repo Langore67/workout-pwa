@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
 const NOW = Date.parse('2026-11-27T13:51:00Z');
-const DIR = 'C:/Users/jeffa/AppData/Local/Temp/ironforge-i7d44-review';
+const DIR = process.env.IRONFORGE_REVIEW_DIRECTORY ?? 'C:/Users/jeffa/AppData/Local/Temp/ironforge-i7d44-review';
 test.beforeEach(async ({ page }) => {
   fs.mkdirSync(DIR, { recursive: true });
   await page.route('**/__operational-pr', route => route.fulfill({ contentType: 'text/html', body: '<html>Operational PR fixture</html>' }));

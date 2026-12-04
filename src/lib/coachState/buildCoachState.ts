@@ -198,6 +198,7 @@ export function buildCoachStateFromExportMetrics(metrics: CoachExportMetrics | n
     cardioProgression: source.cardioProgression,
     trainingExposure: source.trainingExposure,
     trainingExposureEvidence: source.trainingExposureEvidence,
+    ...(source.structuredTrainingEvidence ? { structuredTrainingEvidence: source.structuredTrainingEvidence } : {}),
     aerobicBase: source.aerobicBase,
     aerobicBaseGoalProgress: source.aerobicBaseGoalProgress,
     explanation: { why: [], whatChanged: [], evidence: [] },

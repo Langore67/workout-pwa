@@ -1543,6 +1543,7 @@ export function buildCoachReport({
     programmingContext: coachState.programmingContext ?? metrics.programmingContext,
     trainingExposure: coachState.trainingExposure ?? metrics.trainingExposure,
     trainingExposureEvidence: coachState.trainingExposureEvidence ?? metrics.trainingExposureEvidence,
+    ...((coachState.structuredTrainingEvidence ?? metrics.structuredTrainingEvidence) ? { structuredTrainingEvidence: coachState.structuredTrainingEvidence ?? metrics.structuredTrainingEvidence } : {}),
     aerobicBase: coachState.aerobicBase ?? metrics.aerobicBase,
     aerobicBaseGoalProgress: coachState.aerobicBaseGoalProgress ?? metrics.aerobicBaseGoalProgress,
     programming,

@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
 const NOW = Date.parse('2026-11-27T13:51:00Z');
-const DIR = 'C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e1-review';
+const DIR = process.env.IRONFORGE_REVIEW_DIRECTORY ?? 'C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e1-review';
 const HEADER = 'IF Workout\nFormat Version: 2\nSession: E1 Measurement Fixture\nDate: 2026-11-26\nStart: 08:00\nEnd: 09:00\n';
 const MIXED = HEADER + `Bench Press
 warmup Barx10

@@ -1,0 +1,4246 @@
+{
+  "slice": "I.7.E.2.2",
+  "title": "Structured Training Evidence and Gym Coach Handoff Integration",
+  "baseline": {
+    "branch": "feature/coach-export-tightening",
+    "commit": "31fc14c",
+    "initialTreeClean": true,
+    "backupHashBefore": "2FD4B08B5A22A58D7A4924A7FBCF74F87E223044B38F84E154632CA813739B39",
+    "backupHashAfter": "2FD4B08B5A22A58D7A4924A7FBCF74F87E223044B38F84E154632CA813739B39",
+    "frozenTimestamp": "2026-11-27T13:51:00.000Z",
+    "timeZone": "America/New_York"
+  },
+  "capability": "Existing DEV && VITE_E2E=1, shared single gate; absent Vite metadata fails closed.",
+  "contract": {
+    "version": "structured_training_v1",
+    "scope": "Exact union of five canonical current and previous exposure intervals, explicitly structured records only.",
+    "source": "Canonical completed-context, exposure events, strength intent/measurement filter, PR candidate/cohort service.",
+    "factualOnly": true,
+    "existingMetricSourcesEvaluatedByExport": false,
+    "coachingInterpretationAutomated": false,
+    "newHistoricalIntentInferred": false,
+    "rawObservationScopeDays": 21
+  },
+  "sizes": {
+    "frozen": {
+      "before": {
+        "total": {
+          "characters": 76644,
+          "bytesUtf8": 76807,
+          "lines": 1328,
+          "estimatedTokens": 19161
+        },
+        "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+        "sections": [
+          {
+            "section": "IronForge Coach Export",
+            "characters": 58,
+            "bytesUtf8": 58,
+            "lines": 4,
+            "estimatedTokens": 15,
+            "percent": 0.07567454725745003
+          },
+          {
+            "section": "Current Context",
+            "characters": 1044,
+            "bytesUtf8": 1050,
+            "lines": 22,
+            "estimatedTokens": 261,
+            "percent": 1.3621418506341005
+          },
+          {
+            "section": "Goals",
+            "characters": 1570,
+            "bytesUtf8": 1596,
+            "lines": 34,
+            "estimatedTokens": 393,
+            "percent": 2.0484317102447682
+          },
+          {
+            "section": "Performance",
+            "characters": 610,
+            "bytesUtf8": 611,
+            "lines": 11,
+            "estimatedTokens": 153,
+            "percent": 0.7958874797766297
+          },
+          {
+            "section": "Comparable Strength Preservation",
+            "characters": 1830,
+            "bytesUtf8": 1848,
+            "lines": 10,
+            "estimatedTokens": 458,
+            "percent": 2.3876624393298886
+          },
+          {
+            "section": "Recent Session Observations",
+            "characters": 24469,
+            "bytesUtf8": 24489,
+            "lines": 599,
+            "estimatedTokens": 6118,
+            "percent": 31.92552580763008
+          },
+          {
+            "section": "Body / Recovery",
+            "characters": 1912,
+            "bytesUtf8": 1929,
+            "lines": 43,
+            "estimatedTokens": 478,
+            "percent": 2.4946505923490423
+          },
+          {
+            "section": "Training Signals (Recent Sessions)",
+            "characters": 36,
+            "bytesUtf8": 36,
+            "lines": 3,
+            "estimatedTokens": 9,
+            "percent": 0.04697040864255519
+          },
+          {
+            "section": "Stimulus / Coverage",
+            "characters": 195,
+            "bytesUtf8": 195,
+            "lines": 8,
+            "estimatedTokens": 49,
+            "percent": 0.2544230468138406
+          },
+          {
+            "section": "What's Working",
+            "characters": 46,
+            "bytesUtf8": 46,
+            "lines": 4,
+            "estimatedTokens": 12,
+            "percent": 0.0600177443765983
+          },
+          {
+            "section": "Watch Now",
+            "characters": 36,
+            "bytesUtf8": 36,
+            "lines": 4,
+            "estimatedTokens": 9,
+            "percent": 0.04697040864255519
+          },
+          {
+            "section": "Cardio",
+            "characters": 198,
+            "bytesUtf8": 198,
+            "lines": 7,
+            "estimatedTokens": 50,
+            "percent": 0.25833724753405357
+          },
+          {
+            "section": "Training Exposure / Schedule",
+            "characters": 249,
+            "bytesUtf8": 260,
+            "lines": 7,
+            "estimatedTokens": 63,
+            "percent": 0.3248786597776734
+          },
+          {
+            "section": "Training Exposure",
+            "characters": 38935,
+            "bytesUtf8": 38939,
+            "lines": 491,
+            "estimatedTokens": 9734,
+            "percent": 50.79980168049684
+          },
+          {
+            "section": "Aerobic Base Exposure",
+            "characters": 281,
+            "bytesUtf8": 285,
+            "lines": 6,
+            "estimatedTokens": 71,
+            "percent": 0.36663013412661133
+          },
+          {
+            "section": "Programming Context",
+            "characters": 4809,
+            "bytesUtf8": 4865,
+            "lines": 82,
+            "estimatedTokens": 1203,
+            "percent": 6.274463754501331
+          },
+          {
+            "section": "Next Workout Focus",
+            "characters": 20,
+            "bytesUtf8": 20,
+            "lines": 3,
+            "estimatedTokens": 5,
+            "percent": 0.026094671468086215
+          },
+          {
+            "section": "Progression Guardrails",
+            "characters": 83,
+            "bytesUtf8": 83,
+            "lines": 4,
+            "estimatedTokens": 21,
+            "percent": 0.1082928865925578
+          },
+          {
+            "section": "Methods / Definitions",
+            "characters": 263,
+            "bytesUtf8": 263,
+            "lines": 4,
+            "estimatedTokens": 66,
+            "percent": 0.34314492980533373
+          }
+        ],
+        "ranked": [
+          {
+            "section": "Training Exposure",
+            "characters": 38935,
+            "bytesUtf8": 38939,
+            "lines": 491,
+            "estimatedTokens": 9734,
+            "percent": 50.79980168049684
+          },
+          {
+            "section": "Recent Session Observations",
+            "characters": 24469,
+            "bytesUtf8": 24489,
+            "lines": 599,
+            "estimatedTokens": 6118,
+            "percent": 31.92552580763008
+          },
+          {
+            "section": "Programming Context",
+            "characters": 4809,
+            "bytesUtf8": 4865,
+            "lines": 82,
+            "estimatedTokens": 1203,
+            "percent": 6.274463754501331
+          },
+          {
+            "section": "Body / Recovery",
+            "characters": 1912,
+            "bytesUtf8": 1929,
+            "lines": 43,
+            "estimatedTokens": 478,
+            "percent": 2.4946505923490423
+          },
+          {
+            "section": "Comparable Strength Preservation",
+            "characters": 1830,
+            "bytesUtf8": 1848,
+            "lines": 10,
+            "estimatedTokens": 458,
+            "percent": 2.3876624393298886
+          },
+          {
+            "section": "Goals",
+            "characters": 1570,
+            "bytesUtf8": 1596,
+            "lines": 34,
+            "estimatedTokens": 393,
+            "percent": 2.0484317102447682
+          },
+          {
+            "section": "Current Context",
+            "characters": 1044,
+            "bytesUtf8": 1050,
+            "lines": 22,
+            "estimatedTokens": 261,
+            "percent": 1.3621418506341005
+          },
+          {
+            "section": "Performance",
+            "characters": 610,
+            "bytesUtf8": 611,
+            "lines": 11,
+            "estimatedTokens": 153,
+            "percent": 0.7958874797766297
+          },
+          {
+            "section": "Aerobic Base Exposure",
+            "characters": 281,
+            "bytesUtf8": 285,
+            "lines": 6,
+            "estimatedTokens": 71,
+            "percent": 0.36663013412661133
+          },
+          {
+            "section": "Methods / Definitions",
+            "characters": 263,
+            "bytesUtf8": 263,
+            "lines": 4,
+            "estimatedTokens": 66,
+            "percent": 0.34314492980533373
+          },
+          {
+            "section": "Training Exposure / Schedule",
+            "characters": 249,
+            "bytesUtf8": 260,
+            "lines": 7,
+            "estimatedTokens": 63,
+            "percent": 0.3248786597776734
+          },
+          {
+            "section": "Cardio",
+            "characters": 198,
+            "bytesUtf8": 198,
+            "lines": 7,
+            "estimatedTokens": 50,
+            "percent": 0.25833724753405357
+          },
+          {
+            "section": "Stimulus / Coverage",
+            "characters": 195,
+            "bytesUtf8": 195,
+            "lines": 8,
+            "estimatedTokens": 49,
+            "percent": 0.2544230468138406
+          },
+          {
+            "section": "Progression Guardrails",
+            "characters": 83,
+            "bytesUtf8": 83,
+            "lines": 4,
+            "estimatedTokens": 21,
+            "percent": 0.1082928865925578
+          },
+          {
+            "section": "IronForge Coach Export",
+            "characters": 58,
+            "bytesUtf8": 58,
+            "lines": 4,
+            "estimatedTokens": 15,
+            "percent": 0.07567454725745003
+          },
+          {
+            "section": "What's Working",
+            "characters": 46,
+            "bytesUtf8": 46,
+            "lines": 4,
+            "estimatedTokens": 12,
+            "percent": 0.0600177443765983
+          },
+          {
+            "section": "Training Signals (Recent Sessions)",
+            "characters": 36,
+            "bytesUtf8": 36,
+            "lines": 3,
+            "estimatedTokens": 9,
+            "percent": 0.04697040864255519
+          },
+          {
+            "section": "Watch Now",
+            "characters": 36,
+            "bytesUtf8": 36,
+            "lines": 4,
+            "estimatedTokens": 9,
+            "percent": 0.04697040864255519
+          },
+          {
+            "section": "Next Workout Focus",
+            "characters": 20,
+            "bytesUtf8": 20,
+            "lines": 3,
+            "estimatedTokens": 5,
+            "percent": 0.026094671468086215
+          }
+        ]
+      },
+      "after": {
+        "total": {
+          "characters": 76644,
+          "bytesUtf8": 76807,
+          "lines": 1328,
+          "estimatedTokens": 19161
+        },
+        "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+        "sections": [
+          {
+            "section": "IronForge Coach Export",
+            "characters": 58,
+            "bytesUtf8": 58,
+            "lines": 4,
+            "estimatedTokens": 15,
+            "percent": 0.07567454725745003
+          },
+          {
+            "section": "Current Context",
+            "characters": 1044,
+            "bytesUtf8": 1050,
+            "lines": 22,
+            "estimatedTokens": 261,
+            "percent": 1.3621418506341005
+          },
+          {
+            "section": "Goals",
+            "characters": 1570,
+            "bytesUtf8": 1596,
+            "lines": 34,
+            "estimatedTokens": 393,
+            "percent": 2.0484317102447682
+          },
+          {
+            "section": "Performance",
+            "characters": 610,
+            "bytesUtf8": 611,
+            "lines": 11,
+            "estimatedTokens": 153,
+            "percent": 0.7958874797766297
+          },
+          {
+            "section": "Comparable Strength Preservation",
+            "characters": 1830,
+            "bytesUtf8": 1848,
+            "lines": 10,
+            "estimatedTokens": 458,
+            "percent": 2.3876624393298886
+          },
+          {
+            "section": "Recent Session Observations",
+            "characters": 24469,
+            "bytesUtf8": 24489,
+            "lines": 599,
+            "estimatedTokens": 6118,
+            "percent": 31.92552580763008
+          },
+          {
+            "section": "Body / Recovery",
+            "characters": 1912,
+            "bytesUtf8": 1929,
+            "lines": 43,
+            "estimatedTokens": 478,
+            "percent": 2.4946505923490423
+          },
+          {
+            "section": "Training Signals (Recent Sessions)",
+            "characters": 36,
+            "bytesUtf8": 36,
+            "lines": 3,
+            "estimatedTokens": 9,
+            "percent": 0.04697040864255519
+          },
+          {
+            "section": "Stimulus / Coverage",
+            "characters": 195,
+            "bytesUtf8": 195,
+            "lines": 8,
+            "estimatedTokens": 49,
+            "percent": 0.2544230468138406
+          },
+          {
+            "section": "What's Working",
+            "characters": 46,
+            "bytesUtf8": 46,
+            "lines": 4,
+            "estimatedTokens": 12,
+            "percent": 0.0600177443765983
+          },
+          {
+            "section": "Watch Now",
+            "characters": 36,
+            "bytesUtf8": 36,
+            "lines": 4,
+            "estimatedTokens": 9,
+            "percent": 0.04697040864255519
+          },
+          {
+            "section": "Cardio",
+            "characters": 198,
+            "bytesUtf8": 198,
+            "lines": 7,
+            "estimatedTokens": 50,
+            "percent": 0.25833724753405357
+          },
+          {
+            "section": "Training Exposure / Schedule",
+            "characters": 249,
+            "bytesUtf8": 260,
+            "lines": 7,
+            "estimatedTokens": 63,
+            "percent": 0.3248786597776734
+          },
+          {
+            "section": "Training Exposure",
+            "characters": 38935,
+            "bytesUtf8": 38939,
+            "lines": 491,
+            "estimatedTokens": 9734,
+            "percent": 50.79980168049684
+          },
+          {
+            "section": "Aerobic Base Exposure",
+            "characters": 281,
+            "bytesUtf8": 285,
+            "lines": 6,
+            "estimatedTokens": 71,
+            "percent": 0.36663013412661133
+          },
+          {
+            "section": "Programming Context",
+            "characters": 4809,
+            "bytesUtf8": 4865,
+            "lines": 82,
+            "estimatedTokens": 1203,
+            "percent": 6.274463754501331
+          },
+          {
+            "section": "Next Workout Focus",
+            "characters": 20,
+            "bytesUtf8": 20,
+            "lines": 3,
+            "estimatedTokens": 5,
+            "percent": 0.026094671468086215
+          },
+          {
+            "section": "Progression Guardrails",
+            "characters": 83,
+            "bytesUtf8": 83,
+            "lines": 4,
+            "estimatedTokens": 21,
+            "percent": 0.1082928865925578
+          },
+          {
+            "section": "Methods / Definitions",
+            "characters": 263,
+            "bytesUtf8": 263,
+            "lines": 4,
+            "estimatedTokens": 66,
+            "percent": 0.34314492980533373
+          }
+        ],
+        "ranked": [
+          {
+            "section": "Training Exposure",
+            "characters": 38935,
+            "bytesUtf8": 38939,
+            "lines": 491,
+            "estimatedTokens": 9734,
+            "percent": 50.79980168049684
+          },
+          {
+            "section": "Recent Session Observations",
+            "characters": 24469,
+            "bytesUtf8": 24489,
+            "lines": 599,
+            "estimatedTokens": 6118,
+            "percent": 31.92552580763008
+          },
+          {
+            "section": "Programming Context",
+            "characters": 4809,
+            "bytesUtf8": 4865,
+            "lines": 82,
+            "estimatedTokens": 1203,
+            "percent": 6.274463754501331
+          },
+          {
+            "section": "Body / Recovery",
+            "characters": 1912,
+            "bytesUtf8": 1929,
+            "lines": 43,
+            "estimatedTokens": 478,
+            "percent": 2.4946505923490423
+          },
+          {
+            "section": "Comparable Strength Preservation",
+            "characters": 1830,
+            "bytesUtf8": 1848,
+            "lines": 10,
+            "estimatedTokens": 458,
+            "percent": 2.3876624393298886
+          },
+          {
+            "section": "Goals",
+            "characters": 1570,
+            "bytesUtf8": 1596,
+            "lines": 34,
+            "estimatedTokens": 393,
+            "percent": 2.0484317102447682
+          },
+          {
+            "section": "Current Context",
+            "characters": 1044,
+            "bytesUtf8": 1050,
+            "lines": 22,
+            "estimatedTokens": 261,
+            "percent": 1.3621418506341005
+          },
+          {
+            "section": "Performance",
+            "characters": 610,
+            "bytesUtf8": 611,
+            "lines": 11,
+            "estimatedTokens": 153,
+            "percent": 0.7958874797766297
+          },
+          {
+            "section": "Aerobic Base Exposure",
+            "characters": 281,
+            "bytesUtf8": 285,
+            "lines": 6,
+            "estimatedTokens": 71,
+            "percent": 0.36663013412661133
+          },
+          {
+            "section": "Methods / Definitions",
+            "characters": 263,
+            "bytesUtf8": 263,
+            "lines": 4,
+            "estimatedTokens": 66,
+            "percent": 0.34314492980533373
+          },
+          {
+            "section": "Training Exposure / Schedule",
+            "characters": 249,
+            "bytesUtf8": 260,
+            "lines": 7,
+            "estimatedTokens": 63,
+            "percent": 0.3248786597776734
+          },
+          {
+            "section": "Cardio",
+            "characters": 198,
+            "bytesUtf8": 198,
+            "lines": 7,
+            "estimatedTokens": 50,
+            "percent": 0.25833724753405357
+          },
+          {
+            "section": "Stimulus / Coverage",
+            "characters": 195,
+            "bytesUtf8": 195,
+            "lines": 8,
+            "estimatedTokens": 49,
+            "percent": 0.2544230468138406
+          },
+          {
+            "section": "Progression Guardrails",
+            "characters": 83,
+            "bytesUtf8": 83,
+            "lines": 4,
+            "estimatedTokens": 21,
+            "percent": 0.1082928865925578
+          },
+          {
+            "section": "IronForge Coach Export",
+            "characters": 58,
+            "bytesUtf8": 58,
+            "lines": 4,
+            "estimatedTokens": 15,
+            "percent": 0.07567454725745003
+          },
+          {
+            "section": "What's Working",
+            "characters": 46,
+            "bytesUtf8": 46,
+            "lines": 4,
+            "estimatedTokens": 12,
+            "percent": 0.0600177443765983
+          },
+          {
+            "section": "Training Signals (Recent Sessions)",
+            "characters": 36,
+            "bytesUtf8": 36,
+            "lines": 3,
+            "estimatedTokens": 9,
+            "percent": 0.04697040864255519
+          },
+          {
+            "section": "Watch Now",
+            "characters": 36,
+            "bytesUtf8": 36,
+            "lines": 4,
+            "estimatedTokens": 9,
+            "percent": 0.04697040864255519
+          },
+          {
+            "section": "Next Workout Focus",
+            "characters": 20,
+            "bytesUtf8": 20,
+            "lines": 3,
+            "estimatedTokens": 5,
+            "percent": 0.026094671468086215
+          }
+        ]
+      },
+      "copy": {
+        "characters": 76670,
+        "bytesUtf8": 76835,
+        "lines": 1328,
+        "estimatedTokens": 19168
+      },
+      "handoffBefore": {
+        "characters": 79182,
+        "bytesUtf8": 79347,
+        "lines": 1377,
+        "estimatedTokens": 19796
+      },
+      "handoffAfter": {
+        "characters": 84457,
+        "bytesUtf8": 84622,
+        "lines": 1421,
+        "estimatedTokens": 21115
+      },
+      "structuredEvidenceContribution": 0,
+      "instructionContribution": 5275,
+      "otherChange": 0,
+      "absoluteDelta": 5275,
+      "percentageDelta": 6.661867596170847
+    },
+    "instructions": {
+      "v1": {
+        "characters": 896,
+        "bytesUtf8": 896,
+        "lines": 21,
+        "estimatedTokens": 224
+      },
+      "isolatedV2": {
+        "characters": 6171,
+        "bytesUtf8": 6171,
+        "lines": 65,
+        "estimatedTokens": 1543
+      }
+    },
+    "representative": {
+      "before": {
+        "total": {
+          "characters": 20128,
+          "bytesUtf8": 20174,
+          "lines": 358,
+          "estimatedTokens": 5032
+        },
+        "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+        "sections": [
+          {
+            "section": "IronForge Coach Export",
+            "characters": 58,
+            "bytesUtf8": 58,
+            "lines": 4,
+            "estimatedTokens": 15,
+            "percent": 0.28815580286168524
+          },
+          {
+            "section": "Current Context",
+            "characters": 911,
+            "bytesUtf8": 915,
+            "lines": 21,
+            "estimatedTokens": 228,
+            "percent": 4.526033386327504
+          },
+          {
+            "section": "Performance",
+            "characters": 1443,
+            "bytesUtf8": 1444,
+            "lines": 46,
+            "estimatedTokens": 361,
+            "percent": 7.169117647058823
+          },
+          {
+            "section": "Comparable Strength Preservation",
+            "characters": 610,
+            "bytesUtf8": 616,
+            "lines": 9,
+            "estimatedTokens": 153,
+            "percent": 3.03060413354531
+          },
+          {
+            "section": "Recent Session Observations",
+            "characters": 580,
+            "bytesUtf8": 594,
+            "lines": 17,
+            "estimatedTokens": 145,
+            "percent": 2.881558028616852
+          },
+          {
+            "section": "Body / Recovery",
+            "characters": 550,
+            "bytesUtf8": 560,
+            "lines": 19,
+            "estimatedTokens": 138,
+            "percent": 2.7325119236883944
+          },
+          {
+            "section": "Training Signals (Recent Sessions)",
+            "characters": 36,
+            "bytesUtf8": 36,
+            "lines": 3,
+            "estimatedTokens": 9,
+            "percent": 0.17885532591414943
+          },
+          {
+            "section": "Stimulus / Coverage",
+            "characters": 247,
+            "bytesUtf8": 247,
+            "lines": 13,
+            "estimatedTokens": 62,
+            "percent": 1.2271462639109698
+          },
+          {
+            "section": "What's Working",
+            "characters": 46,
+            "bytesUtf8": 46,
+            "lines": 4,
+            "estimatedTokens": 12,
+            "percent": 0.22853736089030208
+          },
+          {
+            "section": "Watch Now",
+            "characters": 36,
+            "bytesUtf8": 36,
+            "lines": 4,
+            "estimatedTokens": 9,
+            "percent": 0.17885532591414943
+          },
+          {
+            "section": "Cardio",
+            "characters": 42,
+            "bytesUtf8": 42,
+            "lines": 4,
+            "estimatedTokens": 11,
+            "percent": 0.208664546899841
+          },
+          {
+            "section": "Training Exposure / Schedule",
+            "characters": 126,
+            "bytesUtf8": 129,
+            "lines": 6,
+            "estimatedTokens": 32,
+            "percent": 0.625993640699523
+          },
+          {
+            "section": "Training Exposure",
+            "characters": 13800,
+            "bytesUtf8": 13800,
+            "lines": 189,
+            "estimatedTokens": 3450,
+            "percent": 68.56120826709062
+          },
+          {
+            "section": "Aerobic Base Exposure",
+            "characters": 281,
+            "bytesUtf8": 285,
+            "lines": 6,
+            "estimatedTokens": 71,
+            "percent": 1.3960651828298887
+          },
+          {
+            "section": "Programming Context",
+            "characters": 1099,
+            "bytesUtf8": 1103,
+            "lines": 24,
+            "estimatedTokens": 275,
+            "percent": 5.460055643879174
+          },
+          {
+            "section": "Methods / Definitions",
+            "characters": 263,
+            "bytesUtf8": 263,
+            "lines": 4,
+            "estimatedTokens": 66,
+            "percent": 1.306637519872814
+          }
+        ],
+        "ranked": [
+          {
+            "section": "Training Exposure",
+            "characters": 13800,
+            "bytesUtf8": 13800,
+            "lines": 189,
+            "estimatedTokens": 3450,
+            "percent": 68.56120826709062
+          },
+          {
+            "section": "Performance",
+            "characters": 1443,
+            "bytesUtf8": 1444,
+            "lines": 46,
+            "estimatedTokens": 361,
+            "percent": 7.169117647058823
+          },
+          {
+            "section": "Programming Context",
+            "characters": 1099,
+            "bytesUtf8": 1103,
+            "lines": 24,
+            "estimatedTokens": 275,
+            "percent": 5.460055643879174
+          },
+          {
+            "section": "Current Context",
+            "characters": 911,
+            "bytesUtf8": 915,
+            "lines": 21,
+            "estimatedTokens": 228,
+            "percent": 4.526033386327504
+          },
+          {
+            "section": "Comparable Strength Preservation",
+            "characters": 610,
+            "bytesUtf8": 616,
+            "lines": 9,
+            "estimatedTokens": 153,
+            "percent": 3.03060413354531
+          },
+          {
+            "section": "Recent Session Observations",
+            "characters": 580,
+            "bytesUtf8": 594,
+            "lines": 17,
+            "estimatedTokens": 145,
+            "percent": 2.881558028616852
+          },
+          {
+            "section": "Body / Recovery",
+            "characters": 550,
+            "bytesUtf8": 560,
+            "lines": 19,
+            "estimatedTokens": 138,
+            "percent": 2.7325119236883944
+          },
+          {
+            "section": "Aerobic Base Exposure",
+            "characters": 281,
+            "bytesUtf8": 285,
+            "lines": 6,
+            "estimatedTokens": 71,
+            "percent": 1.3960651828298887
+          },
+          {
+            "section": "Methods / Definitions",
+            "characters": 263,
+            "bytesUtf8": 263,
+            "lines": 4,
+            "estimatedTokens": 66,
+            "percent": 1.306637519872814
+          },
+          {
+            "section": "Stimulus / Coverage",
+            "characters": 247,
+            "bytesUtf8": 247,
+            "lines": 13,
+            "estimatedTokens": 62,
+            "percent": 1.2271462639109698
+          },
+          {
+            "section": "Training Exposure / Schedule",
+            "characters": 126,
+            "bytesUtf8": 129,
+            "lines": 6,
+            "estimatedTokens": 32,
+            "percent": 0.625993640699523
+          },
+          {
+            "section": "IronForge Coach Export",
+            "characters": 58,
+            "bytesUtf8": 58,
+            "lines": 4,
+            "estimatedTokens": 15,
+            "percent": 0.28815580286168524
+          },
+          {
+            "section": "What's Working",
+            "characters": 46,
+            "bytesUtf8": 46,
+            "lines": 4,
+            "estimatedTokens": 12,
+            "percent": 0.22853736089030208
+          },
+          {
+            "section": "Cardio",
+            "characters": 42,
+            "bytesUtf8": 42,
+            "lines": 4,
+            "estimatedTokens": 11,
+            "percent": 0.208664546899841
+          },
+          {
+            "section": "Training Signals (Recent Sessions)",
+            "characters": 36,
+            "bytesUtf8": 36,
+            "lines": 3,
+            "estimatedTokens": 9,
+            "percent": 0.17885532591414943
+          },
+          {
+            "section": "Watch Now",
+            "characters": 36,
+            "bytesUtf8": 36,
+            "lines": 4,
+            "estimatedTokens": 9,
+            "percent": 0.17885532591414943
+          }
+        ]
+      },
+      "after": {
+        "total": {
+          "characters": 32109,
+          "bytesUtf8": 32155,
+          "lines": 389,
+          "estimatedTokens": 8028
+        },
+        "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+        "sections": [
+          {
+            "section": "IronForge Coach Export",
+            "characters": 58,
+            "bytesUtf8": 58,
+            "lines": 4,
+            "estimatedTokens": 15,
+            "percent": 0.18063471300881373
+          },
+          {
+            "section": "Current Context",
+            "characters": 911,
+            "bytesUtf8": 915,
+            "lines": 21,
+            "estimatedTokens": 228,
+            "percent": 2.8372107508798154
+          },
+          {
+            "section": "Performance",
+            "characters": 1443,
+            "bytesUtf8": 1444,
+            "lines": 46,
+            "estimatedTokens": 361,
+            "percent": 4.494067083995142
+          },
+          {
+            "section": "Comparable Strength Preservation",
+            "characters": 610,
+            "bytesUtf8": 616,
+            "lines": 9,
+            "estimatedTokens": 153,
+            "percent": 1.8997788781961444
+          },
+          {
+            "section": "Recent Session Observations",
+            "characters": 580,
+            "bytesUtf8": 594,
+            "lines": 17,
+            "estimatedTokens": 145,
+            "percent": 1.8063471300881373
+          },
+          {
+            "section": "Body / Recovery",
+            "characters": 550,
+            "bytesUtf8": 560,
+            "lines": 19,
+            "estimatedTokens": 138,
+            "percent": 1.7129153819801302
+          },
+          {
+            "section": "Training Signals (Recent Sessions)",
+            "characters": 36,
+            "bytesUtf8": 36,
+            "lines": 3,
+            "estimatedTokens": 9,
+            "percent": 0.11211809772960853
+          },
+          {
+            "section": "Stimulus / Coverage",
+            "characters": 247,
+            "bytesUtf8": 247,
+            "lines": 13,
+            "estimatedTokens": 62,
+            "percent": 0.7692547260892585
+          },
+          {
+            "section": "What's Working",
+            "characters": 46,
+            "bytesUtf8": 46,
+            "lines": 4,
+            "estimatedTokens": 12,
+            "percent": 0.1432620137656109
+          },
+          {
+            "section": "Watch Now",
+            "characters": 36,
+            "bytesUtf8": 36,
+            "lines": 4,
+            "estimatedTokens": 9,
+            "percent": 0.11211809772960853
+          },
+          {
+            "section": "Cardio",
+            "characters": 42,
+            "bytesUtf8": 42,
+            "lines": 4,
+            "estimatedTokens": 11,
+            "percent": 0.13080444735120994
+          },
+          {
+            "section": "Training Exposure / Schedule",
+            "characters": 126,
+            "bytesUtf8": 129,
+            "lines": 6,
+            "estimatedTokens": 32,
+            "percent": 0.3924133420536298
+          },
+          {
+            "section": "Training Exposure",
+            "characters": 25781,
+            "bytesUtf8": 25781,
+            "lines": 220,
+            "estimatedTokens": 6446,
+            "percent": 80.29212993241771
+          },
+          {
+            "section": "Aerobic Base Exposure",
+            "characters": 281,
+            "bytesUtf8": 285,
+            "lines": 6,
+            "estimatedTokens": 71,
+            "percent": 0.8751440406116665
+          },
+          {
+            "section": "Programming Context",
+            "characters": 1099,
+            "bytesUtf8": 1103,
+            "lines": 24,
+            "estimatedTokens": 275,
+            "percent": 3.42271637235666
+          },
+          {
+            "section": "Methods / Definitions",
+            "characters": 263,
+            "bytesUtf8": 263,
+            "lines": 4,
+            "estimatedTokens": 66,
+            "percent": 0.8190849917468622
+          }
+        ],
+        "ranked": [
+          {
+            "section": "Training Exposure",
+            "characters": 25781,
+            "bytesUtf8": 25781,
+            "lines": 220,
+            "estimatedTokens": 6446,
+            "percent": 80.29212993241771
+          },
+          {
+            "section": "Performance",
+            "characters": 1443,
+            "bytesUtf8": 1444,
+            "lines": 46,
+            "estimatedTokens": 361,
+            "percent": 4.494067083995142
+          },
+          {
+            "section": "Programming Context",
+            "characters": 1099,
+            "bytesUtf8": 1103,
+            "lines": 24,
+            "estimatedTokens": 275,
+            "percent": 3.42271637235666
+          },
+          {
+            "section": "Current Context",
+            "characters": 911,
+            "bytesUtf8": 915,
+            "lines": 21,
+            "estimatedTokens": 228,
+            "percent": 2.8372107508798154
+          },
+          {
+            "section": "Comparable Strength Preservation",
+            "characters": 610,
+            "bytesUtf8": 616,
+            "lines": 9,
+            "estimatedTokens": 153,
+            "percent": 1.8997788781961444
+          },
+          {
+            "section": "Recent Session Observations",
+            "characters": 580,
+            "bytesUtf8": 594,
+            "lines": 17,
+            "estimatedTokens": 145,
+            "percent": 1.8063471300881373
+          },
+          {
+            "section": "Body / Recovery",
+            "characters": 550,
+            "bytesUtf8": 560,
+            "lines": 19,
+            "estimatedTokens": 138,
+            "percent": 1.7129153819801302
+          },
+          {
+            "section": "Aerobic Base Exposure",
+            "characters": 281,
+            "bytesUtf8": 285,
+            "lines": 6,
+            "estimatedTokens": 71,
+            "percent": 0.8751440406116665
+          },
+          {
+            "section": "Methods / Definitions",
+            "characters": 263,
+            "bytesUtf8": 263,
+            "lines": 4,
+            "estimatedTokens": 66,
+            "percent": 0.8190849917468622
+          },
+          {
+            "section": "Stimulus / Coverage",
+            "characters": 247,
+            "bytesUtf8": 247,
+            "lines": 13,
+            "estimatedTokens": 62,
+            "percent": 0.7692547260892585
+          },
+          {
+            "section": "Training Exposure / Schedule",
+            "characters": 126,
+            "bytesUtf8": 129,
+            "lines": 6,
+            "estimatedTokens": 32,
+            "percent": 0.3924133420536298
+          },
+          {
+            "section": "IronForge Coach Export",
+            "characters": 58,
+            "bytesUtf8": 58,
+            "lines": 4,
+            "estimatedTokens": 15,
+            "percent": 0.18063471300881373
+          },
+          {
+            "section": "What's Working",
+            "characters": 46,
+            "bytesUtf8": 46,
+            "lines": 4,
+            "estimatedTokens": 12,
+            "percent": 0.1432620137656109
+          },
+          {
+            "section": "Cardio",
+            "characters": 42,
+            "bytesUtf8": 42,
+            "lines": 4,
+            "estimatedTokens": 11,
+            "percent": 0.13080444735120994
+          },
+          {
+            "section": "Training Signals (Recent Sessions)",
+            "characters": 36,
+            "bytesUtf8": 36,
+            "lines": 3,
+            "estimatedTokens": 9,
+            "percent": 0.11211809772960853
+          },
+          {
+            "section": "Watch Now",
+            "characters": 36,
+            "bytesUtf8": 36,
+            "lines": 4,
+            "estimatedTokens": 9,
+            "percent": 0.11211809772960853
+          }
+        ]
+      },
+      "structuredEvidenceContribution": 11981,
+      "block": {
+        "characters": 11980,
+        "bytesUtf8": 11980,
+        "lines": 31,
+        "estimatedTokens": 2995
+      },
+      "absoluteDelta": 11981,
+      "percentageDelta": 59.52404610492846
+    }
+  },
+  "verified": {
+    "chromium": {
+      "canonicalExact": true,
+      "allRestoredRecordsUnchanged": true,
+      "historicalPRsExact": true,
+      "rawNotesLiteral": true,
+      "fullLegacyExportLiteral": true,
+      "canonicalSha256": "2365f80653905ce6d6946bbbe9a562ccef0df1c856c82cd1bce465d326d7e27d",
+      "sizes": {
+        "frozen": {
+          "before": {
+            "total": {
+              "characters": 76644,
+              "bytesUtf8": 76807,
+              "lines": 1328,
+              "estimatedTokens": 19161
+            },
+            "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+            "sections": [
+              {
+                "section": "IronForge Coach Export",
+                "characters": 58,
+                "bytesUtf8": 58,
+                "lines": 4,
+                "estimatedTokens": 15,
+                "percent": 0.07567454725745003
+              },
+              {
+                "section": "Current Context",
+                "characters": 1044,
+                "bytesUtf8": 1050,
+                "lines": 22,
+                "estimatedTokens": 261,
+                "percent": 1.3621418506341005
+              },
+              {
+                "section": "Goals",
+                "characters": 1570,
+                "bytesUtf8": 1596,
+                "lines": 34,
+                "estimatedTokens": 393,
+                "percent": 2.0484317102447682
+              },
+              {
+                "section": "Performance",
+                "characters": 610,
+                "bytesUtf8": 611,
+                "lines": 11,
+                "estimatedTokens": 153,
+                "percent": 0.7958874797766297
+              },
+              {
+                "section": "Comparable Strength Preservation",
+                "characters": 1830,
+                "bytesUtf8": 1848,
+                "lines": 10,
+                "estimatedTokens": 458,
+                "percent": 2.3876624393298886
+              },
+              {
+                "section": "Recent Session Observations",
+                "characters": 24469,
+                "bytesUtf8": 24489,
+                "lines": 599,
+                "estimatedTokens": 6118,
+                "percent": 31.92552580763008
+              },
+              {
+                "section": "Body / Recovery",
+                "characters": 1912,
+                "bytesUtf8": 1929,
+                "lines": 43,
+                "estimatedTokens": 478,
+                "percent": 2.4946505923490423
+              },
+              {
+                "section": "Training Signals (Recent Sessions)",
+                "characters": 36,
+                "bytesUtf8": 36,
+                "lines": 3,
+                "estimatedTokens": 9,
+                "percent": 0.04697040864255519
+              },
+              {
+                "section": "Stimulus / Coverage",
+                "characters": 195,
+                "bytesUtf8": 195,
+                "lines": 8,
+                "estimatedTokens": 49,
+                "percent": 0.2544230468138406
+              },
+              {
+                "section": "What's Working",
+                "characters": 46,
+                "bytesUtf8": 46,
+                "lines": 4,
+                "estimatedTokens": 12,
+                "percent": 0.0600177443765983
+              },
+              {
+                "section": "Watch Now",
+                "characters": 36,
+                "bytesUtf8": 36,
+                "lines": 4,
+                "estimatedTokens": 9,
+                "percent": 0.04697040864255519
+              },
+              {
+                "section": "Cardio",
+                "characters": 198,
+                "bytesUtf8": 198,
+                "lines": 7,
+                "estimatedTokens": 50,
+                "percent": 0.25833724753405357
+              },
+              {
+                "section": "Training Exposure / Schedule",
+                "characters": 249,
+                "bytesUtf8": 260,
+                "lines": 7,
+                "estimatedTokens": 63,
+                "percent": 0.3248786597776734
+              },
+              {
+                "section": "Training Exposure",
+                "characters": 38935,
+                "bytesUtf8": 38939,
+                "lines": 491,
+                "estimatedTokens": 9734,
+                "percent": 50.79980168049684
+              },
+              {
+                "section": "Aerobic Base Exposure",
+                "characters": 281,
+                "bytesUtf8": 285,
+                "lines": 6,
+                "estimatedTokens": 71,
+                "percent": 0.36663013412661133
+              },
+              {
+                "section": "Programming Context",
+                "characters": 4809,
+                "bytesUtf8": 4865,
+                "lines": 82,
+                "estimatedTokens": 1203,
+                "percent": 6.274463754501331
+              },
+              {
+                "section": "Next Workout Focus",
+                "characters": 20,
+                "bytesUtf8": 20,
+                "lines": 3,
+                "estimatedTokens": 5,
+                "percent": 0.026094671468086215
+              },
+              {
+                "section": "Progression Guardrails",
+                "characters": 83,
+                "bytesUtf8": 83,
+                "lines": 4,
+                "estimatedTokens": 21,
+                "percent": 0.1082928865925578
+              },
+              {
+                "section": "Methods / Definitions",
+                "characters": 263,
+                "bytesUtf8": 263,
+                "lines": 4,
+                "estimatedTokens": 66,
+                "percent": 0.34314492980533373
+              }
+            ],
+            "ranked": [
+              {
+                "section": "Training Exposure",
+                "characters": 38935,
+                "bytesUtf8": 38939,
+                "lines": 491,
+                "estimatedTokens": 9734,
+                "percent": 50.79980168049684
+              },
+              {
+                "section": "Recent Session Observations",
+                "characters": 24469,
+                "bytesUtf8": 24489,
+                "lines": 599,
+                "estimatedTokens": 6118,
+                "percent": 31.92552580763008
+              },
+              {
+                "section": "Programming Context",
+                "characters": 4809,
+                "bytesUtf8": 4865,
+                "lines": 82,
+                "estimatedTokens": 1203,
+                "percent": 6.274463754501331
+              },
+              {
+                "section": "Body / Recovery",
+                "characters": 1912,
+                "bytesUtf8": 1929,
+                "lines": 43,
+                "estimatedTokens": 478,
+                "percent": 2.4946505923490423
+              },
+              {
+                "section": "Comparable Strength Preservation",
+                "characters": 1830,
+                "bytesUtf8": 1848,
+                "lines": 10,
+                "estimatedTokens": 458,
+                "percent": 2.3876624393298886
+              },
+              {
+                "section": "Goals",
+                "characters": 1570,
+                "bytesUtf8": 1596,
+                "lines": 34,
+                "estimatedTokens": 393,
+                "percent": 2.0484317102447682
+              },
+              {
+                "section": "Current Context",
+                "characters": 1044,
+                "bytesUtf8": 1050,
+                "lines": 22,
+                "estimatedTokens": 261,
+                "percent": 1.3621418506341005
+              },
+              {
+                "section": "Performance",
+                "characters": 610,
+                "bytesUtf8": 611,
+                "lines": 11,
+                "estimatedTokens": 153,
+                "percent": 0.7958874797766297
+              },
+              {
+                "section": "Aerobic Base Exposure",
+                "characters": 281,
+                "bytesUtf8": 285,
+                "lines": 6,
+                "estimatedTokens": 71,
+                "percent": 0.36663013412661133
+              },
+              {
+                "section": "Methods / Definitions",
+                "characters": 263,
+                "bytesUtf8": 263,
+                "lines": 4,
+                "estimatedTokens": 66,
+                "percent": 0.34314492980533373
+              },
+              {
+                "section": "Training Exposure / Schedule",
+                "characters": 249,
+                "bytesUtf8": 260,
+                "lines": 7,
+                "estimatedTokens": 63,
+                "percent": 0.3248786597776734
+              },
+              {
+                "section": "Cardio",
+                "characters": 198,
+                "bytesUtf8": 198,
+                "lines": 7,
+                "estimatedTokens": 50,
+                "percent": 0.25833724753405357
+              },
+              {
+                "section": "Stimulus / Coverage",
+                "characters": 195,
+                "bytesUtf8": 195,
+                "lines": 8,
+                "estimatedTokens": 49,
+                "percent": 0.2544230468138406
+              },
+              {
+                "section": "Progression Guardrails",
+                "characters": 83,
+                "bytesUtf8": 83,
+                "lines": 4,
+                "estimatedTokens": 21,
+                "percent": 0.1082928865925578
+              },
+              {
+                "section": "IronForge Coach Export",
+                "characters": 58,
+                "bytesUtf8": 58,
+                "lines": 4,
+                "estimatedTokens": 15,
+                "percent": 0.07567454725745003
+              },
+              {
+                "section": "What's Working",
+                "characters": 46,
+                "bytesUtf8": 46,
+                "lines": 4,
+                "estimatedTokens": 12,
+                "percent": 0.0600177443765983
+              },
+              {
+                "section": "Training Signals (Recent Sessions)",
+                "characters": 36,
+                "bytesUtf8": 36,
+                "lines": 3,
+                "estimatedTokens": 9,
+                "percent": 0.04697040864255519
+              },
+              {
+                "section": "Watch Now",
+                "characters": 36,
+                "bytesUtf8": 36,
+                "lines": 4,
+                "estimatedTokens": 9,
+                "percent": 0.04697040864255519
+              },
+              {
+                "section": "Next Workout Focus",
+                "characters": 20,
+                "bytesUtf8": 20,
+                "lines": 3,
+                "estimatedTokens": 5,
+                "percent": 0.026094671468086215
+              }
+            ]
+          },
+          "after": {
+            "total": {
+              "characters": 76644,
+              "bytesUtf8": 76807,
+              "lines": 1328,
+              "estimatedTokens": 19161
+            },
+            "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+            "sections": [
+              {
+                "section": "IronForge Coach Export",
+                "characters": 58,
+                "bytesUtf8": 58,
+                "lines": 4,
+                "estimatedTokens": 15,
+                "percent": 0.07567454725745003
+              },
+              {
+                "section": "Current Context",
+                "characters": 1044,
+                "bytesUtf8": 1050,
+                "lines": 22,
+                "estimatedTokens": 261,
+                "percent": 1.3621418506341005
+              },
+              {
+                "section": "Goals",
+                "characters": 1570,
+                "bytesUtf8": 1596,
+                "lines": 34,
+                "estimatedTokens": 393,
+                "percent": 2.0484317102447682
+              },
+              {
+                "section": "Performance",
+                "characters": 610,
+                "bytesUtf8": 611,
+                "lines": 11,
+                "estimatedTokens": 153,
+                "percent": 0.7958874797766297
+              },
+              {
+                "section": "Comparable Strength Preservation",
+                "characters": 1830,
+                "bytesUtf8": 1848,
+                "lines": 10,
+                "estimatedTokens": 458,
+                "percent": 2.3876624393298886
+              },
+              {
+                "section": "Recent Session Observations",
+                "characters": 24469,
+                "bytesUtf8": 24489,
+                "lines": 599,
+                "estimatedTokens": 6118,
+                "percent": 31.92552580763008
+              },
+              {
+                "section": "Body / Recovery",
+                "characters": 1912,
+                "bytesUtf8": 1929,
+                "lines": 43,
+                "estimatedTokens": 478,
+                "percent": 2.4946505923490423
+              },
+              {
+                "section": "Training Signals (Recent Sessions)",
+                "characters": 36,
+                "bytesUtf8": 36,
+                "lines": 3,
+                "estimatedTokens": 9,
+                "percent": 0.04697040864255519
+              },
+              {
+                "section": "Stimulus / Coverage",
+                "characters": 195,
+                "bytesUtf8": 195,
+                "lines": 8,
+                "estimatedTokens": 49,
+                "percent": 0.2544230468138406
+              },
+              {
+                "section": "What's Working",
+                "characters": 46,
+                "bytesUtf8": 46,
+                "lines": 4,
+                "estimatedTokens": 12,
+                "percent": 0.0600177443765983
+              },
+              {
+                "section": "Watch Now",
+                "characters": 36,
+                "bytesUtf8": 36,
+                "lines": 4,
+                "estimatedTokens": 9,
+                "percent": 0.04697040864255519
+              },
+              {
+                "section": "Cardio",
+                "characters": 198,
+                "bytesUtf8": 198,
+                "lines": 7,
+                "estimatedTokens": 50,
+                "percent": 0.25833724753405357
+              },
+              {
+                "section": "Training Exposure / Schedule",
+                "characters": 249,
+                "bytesUtf8": 260,
+                "lines": 7,
+                "estimatedTokens": 63,
+                "percent": 0.3248786597776734
+              },
+              {
+                "section": "Training Exposure",
+                "characters": 38935,
+                "bytesUtf8": 38939,
+                "lines": 491,
+                "estimatedTokens": 9734,
+                "percent": 50.79980168049684
+              },
+              {
+                "section": "Aerobic Base Exposure",
+                "characters": 281,
+                "bytesUtf8": 285,
+                "lines": 6,
+                "estimatedTokens": 71,
+                "percent": 0.36663013412661133
+              },
+              {
+                "section": "Programming Context",
+                "characters": 4809,
+                "bytesUtf8": 4865,
+                "lines": 82,
+                "estimatedTokens": 1203,
+                "percent": 6.274463754501331
+              },
+              {
+                "section": "Next Workout Focus",
+                "characters": 20,
+                "bytesUtf8": 20,
+                "lines": 3,
+                "estimatedTokens": 5,
+                "percent": 0.026094671468086215
+              },
+              {
+                "section": "Progression Guardrails",
+                "characters": 83,
+                "bytesUtf8": 83,
+                "lines": 4,
+                "estimatedTokens": 21,
+                "percent": 0.1082928865925578
+              },
+              {
+                "section": "Methods / Definitions",
+                "characters": 263,
+                "bytesUtf8": 263,
+                "lines": 4,
+                "estimatedTokens": 66,
+                "percent": 0.34314492980533373
+              }
+            ],
+            "ranked": [
+              {
+                "section": "Training Exposure",
+                "characters": 38935,
+                "bytesUtf8": 38939,
+                "lines": 491,
+                "estimatedTokens": 9734,
+                "percent": 50.79980168049684
+              },
+              {
+                "section": "Recent Session Observations",
+                "characters": 24469,
+                "bytesUtf8": 24489,
+                "lines": 599,
+                "estimatedTokens": 6118,
+                "percent": 31.92552580763008
+              },
+              {
+                "section": "Programming Context",
+                "characters": 4809,
+                "bytesUtf8": 4865,
+                "lines": 82,
+                "estimatedTokens": 1203,
+                "percent": 6.274463754501331
+              },
+              {
+                "section": "Body / Recovery",
+                "characters": 1912,
+                "bytesUtf8": 1929,
+                "lines": 43,
+                "estimatedTokens": 478,
+                "percent": 2.4946505923490423
+              },
+              {
+                "section": "Comparable Strength Preservation",
+                "characters": 1830,
+                "bytesUtf8": 1848,
+                "lines": 10,
+                "estimatedTokens": 458,
+                "percent": 2.3876624393298886
+              },
+              {
+                "section": "Goals",
+                "characters": 1570,
+                "bytesUtf8": 1596,
+                "lines": 34,
+                "estimatedTokens": 393,
+                "percent": 2.0484317102447682
+              },
+              {
+                "section": "Current Context",
+                "characters": 1044,
+                "bytesUtf8": 1050,
+                "lines": 22,
+                "estimatedTokens": 261,
+                "percent": 1.3621418506341005
+              },
+              {
+                "section": "Performance",
+                "characters": 610,
+                "bytesUtf8": 611,
+                "lines": 11,
+                "estimatedTokens": 153,
+                "percent": 0.7958874797766297
+              },
+              {
+                "section": "Aerobic Base Exposure",
+                "characters": 281,
+                "bytesUtf8": 285,
+                "lines": 6,
+                "estimatedTokens": 71,
+                "percent": 0.36663013412661133
+              },
+              {
+                "section": "Methods / Definitions",
+                "characters": 263,
+                "bytesUtf8": 263,
+                "lines": 4,
+                "estimatedTokens": 66,
+                "percent": 0.34314492980533373
+              },
+              {
+                "section": "Training Exposure / Schedule",
+                "characters": 249,
+                "bytesUtf8": 260,
+                "lines": 7,
+                "estimatedTokens": 63,
+                "percent": 0.3248786597776734
+              },
+              {
+                "section": "Cardio",
+                "characters": 198,
+                "bytesUtf8": 198,
+                "lines": 7,
+                "estimatedTokens": 50,
+                "percent": 0.25833724753405357
+              },
+              {
+                "section": "Stimulus / Coverage",
+                "characters": 195,
+                "bytesUtf8": 195,
+                "lines": 8,
+                "estimatedTokens": 49,
+                "percent": 0.2544230468138406
+              },
+              {
+                "section": "Progression Guardrails",
+                "characters": 83,
+                "bytesUtf8": 83,
+                "lines": 4,
+                "estimatedTokens": 21,
+                "percent": 0.1082928865925578
+              },
+              {
+                "section": "IronForge Coach Export",
+                "characters": 58,
+                "bytesUtf8": 58,
+                "lines": 4,
+                "estimatedTokens": 15,
+                "percent": 0.07567454725745003
+              },
+              {
+                "section": "What's Working",
+                "characters": 46,
+                "bytesUtf8": 46,
+                "lines": 4,
+                "estimatedTokens": 12,
+                "percent": 0.0600177443765983
+              },
+              {
+                "section": "Training Signals (Recent Sessions)",
+                "characters": 36,
+                "bytesUtf8": 36,
+                "lines": 3,
+                "estimatedTokens": 9,
+                "percent": 0.04697040864255519
+              },
+              {
+                "section": "Watch Now",
+                "characters": 36,
+                "bytesUtf8": 36,
+                "lines": 4,
+                "estimatedTokens": 9,
+                "percent": 0.04697040864255519
+              },
+              {
+                "section": "Next Workout Focus",
+                "characters": 20,
+                "bytesUtf8": 20,
+                "lines": 3,
+                "estimatedTokens": 5,
+                "percent": 0.026094671468086215
+              }
+            ]
+          },
+          "copy": {
+            "characters": 76670,
+            "bytesUtf8": 76835,
+            "lines": 1328,
+            "estimatedTokens": 19168
+          },
+          "handoffBefore": {
+            "characters": 79182,
+            "bytesUtf8": 79347,
+            "lines": 1377,
+            "estimatedTokens": 19796
+          },
+          "handoffAfter": {
+            "characters": 84457,
+            "bytesUtf8": 84622,
+            "lines": 1421,
+            "estimatedTokens": 21115
+          },
+          "structuredEvidenceContribution": 0,
+          "instructionContribution": 5275,
+          "otherChange": 0,
+          "absoluteDelta": 5275,
+          "percentageDelta": 6.661867596170847
+        },
+        "instructions": {
+          "v1": {
+            "characters": 896,
+            "bytesUtf8": 896,
+            "lines": 21,
+            "estimatedTokens": 224
+          },
+          "isolatedV2": {
+            "characters": 6171,
+            "bytesUtf8": 6171,
+            "lines": 65,
+            "estimatedTokens": 1543
+          }
+        },
+        "representative": {
+          "before": {
+            "total": {
+              "characters": 20128,
+              "bytesUtf8": 20174,
+              "lines": 358,
+              "estimatedTokens": 5032
+            },
+            "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+            "sections": [
+              {
+                "section": "IronForge Coach Export",
+                "characters": 58,
+                "bytesUtf8": 58,
+                "lines": 4,
+                "estimatedTokens": 15,
+                "percent": 0.28815580286168524
+              },
+              {
+                "section": "Current Context",
+                "characters": 911,
+                "bytesUtf8": 915,
+                "lines": 21,
+                "estimatedTokens": 228,
+                "percent": 4.526033386327504
+              },
+              {
+                "section": "Performance",
+                "characters": 1443,
+                "bytesUtf8": 1444,
+                "lines": 46,
+                "estimatedTokens": 361,
+                "percent": 7.169117647058823
+              },
+              {
+                "section": "Comparable Strength Preservation",
+                "characters": 610,
+                "bytesUtf8": 616,
+                "lines": 9,
+                "estimatedTokens": 153,
+                "percent": 3.03060413354531
+              },
+              {
+                "section": "Recent Session Observations",
+                "characters": 580,
+                "bytesUtf8": 594,
+                "lines": 17,
+                "estimatedTokens": 145,
+                "percent": 2.881558028616852
+              },
+              {
+                "section": "Body / Recovery",
+                "characters": 550,
+                "bytesUtf8": 560,
+                "lines": 19,
+                "estimatedTokens": 138,
+                "percent": 2.7325119236883944
+              },
+              {
+                "section": "Training Signals (Recent Sessions)",
+                "characters": 36,
+                "bytesUtf8": 36,
+                "lines": 3,
+                "estimatedTokens": 9,
+                "percent": 0.17885532591414943
+              },
+              {
+                "section": "Stimulus / Coverage",
+                "characters": 247,
+                "bytesUtf8": 247,
+                "lines": 13,
+                "estimatedTokens": 62,
+                "percent": 1.2271462639109698
+              },
+              {
+                "section": "What's Working",
+                "characters": 46,
+                "bytesUtf8": 46,
+                "lines": 4,
+                "estimatedTokens": 12,
+                "percent": 0.22853736089030208
+              },
+              {
+                "section": "Watch Now",
+                "characters": 36,
+                "bytesUtf8": 36,
+                "lines": 4,
+                "estimatedTokens": 9,
+                "percent": 0.17885532591414943
+              },
+              {
+                "section": "Cardio",
+                "characters": 42,
+                "bytesUtf8": 42,
+                "lines": 4,
+                "estimatedTokens": 11,
+                "percent": 0.208664546899841
+              },
+              {
+                "section": "Training Exposure / Schedule",
+                "characters": 126,
+                "bytesUtf8": 129,
+                "lines": 6,
+                "estimatedTokens": 32,
+                "percent": 0.625993640699523
+              },
+              {
+                "section": "Training Exposure",
+                "characters": 13800,
+                "bytesUtf8": 13800,
+                "lines": 189,
+                "estimatedTokens": 3450,
+                "percent": 68.56120826709062
+              },
+              {
+                "section": "Aerobic Base Exposure",
+                "characters": 281,
+                "bytesUtf8": 285,
+                "lines": 6,
+                "estimatedTokens": 71,
+                "percent": 1.3960651828298887
+              },
+              {
+                "section": "Programming Context",
+                "characters": 1099,
+                "bytesUtf8": 1103,
+                "lines": 24,
+                "estimatedTokens": 275,
+                "percent": 5.460055643879174
+              },
+              {
+                "section": "Methods / Definitions",
+                "characters": 263,
+                "bytesUtf8": 263,
+                "lines": 4,
+                "estimatedTokens": 66,
+                "percent": 1.306637519872814
+              }
+            ],
+            "ranked": [
+              {
+                "section": "Training Exposure",
+                "characters": 13800,
+                "bytesUtf8": 13800,
+                "lines": 189,
+                "estimatedTokens": 3450,
+                "percent": 68.56120826709062
+              },
+              {
+                "section": "Performance",
+                "characters": 1443,
+                "bytesUtf8": 1444,
+                "lines": 46,
+                "estimatedTokens": 361,
+                "percent": 7.169117647058823
+              },
+              {
+                "section": "Programming Context",
+                "characters": 1099,
+                "bytesUtf8": 1103,
+                "lines": 24,
+                "estimatedTokens": 275,
+                "percent": 5.460055643879174
+              },
+              {
+                "section": "Current Context",
+                "characters": 911,
+                "bytesUtf8": 915,
+                "lines": 21,
+                "estimatedTokens": 228,
+                "percent": 4.526033386327504
+              },
+              {
+                "section": "Comparable Strength Preservation",
+                "characters": 610,
+                "bytesUtf8": 616,
+                "lines": 9,
+                "estimatedTokens": 153,
+                "percent": 3.03060413354531
+              },
+              {
+                "section": "Recent Session Observations",
+                "characters": 580,
+                "bytesUtf8": 594,
+                "lines": 17,
+                "estimatedTokens": 145,
+                "percent": 2.881558028616852
+              },
+              {
+                "section": "Body / Recovery",
+                "characters": 550,
+                "bytesUtf8": 560,
+                "lines": 19,
+                "estimatedTokens": 138,
+                "percent": 2.7325119236883944
+              },
+              {
+                "section": "Aerobic Base Exposure",
+                "characters": 281,
+                "bytesUtf8": 285,
+                "lines": 6,
+                "estimatedTokens": 71,
+                "percent": 1.3960651828298887
+              },
+              {
+                "section": "Methods / Definitions",
+                "characters": 263,
+                "bytesUtf8": 263,
+                "lines": 4,
+                "estimatedTokens": 66,
+                "percent": 1.306637519872814
+              },
+              {
+                "section": "Stimulus / Coverage",
+                "characters": 247,
+                "bytesUtf8": 247,
+                "lines": 13,
+                "estimatedTokens": 62,
+                "percent": 1.2271462639109698
+              },
+              {
+                "section": "Training Exposure / Schedule",
+                "characters": 126,
+                "bytesUtf8": 129,
+                "lines": 6,
+                "estimatedTokens": 32,
+                "percent": 0.625993640699523
+              },
+              {
+                "section": "IronForge Coach Export",
+                "characters": 58,
+                "bytesUtf8": 58,
+                "lines": 4,
+                "estimatedTokens": 15,
+                "percent": 0.28815580286168524
+              },
+              {
+                "section": "What's Working",
+                "characters": 46,
+                "bytesUtf8": 46,
+                "lines": 4,
+                "estimatedTokens": 12,
+                "percent": 0.22853736089030208
+              },
+              {
+                "section": "Cardio",
+                "characters": 42,
+                "bytesUtf8": 42,
+                "lines": 4,
+                "estimatedTokens": 11,
+                "percent": 0.208664546899841
+              },
+              {
+                "section": "Training Signals (Recent Sessions)",
+                "characters": 36,
+                "bytesUtf8": 36,
+                "lines": 3,
+                "estimatedTokens": 9,
+                "percent": 0.17885532591414943
+              },
+              {
+                "section": "Watch Now",
+                "characters": 36,
+                "bytesUtf8": 36,
+                "lines": 4,
+                "estimatedTokens": 9,
+                "percent": 0.17885532591414943
+              }
+            ]
+          },
+          "after": {
+            "total": {
+              "characters": 32109,
+              "bytesUtf8": 32155,
+              "lines": 389,
+              "estimatedTokens": 8028
+            },
+            "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+            "sections": [
+              {
+                "section": "IronForge Coach Export",
+                "characters": 58,
+                "bytesUtf8": 58,
+                "lines": 4,
+                "estimatedTokens": 15,
+                "percent": 0.18063471300881373
+              },
+              {
+                "section": "Current Context",
+                "characters": 911,
+                "bytesUtf8": 915,
+                "lines": 21,
+                "estimatedTokens": 228,
+                "percent": 2.8372107508798154
+              },
+              {
+                "section": "Performance",
+                "characters": 1443,
+                "bytesUtf8": 1444,
+                "lines": 46,
+                "estimatedTokens": 361,
+                "percent": 4.494067083995142
+              },
+              {
+                "section": "Comparable Strength Preservation",
+                "characters": 610,
+                "bytesUtf8": 616,
+                "lines": 9,
+                "estimatedTokens": 153,
+                "percent": 1.8997788781961444
+              },
+              {
+                "section": "Recent Session Observations",
+                "characters": 580,
+                "bytesUtf8": 594,
+                "lines": 17,
+                "estimatedTokens": 145,
+                "percent": 1.8063471300881373
+              },
+              {
+                "section": "Body / Recovery",
+                "characters": 550,
+                "bytesUtf8": 560,
+                "lines": 19,
+                "estimatedTokens": 138,
+                "percent": 1.7129153819801302
+              },
+              {
+                "section": "Training Signals (Recent Sessions)",
+                "characters": 36,
+                "bytesUtf8": 36,
+                "lines": 3,
+                "estimatedTokens": 9,
+                "percent": 0.11211809772960853
+              },
+              {
+                "section": "Stimulus / Coverage",
+                "characters": 247,
+                "bytesUtf8": 247,
+                "lines": 13,
+                "estimatedTokens": 62,
+                "percent": 0.7692547260892585
+              },
+              {
+                "section": "What's Working",
+                "characters": 46,
+                "bytesUtf8": 46,
+                "lines": 4,
+                "estimatedTokens": 12,
+                "percent": 0.1432620137656109
+              },
+              {
+                "section": "Watch Now",
+                "characters": 36,
+                "bytesUtf8": 36,
+                "lines": 4,
+                "estimatedTokens": 9,
+                "percent": 0.11211809772960853
+              },
+              {
+                "section": "Cardio",
+                "characters": 42,
+                "bytesUtf8": 42,
+                "lines": 4,
+                "estimatedTokens": 11,
+                "percent": 0.13080444735120994
+              },
+              {
+                "section": "Training Exposure / Schedule",
+                "characters": 126,
+                "bytesUtf8": 129,
+                "lines": 6,
+                "estimatedTokens": 32,
+                "percent": 0.3924133420536298
+              },
+              {
+                "section": "Training Exposure",
+                "characters": 25781,
+                "bytesUtf8": 25781,
+                "lines": 220,
+                "estimatedTokens": 6446,
+                "percent": 80.29212993241771
+              },
+              {
+                "section": "Aerobic Base Exposure",
+                "characters": 281,
+                "bytesUtf8": 285,
+                "lines": 6,
+                "estimatedTokens": 71,
+                "percent": 0.8751440406116665
+              },
+              {
+                "section": "Programming Context",
+                "characters": 1099,
+                "bytesUtf8": 1103,
+                "lines": 24,
+                "estimatedTokens": 275,
+                "percent": 3.42271637235666
+              },
+              {
+                "section": "Methods / Definitions",
+                "characters": 263,
+                "bytesUtf8": 263,
+                "lines": 4,
+                "estimatedTokens": 66,
+                "percent": 0.8190849917468622
+              }
+            ],
+            "ranked": [
+              {
+                "section": "Training Exposure",
+                "characters": 25781,
+                "bytesUtf8": 25781,
+                "lines": 220,
+                "estimatedTokens": 6446,
+                "percent": 80.29212993241771
+              },
+              {
+                "section": "Performance",
+                "characters": 1443,
+                "bytesUtf8": 1444,
+                "lines": 46,
+                "estimatedTokens": 361,
+                "percent": 4.494067083995142
+              },
+              {
+                "section": "Programming Context",
+                "characters": 1099,
+                "bytesUtf8": 1103,
+                "lines": 24,
+                "estimatedTokens": 275,
+                "percent": 3.42271637235666
+              },
+              {
+                "section": "Current Context",
+                "characters": 911,
+                "bytesUtf8": 915,
+                "lines": 21,
+                "estimatedTokens": 228,
+                "percent": 2.8372107508798154
+              },
+              {
+                "section": "Comparable Strength Preservation",
+                "characters": 610,
+                "bytesUtf8": 616,
+                "lines": 9,
+                "estimatedTokens": 153,
+                "percent": 1.8997788781961444
+              },
+              {
+                "section": "Recent Session Observations",
+                "characters": 580,
+                "bytesUtf8": 594,
+                "lines": 17,
+                "estimatedTokens": 145,
+                "percent": 1.8063471300881373
+              },
+              {
+                "section": "Body / Recovery",
+                "characters": 550,
+                "bytesUtf8": 560,
+                "lines": 19,
+                "estimatedTokens": 138,
+                "percent": 1.7129153819801302
+              },
+              {
+                "section": "Aerobic Base Exposure",
+                "characters": 281,
+                "bytesUtf8": 285,
+                "lines": 6,
+                "estimatedTokens": 71,
+                "percent": 0.8751440406116665
+              },
+              {
+                "section": "Methods / Definitions",
+                "characters": 263,
+                "bytesUtf8": 263,
+                "lines": 4,
+                "estimatedTokens": 66,
+                "percent": 0.8190849917468622
+              },
+              {
+                "section": "Stimulus / Coverage",
+                "characters": 247,
+                "bytesUtf8": 247,
+                "lines": 13,
+                "estimatedTokens": 62,
+                "percent": 0.7692547260892585
+              },
+              {
+                "section": "Training Exposure / Schedule",
+                "characters": 126,
+                "bytesUtf8": 129,
+                "lines": 6,
+                "estimatedTokens": 32,
+                "percent": 0.3924133420536298
+              },
+              {
+                "section": "IronForge Coach Export",
+                "characters": 58,
+                "bytesUtf8": 58,
+                "lines": 4,
+                "estimatedTokens": 15,
+                "percent": 0.18063471300881373
+              },
+              {
+                "section": "What's Working",
+                "characters": 46,
+                "bytesUtf8": 46,
+                "lines": 4,
+                "estimatedTokens": 12,
+                "percent": 0.1432620137656109
+              },
+              {
+                "section": "Cardio",
+                "characters": 42,
+                "bytesUtf8": 42,
+                "lines": 4,
+                "estimatedTokens": 11,
+                "percent": 0.13080444735120994
+              },
+              {
+                "section": "Training Signals (Recent Sessions)",
+                "characters": 36,
+                "bytesUtf8": 36,
+                "lines": 3,
+                "estimatedTokens": 9,
+                "percent": 0.11211809772960853
+              },
+              {
+                "section": "Watch Now",
+                "characters": 36,
+                "bytesUtf8": 36,
+                "lines": 4,
+                "estimatedTokens": 9,
+                "percent": 0.11211809772960853
+              }
+            ]
+          },
+          "structuredEvidenceContribution": 11981,
+          "block": {
+            "characters": 11980,
+            "bytesUtf8": 11980,
+            "lines": 31,
+            "estimatedTokens": 2995
+          },
+          "absoluteDelta": 11981,
+          "percentageDelta": 59.52404610492846
+        }
+      },
+      "structuredRows": 7,
+      "mixedMeasurementRows": 30,
+      "previewReadOnly": true,
+      "duplicateRefusal": true,
+      "invalidImportRollback": true,
+      "exactFactualReplay": {
+        "passed": true,
+        "observationCount": 6,
+        "separateTestDatabase": true,
+        "newImportIdentityAndTimestampsFollowExistingV2Semantics": true
+      },
+      "actualStartCopy": {
+        "exact": true,
+        "characters": 37451,
+        "contextCount": 1,
+        "physicalIphoneAcceptance": false
+      },
+      "production": {
+        "realProductionBundle": true,
+        "v1": true,
+        "structuredHidden": true,
+        "urlAndStorageBypassRejected": true,
+        "characters": 20705
+      },
+      "legacySections": [
+        {
+          "section": "IronForge Coach Export",
+          "characters": 58,
+          "bytesUtf8": 58,
+          "lines": 4,
+          "estimatedTokens": 15,
+          "percent": 0.07567454725745003
+        },
+        {
+          "section": "Current Context",
+          "characters": 1044,
+          "bytesUtf8": 1050,
+          "lines": 22,
+          "estimatedTokens": 261,
+          "percent": 1.3621418506341005
+        },
+        {
+          "section": "Goals",
+          "characters": 1570,
+          "bytesUtf8": 1596,
+          "lines": 34,
+          "estimatedTokens": 393,
+          "percent": 2.0484317102447682
+        },
+        {
+          "section": "Performance",
+          "characters": 610,
+          "bytesUtf8": 611,
+          "lines": 11,
+          "estimatedTokens": 153,
+          "percent": 0.7958874797766297
+        },
+        {
+          "section": "Comparable Strength Preservation",
+          "characters": 1830,
+          "bytesUtf8": 1848,
+          "lines": 10,
+          "estimatedTokens": 458,
+          "percent": 2.3876624393298886
+        },
+        {
+          "section": "Recent Session Observations",
+          "characters": 24469,
+          "bytesUtf8": 24489,
+          "lines": 599,
+          "estimatedTokens": 6118,
+          "percent": 31.92552580763008
+        },
+        {
+          "section": "Body / Recovery",
+          "characters": 1912,
+          "bytesUtf8": 1929,
+          "lines": 43,
+          "estimatedTokens": 478,
+          "percent": 2.4946505923490423
+        },
+        {
+          "section": "Training Signals (Recent Sessions)",
+          "characters": 36,
+          "bytesUtf8": 36,
+          "lines": 3,
+          "estimatedTokens": 9,
+          "percent": 0.04697040864255519
+        },
+        {
+          "section": "Stimulus / Coverage",
+          "characters": 195,
+          "bytesUtf8": 195,
+          "lines": 8,
+          "estimatedTokens": 49,
+          "percent": 0.2544230468138406
+        },
+        {
+          "section": "What's Working",
+          "characters": 46,
+          "bytesUtf8": 46,
+          "lines": 4,
+          "estimatedTokens": 12,
+          "percent": 0.0600177443765983
+        },
+        {
+          "section": "Watch Now",
+          "characters": 36,
+          "bytesUtf8": 36,
+          "lines": 4,
+          "estimatedTokens": 9,
+          "percent": 0.04697040864255519
+        },
+        {
+          "section": "Cardio",
+          "characters": 198,
+          "bytesUtf8": 198,
+          "lines": 7,
+          "estimatedTokens": 50,
+          "percent": 0.25833724753405357
+        },
+        {
+          "section": "Training Exposure / Schedule",
+          "characters": 249,
+          "bytesUtf8": 260,
+          "lines": 7,
+          "estimatedTokens": 63,
+          "percent": 0.3248786597776734
+        },
+        {
+          "section": "Training Exposure",
+          "characters": 38935,
+          "bytesUtf8": 38939,
+          "lines": 491,
+          "estimatedTokens": 9734,
+          "percent": 50.79980168049684
+        },
+        {
+          "section": "Aerobic Base Exposure",
+          "characters": 281,
+          "bytesUtf8": 285,
+          "lines": 6,
+          "estimatedTokens": 71,
+          "percent": 0.36663013412661133
+        },
+        {
+          "section": "Programming Context",
+          "characters": 4809,
+          "bytesUtf8": 4865,
+          "lines": 82,
+          "estimatedTokens": 1203,
+          "percent": 6.274463754501331
+        },
+        {
+          "section": "Next Workout Focus",
+          "characters": 20,
+          "bytesUtf8": 20,
+          "lines": 3,
+          "estimatedTokens": 5,
+          "percent": 0.026094671468086215
+        },
+        {
+          "section": "Progression Guardrails",
+          "characters": 83,
+          "bytesUtf8": 83,
+          "lines": 4,
+          "estimatedTokens": 21,
+          "percent": 0.1082928865925578
+        },
+        {
+          "section": "Methods / Definitions",
+          "characters": 263,
+          "bytesUtf8": 263,
+          "lines": 4,
+          "estimatedTokens": 66,
+          "percent": 0.34314492980533373
+        }
+      ]
+    },
+    "iphone": {
+      "canonicalExact": true,
+      "allRestoredRecordsUnchanged": true,
+      "historicalPRsExact": true,
+      "rawNotesLiteral": true,
+      "fullLegacyExportLiteral": true,
+      "canonicalSha256": "2365f80653905ce6d6946bbbe9a562ccef0df1c856c82cd1bce465d326d7e27d",
+      "sizes": {
+        "frozen": {
+          "before": {
+            "total": {
+              "characters": 76644,
+              "bytesUtf8": 76807,
+              "lines": 1328,
+              "estimatedTokens": 19161
+            },
+            "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+            "sections": [
+              {
+                "section": "IronForge Coach Export",
+                "characters": 58,
+                "bytesUtf8": 58,
+                "lines": 4,
+                "estimatedTokens": 15,
+                "percent": 0.07567454725745003
+              },
+              {
+                "section": "Current Context",
+                "characters": 1044,
+                "bytesUtf8": 1050,
+                "lines": 22,
+                "estimatedTokens": 261,
+                "percent": 1.3621418506341005
+              },
+              {
+                "section": "Goals",
+                "characters": 1570,
+                "bytesUtf8": 1596,
+                "lines": 34,
+                "estimatedTokens": 393,
+                "percent": 2.0484317102447682
+              },
+              {
+                "section": "Performance",
+                "characters": 610,
+                "bytesUtf8": 611,
+                "lines": 11,
+                "estimatedTokens": 153,
+                "percent": 0.7958874797766297
+              },
+              {
+                "section": "Comparable Strength Preservation",
+                "characters": 1830,
+                "bytesUtf8": 1848,
+                "lines": 10,
+                "estimatedTokens": 458,
+                "percent": 2.3876624393298886
+              },
+              {
+                "section": "Recent Session Observations",
+                "characters": 24469,
+                "bytesUtf8": 24489,
+                "lines": 599,
+                "estimatedTokens": 6118,
+                "percent": 31.92552580763008
+              },
+              {
+                "section": "Body / Recovery",
+                "characters": 1912,
+                "bytesUtf8": 1929,
+                "lines": 43,
+                "estimatedTokens": 478,
+                "percent": 2.4946505923490423
+              },
+              {
+                "section": "Training Signals (Recent Sessions)",
+                "characters": 36,
+                "bytesUtf8": 36,
+                "lines": 3,
+                "estimatedTokens": 9,
+                "percent": 0.04697040864255519
+              },
+              {
+                "section": "Stimulus / Coverage",
+                "characters": 195,
+                "bytesUtf8": 195,
+                "lines": 8,
+                "estimatedTokens": 49,
+                "percent": 0.2544230468138406
+              },
+              {
+                "section": "What's Working",
+                "characters": 46,
+                "bytesUtf8": 46,
+                "lines": 4,
+                "estimatedTokens": 12,
+                "percent": 0.0600177443765983
+              },
+              {
+                "section": "Watch Now",
+                "characters": 36,
+                "bytesUtf8": 36,
+                "lines": 4,
+                "estimatedTokens": 9,
+                "percent": 0.04697040864255519
+              },
+              {
+                "section": "Cardio",
+                "characters": 198,
+                "bytesUtf8": 198,
+                "lines": 7,
+                "estimatedTokens": 50,
+                "percent": 0.25833724753405357
+              },
+              {
+                "section": "Training Exposure / Schedule",
+                "characters": 249,
+                "bytesUtf8": 260,
+                "lines": 7,
+                "estimatedTokens": 63,
+                "percent": 0.3248786597776734
+              },
+              {
+                "section": "Training Exposure",
+                "characters": 38935,
+                "bytesUtf8": 38939,
+                "lines": 491,
+                "estimatedTokens": 9734,
+                "percent": 50.79980168049684
+              },
+              {
+                "section": "Aerobic Base Exposure",
+                "characters": 281,
+                "bytesUtf8": 285,
+                "lines": 6,
+                "estimatedTokens": 71,
+                "percent": 0.36663013412661133
+              },
+              {
+                "section": "Programming Context",
+                "characters": 4809,
+                "bytesUtf8": 4865,
+                "lines": 82,
+                "estimatedTokens": 1203,
+                "percent": 6.274463754501331
+              },
+              {
+                "section": "Next Workout Focus",
+                "characters": 20,
+                "bytesUtf8": 20,
+                "lines": 3,
+                "estimatedTokens": 5,
+                "percent": 0.026094671468086215
+              },
+              {
+                "section": "Progression Guardrails",
+                "characters": 83,
+                "bytesUtf8": 83,
+                "lines": 4,
+                "estimatedTokens": 21,
+                "percent": 0.1082928865925578
+              },
+              {
+                "section": "Methods / Definitions",
+                "characters": 263,
+                "bytesUtf8": 263,
+                "lines": 4,
+                "estimatedTokens": 66,
+                "percent": 0.34314492980533373
+              }
+            ],
+            "ranked": [
+              {
+                "section": "Training Exposure",
+                "characters": 38935,
+                "bytesUtf8": 38939,
+                "lines": 491,
+                "estimatedTokens": 9734,
+                "percent": 50.79980168049684
+              },
+              {
+                "section": "Recent Session Observations",
+                "characters": 24469,
+                "bytesUtf8": 24489,
+                "lines": 599,
+                "estimatedTokens": 6118,
+                "percent": 31.92552580763008
+              },
+              {
+                "section": "Programming Context",
+                "characters": 4809,
+                "bytesUtf8": 4865,
+                "lines": 82,
+                "estimatedTokens": 1203,
+                "percent": 6.274463754501331
+              },
+              {
+                "section": "Body / Recovery",
+                "characters": 1912,
+                "bytesUtf8": 1929,
+                "lines": 43,
+                "estimatedTokens": 478,
+                "percent": 2.4946505923490423
+              },
+              {
+                "section": "Comparable Strength Preservation",
+                "characters": 1830,
+                "bytesUtf8": 1848,
+                "lines": 10,
+                "estimatedTokens": 458,
+                "percent": 2.3876624393298886
+              },
+              {
+                "section": "Goals",
+                "characters": 1570,
+                "bytesUtf8": 1596,
+                "lines": 34,
+                "estimatedTokens": 393,
+                "percent": 2.0484317102447682
+              },
+              {
+                "section": "Current Context",
+                "characters": 1044,
+                "bytesUtf8": 1050,
+                "lines": 22,
+                "estimatedTokens": 261,
+                "percent": 1.3621418506341005
+              },
+              {
+                "section": "Performance",
+                "characters": 610,
+                "bytesUtf8": 611,
+                "lines": 11,
+                "estimatedTokens": 153,
+                "percent": 0.7958874797766297
+              },
+              {
+                "section": "Aerobic Base Exposure",
+                "characters": 281,
+                "bytesUtf8": 285,
+                "lines": 6,
+                "estimatedTokens": 71,
+                "percent": 0.36663013412661133
+              },
+              {
+                "section": "Methods / Definitions",
+                "characters": 263,
+                "bytesUtf8": 263,
+                "lines": 4,
+                "estimatedTokens": 66,
+                "percent": 0.34314492980533373
+              },
+              {
+                "section": "Training Exposure / Schedule",
+                "characters": 249,
+                "bytesUtf8": 260,
+                "lines": 7,
+                "estimatedTokens": 63,
+                "percent": 0.3248786597776734
+              },
+              {
+                "section": "Cardio",
+                "characters": 198,
+                "bytesUtf8": 198,
+                "lines": 7,
+                "estimatedTokens": 50,
+                "percent": 0.25833724753405357
+              },
+              {
+                "section": "Stimulus / Coverage",
+                "characters": 195,
+                "bytesUtf8": 195,
+                "lines": 8,
+                "estimatedTokens": 49,
+                "percent": 0.2544230468138406
+              },
+              {
+                "section": "Progression Guardrails",
+                "characters": 83,
+                "bytesUtf8": 83,
+                "lines": 4,
+                "estimatedTokens": 21,
+                "percent": 0.1082928865925578
+              },
+              {
+                "section": "IronForge Coach Export",
+                "characters": 58,
+                "bytesUtf8": 58,
+                "lines": 4,
+                "estimatedTokens": 15,
+                "percent": 0.07567454725745003
+              },
+              {
+                "section": "What's Working",
+                "characters": 46,
+                "bytesUtf8": 46,
+                "lines": 4,
+                "estimatedTokens": 12,
+                "percent": 0.0600177443765983
+              },
+              {
+                "section": "Training Signals (Recent Sessions)",
+                "characters": 36,
+                "bytesUtf8": 36,
+                "lines": 3,
+                "estimatedTokens": 9,
+                "percent": 0.04697040864255519
+              },
+              {
+                "section": "Watch Now",
+                "characters": 36,
+                "bytesUtf8": 36,
+                "lines": 4,
+                "estimatedTokens": 9,
+                "percent": 0.04697040864255519
+              },
+              {
+                "section": "Next Workout Focus",
+                "characters": 20,
+                "bytesUtf8": 20,
+                "lines": 3,
+                "estimatedTokens": 5,
+                "percent": 0.026094671468086215
+              }
+            ]
+          },
+          "after": {
+            "total": {
+              "characters": 76644,
+              "bytesUtf8": 76807,
+              "lines": 1328,
+              "estimatedTokens": 19161
+            },
+            "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+            "sections": [
+              {
+                "section": "IronForge Coach Export",
+                "characters": 58,
+                "bytesUtf8": 58,
+                "lines": 4,
+                "estimatedTokens": 15,
+                "percent": 0.07567454725745003
+              },
+              {
+                "section": "Current Context",
+                "characters": 1044,
+                "bytesUtf8": 1050,
+                "lines": 22,
+                "estimatedTokens": 261,
+                "percent": 1.3621418506341005
+              },
+              {
+                "section": "Goals",
+                "characters": 1570,
+                "bytesUtf8": 1596,
+                "lines": 34,
+                "estimatedTokens": 393,
+                "percent": 2.0484317102447682
+              },
+              {
+                "section": "Performance",
+                "characters": 610,
+                "bytesUtf8": 611,
+                "lines": 11,
+                "estimatedTokens": 153,
+                "percent": 0.7958874797766297
+              },
+              {
+                "section": "Comparable Strength Preservation",
+                "characters": 1830,
+                "bytesUtf8": 1848,
+                "lines": 10,
+                "estimatedTokens": 458,
+                "percent": 2.3876624393298886
+              },
+              {
+                "section": "Recent Session Observations",
+                "characters": 24469,
+                "bytesUtf8": 24489,
+                "lines": 599,
+                "estimatedTokens": 6118,
+                "percent": 31.92552580763008
+              },
+              {
+                "section": "Body / Recovery",
+                "characters": 1912,
+                "bytesUtf8": 1929,
+                "lines": 43,
+                "estimatedTokens": 478,
+                "percent": 2.4946505923490423
+              },
+              {
+                "section": "Training Signals (Recent Sessions)",
+                "characters": 36,
+                "bytesUtf8": 36,
+                "lines": 3,
+                "estimatedTokens": 9,
+                "percent": 0.04697040864255519
+              },
+              {
+                "section": "Stimulus / Coverage",
+                "characters": 195,
+                "bytesUtf8": 195,
+                "lines": 8,
+                "estimatedTokens": 49,
+                "percent": 0.2544230468138406
+              },
+              {
+                "section": "What's Working",
+                "characters": 46,
+                "bytesUtf8": 46,
+                "lines": 4,
+                "estimatedTokens": 12,
+                "percent": 0.0600177443765983
+              },
+              {
+                "section": "Watch Now",
+                "characters": 36,
+                "bytesUtf8": 36,
+                "lines": 4,
+                "estimatedTokens": 9,
+                "percent": 0.04697040864255519
+              },
+              {
+                "section": "Cardio",
+                "characters": 198,
+                "bytesUtf8": 198,
+                "lines": 7,
+                "estimatedTokens": 50,
+                "percent": 0.25833724753405357
+              },
+              {
+                "section": "Training Exposure / Schedule",
+                "characters": 249,
+                "bytesUtf8": 260,
+                "lines": 7,
+                "estimatedTokens": 63,
+                "percent": 0.3248786597776734
+              },
+              {
+                "section": "Training Exposure",
+                "characters": 38935,
+                "bytesUtf8": 38939,
+                "lines": 491,
+                "estimatedTokens": 9734,
+                "percent": 50.79980168049684
+              },
+              {
+                "section": "Aerobic Base Exposure",
+                "characters": 281,
+                "bytesUtf8": 285,
+                "lines": 6,
+                "estimatedTokens": 71,
+                "percent": 0.36663013412661133
+              },
+              {
+                "section": "Programming Context",
+                "characters": 4809,
+                "bytesUtf8": 4865,
+                "lines": 82,
+                "estimatedTokens": 1203,
+                "percent": 6.274463754501331
+              },
+              {
+                "section": "Next Workout Focus",
+                "characters": 20,
+                "bytesUtf8": 20,
+                "lines": 3,
+                "estimatedTokens": 5,
+                "percent": 0.026094671468086215
+              },
+              {
+                "section": "Progression Guardrails",
+                "characters": 83,
+                "bytesUtf8": 83,
+                "lines": 4,
+                "estimatedTokens": 21,
+                "percent": 0.1082928865925578
+              },
+              {
+                "section": "Methods / Definitions",
+                "characters": 263,
+                "bytesUtf8": 263,
+                "lines": 4,
+                "estimatedTokens": 66,
+                "percent": 0.34314492980533373
+              }
+            ],
+            "ranked": [
+              {
+                "section": "Training Exposure",
+                "characters": 38935,
+                "bytesUtf8": 38939,
+                "lines": 491,
+                "estimatedTokens": 9734,
+                "percent": 50.79980168049684
+              },
+              {
+                "section": "Recent Session Observations",
+                "characters": 24469,
+                "bytesUtf8": 24489,
+                "lines": 599,
+                "estimatedTokens": 6118,
+                "percent": 31.92552580763008
+              },
+              {
+                "section": "Programming Context",
+                "characters": 4809,
+                "bytesUtf8": 4865,
+                "lines": 82,
+                "estimatedTokens": 1203,
+                "percent": 6.274463754501331
+              },
+              {
+                "section": "Body / Recovery",
+                "characters": 1912,
+                "bytesUtf8": 1929,
+                "lines": 43,
+                "estimatedTokens": 478,
+                "percent": 2.4946505923490423
+              },
+              {
+                "section": "Comparable Strength Preservation",
+                "characters": 1830,
+                "bytesUtf8": 1848,
+                "lines": 10,
+                "estimatedTokens": 458,
+                "percent": 2.3876624393298886
+              },
+              {
+                "section": "Goals",
+                "characters": 1570,
+                "bytesUtf8": 1596,
+                "lines": 34,
+                "estimatedTokens": 393,
+                "percent": 2.0484317102447682
+              },
+              {
+                "section": "Current Context",
+                "characters": 1044,
+                "bytesUtf8": 1050,
+                "lines": 22,
+                "estimatedTokens": 261,
+                "percent": 1.3621418506341005
+              },
+              {
+                "section": "Performance",
+                "characters": 610,
+                "bytesUtf8": 611,
+                "lines": 11,
+                "estimatedTokens": 153,
+                "percent": 0.7958874797766297
+              },
+              {
+                "section": "Aerobic Base Exposure",
+                "characters": 281,
+                "bytesUtf8": 285,
+                "lines": 6,
+                "estimatedTokens": 71,
+                "percent": 0.36663013412661133
+              },
+              {
+                "section": "Methods / Definitions",
+                "characters": 263,
+                "bytesUtf8": 263,
+                "lines": 4,
+                "estimatedTokens": 66,
+                "percent": 0.34314492980533373
+              },
+              {
+                "section": "Training Exposure / Schedule",
+                "characters": 249,
+                "bytesUtf8": 260,
+                "lines": 7,
+                "estimatedTokens": 63,
+                "percent": 0.3248786597776734
+              },
+              {
+                "section": "Cardio",
+                "characters": 198,
+                "bytesUtf8": 198,
+                "lines": 7,
+                "estimatedTokens": 50,
+                "percent": 0.25833724753405357
+              },
+              {
+                "section": "Stimulus / Coverage",
+                "characters": 195,
+                "bytesUtf8": 195,
+                "lines": 8,
+                "estimatedTokens": 49,
+                "percent": 0.2544230468138406
+              },
+              {
+                "section": "Progression Guardrails",
+                "characters": 83,
+                "bytesUtf8": 83,
+                "lines": 4,
+                "estimatedTokens": 21,
+                "percent": 0.1082928865925578
+              },
+              {
+                "section": "IronForge Coach Export",
+                "characters": 58,
+                "bytesUtf8": 58,
+                "lines": 4,
+                "estimatedTokens": 15,
+                "percent": 0.07567454725745003
+              },
+              {
+                "section": "What's Working",
+                "characters": 46,
+                "bytesUtf8": 46,
+                "lines": 4,
+                "estimatedTokens": 12,
+                "percent": 0.0600177443765983
+              },
+              {
+                "section": "Training Signals (Recent Sessions)",
+                "characters": 36,
+                "bytesUtf8": 36,
+                "lines": 3,
+                "estimatedTokens": 9,
+                "percent": 0.04697040864255519
+              },
+              {
+                "section": "Watch Now",
+                "characters": 36,
+                "bytesUtf8": 36,
+                "lines": 4,
+                "estimatedTokens": 9,
+                "percent": 0.04697040864255519
+              },
+              {
+                "section": "Next Workout Focus",
+                "characters": 20,
+                "bytesUtf8": 20,
+                "lines": 3,
+                "estimatedTokens": 5,
+                "percent": 0.026094671468086215
+              }
+            ]
+          },
+          "copy": {
+            "characters": 76670,
+            "bytesUtf8": 76835,
+            "lines": 1328,
+            "estimatedTokens": 19168
+          },
+          "handoffBefore": {
+            "characters": 79182,
+            "bytesUtf8": 79347,
+            "lines": 1377,
+            "estimatedTokens": 19796
+          },
+          "handoffAfter": {
+            "characters": 84457,
+            "bytesUtf8": 84622,
+            "lines": 1421,
+            "estimatedTokens": 21115
+          },
+          "structuredEvidenceContribution": 0,
+          "instructionContribution": 5275,
+          "otherChange": 0,
+          "absoluteDelta": 5275,
+          "percentageDelta": 6.661867596170847
+        },
+        "instructions": {
+          "v1": {
+            "characters": 896,
+            "bytesUtf8": 896,
+            "lines": 21,
+            "estimatedTokens": 224
+          },
+          "isolatedV2": {
+            "characters": 6171,
+            "bytesUtf8": 6171,
+            "lines": 65,
+            "estimatedTokens": 1543
+          }
+        },
+        "representative": {
+          "before": {
+            "total": {
+              "characters": 20128,
+              "bytesUtf8": 20174,
+              "lines": 358,
+              "estimatedTokens": 5032
+            },
+            "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+            "sections": [
+              {
+                "section": "IronForge Coach Export",
+                "characters": 58,
+                "bytesUtf8": 58,
+                "lines": 4,
+                "estimatedTokens": 15,
+                "percent": 0.28815580286168524
+              },
+              {
+                "section": "Current Context",
+                "characters": 911,
+                "bytesUtf8": 915,
+                "lines": 21,
+                "estimatedTokens": 228,
+                "percent": 4.526033386327504
+              },
+              {
+                "section": "Performance",
+                "characters": 1443,
+                "bytesUtf8": 1444,
+                "lines": 46,
+                "estimatedTokens": 361,
+                "percent": 7.169117647058823
+              },
+              {
+                "section": "Comparable Strength Preservation",
+                "characters": 610,
+                "bytesUtf8": 616,
+                "lines": 9,
+                "estimatedTokens": 153,
+                "percent": 3.03060413354531
+              },
+              {
+                "section": "Recent Session Observations",
+                "characters": 580,
+                "bytesUtf8": 594,
+                "lines": 17,
+                "estimatedTokens": 145,
+                "percent": 2.881558028616852
+              },
+              {
+                "section": "Body / Recovery",
+                "characters": 550,
+                "bytesUtf8": 560,
+                "lines": 19,
+                "estimatedTokens": 138,
+                "percent": 2.7325119236883944
+              },
+              {
+                "section": "Training Signals (Recent Sessions)",
+                "characters": 36,
+                "bytesUtf8": 36,
+                "lines": 3,
+                "estimatedTokens": 9,
+                "percent": 0.17885532591414943
+              },
+              {
+                "section": "Stimulus / Coverage",
+                "characters": 247,
+                "bytesUtf8": 247,
+                "lines": 13,
+                "estimatedTokens": 62,
+                "percent": 1.2271462639109698
+              },
+              {
+                "section": "What's Working",
+                "characters": 46,
+                "bytesUtf8": 46,
+                "lines": 4,
+                "estimatedTokens": 12,
+                "percent": 0.22853736089030208
+              },
+              {
+                "section": "Watch Now",
+                "characters": 36,
+                "bytesUtf8": 36,
+                "lines": 4,
+                "estimatedTokens": 9,
+                "percent": 0.17885532591414943
+              },
+              {
+                "section": "Cardio",
+                "characters": 42,
+                "bytesUtf8": 42,
+                "lines": 4,
+                "estimatedTokens": 11,
+                "percent": 0.208664546899841
+              },
+              {
+                "section": "Training Exposure / Schedule",
+                "characters": 126,
+                "bytesUtf8": 129,
+                "lines": 6,
+                "estimatedTokens": 32,
+                "percent": 0.625993640699523
+              },
+              {
+                "section": "Training Exposure",
+                "characters": 13800,
+                "bytesUtf8": 13800,
+                "lines": 189,
+                "estimatedTokens": 3450,
+                "percent": 68.56120826709062
+              },
+              {
+                "section": "Aerobic Base Exposure",
+                "characters": 281,
+                "bytesUtf8": 285,
+                "lines": 6,
+                "estimatedTokens": 71,
+                "percent": 1.3960651828298887
+              },
+              {
+                "section": "Programming Context",
+                "characters": 1099,
+                "bytesUtf8": 1103,
+                "lines": 24,
+                "estimatedTokens": 275,
+                "percent": 5.460055643879174
+              },
+              {
+                "section": "Methods / Definitions",
+                "characters": 263,
+                "bytesUtf8": 263,
+                "lines": 4,
+                "estimatedTokens": 66,
+                "percent": 1.306637519872814
+              }
+            ],
+            "ranked": [
+              {
+                "section": "Training Exposure",
+                "characters": 13800,
+                "bytesUtf8": 13800,
+                "lines": 189,
+                "estimatedTokens": 3450,
+                "percent": 68.56120826709062
+              },
+              {
+                "section": "Performance",
+                "characters": 1443,
+                "bytesUtf8": 1444,
+                "lines": 46,
+                "estimatedTokens": 361,
+                "percent": 7.169117647058823
+              },
+              {
+                "section": "Programming Context",
+                "characters": 1099,
+                "bytesUtf8": 1103,
+                "lines": 24,
+                "estimatedTokens": 275,
+                "percent": 5.460055643879174
+              },
+              {
+                "section": "Current Context",
+                "characters": 911,
+                "bytesUtf8": 915,
+                "lines": 21,
+                "estimatedTokens": 228,
+                "percent": 4.526033386327504
+              },
+              {
+                "section": "Comparable Strength Preservation",
+                "characters": 610,
+                "bytesUtf8": 616,
+                "lines": 9,
+                "estimatedTokens": 153,
+                "percent": 3.03060413354531
+              },
+              {
+                "section": "Recent Session Observations",
+                "characters": 580,
+                "bytesUtf8": 594,
+                "lines": 17,
+                "estimatedTokens": 145,
+                "percent": 2.881558028616852
+              },
+              {
+                "section": "Body / Recovery",
+                "characters": 550,
+                "bytesUtf8": 560,
+                "lines": 19,
+                "estimatedTokens": 138,
+                "percent": 2.7325119236883944
+              },
+              {
+                "section": "Aerobic Base Exposure",
+                "characters": 281,
+                "bytesUtf8": 285,
+                "lines": 6,
+                "estimatedTokens": 71,
+                "percent": 1.3960651828298887
+              },
+              {
+                "section": "Methods / Definitions",
+                "characters": 263,
+                "bytesUtf8": 263,
+                "lines": 4,
+                "estimatedTokens": 66,
+                "percent": 1.306637519872814
+              },
+              {
+                "section": "Stimulus / Coverage",
+                "characters": 247,
+                "bytesUtf8": 247,
+                "lines": 13,
+                "estimatedTokens": 62,
+                "percent": 1.2271462639109698
+              },
+              {
+                "section": "Training Exposure / Schedule",
+                "characters": 126,
+                "bytesUtf8": 129,
+                "lines": 6,
+                "estimatedTokens": 32,
+                "percent": 0.625993640699523
+              },
+              {
+                "section": "IronForge Coach Export",
+                "characters": 58,
+                "bytesUtf8": 58,
+                "lines": 4,
+                "estimatedTokens": 15,
+                "percent": 0.28815580286168524
+              },
+              {
+                "section": "What's Working",
+                "characters": 46,
+                "bytesUtf8": 46,
+                "lines": 4,
+                "estimatedTokens": 12,
+                "percent": 0.22853736089030208
+              },
+              {
+                "section": "Cardio",
+                "characters": 42,
+                "bytesUtf8": 42,
+                "lines": 4,
+                "estimatedTokens": 11,
+                "percent": 0.208664546899841
+              },
+              {
+                "section": "Training Signals (Recent Sessions)",
+                "characters": 36,
+                "bytesUtf8": 36,
+                "lines": 3,
+                "estimatedTokens": 9,
+                "percent": 0.17885532591414943
+              },
+              {
+                "section": "Watch Now",
+                "characters": 36,
+                "bytesUtf8": 36,
+                "lines": 4,
+                "estimatedTokens": 9,
+                "percent": 0.17885532591414943
+              }
+            ]
+          },
+          "after": {
+            "total": {
+              "characters": 32109,
+              "bytesUtf8": 32155,
+              "lines": 389,
+              "estimatedTokens": 8028
+            },
+            "tokenMethod": "Estimate only: ceil(UTF-16 characters / 4), not a model tokenizer or ChatGPT consumption/capacity claim. No tokenizer available in installed dependencies.",
+            "sections": [
+              {
+                "section": "IronForge Coach Export",
+                "characters": 58,
+                "bytesUtf8": 58,
+                "lines": 4,
+                "estimatedTokens": 15,
+                "percent": 0.18063471300881373
+              },
+              {
+                "section": "Current Context",
+                "characters": 911,
+                "bytesUtf8": 915,
+                "lines": 21,
+                "estimatedTokens": 228,
+                "percent": 2.8372107508798154
+              },
+              {
+                "section": "Performance",
+                "characters": 1443,
+                "bytesUtf8": 1444,
+                "lines": 46,
+                "estimatedTokens": 361,
+                "percent": 4.494067083995142
+              },
+              {
+                "section": "Comparable Strength Preservation",
+                "characters": 610,
+                "bytesUtf8": 616,
+                "lines": 9,
+                "estimatedTokens": 153,
+                "percent": 1.8997788781961444
+              },
+              {
+                "section": "Recent Session Observations",
+                "characters": 580,
+                "bytesUtf8": 594,
+                "lines": 17,
+                "estimatedTokens": 145,
+                "percent": 1.8063471300881373
+              },
+              {
+                "section": "Body / Recovery",
+                "characters": 550,
+                "bytesUtf8": 560,
+                "lines": 19,
+                "estimatedTokens": 138,
+                "percent": 1.7129153819801302
+              },
+              {
+                "section": "Training Signals (Recent Sessions)",
+                "characters": 36,
+                "bytesUtf8": 36,
+                "lines": 3,
+                "estimatedTokens": 9,
+                "percent": 0.11211809772960853
+              },
+              {
+                "section": "Stimulus / Coverage",
+                "characters": 247,
+                "bytesUtf8": 247,
+                "lines": 13,
+                "estimatedTokens": 62,
+                "percent": 0.7692547260892585
+              },
+              {
+                "section": "What's Working",
+                "characters": 46,
+                "bytesUtf8": 46,
+                "lines": 4,
+                "estimatedTokens": 12,
+                "percent": 0.1432620137656109
+              },
+              {
+                "section": "Watch Now",
+                "characters": 36,
+                "bytesUtf8": 36,
+                "lines": 4,
+                "estimatedTokens": 9,
+                "percent": 0.11211809772960853
+              },
+              {
+                "section": "Cardio",
+                "characters": 42,
+                "bytesUtf8": 42,
+                "lines": 4,
+                "estimatedTokens": 11,
+                "percent": 0.13080444735120994
+              },
+              {
+                "section": "Training Exposure / Schedule",
+                "characters": 126,
+                "bytesUtf8": 129,
+                "lines": 6,
+                "estimatedTokens": 32,
+                "percent": 0.3924133420536298
+              },
+              {
+                "section": "Training Exposure",
+                "characters": 25781,
+                "bytesUtf8": 25781,
+                "lines": 220,
+                "estimatedTokens": 6446,
+                "percent": 80.29212993241771
+              },
+              {
+                "section": "Aerobic Base Exposure",
+                "characters": 281,
+                "bytesUtf8": 285,
+                "lines": 6,
+                "estimatedTokens": 71,
+                "percent": 0.8751440406116665
+              },
+              {
+                "section": "Programming Context",
+                "characters": 1099,
+                "bytesUtf8": 1103,
+                "lines": 24,
+                "estimatedTokens": 275,
+                "percent": 3.42271637235666
+              },
+              {
+                "section": "Methods / Definitions",
+                "characters": 263,
+                "bytesUtf8": 263,
+                "lines": 4,
+                "estimatedTokens": 66,
+                "percent": 0.8190849917468622
+              }
+            ],
+            "ranked": [
+              {
+                "section": "Training Exposure",
+                "characters": 25781,
+                "bytesUtf8": 25781,
+                "lines": 220,
+                "estimatedTokens": 6446,
+                "percent": 80.29212993241771
+              },
+              {
+                "section": "Performance",
+                "characters": 1443,
+                "bytesUtf8": 1444,
+                "lines": 46,
+                "estimatedTokens": 361,
+                "percent": 4.494067083995142
+              },
+              {
+                "section": "Programming Context",
+                "characters": 1099,
+                "bytesUtf8": 1103,
+                "lines": 24,
+                "estimatedTokens": 275,
+                "percent": 3.42271637235666
+              },
+              {
+                "section": "Current Context",
+                "characters": 911,
+                "bytesUtf8": 915,
+                "lines": 21,
+                "estimatedTokens": 228,
+                "percent": 2.8372107508798154
+              },
+              {
+                "section": "Comparable Strength Preservation",
+                "characters": 610,
+                "bytesUtf8": 616,
+                "lines": 9,
+                "estimatedTokens": 153,
+                "percent": 1.8997788781961444
+              },
+              {
+                "section": "Recent Session Observations",
+                "characters": 580,
+                "bytesUtf8": 594,
+                "lines": 17,
+                "estimatedTokens": 145,
+                "percent": 1.8063471300881373
+              },
+              {
+                "section": "Body / Recovery",
+                "characters": 550,
+                "bytesUtf8": 560,
+                "lines": 19,
+                "estimatedTokens": 138,
+                "percent": 1.7129153819801302
+              },
+              {
+                "section": "Aerobic Base Exposure",
+                "characters": 281,
+                "bytesUtf8": 285,
+                "lines": 6,
+                "estimatedTokens": 71,
+                "percent": 0.8751440406116665
+              },
+              {
+                "section": "Methods / Definitions",
+                "characters": 263,
+                "bytesUtf8": 263,
+                "lines": 4,
+                "estimatedTokens": 66,
+                "percent": 0.8190849917468622
+              },
+              {
+                "section": "Stimulus / Coverage",
+                "characters": 247,
+                "bytesUtf8": 247,
+                "lines": 13,
+                "estimatedTokens": 62,
+                "percent": 0.7692547260892585
+              },
+              {
+                "section": "Training Exposure / Schedule",
+                "characters": 126,
+                "bytesUtf8": 129,
+                "lines": 6,
+                "estimatedTokens": 32,
+                "percent": 0.3924133420536298
+              },
+              {
+                "section": "IronForge Coach Export",
+                "characters": 58,
+                "bytesUtf8": 58,
+                "lines": 4,
+                "estimatedTokens": 15,
+                "percent": 0.18063471300881373
+              },
+              {
+                "section": "What's Working",
+                "characters": 46,
+                "bytesUtf8": 46,
+                "lines": 4,
+                "estimatedTokens": 12,
+                "percent": 0.1432620137656109
+              },
+              {
+                "section": "Cardio",
+                "characters": 42,
+                "bytesUtf8": 42,
+                "lines": 4,
+                "estimatedTokens": 11,
+                "percent": 0.13080444735120994
+              },
+              {
+                "section": "Training Signals (Recent Sessions)",
+                "characters": 36,
+                "bytesUtf8": 36,
+                "lines": 3,
+                "estimatedTokens": 9,
+                "percent": 0.11211809772960853
+              },
+              {
+                "section": "Watch Now",
+                "characters": 36,
+                "bytesUtf8": 36,
+                "lines": 4,
+                "estimatedTokens": 9,
+                "percent": 0.11211809772960853
+              }
+            ]
+          },
+          "structuredEvidenceContribution": 11981,
+          "block": {
+            "characters": 11980,
+            "bytesUtf8": 11980,
+            "lines": 31,
+            "estimatedTokens": 2995
+          },
+          "absoluteDelta": 11981,
+          "percentageDelta": 59.52404610492846
+        }
+      },
+      "structuredRows": 7,
+      "mixedMeasurementRows": 30,
+      "previewReadOnly": true,
+      "duplicateRefusal": true,
+      "invalidImportRollback": true,
+      "exactFactualReplay": {
+        "passed": true,
+        "observationCount": 6,
+        "separateTestDatabase": true,
+        "newImportIdentityAndTimestampsFollowExistingV2Semantics": true
+      },
+      "actualStartCopy": {
+        "exact": true,
+        "characters": 37451,
+        "contextCount": 1,
+        "physicalIphoneAcceptance": false
+      },
+      "production": {
+        "realProductionBundle": true,
+        "v1": true,
+        "structuredHidden": true,
+        "urlAndStorageBypassRejected": true,
+        "characters": 20705
+      },
+      "legacySections": [
+        {
+          "section": "IronForge Coach Export",
+          "characters": 58,
+          "bytesUtf8": 58,
+          "lines": 4,
+          "estimatedTokens": 15,
+          "percent": 0.07567454725745003
+        },
+        {
+          "section": "Current Context",
+          "characters": 1044,
+          "bytesUtf8": 1050,
+          "lines": 22,
+          "estimatedTokens": 261,
+          "percent": 1.3621418506341005
+        },
+        {
+          "section": "Goals",
+          "characters": 1570,
+          "bytesUtf8": 1596,
+          "lines": 34,
+          "estimatedTokens": 393,
+          "percent": 2.0484317102447682
+        },
+        {
+          "section": "Performance",
+          "characters": 610,
+          "bytesUtf8": 611,
+          "lines": 11,
+          "estimatedTokens": 153,
+          "percent": 0.7958874797766297
+        },
+        {
+          "section": "Comparable Strength Preservation",
+          "characters": 1830,
+          "bytesUtf8": 1848,
+          "lines": 10,
+          "estimatedTokens": 458,
+          "percent": 2.3876624393298886
+        },
+        {
+          "section": "Recent Session Observations",
+          "characters": 24469,
+          "bytesUtf8": 24489,
+          "lines": 599,
+          "estimatedTokens": 6118,
+          "percent": 31.92552580763008
+        },
+        {
+          "section": "Body / Recovery",
+          "characters": 1912,
+          "bytesUtf8": 1929,
+          "lines": 43,
+          "estimatedTokens": 478,
+          "percent": 2.4946505923490423
+        },
+        {
+          "section": "Training Signals (Recent Sessions)",
+          "characters": 36,
+          "bytesUtf8": 36,
+          "lines": 3,
+          "estimatedTokens": 9,
+          "percent": 0.04697040864255519
+        },
+        {
+          "section": "Stimulus / Coverage",
+          "characters": 195,
+          "bytesUtf8": 195,
+          "lines": 8,
+          "estimatedTokens": 49,
+          "percent": 0.2544230468138406
+        },
+        {
+          "section": "What's Working",
+          "characters": 46,
+          "bytesUtf8": 46,
+          "lines": 4,
+          "estimatedTokens": 12,
+          "percent": 0.0600177443765983
+        },
+        {
+          "section": "Watch Now",
+          "characters": 36,
+          "bytesUtf8": 36,
+          "lines": 4,
+          "estimatedTokens": 9,
+          "percent": 0.04697040864255519
+        },
+        {
+          "section": "Cardio",
+          "characters": 198,
+          "bytesUtf8": 198,
+          "lines": 7,
+          "estimatedTokens": 50,
+          "percent": 0.25833724753405357
+        },
+        {
+          "section": "Training Exposure / Schedule",
+          "characters": 249,
+          "bytesUtf8": 260,
+          "lines": 7,
+          "estimatedTokens": 63,
+          "percent": 0.3248786597776734
+        },
+        {
+          "section": "Training Exposure",
+          "characters": 38935,
+          "bytesUtf8": 38939,
+          "lines": 491,
+          "estimatedTokens": 9734,
+          "percent": 50.79980168049684
+        },
+        {
+          "section": "Aerobic Base Exposure",
+          "characters": 281,
+          "bytesUtf8": 285,
+          "lines": 6,
+          "estimatedTokens": 71,
+          "percent": 0.36663013412661133
+        },
+        {
+          "section": "Programming Context",
+          "characters": 4809,
+          "bytesUtf8": 4865,
+          "lines": 82,
+          "estimatedTokens": 1203,
+          "percent": 6.274463754501331
+        },
+        {
+          "section": "Next Workout Focus",
+          "characters": 20,
+          "bytesUtf8": 20,
+          "lines": 3,
+          "estimatedTokens": 5,
+          "percent": 0.026094671468086215
+        },
+        {
+          "section": "Progression Guardrails",
+          "characters": 83,
+          "bytesUtf8": 83,
+          "lines": 4,
+          "estimatedTokens": 21,
+          "percent": 0.1082928865925578
+        },
+        {
+          "section": "Methods / Definitions",
+          "characters": 263,
+          "bytesUtf8": 263,
+          "lines": 4,
+          "estimatedTokens": 66,
+          "percent": 0.34314492980533373
+        }
+      ]
+    }
+  },
+  "tests": {
+    "focused": {
+      "startTime": "2026-12-03T10:44:06.858Z",
+      "duration": 57348.815,
+      "expected": 6,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "edge": {
+      "startTime": "2026-12-03T10:33:26.316Z",
+      "duration": 28502.788,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "sizes": {
+      "startTime": "2026-12-03T10:29:50.999Z",
+      "duration": 14109.526,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "gates": {
+      "startTime": "2026-12-03T10:25:07.216Z",
+      "duration": 20851.861,
+      "expected": 8,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "production": {
+      "startTime": "2026-12-03T10:29:38.627Z",
+      "duration": 8547.168,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "import-pr": {
+      "startTime": "2026-12-03T10:20:14.973Z",
+      "duration": 162418.87900000002,
+      "expected": 48,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "export-regressions": {
+      "startTime": "2026-12-03T10:23:31.530Z",
+      "duration": 149922.53,
+      "expected": 228,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "frozen": {
+      "startTime": "2026-12-03T10:15:11.440Z",
+      "duration": 461079.901,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    }
+  },
+  "build": {
+    "passed": true,
+    "withViteE2E1": true,
+    "productionV2InstructionMarkerAbsent": true,
+    "actualProductionBrowserChecks": true,
+    "log": "coverage/i7e22-build-final.txt"
+  },
+  "typeScript": {
+    "baseline": 230,
+    "current": 230,
+    "normalizedDiagnosticMultisetExact": true,
+    "introduced": [],
+    "removed": []
+  },
+  "sourceInvariance": [
+    "src/db.ts",
+    "src/dbBackup.ts",
+    "src/prs.ts",
+    "src/finalizeSession.ts",
+    "src/domain/sets/canonicalPerformedTrainingContext.ts",
+    "src/domain/sets/persistedTrainingIntent.ts",
+    "src/domain/sets/trainingIntentRepository.ts",
+    "src/domain/sets/techniqueTrainingContract.ts",
+    "src/domain/sets/personalRecordEligibility.ts",
+    "src/domain/strength/strengthSignalIntentEligibility.ts",
+    "src/domain/strength/comparableTrainingContext.ts",
+    "src/domain/training/trainingExposureContext.ts",
+    "src/domain/training/trainingExposureEvidence.ts",
+    "src/domain/training/trainingExposureComparisons.ts",
+    "src/lib/coachReport/dailyTrainingExposure.ts",
+    "src/lib/coachReport/compactExposureTables.ts",
+    "src/domain/coaching/recentSessionNotes.ts",
+    "src/domain/coaching/aiCoachingProtocol.ts",
+    "src/domain/coaching/gymCoachHandoff.ts",
+    "src/domain/import/ironForgeFormattingHelp.ts",
+    "src/lib/clipboard/copyTextToClipboard.ts",
+    "src/domain/import/ifWorkoutContract.ts",
+    "src/domain/import/measurementUnits.ts",
+    "src/domain/import/loadParsing.ts",
+    "src/pages/PasteWorkoutPage.tsx",
+    "src/pages/GymPage.tsx",
+    "src/pages/SessionCompletePage.tsx"
+  ],
+  "mechanicalExtractions": {
+    "v2Gate": "One existing flag moved to a Node-safe shared module; importer bodies unchanged.",
+    "loadMeaning": "TypeScript parameter narrowed; implementation exactly unchanged."
+  },
+  "whitespacePassed": true,
+  "changedFiles": [
+    "docs/coach-export-compact-format-reference.txt",
+    "docs/if-workout-v2-syntax-reference.txt",
+    "src/components/AICoachingPromptCard.tsx",
+    "src/domain/import/ifWorkoutV2.ts",
+    "src/domain/import/ifWorkoutV2Measurements.ts",
+    "src/lib/coachExport/buildCoachExportMetrics.ts",
+    "src/lib/coachExport/types.ts",
+    "src/lib/coachReport/buildCoachReport.ts",
+    "src/lib/coachReport/coachReportTypes.ts",
+    "src/lib/coachReport/formatCoachReportText.ts",
+    "src/lib/coachState/buildCoachState.ts",
+    "src/lib/coachState/coachStateTypes.ts",
+    "tests/operational-personal-records.spec.ts",
+    "tests/structured-personal-records-production.spec.ts",
+    "tests/v2-measurements.spec.ts"
+  ],
+  "addedFiles": [
+    "docs/technique-coach-handoff-integration.txt",
+    "docs/verification/i7e22-summary.json",
+    "scripts/prepare-i7e22-baseline.mjs",
+    "scripts/report-i7e22-verification.mjs",
+    "src/domain/coaching/isolatedWorkoutReturnInstructions.ts",
+    "src/domain/import/isolatedStructuredTrainingCapability.ts",
+    "src/lib/coachExport/structuredTrainingEvidence.ts",
+    "src/lib/coachReport/formatStructuredTrainingEvidence.ts",
+    "tests/helpers/decodeStructuredTrainingEvidence.ts",
+    "tests/structured-coach-export-size.spec.ts",
+    "tests/structured-coach-handoff-disabled.spec.ts",
+    "tests/structured-coach-handoff.spec.ts",
+    "tests/structured-coach-production-build.spec.ts"
+  ],
+  "baselineFailures": {
+    "rerun": [],
+    "knownNotRerun": [
+      "E.2.1a four legacy format-1 assertions: unchanged padded-cell/explicit-delta expectations; accepted format-2 codec unchanged.",
+      "Previously reproduced full-backup WebKit Progress preparation timeout; full frozen analytical audit passes separately.",
+      "Native WebKit clipboard read permission limitation; instrumented write/fallback regression coverage retained."
+    ]
+  },
+  "resolvedDevelopmentFindings": [
+    "Initial new import graph caused pure Node test discovery to access absent import.meta.env; resolved by single shared fail-closed capability extraction.",
+    "Deliberately corrupted diagnostic snapshot correctly caused import integrity validation to refuse the whole transaction; fixture now proves rollback before removing only that corrupt test record for a separate valid round trip.",
+    "Raw source observation order differs from display order; SN references are resolved against actual report order.",
+    "An early new structural cast produced TS2352; narrowing the shared load-meaning helper parameter to its already-read fields removed it without changing behavior. Final diagnostics exactly match the 230-entry baseline."
+  ],
+  "introducedFailuresRemaining": [],
+  "intermittentFailures": [],
+  "acceptanceGates": {
+    "actualGymCoachInterpretation": "Unverified; deterministic return fixtures are not an actual model coaching evaluation.",
+    "physicalIphonePasteAndSubmit": "Outstanding for current and expanded handoff; browser emulation is not native ChatGPT composer acceptance.",
+    "broaderPresentation": "E.2.3 remains.",
+    "productionActivation": "E.3 explicit approval remains; no public activation.",
+    "knownCohortAndAssistedPRs": "Remain unsupported; Q.2 representation/policy and E.3 limitation review.",
+    "durationDistancePRs": "No new categories; existing unsupported functionality."
+  },
+  "privateArtifacts": "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e22-review",
+  "committed": false,
+  "merged": false,
+  "pushed": false,
+  "deployed": false,
+  "productionActivated": false
+}

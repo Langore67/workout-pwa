@@ -167,6 +167,7 @@ export type CoachReport = {
   programmingContext?: CoachProgrammingContext;
   trainingExposure?: TrainingExposureContext;
   trainingExposureEvidence?: import('../../domain/training/trainingExposureEvidence').TrainingExposureEvidence;
+  structuredTrainingEvidence?: import('../coachExport/structuredTrainingEvidence').StructuredTrainingEvidence;
   aerobicBase?: AerobicBaseContext;
   aerobicBaseGoalProgress?: AerobicBaseGoalProgress;
   programming?: CoachProgrammingSummary;

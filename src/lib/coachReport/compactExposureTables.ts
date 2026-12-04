@@ -88,8 +88,8 @@ export function compactExposureTables(lines: string[]): string[] {
     if (count * (value.length - ref.length) > `${ref} = ${json(value)}`.length + 1) templates.set(value, ref);
   }
   const rules = [
-    'Complete export format: 2. Only Training Exposure tables/class definitions are compact; all other sections remain literal.',
-    'Compact tables: | separates columns with no padding; header order is authoritative. In count columns, empty (including omitted trailing columns) means .; = repeats the preceding count cell in this row. These expand before the base cell legends below. Empty exercise Source ID means =; empty Catalog means -. Every identity and row remains present.',
+    'Training Exposure compact format: 2. Other sections use their own declared formats.',
+    'Compact tables: | separates columns with no padding; header order is authoritative. In count columns, empty (including omitted trailing columns) means .; = repeats the preceding count cell in this row. These expand before the base cell legends below. Empty exercise Source ID means =; empty Catalog means -. Every projected identity and row remains present.',
     'V references are exact shared count-cell templates, not shared observations: expand at that row identity and reporting window. Numerically equal values never merge their evidence populations.',
     'Omitted deltas: summary C/P means C/P/difference; exercise C>P means C>P;difference. Difference is signed available current minus available previous, component by component for exercise vectors; any unavailable operand gives -. Explicit deltas, when present, override this rule. Partial ~N stays unavailable for comparison, even though its recorded count is retained.',
     ...(useDefaults ? ['Class defaults recursively supply omitted object properties in each C definition; explicit properties override them. Arrays replace whole arrays; null is literal null, never absence. Expand defaults before resolving D diagnostics. No fields absent from any class are defaulted.', `Class defaults = ${json(defaults)}`] : []),

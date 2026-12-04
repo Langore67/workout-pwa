@@ -1,6 +1,7 @@
 IF Workout Version 2 - verified internal syntax reference (I.7.E.1)
 Status: isolated DEV && VITE_E2E=1 only. Public Paste Workout still accepts V1,
-not V2. This reference is input for E.2; it is not published Coach instructions.
+not V2. E.2.2 reuses this reference for isolated DEV/E2E Coach return instructions;
+public Coach instructions remain Version 1. This reference does not activate V2.
 
 Envelope and identities
 Required: IF Workout; exactly one Format Version: 2; Session: nonempty name;

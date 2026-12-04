@@ -9,10 +9,11 @@ import { parseV2Measurement, validateV2MeasurementBinding, v2LoadMeaning, type V
 import { decideTrainingEligibility } from '../sets/techniqueTrainingContract';
 import { captureTrainingIntentContext } from '../sets/persistedTrainingIntent';
 import { resolvePRCandidate, ordinaryPRAwardCompatibility } from '../sets/personalRecordEligibility';
+import { V2_ISOLATED_IMPORT_ENABLED } from './isolatedStructuredTrainingCapability';
 
 /** Not advertised or connected to any recording UI. Never enable in a production
  * build before analytical intent integration AND PR safety have been accepted. */
-export const V2_ISOLATED_IMPORT_ENABLED = import.meta.env.DEV && import.meta.env.VITE_E2E === '1';
+export { V2_ISOLATED_IMPORT_ENABLED } from './isolatedStructuredTrainingCapability';
 export type V2Step = { line: number; defaults: TechniqueDesignation } | {
   line: number; rawLine: string; measurement: V2Measurement; set: Pick<SetEntry, 'setType' | 'weight' | 'reps' | 'seconds' | 'distance' | 'distanceUnit' | 'rir' | 'notes'>; override?: TechniqueDesignation;
 };

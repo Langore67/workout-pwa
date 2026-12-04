@@ -75,7 +75,7 @@ export function validateV2MeasurementBinding(measurement: V2Measurement, track: 
   if (Number(measurement.fields.weight) < 0 && !isBodyweightEffectiveLoadExerciseName(exercise.name)) throw new Error('Negative load requires an existing bodyweight/assisted exercise measurement convention.');
 }
 
-export function v2LoadMeaning(measurement: V2Measurement, exercise: Exercise) {
+export function v2LoadMeaning(measurement: Pick<V2Measurement, 'fields'>, exercise: Exercise) {
   if (measurement.fields.weight === undefined) return 'none' as const;
   if (isExplicitlyAssistedBodyweightExerciseName(exercise.name)) return 'assistance' as const;
   if (isBodyweightEffectiveLoadExerciseName(exercise.name)) return 'bodyweight_external_adjustment' as const;

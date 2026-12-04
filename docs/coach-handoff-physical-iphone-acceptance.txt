@@ -1,0 +1,263 @@
+IronForge I.7.E.2.2a — Final physical iPhone acceptance
+Prepared 2026-12-03 America/New_York (fixture timestamps are UTC).
+Branch feature/coach-export-tightening; committed baseline 31fc14c plus preserved
+uncommitted E.2.2/E.2.2a. All four actual Gym Coach consumer tests are accepted
+by the user. This procedure completes outbound physical-device acceptance only.
+No new application implementation, E.2.3 work, production activation or commit.
+
+Simple execution procedure
+1. PC: open PowerShell in the repository and start a SEPARATE LAN development
+   server. Keep the PC awake and connect the iPhone to the same trusted home Wi-Fi:
+   cd C:\Users\jeffa\Documents\workout_pwa\workout-pwa_v2_prs
+   $env:VITE_E2E='1'
+   npm run dev -- --host 192.168.1.90 --port 5195 --strictPort
+   Keep this terminal open. 192.168.1.90 is the PC's Wi-Fi IPv4 address when this
+   procedure was prepared. If it changes, run ipconfig and substitute the Wi-Fi
+   IPv4 address in the command and every URL below. If Windows asks, permit Node
+   only on Private networks. No router forwarding, public tunnel or deployment.
+   Leave the existing localhost:5192 harness server alone; it is not needed here.
+
+2. iPhone: use a NEW Safari Private Browsing tab, not your installed IronForge
+   app or its usual production URL. Open:
+   http://192.168.1.90:5195/coverage/phone-acceptance-fixtures/index.html
+   Download both representative.json and historical.json to Files. These are
+   ONE-TIME disposable DATABASE SETUP fixtures, not handoff text files or ChatGPT
+   attachments. If Safari opens JSON instead, Share -> Save to Files. Never send
+   these files to Gym Coach. Keep the Safari Private tab open during the tests.
+
+3. Representative setup: in that SAME Private tab open:
+   http://192.168.1.90:5195/export
+   Confirm the address is this test IP AND port 5195. Tap Restore DB, choose
+   representative.json, and accept the erase/restore confirmation ONLY on this
+   disposable origin. Wait for the automatic reload. This restores only that
+   Private Safari test database. Do not use Wipe, production Restore, or Paste
+   Workout. If loading or restoration fails, report that stage before continuing.
+
+4. Generate and copy ON THE PHONE: open http://192.168.1.90:5195/
+   Wait for Gym Coach Handoff to show Coach context current and enable copying.
+   In Today's note, enter:
+   PHYSICAL IPHONE REPRESENTATIVE ACCEPTANCE ONLY; synthetic fixture, not real training.
+   Tap Advanced / Preview. Confirm these appear in Handoff preview:
+   - IRONFORGE GYM COACH HANDOFF at the beginning.
+   - Structured completed observations and encoding=structured_compact_2.
+   - The raw session note containing Verbatim followed by U+00E9 and U+1F642.
+   - WORKOUT COMPLETION / RETURN FORMAT and the ISOLATED V2 contract.
+   - The final illustrative line test 100x3 followed by the closing code fence.
+   Leave saved coaching instructions alone. Tap Copy Gym Coach Handoff ONCE and
+   confirm Gym Coach Handoff copied. Do not manually select/copy the preview as
+   a substitute for passing the copy-button test. If the button fails, stop and
+   record its message; do not silently switch to attachments or split the handoff.
+
+5. Submit DIRECTLY: switch to the native ChatGPT app. In the ACTUAL Gym Coach
+   project, open a new conversation labeled as this synthetic physical test.
+   Paste the complete handoff into ONE message; allow Paste if iOS prompts.
+   Before Send, check the beginning and end and the accented/emoji note. Submit
+   the complete message successfully. A successful paste alone is not a pass.
+   Do not attach/download a handoff, use multipart, or substitute the PC reference
+   text. No generated V2 workout should be pasted into public Paste Workout.
+
+6. After that handoff is submitted, send the short receipt-check request below
+   as a second message in the SAME conversation. This is a test question, not a
+   second part of the handoff. Compare the response with the expected facts below.
+   Record copy, paste, submit and receipt/interpretation outcomes separately.
+
+7. Historical setup: return to the SAME test Safari Private tab and repeat step 3
+   using historical.json. Wait for restore/reload, then repeat steps 4-6 with:
+   PHYSICAL IPHONE HISTORICAL ACCEPTANCE ONLY; synthetic fixture, not real training.
+   Use a second new conversation inside the same actual Gym Coach project, so
+   it cannot borrow evidence from the representative test. This is a single
+   complete historical handoff, not multipart. Full-history preparation may take
+   longer; record waiting/loading problems separately from copy or composer issues.
+
+8. Report the two results using the form below. Then stop the port-5195 server
+   with Ctrl+C. Close the test Private tabs. Do not clear or restore the normal
+   app. Remove only coverage/phone-acceptance-fixtures test copies when no longer
+   needed; the private originals/manifests remain in the Temp artifact directory.
+   Do not commit, activate production, or begin E.2.3.
+
+Why normal application data is isolated
+The phone uses a dedicated IP:port origin and Safari Private storage, on a different
+device/browser storage partition from the normal installed app and PC profile.
+The dev server serves application files; it does not expose the live normal browser
+IndexedDB. Restore operates on the Private test-origin DB only. The historical
+fixture is an intentional COPY of the verified frozen backup plus a new synthetic
+session, not the live database. Its temporary download is accessible to devices
+on the trusted LAN while this dev server is running, so stop serving it afterwards.
+No fixture JSON is part of a public build, tracked repository artifact or production
+database. No endpoint is being added to the application.
+
+HTTP clipboard boundary
+The LAN address is HTTP. navigator.clipboard may be unavailable there; the existing
+copyTextToClipboard function then uses its existing execCommand fallback. This
+test must establish whether the actual one-tap button works in this environment.
+Do not claim a fallback failure establishes a native ChatGPT capacity limit or a
+production HTTPS clipboard defect. Report copy/network/restore/submit failures
+separately; do not introduce a public tunnel or disable browser protections.
+
+Copy-ready consumer receipt question (same for both fixtures)
+Physical iPhone acceptance check only. This handoff is synthetic test evidence,
+not a new real workout or a reason to update my real training history. Using ONLY
+the handoff just submitted, report missing sections/references instead of guessing:
+1. Confirm its opening title and quote the final nonblank workout-example line
+   immediately before the final code fence. Identify its structured encoding and
+   list the exported Training Exposure windows; distinguish missing from zero.
+2. Enumerate every structured set ID with effective objective/exposure; total
+   the ordinary productive, productive technique, practice and control observations.
+3. Quote the synthetic session's Verbatim text exactly, including both Unicode
+   characters after that word. Preserve the accented letter and emoji; do not
+   substitute their names. Distinguish identical text at distinct source identities.
+4. Give the first completed observation's objective from its completed snapshot.
+   Explain snapshot authority without inferring any unexported default changes.
+5. Separate raw measurements, Training Exposure, ordinary strength/Strength Signal
+   candidates, comparability/cohort limitations and committed PR awards. For this
+   fixture say whether zero load is recorded; do not treat candidate eligibility
+   as a positive scored strength measurement or an award. Explain why technique
+   and practice/control are not ordinary strength/PR evidence.
+6. Confirm the isolated V2 contract requires completed facts and separate explicit
+   existing exercise/track bindings, and does not authorize importing work already
+   logged. Do not generate or import another workout for this receipt check.
+If the message was incomplete or any fact is unavailable, identify it explicitly.
+
+Expected evidence for comparing the reply (do not send as the receipt prompt)
+Both fixtures have 18 structured observations across the same six explicitly bound
+existing exercises: six ordinary/productive, six technique_development/productive,
+three technique_development/practice, three ordinary/control. Exposure from the
+synthetic session is 12 qualifying and six control observations, not 18 ordinary
+strength observations. Execution is unknown for all 18; equivalence is unverified.
+First completed observation remains ordinary despite a later occurrence-default
+change to technique. That change is an internal fixture check; Gym Coach need not
+invent knowledge of the unexported later change. It should cite the snapshot.
+Observation IDs are phone-representative-probe-I-J or phone-historical-probe-I-J:
+I=0..5 exercise order; J=0 ordinary, J=1 productive technique; J=2 practice for even
+I and ordinary control for odd I. The manifest lists exact exercise/track IDs.
+Representative: weights 45/55/65/75/85/95 lb by exercise, all three sets x8, RIR2.
+Historical probe: all 18 sets 0 lb x1, RIR2; these are factual synthetic observations,
+not positive scored strength or improvements over historical PRs. Historical
+database contains 5608 original sets plus the 18 probe sets, with all 223 original
+PRs unchanged. Stored ordinary PR evidence is independent of candidate/cohort gates.
+Neither fixture authorizes known-cohort, assisted, duration or distance PR categories.
+Raw session note is:
+Synthetic acceptance fixture only. Verbatim é🙂
+Never treat this probe as the user's actual workout.
+The end of the handoff is the existing illustrative line test 100x3 and its closing
+code fence. Daily exposure windows are WTD/PFW/R14/R28/R90, both comparison sides;
+all six internal periods remain available inside IronForge. No ALL export column.
+
+Size and generation reference
+These fixtures use fresh synthetic completion timestamps, actual device time and
+the unchanged existing lookbacks. Do not change the phone's clock to the frozen
+audit date. Historical observation dates/content are unchanged. Current-time exports
+can differ from the earlier frozen 100040-character handoff; that is not truncation.
+Desktop reference measurements for these NEW restore fixtures (2026-12-03 local):
+Representative: 45488 characters / 45608 UTF-8 bytes.
+Historical:     89891 characters / 90087 UTF-8 bytes.
+Both used the existing Start copy action; the API text equaled its preview exactly,
+the Unicode note survived, and the entire V2 ending was present. These are desktop
+reference measurements, not measured native-iPhone clipboard or composer results.
+Today note, date/time, timezone and schedule may change the phone's actual length.
+The physical receipt checks are manual evidence, not a cryptographic comparison of
+every character. Do not ask an unaided language model to invent a SHA or byte count.
+If any completeness/Unicode/reference check is inconclusive, report it as such.
+
+Artifacts and reproduction
+Download index: coverage/phone-acceptance-fixtures/index.html (ignored temporary files).
+Manifest: coverage/phone-acceptance-fixtures/manifest.json.
+Private originals and desktop complete reference handoffs:
+C:\Users\jeffa\AppData\Local\Temp\ironforge-i7e22a-review\physical-iphone\
+representative.json, historical.json, manifest.json,
+representative-desktop-reference-handoff.txt, historical-desktop-reference-handoff.txt,
+desktop-fixture-copy-verification.json, and canonical structured evidence JSONs.
+Preparation scripts (ignored test-only artifacts, no application source changes):
+node coverage/prepare-i7e22a-phone.mjs
+node coverage/verify-i7e22a-phone-fixtures.mjs
+Only regenerate if necessary; it creates fresh timestamps and hashes. These use
+the existing localhost:5192 DEV/E2E server and fresh disposable Chromium contexts.
+Restore/finalization/context/snapshot APIs are reused, no second analytical engine.
+Every original historical record and all 223 PRs were compared literally after
+fixture creation. The verified production backup hash matched before and after.
+
+What automation has already established
+Independent exact decoding/reconstruction, deterministic compact references,
+adversarial states and scaled workloads, canonical eligibility and snapshot use,
+normal gated Gym completion, V2 parsing/explicit binding/atomic import, PR evidence,
+all-table rollback/retry/duplicate protection, full payload at the browser clipboard
+API and the existing copy/preview relationship. iPhone WebKit tests run in an
+emulated browser; some clipboard tests intercept APIs rather than reading the real
+iOS pasteboard. Full frozen database/analytical invariance passed in both engines.
+Actual Gym Coach consumer Tests 1-4 are accepted; Test 4 used the original verified
+clipboard response and passed both preview/import engines with exact raw notes.
+
+What only this physical test establishes
+Actual iPhone Safari copy action and pasteboard, switching to native ChatGPT,
+actual project composer capacity for each complete tested payload, successful Send,
+observed end-to-end completeness/Unicode integrity and source-backed interpretation
+of structured evidence received through that path. It establishes no universal
+character/token limit, maximum-history guarantee, public V2 support or production
+activation approval. Browser emulation cannot supply these physical outcomes.
+
+Unicode transfer observation
+Earlier assistant-visible transfers omitted U+1F642, including an explicitly named
+emoji bullet, while the user/Gym Coach reported it present at the source. That is
+an unresolved UPSTREAM TRANSPORT observation, not an established IronForge parser
+defect and not proof that Gym Coach generated the wrong note. Separately, this
+Windows PowerShell environment's native stdin pipeline uses ASCII and can replace
+Unicode; that diagnostic hazard was demonstrated, but is not established as the
+cause of the earlier source-to-assistant loss. Original response capture did not
+use that pipe. Direct Windows clipboard -> .NET UTF-8 WriteAllText -> exact read-back
+was verified and preserved U+00E9/U+1F642. Original source response SHA256:
+DFC87B356647DDBEA488AE9138A3139D92B92C67425A997D4136F557D85A3CC8.
+No manual repair or weakened assertion; actual Test 4 then passed in both engines.
+This is a verified desktop workaround, not evidence that the physical iPhone path
+is already clear. If Unicode fails here, preserve screenshots of Safari preview,
+ChatGPT composer/submitted message and reply; identify the first observed loss.
+
+Final acceptance scorecard
+PASS — Canonical Metrics -> State -> Report -> Handoff and completed snapshots.
+PASS — Independent lossless reconstruction, identities, limitations and raw notes.
+PASS — Five-window daily export and six internal exposure windows preserved.
+PASS — Frozen original records/223 PRs/52 Strength Signal values and inputs, prior audits.
+PASS — Supported ordinary PRs; unsupported categories remain constrained.
+PASS — Actual Test 4 original response: both previews and disposable transactional imports.
+PASS — Full-state rollback, retry, session PR evidence and duplicate refusal.
+PASS — Public V1 behavior/saved instructions and negative production capability tests.
+PASS — Actual consumer Tests 1-4 accepted by the user.
+PASS — Recorded production build; normalized 230-diagnostic TypeScript baseline; whitespace.
+PASS — New phone setup fixtures restore/generate/copy in disposable desktop validation.
+PENDING — Physical representative complete one-action copy/paste/submit/receipt.
+PENDING — Physical historical complete one-action copy/paste/submit/receipt.
+NOT AUTHORIZED — E.3 production activation; E.2.3 implementation; commit/deploy.
+
+Nonblocking findings retained for E.2.3 review (not implemented)
+- Candidate versus admitted/scored versus actually committed award terminology.
+- Reference dictionaries/eligibility/limitations reading aids and small-schema overhead.
+- Synthetic population/recency effects versus historical performance changes.
+- Upstream Unicode transport follow-up if it recurs; parser behavior is verified.
+- Output remains linear; 2322-row modeled section is 393107 characters. Passing
+  these two devices/payloads cannot establish arbitrary-history composer capacity.
+- Known-cohort and assisted PR limits, duration/distance category absence and
+  source-reconciliation constraints remain accepted intentional boundaries.
+
+Known regression/verification limitations (not hidden as new successes)
+- Existing full-backup WebKit consumer preparation exceeded its 180-second budget
+  before formatting; reproduced using preserved E.2.2 modules. Separate complete
+  frozen WebKit audit, scaled codec and actual Test 4 WebKit tests passed.
+- Native clipboard permission limitations in automation are distinct from truncation.
+- One initial Chromium keypad completion poll timed out; unchanged isolated rerun
+  passed. No Gym code/timeout/assertion was weakened.
+- Two existing opt-in private compact-production cases skipped in the relevant
+  suite; the complete private frozen audit ran separately.
+- TypeScript has 230 existing diagnostics, exact normalized multiset; not a clean
+  typecheck. Production build passed with existing chunk/dynamic-import warnings.
+- No unrelated exhaustive regression suites were repeated for this documentation
+  and fixture-preparation step. The physical tests are still pending actual use.
+
+Result form to send back
+Device / iOS / ChatGPT app version / date / timezone:
+Representative: Restore __ ; Copy confirmation __ ; Paste __ ; Send __ ;
+               title/tail __ ; all 18 rows/profile __ ; Unicode __ ; interpretation __
+Historical:     Restore __ ; Copy confirmation __ ; Paste __ ; Send __ ;
+               title/tail __ ; all 18 rows/profile __ ; Unicode __ ; interpretation __
+Any error text, missing reference, observed truncation, corruption or long wait:
+Screenshots/notes retained privately:
+Physical acceptance: PASS both / FAIL (stage) / INCONCLUSIVE (reason).
+Do not close the physical acceptance gate until the user reports both results.
