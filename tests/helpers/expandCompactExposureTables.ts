@@ -2,7 +2,7 @@
 // This is not required by a receiving coach and supplies no analytical values.
 export function expandCompactExposureTables(text: string): string {
   const lines = text.split('\n');
-  if (!lines.some(line => line.startsWith('Complete export format: 2.'))) return text;
+  if (!lines.some(line => /^(?:Complete export|Training Exposure compact) format: 2\./.test(line))) return text;
   const definition = lines.find(line => line.startsWith('Class defaults = '));
   const defaults = definition ? JSON.parse(definition.slice('Class defaults = '.length)) : undefined;
   const templates = new Map(lines.flatMap(line => {

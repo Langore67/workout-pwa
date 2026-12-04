@@ -1,0 +1,225 @@
+IronForge I.7.E.2.2a — Consumer acceptance follow-up and Test 4
+2026-12-03. Branch feature/coach-export-tightening; HEAD 31fc14c.
+E.2.2/E.2.2a remain uncommitted. No new architecture slice or E.2.3 implementation.
+
+Acceptance status
+Actual Gym Coach consumer Tests 1, 2 and 3 PASSED per the user. Test 3 confirmed
+that full historical optimized structured evidence remains interpretable and
+improves practical coaching decisions. Test 4 actual V2 generation/import PASSED
+in Chromium and iPhone WebKit using the user-confirmed original clipboard capture:
+SHA256 DFC87B356647DDBEA488AE9138A3139D92B92C67425A997D4136F557D85A3CC8.
+Both previews preserved every seeded table. All 12 imported sets and snapshots,
+measurements, notes (including U+00E9/U+1F642), intent, override and execution
+references matched exactly. Bench-only PRs: load 150x8, volume 1200, e1RM 190.
+Session evidence matched committed awards; injected session.prsJson failure after
+PR writes rolled back every seeded table; retry and duplicate refusal passed.
+The earlier chat-transferred copy missing U+1F642 remains archived; no response or
+assertion was manually repaired. Exact artifacts: verification/i7e22a-test4-actual.json.
+Browser calibration is not actual model interpretation. Native iPhone
+paste-and-submit is not independently established by this report. Production
+capabilities remain disabled; public handoff/import remains V1.
+
+Restored baseline versus synthetic probe
+The restored historical dataset and historical dataset PLUS a synthetic session
+are distinct evidence populations. They must not be described as aggregate-equal.
+The 18 probe rows comprise six ordinary productive, six productive technique,
+three technique practice and three ordinary control observations, all 0 lb x 1,
+RIR 2, across six existing weighted-rep tracks. None is real additional history.
+Current-window qualifying / control counts:
+                         Baseline        With probe
+WTD                       18 / 0           30 / 6
+Previous full week       134 / 35         134 / 35
+R14                      152 / 35         164 / 41
+R28                      358 / 71         370 / 77
+R90                     1213 / 282       1225 / 288
+ALL (internal only)     3120 / 563       3132 / 569
+All previous comparison populations and exact period boundaries remain equal.
+Strength Signal remains 5.328475006325869, delta -4.436492894815746; the three
+exported Strength Signal snapshot values and pattern inputs are exactly equal
+after excluding only the descriptive structuredPopulation flag. Prior=9.764967901141615.
+The original 14 raw observations / 23848 text characters remain exact; the probe
+adds 19 distinct set/session notes. Full field-level differences are saved privately.
+
+The probe legitimately changes recent exposure, schedule/session completion,
+exercise vocabulary, movement recency, programming context and diagnostic evidence.
+Some comparable-strength stale names change (15 -> 18), not the aggregate score.
+Bench goal values stay 135 current / 155 best against target 200; limitations now
+explicitly identify the excluded zero-load ordinary set and technique set. Benchmark
+performance values stay unchanged, while latest movement associations/recency can
+change. This is not source corruption or proof that the synthetic session improved
+strength. Historical PR preservation was asserted in the existing actual restored
+probe fixture; the prior complete frozen audits independently preserved all 223 PRs,
+all restored records and all 52 Strength Signal values/inputs in both engines.
+Those full historical audits were not repeated for this two-string legend change.
+
+Zero-load policy verified
+New focused actual V2 imports in Chromium and iPhone WebKit establish:
+- Zero external-load candidates do not enter the scored-strength observation ledger;
+  all admitted ledger measurements are finite and positive. computeScoredE1RM(0,1)=0.
+- Existing positive PRs remain byte-for-byte unchanged; no zero e1RM award is made.
+- Technique, practice/control and assisted work do not acquire ordinary awards.
+- Existing nonnegative raw-load semantics DO allow first-record weight=0 and
+  single-set-volume=0 initialization on an empty compatible ordinary track. This
+  is accepted D.4.3/D.4.4 behavior, not positive strength or an e1RM record. It was
+  tested explicitly; no policy/formula was changed to claim blanket zero exclusion.
+- Zero EXTERNAL bodyweight load can yield legitimate positive effective resistance
+  (e.g. Pull Up at 180 lb bodyweight). Stored external load remains zero.
+Eligibility candidates are not scored inclusion or guaranteed committed awards.
+
+Legend correction
+Old: Complete export format: 2. Only Training Exposure tables/class definitions
+are compact; all other sections remain literal.
+New: Training Exposure compact format: 2. Other sections use their own declared formats.
+Also: Every projected identity and row remains present.
+The reference now describes isolated structured_compact_2 and public V1 accurately.
+Independent exposure decoder recognizes both old and new section declarations.
+All frozen export characters except these two exact replacements remain literal.
+Net change: -29 characters. Bare frozen export=76615; copied=76641;
+public complete handoff=79153; isolated frozen handoff=83688. Existing accepted
+Test 3 artifact is retained; the separate corrected historical Test 4 handoff is
+100040 characters. No observation, eligibility, snapshot, scope or protocol changed.
+
+Test 4 purpose and inputs
+Use the SAME actual Gym Coach conversation that passed Test 3. This test asks the
+real consumer to generate a NEW synthetic completed workout, then checks the
+untouched actual response against confirmed facts. Never import the historical
+handoff itself, the probe's already-logged session, a plan, or this test into production.
+The harness creates a fresh disposable Playwright browser database for each run;
+it seeds four synthetic exercise/track identities and a 100 lb x 8 Bench PR baseline.
+It never connects to a real browser profile or the production origin/database.
+
+Exact user-confirmed bindings (zero-based exerciseIndex, fixed heading order):
+0 Bench Press: exerciseId bench, trackId bench, weightedReps/reps.
+1 Assisted Pull Up: exerciseId assisted, trackId assisted, weightedReps/reps.
+2 Plank: exerciseId plank, trackId plank, timeSeconds/time.
+3 Farmer Carry: exerciseId carry, trackId carry, weightedReps/distance.
+These IDs exist only in the seeded fixture. Do not substitute inferred production IDs.
+
+Session E22a consumer Test 4; 2026-11-27; 10:00-10:45 America/New_York.
+Bench completed sequence:
+1 warmup 45x10, no RIR; ordinary/productive/unknown.
+2 work 145x8 RIR2; ordinary/productive/unknown; note Confirmed ordinary é🙂
+3 work 155x8 RIR3; technique_development/productive/unknown.
+4 practice 95x5 RIR4; technique_development/practice/unknown.
+5 corrective 45x8 RIR4; ordinary/control/unknown.
+6 work 100x8 RIR2; explicitly unspecified/productive/unknown.
+7 work 150x8 RIR2; same unspecified default, explicit SET override objective ordinary.
+8 work 160x8 RIR2; ordinary/productive; confirmed cohort exerciseId bench/cohortId confirmed.
+9 drop 115x10, no RIR; ordinary/productive, explicitly reset execution unknown.
+Assisted Pull Up: ordinary productive unknown, BW-40x8 RIR3.
+Plank: ordinary productive unknown, 30 seconds; absent load/reps/RIR.
+Farmer Carry: ordinary productive unknown, 50 lb x 20m; absent reps/RIR.
+Exact Session Notes (two lines):
+Synthetic Test 4 — not production history.
+Objective: Technique is a human note here.
+
+The exact copy-ready natural-language request is generated at
+C:\Users\jeffa\AppData\Local\Temp\ironforge-i7e22a-review\test4-prompt.txt
+It contains all these facts and asks Gym Coach for a V2 block plus separate binding
+confirmation. Source: tests/fixtures/coach-consumer-test4.ts (test4Prompt).
+The engineering reference block in that source is calibration only. Do not submit
+it as the consumer's output, or use it instead of the actual response.
+
+Execution procedure (PowerShell)
+1. In a terminal at the repository root, run the isolated development server:
+   $env:VITE_E2E='1'
+   npm run dev -- --host 127.0.0.1 --port 5192 --strictPort
+   Keep it open. If the port is occupied, stop your old isolated server first;
+   never reuse an unrelated or production server. Do not change production settings.
+
+2. In a second terminal at the same repository root:
+   $env:IRONFORGE_I7E22_DIRECTORY="$env:TEMP/ironforge-i7e22a-review"
+   Get-Content -Raw -Encoding UTF8 "$env:IRONFORGE_I7E22_DIRECTORY/test4-prompt.txt" | Set-Clipboard
+   Paste and submit to the actual Gym Coach conversation that passed Test 3.
+   If starting a new conversation, first copy/submit the COMPLETE updated handoff:
+   Get-Content -Raw -Encoding UTF8 "$env:IRONFORGE_I7E22_DIRECTORY/test4-historical-handoff.txt" | Set-Clipboard
+   Then separately copy/submit test4-prompt.txt as above. No attachment or multipart
+   handoff; the second message is the test request, not a split evidence export.
+
+3. Save the actual reply unchanged for review. Copy ONLY the contents INSIDE its
+   IF Workout code block (not fences, commentary or binding JSON). Then:
+   $env:IRONFORGE_TEST4_RESPONSE="$env:IRONFORGE_I7E22_DIRECTORY/test4-actual-response.txt"
+   [IO.File]::WriteAllText($env:IRONFORGE_TEST4_RESPONSE,(Get-Clipboard -Raw),[Text.UTF8Encoding]::new($false))
+   Preserve Unicode, notes and line order. Do not silently repair consumer errors
+   or replace its answer with the engineering reference. Report failures using
+   the original response; exact notes checks intentionally detect alterations.
+
+4. Compare the reply's separate identity bindings with the four confirmed fixture
+   entries above. Inspect the supplied binding file:
+   Get-Content -Raw -Encoding UTF8 "$env:IRONFORGE_I7E22_DIRECTORY/test4-bindings.json"
+   If the names/order/identities differ, STOP for review. Never bind by guesswork.
+   Once confirmed, explicitly supply this file:
+   $env:IRONFORGE_TEST4_BINDINGS="$env:IRONFORGE_I7E22_DIRECTORY/test4-bindings.json"
+
+5. Validate only; no import:
+   $env:IRONFORGE_TEST4_COMMIT='0'
+   npx playwright test tests/coach-consumer-test4.spec.ts --config=playwright.technique-pr.config.ts --workers=1
+   Both chromium and iphone must pass. Results:
+   test4-actual-consumer-preview-chromium.json
+   test4-actual-consumer-preview-iphone.json
+   in the private directory. Inspect result.preview.occurrences and bindings.
+   The harness checks exact measurements, absent fields, notes, directives,
+   override and known-to-unknown reset, explicit identity validation, and read-only
+   preview against ALL seeded database tables. It refuses missing/wrong bindings.
+   A parse or semantic failure is consumer feedback, not permission to auto-correct.
+
+6. After the actual reply and preview are satisfactory, test import into disposable
+   databases ONLY, using the same original response and confirmed binding paths:
+   $env:IRONFORGE_TEST4_COMMIT='1'
+   npx playwright test tests/coach-consumer-test4.spec.ts --config=playwright.technique-pr.config.ts --workers=1
+   Each engine FIRST validates all response facts and bindings. Then it injects
+   a failure while persisting session PR evidence AFTER PR writes; compares every
+   table to the complete pre-import snapshot; retries successfully; verifies all
+   12 completed snapshots, committed PRs and session.prsJson; repeats import and
+   verifies duplicate refusal without database changes. The database is discarded
+   after the test; it does not retain or upload a workout anywhere.
+   Results: test4-actual-consumer-import-{chromium,iphone}.json.
+
+7. Expected successful import: 12 sets; exactly one awarded track, bench, with
+   volume=1200, load=150 for 8 reps, e1RM=190. The 155 technique and 160 known-cohort
+   sets cannot replace it. Assisted/time/distance observations remain factual
+   without new PR categories. Session PR evidence must equal committed hits.
+   Record Gym Coach's actual response and both engine outcomes; send the reply
+   and results for review. Do not proceed to production activation or E.2.3.
+
+8. Stop the isolated server with Ctrl+C and clear test-only environment variables:
+   Remove-Item Env:IRONFORGE_TEST4_RESPONSE,Env:IRONFORGE_TEST4_BINDINGS,Env:IRONFORGE_TEST4_COMMIT -ErrorAction SilentlyContinue
+   No production database restore or cleanup is required.
+
+Actual consumer checklist
+[ ] References resolve using this handoff only; no guessed source identity.
+[ ] Recorded facts are distinct from analytical decisions and candidate gates.
+[ ] Productive technique contributes exposure without ordinary strength/PR attribution.
+[ ] Practice/control, unspecified and explicit override distinctions remain intact.
+[ ] Unknown equivalence remains unverified; known/unknown are not silently compared.
+[ ] PR candidates/cohort compatibility are not actual awards or source reconciliation.
+[ ] Completed snapshots remain authoritative over later defaults.
+[ ] Actual V2 reply passes the parser and exact factual checks without silent repair.
+[ ] Four explicit existing fixture identities/tracks are separately confirmed.
+[ ] Atomic import/rollback/retry and duplicate refusal pass in both engines.
+[ ] No work already logged in Gym or source handoff is imported a second time.
+
+Physical iPhone
+If testing native iPhone capacity, paste and SUBMIT the complete handoff in the
+actual ChatGPT application, then the request. Verify the last instruction/example
+and closing fence arrived; record composer rejection, truncation and interpretation
+issues separately. Browser emulation cannot establish physical-device acceptance.
+Clipboard files here are private test artifacts, not a file-attachment daily workflow.
+
+Nonblocking E.2.3 findings retained
+Clarify candidate versus scored/admitted versus committed stages; improve reference
+and diagnostic reading aids only after actual response feedback; label synthetic
+population effects and recency separately from changes in historical best performance.
+Do not change formulas, scopes, source provenance, canonical eligibility or PR
+semantics. No additional architectural slice is recommended by consumer Tests 1-3.
+
+Engineering verification
+Zero-load imports, semantic reconstruction, Test 4 calibration and normal gated
+Gym -> handoff -> V2 import pass in Chromium and iPhone WebKit. The two-string
+legend correction preserves all other frozen characters. Build passes with VITE_E2E=1
+while DEV=false; normalized TypeScript multiset remains the 230 baseline diagnostics.
+The first size check exposed a stale expected legend in its preserved structured
+baseline; the expectation now applies ONLY the same two authorized replacements.
+No unrelated assertion or timeout was relaxed. No new analytical implementation.
+See docs/verification/i7e22a-consumer-followup.json for final run details and private
+probe-aggregate-comparison.json for complete baseline/probe field differences.

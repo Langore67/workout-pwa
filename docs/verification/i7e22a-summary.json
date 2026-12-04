@@ -1,0 +1,746 @@
+{
+  "slice": "I.7.E.2.2a",
+  "baseline": {
+    "branch": "feature/coach-export-tightening",
+    "commit": "31fc14c",
+    "existingE22Uncommitted": true,
+    "treeCleanAtStart": false,
+    "preservedE22SourceCopies": [
+      "formatter-before.ts",
+      "instructions-before.ts",
+      "decoder-before.ts"
+    ],
+    "backupHashBefore": "2FD4B08B5A22A58D7A4924A7FBCF74F87E223044B38F84E154632CA813739B39",
+    "backupHashAfter": "2FD4B08B5A22A58D7A4924A7FBCF74F87E223044B38F84E154632CA813739B39"
+  },
+  "architecture": {
+    "factualContract": "structured_training_v1 unchanged",
+    "encoding": "structured_compact_2",
+    "pipeline": "Existing Metrics -> State -> Report -> Handoff unchanged",
+    "dictionaries": "Exact values, named self-contained ordered schemas, Map lookup, deterministic first encounter",
+    "scope": "Unchanged exact five current/previous window union; six internal windows retained",
+    "equalityReferences": "Only after exact equality to the same observation completion timestamp; otherwise retain literal value",
+    "observationsRemainDistinct": true
+  },
+  "codec": {
+    "slice": "I.7.E.2.2a",
+    "baseline": "31fc14c plus preserved uncommitted E.2.2",
+    "scenarios": [
+      {
+        "name": "zero",
+        "status": "Measured empty formatter",
+        "rows": 0,
+        "before": {
+          "characters": 0,
+          "bytesUtf8": 0,
+          "incrementalCharacters": 0,
+          "estimatedTokens": 0
+        },
+        "after": {
+          "characters": 0,
+          "bytesUtf8": 0,
+          "incrementalCharacters": 0,
+          "estimatedTokens": 0
+        },
+        "savings": 0,
+        "percent": 0,
+        "fixedSchemaAndLegendCharacters": 0,
+        "dictionaryDefinitions": {},
+        "sourceAndIndependentReconstructionExact": true,
+        "runtime": {
+          "serializeBefore": {
+            "medianMs": 0.0003999999998995918,
+            "runs": 7
+          },
+          "serializeAfter": {
+            "medianMs": 0.0004000000000132786,
+            "runs": 7
+          },
+          "reconstructBefore": {
+            "medianMs": 0.002299999999991087,
+            "runs": 7
+          },
+          "reconstructAfter": {
+            "medianMs": 0.0008000000000265572,
+            "runs": 7
+          }
+        }
+      },
+      {
+        "name": "seven",
+        "status": "Measured existing diagnostic fixture",
+        "rows": 7,
+        "before": {
+          "characters": 11980,
+          "bytesUtf8": 11980,
+          "incrementalCharacters": 11981,
+          "estimatedTokens": 2995
+        },
+        "after": {
+          "characters": 8343,
+          "bytesUtf8": 8343,
+          "incrementalCharacters": 8344,
+          "estimatedTokens": 2086
+        },
+        "savings": 3637,
+        "percent": 30.358931552587645,
+        "fixedSchemaAndLegendCharacters": 3348,
+        "dictionaryDefinitions": {
+          "SS": 1,
+          "ST": 1,
+          "MF": 1,
+          "EX": 2,
+          "CP": 6,
+          "DG": 2,
+          "CX": 7,
+          "RS": 12,
+          "IP": 6,
+          "GP": 9,
+          "KP": 5,
+          "EL": 7,
+          "EV": 2,
+          "TR": 1,
+          "DS": 6,
+          "FC": 7,
+          "SO": 7,
+          "OC": 1,
+          "SN": 6
+        },
+        "sourceAndIndependentReconstructionExact": true,
+        "runtime": {
+          "serializeBefore": {
+            "medianMs": 0.14379999999994197,
+            "runs": 7
+          },
+          "serializeAfter": {
+            "medianMs": 0.3300000000000409,
+            "runs": 7
+          },
+          "reconstructBefore": {
+            "medianMs": 0.3186000000000604,
+            "runs": 7
+          },
+          "reconstructAfter": {
+            "medianMs": 0.33160000000009404,
+            "runs": 7
+          }
+        }
+      },
+      {
+        "name": "six",
+        "status": "Measured fixture projection",
+        "rows": 6,
+        "before": {
+          "characters": 10813,
+          "bytesUtf8": 10813,
+          "incrementalCharacters": 10814,
+          "estimatedTokens": 2704
+        },
+        "after": {
+          "characters": 7644,
+          "bytesUtf8": 7644,
+          "incrementalCharacters": 7645,
+          "estimatedTokens": 1911
+        },
+        "savings": 3169,
+        "percent": 29.307315268658098,
+        "fixedSchemaAndLegendCharacters": 3348,
+        "dictionaryDefinitions": {
+          "SS": 1,
+          "ST": 1,
+          "MF": 1,
+          "EX": 2,
+          "CP": 5,
+          "DG": 1,
+          "CX": 6,
+          "RS": 10,
+          "IP": 5,
+          "GP": 8,
+          "KP": 4,
+          "EL": 6,
+          "EV": 2,
+          "TR": 1,
+          "DS": 6,
+          "FC": 6,
+          "SO": 6,
+          "OC": 1,
+          "SN": 6
+        },
+        "sourceAndIndependentReconstructionExact": true,
+        "runtime": {
+          "serializeBefore": {
+            "medianMs": 0.043000000000006366,
+            "runs": 7
+          },
+          "serializeAfter": {
+            "medianMs": 0.14600000000007185,
+            "runs": 7
+          },
+          "reconstructBefore": {
+            "medianMs": 0.2397999999999456,
+            "runs": 7
+          },
+          "reconstructAfter": {
+            "medianMs": 0.35759999999993397,
+            "runs": 7
+          }
+        }
+      },
+      {
+        "name": "workout",
+        "status": "Modeled 18-set/6-exercise workout",
+        "rows": 18,
+        "before": {
+          "characters": 29355,
+          "bytesUtf8": 29355,
+          "incrementalCharacters": 29356,
+          "estimatedTokens": 7339
+        },
+        "after": {
+          "characters": 9841,
+          "bytesUtf8": 9841,
+          "incrementalCharacters": 9842,
+          "estimatedTokens": 2461
+        },
+        "savings": 19514,
+        "percent": 66.47589848407426,
+        "fixedSchemaAndLegendCharacters": 3348,
+        "dictionaryDefinitions": {
+          "SS": 1,
+          "ST": 6,
+          "MF": 1,
+          "EX": 1,
+          "CP": 3,
+          "DG": 1,
+          "CX": 3,
+          "RS": 6,
+          "IP": 3,
+          "GP": 5,
+          "KP": 2,
+          "EL": 3,
+          "EV": 6,
+          "TR": 1,
+          "DS": 3,
+          "FC": 6,
+          "SO": 6,
+          "OC": 6
+        },
+        "sourceAndIndependentReconstructionExact": true,
+        "runtime": {
+          "serializeBefore": {
+            "medianMs": 0.10020000000008622,
+            "runs": 7
+          },
+          "serializeAfter": {
+            "medianMs": 0.21069999999997435,
+            "runs": 7
+          },
+          "reconstructBefore": {
+            "medianMs": 0.348700000000008,
+            "runs": 7
+          },
+          "reconstructAfter": {
+            "medianMs": 0.5883000000000038,
+            "runs": 7
+          }
+        }
+      },
+      {
+        "name": "week",
+        "status": "Modeled 5-workout/90-set week",
+        "rows": 90,
+        "before": {
+          "characters": 130483,
+          "bytesUtf8": 130483,
+          "incrementalCharacters": 130484,
+          "estimatedTokens": 32621
+        },
+        "after": {
+          "characters": 21633,
+          "bytesUtf8": 21633,
+          "incrementalCharacters": 21634,
+          "estimatedTokens": 5409
+        },
+        "savings": 108850,
+        "percent": 83.42082876696581,
+        "fixedSchemaAndLegendCharacters": 3348,
+        "dictionaryDefinitions": {
+          "SS": 5,
+          "ST": 6,
+          "MF": 1,
+          "EX": 1,
+          "CP": 3,
+          "DG": 1,
+          "CX": 3,
+          "RS": 6,
+          "IP": 3,
+          "GP": 5,
+          "KP": 2,
+          "EL": 3,
+          "EV": 6,
+          "TR": 1,
+          "DS": 3,
+          "FC": 6,
+          "SO": 6,
+          "OC": 30
+        },
+        "sourceAndIndependentReconstructionExact": true,
+        "runtime": {
+          "serializeBefore": {
+            "medianMs": 0.5822999999999183,
+            "runs": 7
+          },
+          "serializeAfter": {
+            "medianMs": 1.1306000000000722,
+            "runs": 7
+          },
+          "reconstructBefore": {
+            "medianMs": 1.8747000000000753,
+            "runs": 7
+          },
+          "reconstructAfter": {
+            "medianMs": 2.0013999999999896,
+            "runs": 7
+          }
+        }
+      },
+      {
+        "name": "lookback",
+        "status": "Modeled 129-workout/2322-set lookback",
+        "rows": 2322,
+        "before": {
+          "characters": 3275393,
+          "bytesUtf8": 3275393,
+          "incrementalCharacters": 3275394,
+          "estimatedTokens": 818849
+        },
+        "after": {
+          "characters": 393107,
+          "bytesUtf8": 393107,
+          "incrementalCharacters": 393108,
+          "estimatedTokens": 98277
+        },
+        "savings": 2882286,
+        "percent": 87.99817304366225,
+        "fixedSchemaAndLegendCharacters": 3348,
+        "dictionaryDefinitions": {
+          "SS": 129,
+          "ST": 6,
+          "MF": 1,
+          "EX": 1,
+          "CP": 3,
+          "DG": 1,
+          "CX": 3,
+          "RS": 6,
+          "IP": 3,
+          "GP": 5,
+          "KP": 2,
+          "EL": 3,
+          "EV": 6,
+          "TR": 1,
+          "DS": 3,
+          "FC": 6,
+          "SO": 6,
+          "OC": 774
+        },
+        "sourceAndIndependentReconstructionExact": true,
+        "runtime": {
+          "serializeBefore": {
+            "medianMs": 68.21770000000015,
+            "runs": 7
+          },
+          "serializeAfter": {
+            "medianMs": 25.562200000000075,
+            "runs": 7
+          },
+          "reconstructBefore": {
+            "medianMs": 60.748499999999694,
+            "runs": 7
+          },
+          "reconstructAfter": {
+            "medianMs": 52.91010000000006,
+            "runs": 7
+          }
+        }
+      }
+    ],
+    "adversarial": {
+      "cases": 19,
+      "exact": true
+    },
+    "instructions": {
+      "before": {
+        "characters": 6171,
+        "bytesUtf8": 6171,
+        "incrementalCharacters": 6172,
+        "estimatedTokens": 1543
+      },
+      "after": {
+        "characters": 5431,
+        "bytesUtf8": 5431,
+        "incrementalCharacters": 5432,
+        "estimatedTokens": 1358
+      },
+      "savings": 740
+    },
+    "tokenMethod": "ceil(UTF-16 characters/4), estimate only; no model tokenizer installed",
+    "workloadAssumptions": {
+      "workoutsPerWeek": 5,
+      "setsPerWorkout": 18,
+      "exercisesPerWorkout": 6,
+      "ordinary": 12,
+      "productiveTechnique": 3,
+      "practice": 3,
+      "uuidLength": 36,
+      "addedHumanNotes": false,
+      "noScopeChange": true
+    },
+    "newCodec": "structured_compact_2",
+    "factualContractUnchanged": "structured_training_v1",
+    "countOrCharacterCap": false
+  },
+  "marginalCharactersPerAdditionalObservation": {
+    "range": "90 to 2322 rows, including growing session/occurrence dictionaries",
+    "before": 1409.0098566308243,
+    "after": 166.4310035842294
+  },
+  "handoffs": [
+    {
+      "name": "diagnostic",
+      "rows": 7,
+      "file": "C:\\Users\\jeffa\\AppData\\Local\\Temp\\ironforge-i7e22a-review\\consumer-diagnostic-chromium.txt",
+      "before": {
+        "characters": 38575,
+        "bytesUtf8": 38623,
+        "estimatedTokens": 9644
+      },
+      "after": {
+        "characters": 34198,
+        "bytesUtf8": 34246,
+        "estimatedTokens": 8550
+      },
+      "savings": 4377,
+      "percent": 11.346727154893065,
+      "source": "Actual persisted synthetic fixture through canonical Metrics/State/Report/Handoff.",
+      "currentInstructionFooter": true,
+      "independentReconstructionExact": true
+    },
+    {
+      "name": "representative",
+      "rows": 18,
+      "file": "C:\\Users\\jeffa\\AppData\\Local\\Temp\\ironforge-i7e22a-review\\consumer-representative-chromium.txt",
+      "before": {
+        "characters": 63130,
+        "bytesUtf8": 63250,
+        "estimatedTokens": 15783
+      },
+      "after": {
+        "characters": 44999,
+        "bytesUtf8": 45119,
+        "estimatedTokens": 11250
+      },
+      "savings": 18131,
+      "percent": 28.720101378108666,
+      "source": "Actual persisted synthetic fixture through canonical Metrics/State/Report/Handoff.",
+      "currentInstructionFooter": true,
+      "independentReconstructionExact": true
+    },
+    {
+      "name": "historical",
+      "rows": 18,
+      "file": "C:\\Users\\jeffa\\AppData\\Local\\Temp\\ironforge-i7e22a-review\\consumer-historical-chromium.txt",
+      "before": {
+        "characters": 118224,
+        "bytesUtf8": 118429,
+        "estimatedTokens": 29556
+      },
+      "after": {
+        "characters": 100069,
+        "bytesUtf8": 100274,
+        "estimatedTokens": 25018
+      },
+      "savings": 18155,
+      "percent": 15.356442008390852,
+      "source": "Actual full production backup restored in disposable DB plus 18 explicit synthetic light probe sets; all historical records preserved.",
+      "currentInstructionFooter": true,
+      "independentReconstructionExact": true
+    }
+  ],
+  "tests": {
+    "focused": {
+      "startTime": "2026-12-03T23:46:32.783Z",
+      "duration": 72967.971,
+      "expected": 6,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": []
+    },
+    "sizes": {
+      "startTime": "2026-12-04T00:19:10.824Z",
+      "duration": 34983.058,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": []
+    },
+    "gates": {
+      "startTime": "2026-12-03T23:41:10.242Z",
+      "duration": 28207.716999999997,
+      "expected": 8,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": []
+    },
+    "production": {
+      "startTime": "2026-12-04T00:19:10.826Z",
+      "duration": 24393.758,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": []
+    },
+    "importPR": {
+      "startTime": "2026-12-03T23:39:19.280Z",
+      "duration": 276061.91599999997,
+      "expected": 47,
+      "skipped": 0,
+      "unexpected": 1,
+      "flaky": 0,
+      "failures": [
+        {
+          "title": "normal Gym keypad recording completes and presents only committed ordinary awards",
+          "project": "chromium",
+          "errors": [
+            {
+              "location": {
+                "file": "C:\\Users\\jeffa\\Documents\\workout_pwa\\workout-pwa_v2_prs\\tests\\operational-personal-records.spec.ts",
+                "column": 3,
+                "line": 57
+              },
+              "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mundefined\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n\n  55 |   }\n  56 |   await page.getByLabel('Complete set', { exact: true }).first().click({ force: true });\n> 57 |   await expect.poll(() => page.evaluate(async () => (await (await import('/src/db.ts')).db.sets.get('bench'))?.completedAt)).toBeTruthy();\n     |   ^\n  58 |   await page.getByRole('button', { name: /Finish Session/i }).last().click();\n  59 |   await expect(page).toHaveURL(/\\/complete\\/gym/);\n  60 |   await expect(page.getByRole('heading', { name: 'PRs (quiet)' })).toBeVisible();\n    at C:\\Users\\jeffa\\Documents\\workout_pwa\\workout-pwa_v2_prs\\tests\\operational-personal-records.spec.ts:57:3"
+            }
+          ]
+        }
+      ]
+    },
+    "keypadRetry": {
+      "startTime": "2026-12-03T23:46:17.986Z",
+      "duration": 7722.979,
+      "expected": 1,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": []
+    },
+    "exportRegressions": {
+      "startTime": "2026-12-03T23:43:30.962Z",
+      "duration": 211615.833,
+      "expected": 228,
+      "skipped": 2,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": []
+    },
+    "frozen": {
+      "startTime": "2026-12-03T23:43:17.110Z",
+      "duration": 586039.0020000001,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": []
+    },
+    "consumer": {
+      "startTime": "2026-12-04T00:01:17.652Z",
+      "duration": 242503.79200000002,
+      "expected": 5,
+      "skipped": 0,
+      "unexpected": 1,
+      "flaky": 0,
+      "failures": [
+        {
+          "title": "complete historical consumer handoff uses the actual persisted pipeline",
+          "project": "iphone",
+          "errors": [
+            {
+              "message": "\u001b[31mTest timeout of 180000ms exceeded.\u001b[39m"
+            },
+            {
+              "location": {
+                "file": "C:\\Users\\jeffa\\Documents\\workout_pwa\\workout-pwa_v2_prs\\tests\\structured-coach-compact.spec.ts",
+                "column": 29,
+                "line": 52
+              },
+              "message": "Error: page.evaluate: Test timeout of 180000ms exceeded.\n\n  50 |   await page.route('**/__consumer', r => r.fulfill({ contentType: 'text/html', body: 'Disposable consumer acceptance database' }));\n  51 |   await page.goto('/__consumer');\n> 52 |   const result = await page.evaluate(async ({ backup, now, historicalFixture }) => {\n     |                             ^\n  53 |     const { db } = await import('/src/db.ts');\n  54 |     const repo = await import('/src/domain/sets/trainingIntentRepository.ts');\n  55 |     const { canonicalTrainingExerciseId } = await import('/src/domain/sets/persistedTrainingIntent.ts');\n    at C:\\Users\\jeffa\\Documents\\workout_pwa\\workout-pwa_v2_prs\\tests\\structured-coach-compact.spec.ts:52:29"
+            }
+          ]
+        }
+      ]
+    },
+    "consumerBaseline": {
+      "startTime": "2026-12-04T00:00:37.770Z",
+      "duration": 182352.353,
+      "expected": 0,
+      "skipped": 0,
+      "unexpected": 1,
+      "flaky": 0,
+      "failures": [
+        {
+          "title": "complete historical consumer handoff uses the actual persisted pipeline",
+          "project": "iphone",
+          "errors": [
+            {
+              "message": "\u001b[31mTest timeout of 180000ms exceeded.\u001b[39m"
+            },
+            {
+              "location": {
+                "file": "C:\\Users\\jeffa\\Documents\\workout_pwa\\workout-pwa_v2_prs\\tests\\structured-coach-compact.spec.ts",
+                "column": 29,
+                "line": 52
+              },
+              "message": "Error: page.evaluate: Test timeout of 180000ms exceeded.\n\n  50 |   await page.route('**/__consumer', r => r.fulfill({ contentType: 'text/html', body: 'Disposable consumer acceptance database' }));\n  51 |   await page.goto('/__consumer');\n> 52 |   const result = await page.evaluate(async ({ backup, now, historicalFixture }) => {\n     |                             ^\n  53 |     const { db } = await import('/src/db.ts');\n  54 |     const repo = await import('/src/domain/sets/trainingIntentRepository.ts');\n  55 |     const { canonicalTrainingExerciseId } = await import('/src/domain/sets/persistedTrainingIntent.ts');\n    at C:\\Users\\jeffa\\Documents\\workout_pwa\\workout-pwa_v2_prs\\tests\\structured-coach-compact.spec.ts:52:29"
+            }
+          ]
+        }
+      ]
+    },
+    "codecFinal": {
+      "startTime": "2026-12-04T00:15:38.266Z",
+      "duration": 17075.75,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": []
+    },
+    "contractFinal": {
+      "startTime": "2026-12-04T00:07:00.692Z",
+      "duration": 7054.422999999999,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": []
+    },
+    "currentRoundtrip": {
+      "startTime": "2026-12-04T00:08:41.956Z",
+      "duration": 48011.196,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": []
+    }
+  },
+  "frozen": {
+    "chromium": {
+      "entireAuditExactToE22": true,
+      "recordsUnchanged": true,
+      "historicalPRs": 223,
+      "internalExposureWindows": 6,
+      "strengthHistoryWeeks": 52,
+      "newHistoricalMetadata": 0
+    },
+    "iphone": {
+      "entireAuditExactToE22": true,
+      "recordsUnchanged": true,
+      "historicalPRs": 223,
+      "internalExposureWindows": 6,
+      "strengthHistoryWeeks": 52,
+      "newHistoricalMetadata": 0
+    }
+  },
+  "typeScript": {
+    "baseline": 230,
+    "current": 230,
+    "normalizedDiagnosticMultisetExact": true,
+    "introduced": [],
+    "removed": []
+  },
+  "sourceInvariance": [
+    "src/db.ts",
+    "src/dbBackup.ts",
+    "src/prs.ts",
+    "src/finalizeSession.ts",
+    "src/domain/sets/canonicalPerformedTrainingContext.ts",
+    "src/domain/sets/persistedTrainingIntent.ts",
+    "src/domain/sets/trainingIntentRepository.ts",
+    "src/domain/sets/techniqueTrainingContract.ts",
+    "src/domain/sets/personalRecordEligibility.ts",
+    "src/domain/strength/strengthSignalIntentEligibility.ts",
+    "src/domain/strength/comparableTrainingContext.ts",
+    "src/domain/training/trainingExposureContext.ts",
+    "src/domain/training/trainingExposureEvidence.ts",
+    "src/domain/training/trainingExposureComparisons.ts",
+    "src/lib/coachReport/dailyTrainingExposure.ts",
+    "src/lib/coachReport/compactExposureTables.ts",
+    "src/domain/coaching/recentSessionNotes.ts",
+    "src/domain/coaching/aiCoachingProtocol.ts",
+    "src/domain/coaching/gymCoachHandoff.ts",
+    "src/domain/import/ironForgeFormattingHelp.ts",
+    "src/lib/clipboard/copyTextToClipboard.ts",
+    "src/pages/GymPage.tsx",
+    "src/pages/PasteWorkoutPage.tsx"
+  ],
+  "build": {
+    "passed": true,
+    "withViteE2E1": true,
+    "isolatedInstructionMarkerAbsent": true,
+    "actualProductionBrowserTestsPassed": true,
+    "log": "coverage/i7e22a-build-final.txt"
+  },
+  "whitespacePassed": true,
+  "consumerAcceptance": {
+    "existingCompactExposure": "User reports successful actual production Gym Coach interpretation of representative compact exposure references, classification inheritance, comparisons and missing/zero distinctions.",
+    "actualStructuredEvidence": "Tests 1, 2 and 3 passed per user; Test 3 confirms full historical structured handoff interpretation and practical coaching benefit.",
+    "actualV2Return": "Test 4 PASSED: user-confirmed original UTF-8 response parsed, explicitly bound and transactionally imported in disposable Chromium and iPhone WebKit databases; exact facts, rollback/retry, PR/session evidence and duplicate refusal verified.",
+    "physicalIphonePasteSubmit": "Outstanding; browser emulation does not establish native composer capacity",
+    "productionActivation": "Disabled; E.3 approval still required"
+  },
+  "verificationFindings": {
+    "intermittentKeypad": "One initial Chromium completion-poll timeout; unchanged isolated rerun passed. No Gym/finalization source or timeout changed.",
+    "historicalConsumerWebKit": "180-second full-history consumer preparation exceeded its budget; compare preserved pre-optimization E.2.2 modules in the same fixture. This is separate from successful complete frozen WebKit audit and successful representative/large-codec WebKit checks.",
+    "noTimeoutsExtended": true,
+    "initialCustomLoader": "Replaced with supported restore API; dataset fixtures now have separate browser contexts to avoid module-cache contamination.",
+    "knownSkipped": "Two existing opt-in private compact-production regression cases; full private frozen audit ran separately."
+  },
+  "limitations": [
+    "Output remains linear in observations and unique factual values; no record or character cap.",
+    "The full modeled structured section still exceeds 390000 characters; mobile capacity cannot be guaranteed.",
+    "Small diagnostic fixtures pay a larger explicit schema legend; full-history canonical preparation performance is not redesigned here.",
+    "Known-cohort/assisted awards and duration/distance PR categories remain unsupported."
+  ],
+  "privateArtifacts": "C:\\Users\\jeffa\\AppData\\Local\\Temp\\ironforge-i7e22a-review",
+  "committed": false,
+  "merged": false,
+  "pushed": false,
+  "deployed": false,
+  "productionActivated": false,
+  "consumerFollowup": {
+    "report": "docs/coach-consumer-test4.txt",
+    "evidence": "C:\\Users\\jeffa\\AppData\\Local\\Temp\\ironforge-i7e22a-review\\probe-aggregate-comparison.json",
+    "zeroLoadBothEnginesPassed": true,
+    "legendCorrection": "Training Exposure compact format is section-local; projected rows, not the complete historical exercise population. No factual fields changed.",
+    "test4": "tests/coach-consumer-test4.spec.ts",
+    "historicalTest4Handoff": {
+      "file": "C:\\Users\\jeffa\\AppData\\Local\\Temp\\ironforge-i7e22a-review\\test4-historical-handoff.txt",
+      "characters": 100040,
+      "changeFromAcceptedTest3": -29
+    },
+    "productionActivation": false
+  },
+  "actualTest4": {
+    "report": "docs/verification/i7e22a-test4-actual.json",
+    "status": "Passed",
+    "sha256": "DFC87B356647DDBEA488AE9138A3139D92B92C67425A997D4136F557D85A3CC8",
+    "previewPassedBothEngines": true,
+    "exactFactsPassed": true,
+    "importExecuted": true,
+    "rollbackRetryDuplicatePassedBothEngines": true,
+    "normalApplicationDatabaseTouched": false
+  }
+}

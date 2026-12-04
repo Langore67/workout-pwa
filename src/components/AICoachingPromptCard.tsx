@@ -10,7 +10,7 @@ import {
   resetAICoachingProtocol,
   setAICoachingProtocol,
 } from "../domain/coaching/aiCoachingProtocol";
-import { IRONFORGE_HANDOFF_RETURN_INSTRUCTIONS } from "../domain/import/ironForgeFormattingHelp";
+import { getGymCoachReturnInstructions } from '../domain/coaching/isolatedWorkoutReturnInstructions';
 import { copyTextToClipboard } from "../lib/clipboard/copyTextToClipboard";
 
 export type AICoachingPromptCardProps = {
@@ -59,7 +59,7 @@ export function AICoachingPromptCard({
       todayIntent,
       sessionSpecificNote: sessionNote,
       coachExportText,
-      workoutReturnInstructions: IRONFORGE_HANDOFF_RETURN_INSTRUCTIONS,
+      workoutReturnInstructions: getGymCoachReturnInstructions(),
     });
   }, [coachExportText, instructions, sessionNote, todayIntent]);
 

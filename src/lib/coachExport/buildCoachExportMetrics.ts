@@ -75,6 +75,7 @@ import {
 } from "../../domain/schedule/weeklyTrainingSchedule";
 import { buildTrainingExposureContext } from "../../domain/training/trainingExposureContext";
 import { buildTrainingExposureEvidence } from '../../domain/training/trainingExposureEvidence';
+import { buildStructuredTrainingEvidence } from './structuredTrainingEvidence';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const HEIGHT_META_KEY = "profile.heightIn";
@@ -703,8 +704,11 @@ export async function buildCoachExportMetrics(): Promise<CoachExportMetrics> {
     bodyComp: coachBodyComp,
   });
 
+  const trainingExposureEvidence = buildTrainingExposureEvidence({ sessions, sets, tracks, exercises, sessionItems, asOf: generatedAt });
+  const structuredTrainingEvidence = buildStructuredTrainingEvidence({ sessions, sets, tracks, exercises, sessionItems, asOf: generatedAt }, trainingExposureEvidence, recentSessionNoteEvidence);
   const metrics: CoachExportMetrics = {
-    trainingExposureEvidence: buildTrainingExposureEvidence({ sessions, sets, tracks, exercises, sessionItems, asOf: generatedAt }),
+    trainingExposureEvidence,
+    ...(structuredTrainingEvidence ? { structuredTrainingEvidence } : {}),
     generatedAt,
     currentPhase,
     bodyComp,

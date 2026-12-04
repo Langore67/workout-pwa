@@ -1,13 +1,15 @@
-IronForge Coach Export format 2 — daily scope I.7.E.2.1a
+IronForge Coach Export format 2 — daily scope I.7.E.2.1a; isolated structured extension E.2.2
 
 Scope and interpretation
 Each export is independent. No external dictionary, program or prior export is
 needed. Current assessment, body, aggregate strength, comparable strength, anchors,
 goals, progression, cardio, programming, raw observations and Methods remain literal
-prose in their existing sections. Only Training Exposure's tables and shared
-classification definitions use the rules below. The export announces format 2
-inside that section. This is an EXPORT representation version, not IF Workout
-Format Version 2. Workout return instructions remain Version 1.
+prose in their existing sections. Training Exposure's tables and shared
+classification definitions use the rules below. That section announces Training
+Exposure compact format: 2. Other sections use their own declared formats,
+including the isolated structured_compact_2 extension documented below. These are
+export representation versions, not IF Workout Format Version 2. Public workout
+return instructions remain V1; only the isolated DEV/E2E contract uses V2.
 
 Factual counts are evidence, not adequacy targets or prescriptions. Aggregate
 Strength Signal direction is not direct same-exercise capability change. Missing
@@ -201,3 +203,120 @@ Outside Training Exposure, full text equality is required. JSON property order a
 are presentation only; their original whitespace/order is not reconstructed.
 All retained field meanings and displayed evidence remain recoverable. The decoder
 is a verification tool, not a prerequisite for Gym Coach operation.
+
+Isolated structured_training_v1 extension — I.7.E.2.2
+Only DEV && VITE_E2E=1 emits this extension or selects V2 return instructions.
+There is one shared existing V2 capability, not an additional export/award toggle.
+Absent Vite metadata fails closed. Production and metadata-free frozen exports do
+not gain a structured block. Saved user coaching instructions remain unchanged.
+
+The single 'Structured completed observations' table follows Training Exposure's
+existing tables, before Aerobic Base Exposure. It adds explicit factual detail,
+not a second exposure population or summary. Its header declares version, generatedAt
+and scope=daily_5_windows_current_and_previous. Select only explicitly structured
+sets in nondeleted completed sessions, using set.completedAt or session.endedAt for
+the exact union of retained canonical current/previous boundaries. Keep incomplete,
+invalid and excluded structured rows as diagnostics. Do not infer legacy intent or
+rename/resolve identities from prose. Deleted, future, uncompleted-session and
+out-of-scope records are absent; there is no ranking, cap or all-time detail export.
+
+Wire revision structured_compact_2 - I.7.E.2.2a
+The factual contract remains structured_training_v1; the header additionally declares
+encoding=structured_compact_2. This distinguishes it from the earlier named-JSON
+encoding. The export itself includes every schema and rule below, so no external
+schema, software, previous export or implicit defaults are required by Gym Coach.
+
+Columns: Set ID | Session ref | Identity ref | Completed at ms | Measurement |
+Context ref | Eligibility ref | Exposure event | Provenance | Raw observation refs.
+Cells are JSON, except bare session/identity/eligibility references. Dictionary
+references are local, case-sensitive PREFIX+integer names. Definitions use exact
+encoded values and deterministic first-encounter order; Map lookup avoids scanning
+all prior definitions. All references are included. Pipes inside JSON are escaped
+as \u007c; Unicode, quotes, multiline strings and backslashes keep JSON semantics.
+Null, absent properties, zero and explicit unknown/unspecified remain distinct.
+
+Each definition with an ordered schema is a JSON array with these named positions:
+SS session: id, name, startedAt, endedAt, endedAtIso.
+ST identity: trackId, sourceExerciseId, canonicalExerciseId, exerciseName,
+  trackingMode, metricMode.
+MF: literal array of present measurement field names. Measurement cell:
+  [MFref,...matching literal values]. There is no padding or missing=zero rule.
+EX: literal execution standard, including invalid/null values when recorded.
+CP: literal effective dimension provenance object. DG: literal diagnostic issues.
+RS: literal ordered reasons array, including repeats. These dictionaries share
+  values, not evidence populations or decisions.
+CX context: source, state, objective, exposure, EXref, CPref, DGref; null context
+  stays null. It does not contain per-observation event identities or times.
+IP intent: qualifyingExposure, ordinaryStrengthComparison, RSref; null stays null.
+GP candidate: eligible, RSref. KP cohort support: compatible, RSref.
+EL eligibility: IPref, strengthSignalMeasurementCandidateGPref, comparisonGroup,
+  prCandidateGPref, prCohortSupportKPref, loadMeaning. The named slots preserve the
+  independent analytical meanings even when their literal decisions share GP/RS.
+EV event classification: kind, canonicalExerciseId. Exposure event cell: null or
+  [EVref,at]. Exactly one array element explicitly means at equals THIS row's
+  Completed at ms; a second element is the literal at, including zero/null.
+TR: literal frozen track context. DS: literal frozen designation; only an existing
+  executionStandard property becomes an EXref. Absent fields stay absent, invalid
+  primitive/array/object shapes stay invalid, and null stays null.
+FC frozen snapshot context: exerciseId, setType, TRref, performedExerciseDSref,
+  setOverrideDSref. SO snapshot operation: operation, FCref. OC: literal occurrenceId.
+Provenance cell: [OCref,createdAt,snapshot]. Snapshot is null or [SOref,capturedAt].
+  Exactly one snapshot-array element explicitly means capturedAt equals THIS row's
+  Completed at ms. Otherwise its second element is the literal capturedAt. These
+  equality references are emitted only after exact value equality, never guessed
+  from session dates or current defaults. The operation and frozen context remain
+  independently referenced. Missing/null snapshot is never a current default.
+SN: source evidenceId, 1-based Recent Session Observations entry (null if unresolved).
+  The last column preserves the ordered SN references, including distinct source
+  identities with identical wording. Entry lookup keeps first matching source ID,
+  as before. No human text is repeated or removed.
+
+Reconstruction expands the row SS/ST, measurement MF, CX and EL definitions;
+expands independent IP/GP/KP/RS/EX/CP/DG fields into their original names; rebuilds
+exposureEvent from EV and the explicit time rule; rebuilds provenance and snapshot
+through OC/SO/FC/TR/DS/EX; then restores source evidenceIds through SN. Every set
+remains a separate row. Shared values never merge identities, populations or
+comparisons. Unresolved source IDs and diagnostic reasons remain literal.
+
+measurement preserves stored weight (external lb/assistance), reps, seconds, distance,
+distanceUnit, RIR and stored setType only when present. Missing load is not 0. No
+effective bodyweight, fabricated reps or assisted-load reversal is introduced.
+loadMeaning delegates to the existing E.1 measurement helper; only its TypeScript
+argument was narrowed to the fields actually read. Its behavior is unchanged.
+
+context.source/state/objective/exposure/executionStandard/provenance/issues come
+from canonical completed-context resolution. Frozen context wins over prospective
+defaults; invalid metadata remains invalid, never silent legacy eligibility.
+eligibility.intent holds canonical qualifyingExposure/ordinaryStrengthComparison
+candidate dispositions and reasons. exposureEvent is actual existing canonical
+event admission (kind/time/canonical ID), or null. strengthSignalMeasurementCandidate
+is the existing consumer's eligible/reasons result, not proof of scored inclusion,
+benchmark support or progression. comparisonGroup is the existing group key, not a
+pairwise comparison: canonical exercise identity must match before comparing it.
+Existing comparable evidence and metric-specific requirements remain authoritative.
+Unknown/unknown execution is unverified; known/unknown and differing cohorts do
+not compare; the same recorded cohort does not prove execution quality.
+
+prCandidate and prCohortSupport reproduce the existing PR-specific candidate/cohort
+decisions. They are not proposed/committed awards or metric-source validation. The
+export does not run PR recomputation or reconciliation. Existing source requirements
+remain explicit and are checked by the transactional PR service during commit.
+Known-cohort/structured assisted awards and duration/distance categories stay
+unsupported. Routine technique/practice exclusion is expected, not a per-set warning.
+
+The final column is a JSON array of SNn references. Each SNn gives source evidenceId
+and 1-based entry in the already-rendered Recent Session Observations section;
+count observations, not multiline text lines. entry=null means unavailable in that
+supplied report. Empty references do not prove no historical notes. The existing
+21-day raw-note selection, ordering, text and distinct equal-worded observations
+remain unchanged. Source rows do not extend that human-note window. Human text is
+not encoded as structured intent. The independent test reader reconstructs the
+factual object by expanding the documented compact dictionaries and restoring source evidenceIds; a separate
+check verifies every SN ordinal against the report's actual ordered observations.
+
+The existing format-2 exposure decoder still reconstructs the exact five-window
+projection independently. This extension does not remove internal ALL support.
+Public V1 return grammar and saved protocol persistence are unaffected. Isolated
+V2 examples/instructions are tested with the actual parser and explicit compatible
+bindings. Automated fixture round trips do not verify actual Gym Coach behavior
+or native iPhone ChatGPT paste-and-submit capacity; both remain acceptance gates.

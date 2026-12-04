@@ -1,0 +1,159 @@
+{
+  "slice": "I.7.E.2.2a consumer acceptance follow-up",
+  "date": "2026-12-03",
+  "baseline": {
+    "branch": "feature/coach-export-tightening",
+    "head": "31fc14c",
+    "preservedUncommittedE22AndE22a": true
+  },
+  "actualConsumer": {
+    "tests1to3": "Passed, user-reported actual Gym Coach acceptance",
+    "test4": "Prepared; actual response not yet supplied",
+    "physicalIphonePasteSubmit": "Not independently confirmed",
+    "architecture": "No additional slice recommended"
+  },
+  "probeComparison": {
+    "file": "C:\\Users\\jeffa\\AppData\\Local\\Temp/ironforge-i7e22a-review/probe-aggregate-comparison.json",
+    "strengthSignalUnchanged": true,
+    "current": 5.328475006325869,
+    "prior": 9.764967901141615,
+    "delta": -4.436492894815746,
+    "expectedAddedQualifying": 12,
+    "expectedAddedControl": 6,
+    "previousPeriodsUnchanged": true,
+    "oldRawObservations": {
+      "count": 14,
+      "characters": 23848,
+      "exact": true
+    },
+    "aggregateInvarianceClaimed": false,
+    "reason": "Different dataset: additional synthetic completed session changes exposure, recency and diagnostic context."
+  },
+  "zeroLoad": {
+    "bothEnginesPassed": true,
+    "zeroEffectiveLoadNotScored": true,
+    "positiveExistingPRsPreserved": true,
+    "noZeroE1RMAward": true,
+    "acceptedFirstRecordException": "Zero raw-load weight/volume initialization preserved; bodyweight zero external load can have positive effective resistance.",
+    "policyOrFormulaChanged": false
+  },
+  "legend": {
+    "replacements": 2,
+    "characterDelta": -29,
+    "otherFrozenCharactersExact": true,
+    "bareExport": 76615,
+    "copied": 76641,
+    "publicHandoff": 79153,
+    "isolatedFrozenHandoff": 83688,
+    "correctedHistoricalConsumerHandoff": 100040
+  },
+  "test4": {
+    "spec": "tests/coach-consumer-test4.spec.ts",
+    "fixture": "tests/fixtures/coach-consumer-test4.ts",
+    "prompt": "C:\\Users\\jeffa\\AppData\\Local\\Temp/ironforge-i7e22a-review/test4-prompt.txt",
+    "bindings": "C:\\Users\\jeffa\\AppData\\Local\\Temp/ironforge-i7e22a-review/test4-bindings.json",
+    "actualResponseSupplied": false,
+    "calibrationIsNotActualConsumerVerification": true,
+    "previewChecks": "Actual parser, all measurements/notes/absence, objective/exposure/override/cohort reset, explicit bindings, all-table read-only equality",
+    "commitChecks": "Facts validated before import; inject session.prsJson failure after PR writes; all-table rollback; successful retry; 12 completed snapshots/factual reconstruction; bench-only committed awards 150x8/1200/190; session evidence; duplicate refusal",
+    "disposableBrowserContextsOnly": true
+  },
+  "verification": {
+    "runs": [
+      {
+        "file": "coverage/i7e22a-zero-load-tests.json",
+        "stats": {
+          "startTime": "2026-12-04T00:45:31.599Z",
+          "duration": 10691.556,
+          "expected": 2,
+          "skipped": 0,
+          "unexpected": 0,
+          "flaky": 0
+        }
+      },
+      {
+        "file": "coverage/i7e22a-test4-calibration-final-tests.json",
+        "stats": {
+          "startTime": "2026-12-04T00:55:11.140Z",
+          "duration": 17354.375999999997,
+          "expected": 2,
+          "skipped": 0,
+          "unexpected": 0,
+          "flaky": 0
+        }
+      },
+      {
+        "file": "coverage/i7e22a-test4-preview-calibration-tests.json",
+        "stats": {
+          "startTime": "2026-12-04T00:54:29.567Z",
+          "duration": 6460.968,
+          "expected": 2,
+          "skipped": 0,
+          "unexpected": 0,
+          "flaky": 0
+        }
+      },
+      {
+        "file": "coverage/i7e22a-legend-final-tests.json",
+        "stats": {
+          "startTime": "2026-12-04T00:51:20.016Z",
+          "duration": 61201.9,
+          "expected": 4,
+          "skipped": 0,
+          "unexpected": 0,
+          "flaky": 0
+        }
+      },
+      {
+        "file": "coverage/i7e22a-consumer-production-tests.json",
+        "stats": {
+          "startTime": "2026-12-04T00:52:08.170Z",
+          "duration": 14717.291,
+          "expected": 2,
+          "skipped": 0,
+          "unexpected": 0,
+          "flaky": 0
+        }
+      }
+    ],
+    "mixedMeasurementIndependentDecoder": {
+      "passedBothEngines": true,
+      "run": "coverage/i7e22a-legend-tests.json",
+      "note": "That first combined run also had two obsolete literal-legend expectations; both corrected only for authorized replacements and rerun green in legend-final."
+    },
+    "productionBuildPassedWithViteE2E1": true,
+    "productionBrowserGatesPassed": true,
+    "typeScript": {
+      "baseline": 230,
+      "current": 230,
+      "normalizedMultisetExact": true
+    },
+    "whitespacePassed": true,
+    "backupHashBefore": "2FD4B08B5A22A58D7A4924A7FBCF74F87E223044B38F84E154632CA813739B39",
+    "backupHashAfter": "2FD4B08B5A22A58D7A4924A7FBCF74F87E223044B38F84E154632CA813739B39",
+    "completeHistoricalAudit": "Reused prior E22a two-engine frozen invariance, not rerun for the two-string legend change; canonical calculations, database and PR service sources untouched in follow-up.",
+    "baselineLimits": "Existing WebKit full-history preparation timeout and native clipboard permission limitation remain separate from passed focused checks."
+  },
+  "filesChangedInFollowup": [
+    "src/lib/coachReport/compactExposureTables.ts",
+    "tests/helpers/expandCompactExposureTables.ts",
+    "tests/structured-coach-export-size.spec.ts",
+    "tests/structured-coach-handoff.spec.ts",
+    "tests/coach-consumer-test4.spec.ts",
+    "tests/fixtures/coach-consumer-test4.ts",
+    "scripts/reconcile-i7e22a-consumer.mjs",
+    "docs/coach-consumer-test4.txt",
+    "docs/coach-export-compact-format-reference.txt",
+    "docs/technique-coach-handoff-optimization.txt",
+    "docs/verification/i7e22a-summary.json",
+    "docs/verification/i7e22a-consumer-followup.json"
+  ],
+  "deferredE23": [
+    "Candidate versus admitted/scored/awarded terminology",
+    "Reference and diagnostic reading aids",
+    "Synthetic context/recency versus historical benchmark distinction"
+  ],
+  "committed": false,
+  "deployed": false,
+  "productionActivated": false
+}

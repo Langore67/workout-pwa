@@ -131,6 +131,7 @@ export type CoachStateExport = {
 };
 
 export type CoachState = {
+  structuredTrainingEvidence?: CoachExportMetrics['structuredTrainingEvidence'];
   generatedAt: number | string;
   snapshot: CoachStateSnapshot;
   body: CoachStateBody;

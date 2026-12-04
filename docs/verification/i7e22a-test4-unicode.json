@@ -1,0 +1,64 @@
+{
+  "savedResponse": {
+    "file": "C:\\Users\\jeffa\\AppData\\Local\\Temp\\ironforge-i7e22a-review\\test4-actual-response.txt",
+    "sha256": "3aefde4f722ae10ab6f3d2bce1aacc4347cfa90973f6634f0acb3882d9f60793",
+    "validUtf8": true,
+    "ordinarySetLine": "work 145x8 @2 | Confirmed ordinary é",
+    "noteTailCodepoints": [
+      "U+0061",
+      "U+0072",
+      "U+0079",
+      "U+0020",
+      "U+00E9"
+    ],
+    "hasU1F642": false,
+    "hasEmojiUtf8Bytes": false,
+    "replacementCharacters": 0
+  },
+  "currentReceivedMessageInspection": {
+    "ordinarySetLineAsVisible": "work 145x8 @2 | Confirmed ordinary é",
+    "tailCodepoints": [
+      "U+0061",
+      "U+0072",
+      "U+0079",
+      "U+0020",
+      "U+00E9"
+    ],
+    "hasU1F642": false,
+    "note": "The supplied U+1F642 bullet is blank in the assistant-visible message too. This records visible message content, not raw transport telemetry.",
+    "captureMethod": "UTF-8 script file; no PowerShell stdin pipeline"
+  },
+  "separateCanary": {
+    "file": "C:\\Users\\jeffa\\AppData\\Local\\Temp\\ironforge-i7e22a-review\\unicode-file-writing-canary.txt",
+    "exactRoundTrip": true,
+    "suffixCodepoints": [
+      "U+00E9",
+      "U+1F642"
+    ],
+    "suffixUtf8Hex": "c3a9f09f9982",
+    "doesNotModifyWorkout": true,
+    "powerShellUtf8ReadPassed": true
+  },
+  "harnessRerun": false,
+  "importExecuted": false,
+  "investigationCaveat": "PowerShell native stdin piping separately substituted a literal U+00E9 with ?. This occurred in an audit-only command, not in the original UTF-8 response capture. The audit transcription was repeated through a UTF-8 script file. The workout file remains unchanged.",
+  "nativePowerShellPipe": {
+    "encoding": "us-ascii",
+    "observedCanaryCodepoints": [
+      "U+003F",
+      "U+003F",
+      "U+003F"
+    ],
+    "usedForOriginalWorkoutCapture": false
+  },
+  "clipboard": "Current clipboard is not the IF Workout; unrelated contents were not saved or displayed.",
+  "nextStep": "Capture the original Gym Coach code block directly from the Windows clipboard using capture-test4-clipboard.ps1. It refuses a missing emoji before writing and performs no repair or import.",
+  "resolution": {
+    "originalClipboardCapturePassed": true,
+    "sha256": "DFC87B356647DDBEA488AE9138A3139D92B92C67425A997D4136F557D85A3CC8",
+    "expectedSuffixPreserved": true,
+    "actualTest4": "Passed both preview and transactional import engines",
+    "report": "docs/verification/i7e22a-test4-actual.json",
+    "originalResponseManuallyRepaired": false
+  }
+}
