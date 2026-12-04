@@ -97,7 +97,7 @@ test('classification, provenance, laterality, exact-boundary information and foc
   await expect(page.getByRole('img', { name: /Distribution of 7 qualifying sets/ })).toBeVisible();
   await expect(page.getByTestId('exposure-broad-limitation')).toHaveText('Current period contains 1 broad-only set, limiting movement-pattern comparisons.');
   await expect(page.getByTestId('exposure-summary-sessions')).toContainText('Strength sessions');
-  await expect(page.getByTestId('exposure-summary-sets')).toContainText('Working sets');
+  await expect(page.getByTestId('exposure-summary-sets')).toContainText('Qualifying sets');
   await expect(page.getByTestId('exposure-summary-controls')).toContainText('Control sets');
   await expect(page.locator('.exposure-separate')).not.toContainText('Control sets');
   await expect(page.getByTestId('exposure-movement-anti_rotation')).toContainText('Anti-rotation');

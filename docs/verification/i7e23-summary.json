@@ -1,0 +1,3632 @@
+{
+  "slice": "I.7.E.2.3.1",
+  "baseline": {
+    "commit": "eed2da925beac863ad95c6e9ff81dd67f1816b0f",
+    "mainCleanAndFetchedSynchronizedAtStart": true,
+    "branch": "feature/i7-e23-presentation"
+  },
+  "committed": false,
+  "pushed": false,
+  "merged": false,
+  "deployed": false,
+  "productionActivated": false,
+  "tests": {
+    "focused": {
+      "source": "coverage/i7e23-focused-final-tests.json",
+      "startTime": "2026-12-04T11:13:06.054Z",
+      "duration": 260811.287,
+      "expected": 62,
+      "skipped": 2,
+      "unexpected": 2,
+      "flaky": 0,
+      "failures": [
+        {
+          "title": "contextual help stays outside copied evidence and fits mobile widths",
+          "project": "iphone",
+          "status": "unexpected",
+          "errors": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m320\u001b[39m\nReceived: \u001b[31m390\u001b[39m\n\n  122 |   for (const width of [320, 390]) {\n  123 |     await page.setViewportSize({ width, height: 844 });\n> 124 |     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);\n      |                                                                             ^\n  125 |     await page.screenshot({ path: `${DIR}/help-${width}-${info.project.name}.png`, fullPage: true });\n  126 |   }\n  127 |   const summary = help.locator('summary');\n    at C:\\Users\\jeffa\\Documents\\workout_pwa\\workout-pwa_v2_prs\\tests\\presentation-e23.spec.ts:124:77"
+          ]
+        },
+        {
+          "title": "Gym prospective objective, completed snapshots, reload and supported ordinary PR awards",
+          "project": "iphone",
+          "status": "unexpected",
+          "errors": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mundefined\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n\n  30 |   const control=page.getByTestId('training-intent:rdl-track');\n  31 |   await control.getByLabel('Default for future sets',{exact:true}).selectOption('ordinary');\n> 32 |   for(let i=0;i<2;i++){await page.getByLabel('Complete set',{exact:true}).nth(i).click({force:true});await expect.poll(async()=>(await intentRows(page))[i].set.completedAt).toBeTruthy();}\n     |                                                                                                      ^\n  33 |   await control.getByLabel('Default for future sets',{exact:true}).selectOption('technique');\n  34 |   for(let i=2;i<4;i++){await page.getByLabel('Complete set',{exact:true}).nth(i).click({force:true});await expect.poll(async()=>(await intentRows(page))[i].set.completedAt).toBeTruthy();}\n  35 |   await page.reload();\n    at C:\\Users\\jeffa\\Documents\\workout_pwa\\workout-pwa_v2_prs\\tests\\technique-recording-workflow.spec.ts:32:102"
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "title": "normal Gym keypad recording completes and presents only committed ordinary awards",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "normal V2 commit awards, duplicate refusal, equal observations and literal restore",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "gym failures roll back complete DB state and permit retry",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "import failures roll back complete DB state and permit retry",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "overlapping normal finish and import requests serialize without duplicate evidence",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "normal import retains explicit limitation reasons and independent metric awards",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "normal workflows preserve independent load volume e1RM comparisons and cap",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "normal Gym technique completion displays no ordinary award",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "normal Gym known-cohort completion displays no ordinary award",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "normal Gym missing-source completion displays no ordinary award",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "normal mixed Gym completion awards legacy and ordinary while snapshots exclude technique practice warmup",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "failed normal Gym finish stays open without PR presentation and can retry",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "normal Gym keypad recording completes and presents only committed ordinary awards",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "normal V2 commit awards, duplicate refusal, equal observations and literal restore",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "gym failures roll back complete DB state and permit retry",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "import failures roll back complete DB state and permit retry",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "overlapping normal finish and import requests serialize without duplicate evidence",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "normal import retains explicit limitation reasons and independent metric awards",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "normal workflows preserve independent load volume e1RM comparisons and cap",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "normal Gym technique completion displays no ordinary award",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "normal Gym known-cohort completion displays no ordinary award",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "normal Gym missing-source completion displays no ordinary award",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "normal mixed Gym completion awards legacy and ordinary while snapshots exclude technique practice warmup",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "failed normal Gym finish stays open without PR presentation and can retry",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "load-only committed award and responsive before-after evidence",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "source-limited completion disclosures use canonical reasons",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "cohort completion disclosures use canonical reasons",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "technique completion disclosures use canonical reasons",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "practice completion disclosures use canonical reasons",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "assisted completion disclosures use canonical reasons",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "contextual help stays outside copied evidence and fits mobile widths",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "recorded evidence and recorded defaults stay distinct from the future selector",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "load-only committed award and responsive before-after evidence",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "source-limited completion disclosures use canonical reasons",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "cohort completion disclosures use canonical reasons",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "technique completion disclosures use canonical reasons",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "practice completion disclosures use canonical reasons",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "assisted completion disclosures use canonical reasons",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "contextual help stays outside copied evidence and fits mobile widths",
+          "project": "iphone",
+          "status": "unexpected"
+        },
+        {
+          "title": "recorded evidence and recorded defaults stay distinct from the future selector",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "Gym prospective objective, completed snapshots, reload and supported ordinary PR awards",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "pending per-set override, practice, removal, RIR and single-set isolation",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "History explicit single/bulk correction, measurement preservation and responsive screenshots",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "legacy inspection is read-only and distinguishes technique practice",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "transaction failure, undo, cohorts and maintenance safety",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "template instantiation preserves plan and never receives performed objectives; independent identities",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "legacy CSV upserts and developer RDL repair refuse intent-bearing identities",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "Gym prospective objective, completed snapshots, reload and supported ordinary PR awards",
+          "project": "iphone",
+          "status": "unexpected"
+        },
+        {
+          "title": "pending per-set override, practice, removal, RIR and single-set isolation",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "History explicit single/bulk correction, measurement preservation and responsive screenshots",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "legacy inspection is read-only and distinguishes technique practice",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "transaction failure, undo, cohorts and maintenance safety",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "template instantiation preserves plan and never receives performed objectives; independent identities",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "legacy CSV upserts and developer RDL repair refuse intent-bearing identities",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "defaults, all six windows, current/delta counts, zero patterns and family independence",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "native period select reserves its full text height for all six labels at mobile widths",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "classification, provenance, laterality, exact-boundary information and focus return",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "period-specific broad-only messages preserve unavailable and all-history distinctions",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "loading, error, empty, partial-history, zero changes and drop/failure terminology",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "verified production default, six periods, canonical invariance and review screenshots",
+          "project": "chromium",
+          "status": "skipped"
+        },
+        {
+          "title": "defaults, all six windows, current/delta counts, zero patterns and family independence",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "native period select reserves its full text height for all six labels at mobile widths",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "classification, provenance, laterality, exact-boundary information and focus return",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "period-specific broad-only messages preserve unavailable and all-history distinctions",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "loading, error, empty, partial-history, zero changes and drop/failure terminology",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "verified production default, six periods, canonical invariance and review screenshots",
+          "project": "iphone",
+          "status": "skipped"
+        }
+      ]
+    },
+    "focusedRerun": {
+      "source": "coverage/i7e23-focused-rerun-tests.json",
+      "startTime": "2026-12-04T11:18:32.560Z",
+      "duration": 146277.333,
+      "expected": 20,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": [],
+      "outcomes": [
+        {
+          "title": "load-only committed award and responsive before-after evidence",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "source-limited completion disclosures use canonical reasons",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "cohort completion disclosures use canonical reasons",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "technique completion disclosures use canonical reasons",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "practice completion disclosures use canonical reasons",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "assisted completion disclosures use canonical reasons",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "contextual help stays outside copied evidence and fits mobile widths",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "recorded evidence and recorded defaults stay distinct from the future selector",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "load-only committed award and responsive before-after evidence",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "source-limited completion disclosures use canonical reasons",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "cohort completion disclosures use canonical reasons",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "technique completion disclosures use canonical reasons",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "practice completion disclosures use canonical reasons",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "assisted completion disclosures use canonical reasons",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "contextual help stays outside copied evidence and fits mobile widths",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "recorded evidence and recorded defaults stay distinct from the future selector",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "Gym prospective objective, completed snapshots, reload and supported ordinary PR awards",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "History explicit single/bulk correction, measurement preservation and responsive screenshots",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "Gym prospective objective, completed snapshots, reload and supported ordinary PR awards",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "History explicit single/bulk correction, measurement preservation and responsive screenshots",
+          "project": "iphone",
+          "status": "expected"
+        }
+      ]
+    },
+    "presentationAndHistoryRerun": {
+      "source": "coverage/i7e23-presentation-final-current-tests.json",
+      "startTime": "2026-12-04T11:09:15.954Z",
+      "duration": 187498.576,
+      "expected": 18,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": [],
+      "outcomes": [
+        {
+          "title": "load-only committed award and responsive before-after evidence",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "source-limited completion disclosures use canonical reasons",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "cohort completion disclosures use canonical reasons",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "technique completion disclosures use canonical reasons",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "practice completion disclosures use canonical reasons",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "assisted completion disclosures use canonical reasons",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "contextual help stays outside copied evidence and fits mobile widths",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "recorded evidence and recorded defaults stay distinct from the future selector",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "load-only committed award and responsive before-after evidence",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "source-limited completion disclosures use canonical reasons",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "cohort completion disclosures use canonical reasons",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "technique completion disclosures use canonical reasons",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "practice completion disclosures use canonical reasons",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "assisted completion disclosures use canonical reasons",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "contextual help stays outside copied evidence and fits mobile widths",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "recorded evidence and recorded defaults stay distinct from the future selector",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "History explicit single/bulk correction, measurement preservation and responsive screenshots",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "History explicit single/bulk correction, measurement preservation and responsive screenshots",
+          "project": "iphone",
+          "status": "expected"
+        }
+      ]
+    },
+    "gatedCompletionFinal": {
+      "source": "coverage/i7e23-gated-completion-final-tests.json",
+      "startTime": "2026-12-04T11:24:57.612Z",
+      "duration": 31155.427,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": [],
+      "outcomes": [
+        {
+          "title": "load-only committed award and responsive before-after evidence",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "load-only committed award and responsive before-after evidence",
+          "project": "iphone",
+          "status": "expected"
+        }
+      ]
+    },
+    "regression": {
+      "source": "coverage/i7e23-regression-current-tests.json",
+      "startTime": "2026-12-04T11:03:19.955Z",
+      "duration": 579300.9750000001,
+      "expected": 186,
+      "skipped": 0,
+      "unexpected": 2,
+      "flaky": 0,
+      "failures": [
+        {
+          "title": "actual V1 Paste Workout and V2 import preserve equivalent ordinary measurement and analytical evidence",
+          "project": "chromium",
+          "status": "unexpected",
+          "errors": [
+            "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+            "Error: expect.toBeVisible: Target page, context or browser has been closed\n\n  259 |   await page.getByRole('textbox').first().fill(v1Text); await page.getByRole('button', { name: 'Parse Preview' }).click();\n  260 |   await page.getByLabel(/Dry run/i).uncheck(); await page.getByRole('button', { name: 'Import Now' }).click();\n> 261 |   await expect(page.getByText(/Imported/i)).toBeVisible();\n      |                                             ^\n  262 |   const r = await page.evaluate(async ({ text, now }) => {\n  263 |     const { db } = await import('/src/db.ts');\n  264 |     const { readMeasurementAnalyticalEvidence } = await import('/tests/helpers/v2MeasurementAudit.ts');\n    at C:\\Users\\jeffa\\Documents\\workout_pwa\\workout-pwa_v2_prs\\tests\\v2-measurements.spec.ts:261:45"
+          ]
+        },
+        {
+          "title": "gated Gym recording and mixed V2 import retain equivalent contexts measurements analytics and PR awards",
+          "project": "iphone",
+          "status": "unexpected",
+          "errors": [
+            "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "title": "export and complete handoff bytes remain literal to the approved baseline",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "export and complete handoff bytes remain literal to the approved baseline",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "recent best preserves all factual work and excludes structured technique, practice, control and invalid context",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "Trap Bar Deadlift cohort A/B/unknown return sequence never inherits a cohort and technique target supplies no load",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "snapshots remain authoritative after defaults change and set overrides control the admitted population",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "mixed aggregate cohorts stay factual per exercise and population changes are separate from direct comparison",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "ordinary evidence ages out, productive technique exposure continues without a zero-strength observation or false comparable decline",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "aggregate cohort scope never conflicts across exercises and preservation presentation keeps independent risk",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "legacy Gym rules remain exact and structured context is never inferred from prose or measurements",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "Gym references preserve metric gates across representative exercises, assisted, duration and distance work",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "Gym compatible and unavailable references on desktop and iPhone preserve prescribed values through a technique switch",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "MPS uses canonical insufficient comparable evidence during a technique-only recent period",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "gated importer, recording, restore and completed defaults give equivalent analytical evidence",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "recent best preserves all factual work and excludes structured technique, practice, control and invalid context",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "Trap Bar Deadlift cohort A/B/unknown return sequence never inherits a cohort and technique target supplies no load",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "snapshots remain authoritative after defaults change and set overrides control the admitted population",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "mixed aggregate cohorts stay factual per exercise and population changes are separate from direct comparison",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "ordinary evidence ages out, productive technique exposure continues without a zero-strength observation or false comparable decline",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "aggregate cohort scope never conflicts across exercises and preservation presentation keeps independent risk",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "legacy Gym rules remain exact and structured context is never inferred from prose or measurements",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "Gym references preserve metric gates across representative exercises, assisted, duration and distance work",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "Gym compatible and unavailable references on desktop and iPhone preserve prescribed values through a technique switch",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "MPS uses canonical insufficient comparable evidence during a technique-only recent period",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "gated importer, recording, restore and completed defaults give equivalent analytical evidence",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "zero-load measurement candidates never become zero scored strength or exceed positive PRs",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "every isolated instruction example parses and validates explicit identities read-only",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "mixed measurement facts, raw notes, references and deterministic scope reconstruct exactly",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "normal Gym completion through structured handoff to identity-bound atomic V2 import",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "zero-load measurement candidates never become zero scored strength or exceed positive PRs",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "every isolated instruction example parses and validates explicit identities read-only",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "mixed measurement facts, raw notes, references and deterministic scope reconstruct exactly",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "normal Gym completion through structured handoff to identity-bound atomic V2 import",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "ordinary unknown candidate previews, awards only through explicit isolated path, and repeated processing has no duplicate award",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "identical ordinary and technique measurements differ only in eligibility; high technique cannot replace285lb achievement",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "cohort safeguards cover different, same, unknown versus known, known versus unknown and fresh explicit cohort records",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "completed snapshots and ordinary/technique/practice overrides remain independent after prospective default changes",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "invalid metadata, missing snapshots, incomplete payloads, nonproductive exposures and unsupported set types fail closed",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "historical corrections change analytical eligibility without awarding, deleting or replacing PR records",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "PR metric-specific coverage preserves raw-load, rep ties and e1RM cap without borrowing Strength Signal eligibility",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "transaction rollback prevents partial multi-track awards and related session/set write failures roll back PRs",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "unresolved PR source, open session, reassignment and cross-track source mismatches cannot silently award",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "legacy awards in a mixed session are not suppressed by structured exclusions and restored PR records are untouched",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "normal structured Gym completion commits awards and repeated finish preserves evidence",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "ordinary unknown candidate previews, awards only through explicit isolated path, and repeated processing has no duplicate award",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "identical ordinary and technique measurements differ only in eligibility; high technique cannot replace285lb achievement",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "cohort safeguards cover different, same, unknown versus known, known versus unknown and fresh explicit cohort records",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "completed snapshots and ordinary/technique/practice overrides remain independent after prospective default changes",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "invalid metadata, missing snapshots, incomplete payloads, nonproductive exposures and unsupported set types fail closed",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "historical corrections change analytical eligibility without awarding, deleting or replacing PR records",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "PR metric-specific coverage preserves raw-load, rep ties and e1RM cap without borrowing Strength Signal eligibility",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "transaction rollback prevents partial multi-track awards and related session/set write failures roll back PRs",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "unresolved PR source, open session, reassignment and cross-track source mismatches cannot silently award",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "legacy awards in a mixed session are not suppressed by structured exclusions and restored PR records are untouched",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "normal structured Gym completion commits awards and repeated finish preserves evidence",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "ordinary productive working exclusive eligibility",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "ordinary productive drop exclusive eligibility",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "ordinary productive failure exclusive eligibility",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "ordinary productive warmup exclusive eligibility",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "ordinary practice working exclusive eligibility",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "ordinary practice drop exclusive eligibility",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "ordinary practice failure exclusive eligibility",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "ordinary practice warmup exclusive eligibility",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "ordinary control working exclusive eligibility",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "ordinary control drop exclusive eligibility",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "ordinary control failure exclusive eligibility",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "ordinary control warmup exclusive eligibility",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "ordinary conditioning working exclusive eligibility",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "ordinary conditioning drop exclusive eligibility",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "ordinary conditioning failure exclusive eligibility",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "ordinary conditioning warmup exclusive eligibility",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "ordinary test working exclusive eligibility",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "ordinary test drop exclusive eligibility",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "ordinary test failure exclusive eligibility",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "ordinary test warmup exclusive eligibility",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "technique_development productive working exclusive eligibility",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "technique_development productive drop exclusive eligibility",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "technique_development productive failure exclusive eligibility",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "technique_development productive warmup exclusive eligibility",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "technique_development practice working exclusive eligibility",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "technique_development practice drop exclusive eligibility",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "technique_development practice failure exclusive eligibility",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "technique_development practice warmup exclusive eligibility",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "technique_development control working exclusive eligibility",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "technique_development control drop exclusive eligibility",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "technique_development control failure exclusive eligibility",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "technique_development control warmup exclusive eligibility",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "technique_development conditioning working exclusive eligibility",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "technique_development conditioning drop exclusive eligibility",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "technique_development conditioning failure exclusive eligibility",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "technique_development conditioning warmup exclusive eligibility",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "technique_development test working exclusive eligibility",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "technique_development test drop exclusive eligibility",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "technique_development test failure exclusive eligibility",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "technique_development test warmup exclusive eligibility",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "snapshot, inheritance, overrides, diagnostics and corruption fail closed",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "Romanian Deadlift objective-independent movement and laterality",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "Trap Bar Deadlift objective-independent movement and laterality",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "Barbell Back Squat objective-independent movement and laterality",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "Barbell Bench Press objective-independent movement and laterality",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "Barbell Row objective-independent movement and laterality",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "Overhead Press objective-independent movement and laterality",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "Pull Up objective-independent movement and laterality",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "DB Lateral Raise objective-independent movement and laterality",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "Bulgarian Split Squat Left objective-independent movement and laterality",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "all six periods, DST, boundaries, prior coverage and accounting are objective invariant",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "legacy exact tokens, tracks and prose preserve original populations",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "V2 and recording repository produce identical exposure; backup restores evidence without PR effects",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "historical snapshot pinned before default adoption preserves unspecified objective and control intent",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "structured taxonomy completeness, provenance and control laterality retain canonical accounting",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "ordinary productive working exclusive eligibility",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "ordinary productive drop exclusive eligibility",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "ordinary productive failure exclusive eligibility",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "ordinary productive warmup exclusive eligibility",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "ordinary practice working exclusive eligibility",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "ordinary practice drop exclusive eligibility",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "ordinary practice failure exclusive eligibility",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "ordinary practice warmup exclusive eligibility",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "ordinary control working exclusive eligibility",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "ordinary control drop exclusive eligibility",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "ordinary control failure exclusive eligibility",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "ordinary control warmup exclusive eligibility",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "ordinary conditioning working exclusive eligibility",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "ordinary conditioning drop exclusive eligibility",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "ordinary conditioning failure exclusive eligibility",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "ordinary conditioning warmup exclusive eligibility",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "ordinary test working exclusive eligibility",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "ordinary test drop exclusive eligibility",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "ordinary test failure exclusive eligibility",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "ordinary test warmup exclusive eligibility",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "technique_development productive working exclusive eligibility",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "technique_development productive drop exclusive eligibility",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "technique_development productive failure exclusive eligibility",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "technique_development productive warmup exclusive eligibility",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "technique_development practice working exclusive eligibility",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "technique_development practice drop exclusive eligibility",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "technique_development practice failure exclusive eligibility",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "technique_development practice warmup exclusive eligibility",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "technique_development control working exclusive eligibility",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "technique_development control drop exclusive eligibility",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "technique_development control failure exclusive eligibility",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "technique_development control warmup exclusive eligibility",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "technique_development conditioning working exclusive eligibility",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "technique_development conditioning drop exclusive eligibility",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "technique_development conditioning failure exclusive eligibility",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "technique_development conditioning warmup exclusive eligibility",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "technique_development test working exclusive eligibility",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "technique_development test drop exclusive eligibility",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "technique_development test failure exclusive eligibility",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "technique_development test warmup exclusive eligibility",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "snapshot, inheritance, overrides, diagnostics and corruption fail closed",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "Romanian Deadlift objective-independent movement and laterality",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "Trap Bar Deadlift objective-independent movement and laterality",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "Barbell Back Squat objective-independent movement and laterality",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "Barbell Bench Press objective-independent movement and laterality",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "Barbell Row objective-independent movement and laterality",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "Overhead Press objective-independent movement and laterality",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "Pull Up objective-independent movement and laterality",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "DB Lateral Raise objective-independent movement and laterality",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "Bulgarian Split Squat Left objective-independent movement and laterality",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "all six periods, DST, boundaries, prior coverage and accounting are objective invariant",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "legacy exact tokens, tracks and prose preserve original populations",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "V2 and recording repository produce identical exposure; backup restores evidence without PR effects",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "historical snapshot pinned before default adoption preserves unspecified objective and control intent",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "structured taxonomy completeness, provenance and control laterality retain canonical accounting",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "complete mixed preview and atomic import preserve exact measurements and literal restore",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "each measurement family retains independent intent overrides cohorts and metric exclusions",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "invalid measurements and incompatible bindings fail before any writes with precise lines",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "mixed measurement transaction failures roll back every table and retry awards once",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "supported unit spellings signed loads aliases raw notes and strict combinations use the actual parser",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "actual V1 Paste Workout and V2 import preserve equivalent ordinary measurement and analytical evidence",
+          "project": "chromium",
+          "status": "unexpected"
+        },
+        {
+          "title": "actual V1 loaded-time loss is documented while V2 preserves the explicit measurement",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "gated Gym recording and mixed V2 import retain equivalent contexts measurements analytics and PR awards",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "normal Gym time and loaded-distance inputs match gated V2 completed observations",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "left and right unilateral observations retain separate canonical identities and per-side facts",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "every complete syntax-reference example passes actual parser and bound read-only preview",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "assistance magnitudes signed and existing positive representations remain factual without PR directionality",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "complete mixed preview and atomic import preserve exact measurements and literal restore",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "each measurement family retains independent intent overrides cohorts and metric exclusions",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "invalid measurements and incompatible bindings fail before any writes with precise lines",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "mixed measurement transaction failures roll back every table and retry awards once",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "supported unit spellings signed loads aliases raw notes and strict combinations use the actual parser",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "actual V1 Paste Workout and V2 import preserve equivalent ordinary measurement and analytical evidence",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "actual V1 loaded-time loss is documented while V2 preserves the explicit measurement",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "gated Gym recording and mixed V2 import retain equivalent contexts measurements analytics and PR awards",
+          "project": "iphone",
+          "status": "unexpected"
+        },
+        {
+          "title": "normal Gym time and loaded-distance inputs match gated V2 completed observations",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "left and right unilateral observations retain separate canonical identities and per-side facts",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "every complete syntax-reference example passes actual parser and bound read-only preview",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "assistance magnitudes signed and existing positive representations remain factual without PR directionality",
+          "project": "iphone",
+          "status": "expected"
+        }
+      ]
+    },
+    "measurementRerun": {
+      "source": "coverage/i7e23-measurement-rerun-tests.json",
+      "startTime": "2026-12-04T11:13:40.344Z",
+      "duration": 94242.647,
+      "expected": 3,
+      "skipped": 0,
+      "unexpected": 1,
+      "flaky": 0,
+      "failures": [
+        {
+          "title": "gated Gym recording and mixed V2 import retain equivalent contexts measurements analytics and PR awards",
+          "project": "iphone",
+          "status": "unexpected",
+          "errors": [
+            "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+            "Error: page.evaluate: Test timeout of 30000ms exceeded.\n\n  321 |\n  322 | test('gated Gym recording and mixed V2 import retain equivalent contexts measurements analytics and PR awards', async ({ page }, info) => {\n> 323 |   const r = await page.evaluate(async text => {\n      |                        ^\n  324 |     const f = (window as any).__e1, imported = await f.commit(text), importedSets = await f.db.sets.orderBy('createdAt').toArray(), importedItems = await f.db.sessionItems.toArray();\n  325 |     const importedSession = await f.db.sessions.get(imported.sessionId), importedRecords = await f.db.trackPrs.toArray();\n  326 |     const before = await f.analytical(imported.sessionId);\n    at C:\\Users\\jeffa\\Documents\\workout_pwa\\workout-pwa_v2_prs\\tests\\v2-measurements.spec.ts:323:24"
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "title": "actual V1 Paste Workout and V2 import preserve equivalent ordinary measurement and analytical evidence",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "gated Gym recording and mixed V2 import retain equivalent contexts measurements analytics and PR awards",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "actual V1 Paste Workout and V2 import preserve equivalent ordinary measurement and analytical evidence",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "gated Gym recording and mixed V2 import retain equivalent contexts measurements analytics and PR awards",
+          "project": "iphone",
+          "status": "unexpected"
+        }
+      ]
+    },
+    "measurementBaseline": {
+      "source": "coverage/i7e23-measurement-baseline-tests.json",
+      "startTime": "2026-12-04T11:17:01.271Z",
+      "duration": 42309.73,
+      "expected": 0,
+      "skipped": 0,
+      "unexpected": 1,
+      "flaky": 0,
+      "failures": [
+        {
+          "title": "gated Gym recording and mixed V2 import retain equivalent contexts measurements analytics and PR awards",
+          "project": "iphone",
+          "status": "unexpected",
+          "errors": [
+            "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+            "Error: page.evaluate: Test timeout of 30000ms exceeded.\n\n  321 |\n  322 | test('gated Gym recording and mixed V2 import retain equivalent contexts measurements analytics and PR awards', async ({ page }, info) => {\n> 323 |   const r = await page.evaluate(async text => {\n      |                        ^\n  324 |     const f = (window as any).__e1, imported = await f.commit(text), importedSets = await f.db.sets.orderBy('createdAt').toArray(), importedItems = await f.db.sessionItems.toArray();\n  325 |     const importedSession = await f.db.sessions.get(imported.sessionId), importedRecords = await f.db.trackPrs.toArray();\n  326 |     const before = await f.analytical(imported.sessionId);\n    at C:\\Users\\jeffa\\Documents\\workout_pwa\\workout-pwa_v2_prs\\tests\\.tmp-e23-baseline-measurements.spec.ts:323:24"
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "title": "gated Gym recording and mixed V2 import retain equivalent contexts measurements analytics and PR awards",
+          "project": "iphone",
+          "status": "unexpected"
+        }
+      ]
+    },
+    "literals": {
+      "source": "coverage/i7e23-literal-final-tests.json",
+      "startTime": "2026-12-04T11:21:00.253Z",
+      "duration": 32397.805,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": [],
+      "outcomes": [
+        {
+          "title": "export and complete handoff bytes remain literal to the approved baseline",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "export and complete handoff bytes remain literal to the approved baseline",
+          "project": "iphone",
+          "status": "expected"
+        }
+      ]
+    },
+    "ordinaryIsolation": {
+      "source": "coverage/i7e23-ordinary-complete-tests.json",
+      "startTime": "2026-12-04T11:12:34.081Z",
+      "duration": 56673.943,
+      "expected": 8,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": [],
+      "outcomes": [
+        {
+          "title": "ordinary builds reject forged structured evidence and retain exact public V1 instructions",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "ordinary builds reject forged structured evidence and retain exact public V1 instructions",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "production-style server cannot enable structured PR awards through the explicit isolated option",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "production-style server cannot enable structured PR awards through the explicit isolated option",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "ordinary server exposes no technique controls or preference/query bypass",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "ordinary server exposes no technique controls or preference/query bypass",
+          "project": "iphone",
+          "status": "expected"
+        },
+        {
+          "title": "ordinary production-style server cannot activate V2 import",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "ordinary production-style server cannot activate V2 import",
+          "project": "iphone",
+          "status": "expected"
+        }
+      ]
+    },
+    "transientIsolation": {
+      "source": "coverage/i7e23-transient-isolation-tests.json",
+      "startTime": "2026-12-04T11:24:13.638Z",
+      "duration": 13513.412000000002,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": [],
+      "outcomes": [
+        {
+          "title": "ordinary direct calls cannot deliver isolated completion context",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "ordinary direct calls cannot deliver isolated completion context",
+          "project": "iphone",
+          "status": "expected"
+        }
+      ]
+    },
+    "productionIsolation": {
+      "source": "coverage/i7e23-production-final-tests.json",
+      "startTime": "2026-12-04T11:26:03.140Z",
+      "duration": 13144.812999999998,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": [],
+      "outcomes": [
+        {
+          "title": "actual production bundle keeps V1 handoff despite URL/storage activation attempts",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "actual production bundle keeps V1 handoff despite URL/storage activation attempts",
+          "project": "iphone",
+          "status": "expected"
+        }
+      ]
+    },
+    "frozen": {
+      "source": "coverage/i7e23-frozen-final-tests.json",
+      "startTime": "2026-12-04T11:12:06.531Z",
+      "duration": 757637.093,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "failures": [],
+      "outcomes": [
+        {
+          "title": "frozen contributor identity reconciliation and protected analytical evidence",
+          "project": "chromium",
+          "status": "expected"
+        },
+        {
+          "title": "frozen contributor identity reconciliation and protected analytical evidence",
+          "project": "iphone",
+          "status": "expected"
+        }
+      ]
+    }
+  },
+  "focusedCorrection": {
+    "purpose": "Compatibility is not evidence of metric scoring",
+    "productFiles": [
+      "src/prs.ts",
+      "src/pages/SessionCompletePage.tsx"
+    ],
+    "authoritativeOutcomes": "Kernel reports evaluated/unscored/unavailable from actual existing candidate-selection outcomes; UI uses committed hits first, then that metadata.",
+    "kernelDelta": "Only transient outcome metadata; removing the four exact reviewed metadata patches yields the byte-identical baseline kernel.",
+    "canonicalDifferential": "All six new cases compare complete canonical previews with the actual Git baseline module, excluding only added metadata.",
+    "tests": {
+      "focused": {
+        "source": "coverage/i7e23-correction-focused-tests.json",
+        "startTime": "2026-12-04T11:58:06.925Z",
+        "duration": 388809.846,
+        "expected": 44,
+        "skipped": 0,
+        "unexpected": 2,
+        "flaky": 0,
+        "outcomes": [
+          {
+            "title": "normal Gym keypad recording completes and presents only committed ordinary awards",
+            "project": "chromium",
+            "status": "expected"
+          },
+          {
+            "title": "normal V2 commit awards, duplicate refusal, equal observations and literal restore",
+            "project": "chromium",
+            "status": "expected"
+          },
+          {
+            "title": "gym failures roll back complete DB state and permit retry",
+            "project": "chromium",
+            "status": "expected"
+          },
+          {
+            "title": "import failures roll back complete DB state and permit retry",
+            "project": "chromium",
+            "status": "expected"
+          },
+          {
+            "title": "overlapping normal finish and import requests serialize without duplicate evidence",
+            "project": "chromium",
+            "status": "expected"
+          },
+          {
+            "title": "normal import retains explicit limitation reasons and independent metric awards",
+            "project": "chromium",
+            "status": "expected"
+          },
+          {
+            "title": "normal workflows preserve independent load volume e1RM comparisons and cap",
+            "project": "chromium",
+            "status": "expected"
+          },
+          {
+            "title": "normal Gym technique completion displays no ordinary award",
+            "project": "chromium",
+            "status": "expected"
+          },
+          {
+            "title": "normal Gym known-cohort completion displays no ordinary award",
+            "project": "chromium",
+            "status": "expected"
+          },
+          {
+            "title": "normal Gym missing-source completion displays no ordinary award",
+            "project": "chromium",
+            "status": "expected"
+          },
+          {
+            "title": "normal mixed Gym completion awards legacy and ordinary while snapshots exclude technique practice warmup",
+            "project": "chromium",
+            "status": "expected"
+          },
+          {
+            "title": "failed normal Gym finish stays open without PR presentation and can retry",
+            "project": "chromium",
+            "status": "expected"
+          },
+          {
+            "title": "normal Gym keypad recording completes and presents only committed ordinary awards",
+            "project": "iphone",
+            "status": "expected"
+          },
+          {
+            "title": "normal V2 commit awards, duplicate refusal, equal observations and literal restore",
+            "project": "iphone",
+            "status": "expected"
+          },
+          {
+            "title": "gym failures roll back complete DB state and permit retry",
+            "project": "iphone",
+            "status": "expected"
+          },
+          {
+            "title": "import failures roll back complete DB state and permit retry",
+            "project": "iphone",
+            "status": "expected"
+          },
+          {
+            "title": "overlapping normal finish and import requests serialize without duplicate evidence",
+            "project": "iphone",
+            "status": "expected"
+          },
+          {
+            "title": "normal import retains explicit limitation reasons and independent metric awards",
+            "project": "iphone",
+            "status": "expected"
+          },
+          {
+            "title": "normal workflows preserve independent load volume e1RM comparisons and cap",
+            "project": "iphone",
+            "status": "expected"
+          },
+          {
+            "title": "normal Gym technique completion displays no ordinary award",
+            "project": "iphone",
+            "status": "expected"
+          },
+          {
+            "title": "normal Gym known-cohort completion displays no ordinary award",
+            "project": "iphone",
+            "status": "expected"
+          },
+          {
+            "title": "normal Gym missing-source completion displays no ordinary award",
+            "project": "iphone",
+            "status": "expected"
+          },
+          {
+            "title": "normal mixed Gym completion awards legacy and ordinary while snapshots exclude technique practice warmup",
+            "project": "iphone",
+            "status": "expected"
+          },
+          {
+            "title": "failed normal Gym finish stays open without PR presentation and can retry",
+            "project": "iphone",
+            "status": "expected"
+          },
+          {
+            "title": "load-only committed award and responsive before-after evidence",
+            "project": "chromium",
+            "status": "expected"
+          },
+          {
+            "title": "source-limited completion disclosures use canonical reasons",
+            "project": "chromium",
+            "status": "expected"
+          },
+          {
+            "title": "cohort completion disclosures use canonical reasons",
+            "project": "chromium",
+            "status": "expected"
+          },
+          {
+            "title": "technique completion disclosures use canonical reasons",
+            "project": "chromium",
+            "status": "expected"
+          },
+          {
+            "title": "practice completion disclosures use canonical reasons",
+            "project": "chromium",
+            "status": "expected"
+          },
+          {
+            "title": "assisted completion disclosures use canonical reasons",
+            "project": "chromium",
+            "status": "expected"
+          },
+          {
+            "title": "contextual help stays outside copied evidence and fits mobile widths",
+            "project": "chromium",
+            "status": "expected"
+          },
+          {
+            "title": "recorded evidence and recorded defaults stay distinct from the future selector",
+            "project": "chromium",
+            "status": "expected"
+          },
+          {
+            "title": "rep-cap: completion status follows authoritative metric scoring",
+            "project": "chromium",
+            "status": "expected"
+          },
+          {
+            "title": "zero-first: completion status follows authoritative metric scoring",
+            "project": "chromium",
+            "status": "expected"
+          },
+          {
+            "title": "mixed: completion status follows authoritative metric scoring",
+            "project": "chromium",
+            "status": "unexpected"
+          },
+          {
+            "title": "load-only committed award and responsive before-after evidence",
+            "project": "iphone",
+            "status": "expected"
+          },
+          {
+            "title": "source-limited completion disclosures use canonical reasons",
+            "project": "iphone",
+            "status": "expected"
+          },
+          {
+            "title": "cohort completion disclosures use canonical reasons",
+            "project": "iphone",
+            "status": "expected"
+          },
+          {
+            "title": "technique completion disclosures use canonical reasons",
+            "project": "iphone",
+            "status": "expected"
+          },
+          {
+            "title": "practice completion disclosures use canonical reasons",
+            "project": "iphone",
+            "status": "expected"
+          },
+          {
+            "title": "assisted completion disclosures use canonical reasons",
+            "project": "iphone",
+            "status": "expected"
+          },
+          {
+            "title": "contextual help stays outside copied evidence and fits mobile widths",
+            "project": "iphone",
+            "status": "expected"
+          },
+          {
+            "title": "recorded evidence and recorded defaults stay distinct from the future selector",
+            "project": "iphone",
+            "status": "expected"
+          },
+          {
+            "title": "rep-cap: completion status follows authoritative metric scoring",
+            "project": "iphone",
+            "status": "expected"
+          },
+          {
+            "title": "zero-first: completion status follows authoritative metric scoring",
+            "project": "iphone",
+            "status": "expected"
+          },
+          {
+            "title": "mixed: completion status follows authoritative metric scoring",
+            "project": "iphone",
+            "status": "unexpected"
+          }
+        ],
+        "failures": [
+          {
+            "title": "mixed: completion status follows authoritative metric scoring",
+            "project": "chromium",
+            "status": "unexpected",
+            "errors": [
+              "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('session-complete-ready')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('session-complete-ready')\u001b[22m\n\n\n  170 |   await page.goto('/gym/probe');\n  171 |   await page.getByRole('button', { name: /Finish Session/i }).last().click();\n> 172 |   await expect(page.getByTestId('session-complete-ready')).toBeVisible();\n      |                                                            ^\n  173 |   await page.getByText('PR check details', { exact: true }).click();\n  174 |   const checks = page.getByTestId('completion-checks');\n  175 |   await expect(checks).toContainText(`Estimated 1RM: ${kind === 'mixed' ? 'Checked; no improvement' : 'Not scored'}`);\n    at C:\\Users\\jeffa\\Documents\\workout_pwa\\workout-pwa_v2_prs\\tests\\presentation-e23.spec.ts:172:60"
+            ]
+          },
+          {
+            "title": "mixed: completion status follows authoritative metric scoring",
+            "project": "iphone",
+            "status": "unexpected",
+            "errors": [
+              "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('session-complete-ready')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('session-complete-ready')\u001b[22m\n\n\n  170 |   page.on('dialog', async dialog => { const message = dialog.message(); await dialog.dismiss(); throw new Error(`Unexpected completion dialog: ${message}`); });\n  171 |   await page.goto('/gym/probe');\n> 172 |   await page.getByRole('button', { name: /Finish Session/i }).last().click();\n      |                                                            ^\n  173 |   await expect(page.getByTestId('session-complete-ready')).toBeVisible();\n  174 |   await page.getByText('PR check details', { exact: true }).click();\n  175 |   const checks = page.getByTestId('completion-checks');\n    at C:\\Users\\jeffa\\Documents\\workout_pwa\\workout-pwa_v2_prs\\tests\\presentation-e23.spec.ts:172:60"
+            ]
+          }
+        ]
+      },
+      "scoring": {
+        "source": "coverage/i7e23-correction-scoring-tests.json",
+        "startTime": "2026-12-04T12:01:49.202Z",
+        "duration": 100164.221,
+        "expected": 6,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0,
+        "outcomes": [
+          {
+            "title": "rep-cap: completion status follows authoritative metric scoring",
+            "project": "chromium",
+            "status": "expected"
+          },
+          {
+            "title": "zero-first: completion status follows authoritative metric scoring",
+            "project": "chromium",
+            "status": "expected"
+          },
+          {
+            "title": "mixed: completion status follows authoritative metric scoring",
+            "project": "chromium",
+            "status": "expected"
+          },
+          {
+            "title": "rep-cap: completion status follows authoritative metric scoring",
+            "project": "iphone",
+            "status": "expected"
+          },
+          {
+            "title": "zero-first: completion status follows authoritative metric scoring",
+            "project": "iphone",
+            "status": "expected"
+          },
+          {
+            "title": "mixed: completion status follows authoritative metric scoring",
+            "project": "iphone",
+            "status": "expected"
+          }
+        ],
+        "failures": []
+      },
+      "isolation": {
+        "source": "coverage/i7e23-correction-isolation-tests.json",
+        "startTime": "2026-12-04T11:59:44.123Z",
+        "duration": 32280.57,
+        "expected": 6,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0,
+        "outcomes": [
+          {
+            "title": "ordinary direct calls cannot deliver isolated completion context",
+            "project": "chromium",
+            "status": "expected"
+          },
+          {
+            "title": "ordinary direct calls cannot deliver isolated completion context",
+            "project": "iphone",
+            "status": "expected"
+          },
+          {
+            "title": "production-style server cannot enable structured PR awards through the explicit isolated option",
+            "project": "chromium",
+            "status": "expected"
+          },
+          {
+            "title": "production-style server cannot enable structured PR awards through the explicit isolated option",
+            "project": "iphone",
+            "status": "expected"
+          },
+          {
+            "title": "ordinary production-style server cannot activate V2 import",
+            "project": "chromium",
+            "status": "expected"
+          },
+          {
+            "title": "ordinary production-style server cannot activate V2 import",
+            "project": "iphone",
+            "status": "expected"
+          }
+        ],
+        "failures": []
+      },
+      "production": {
+        "source": "coverage/i7e23-correction-production-tests.json",
+        "startTime": "2026-12-04T12:00:00.452Z",
+        "duration": 29763.169,
+        "expected": 2,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0,
+        "outcomes": [
+          {
+            "title": "actual production bundle keeps V1 handoff despite URL/storage activation attempts",
+            "project": "chromium",
+            "status": "expected"
+          },
+          {
+            "title": "actual production bundle keeps V1 handoff despite URL/storage activation attempts",
+            "project": "iphone",
+            "status": "expected"
+          }
+        ],
+        "failures": []
+      },
+      "export": {
+        "source": "coverage/i7e23-correction-export-tests.json",
+        "startTime": "2026-12-04T12:06:52.552Z",
+        "duration": 33486.257000000005,
+        "expected": 2,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0,
+        "outcomes": [
+          {
+            "title": "export and complete handoff bytes remain literal to the approved baseline",
+            "project": "chromium",
+            "status": "expected"
+          },
+          {
+            "title": "export and complete handoff bytes remain literal to the approved baseline",
+            "project": "iphone",
+            "status": "expected"
+          }
+        ],
+        "failures": []
+      },
+      "frozen": {
+        "source": "coverage/i7e23-correction-frozen-tests.json",
+        "startTime": "2026-12-04T11:53:08.298Z",
+        "duration": 749497.582,
+        "expected": 2,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0,
+        "outcomes": [
+          {
+            "title": "frozen contributor identity reconciliation and protected analytical evidence",
+            "project": "chromium",
+            "status": "expected"
+          },
+          {
+            "title": "frozen contributor identity reconciliation and protected analytical evidence",
+            "project": "iphone",
+            "status": "expected"
+          }
+        ],
+        "failures": []
+      }
+    },
+    "frozen": {
+      "chromium": {
+        "entireAuditExactToPriorE23": true,
+        "auditSha256": "24ae7a5f3197b49a0c6356af4167e2098d9e03b5aa18e7fd83c92ed10140e751",
+        "historicalPRs": 223,
+        "strengthValuesAndInputs": 52,
+        "internalExposurePeriods": 6
+      },
+      "iphone": {
+        "entireAuditExactToPriorE23": true,
+        "auditSha256": "24ae7a5f3197b49a0c6356af4167e2098d9e03b5aa18e7fd83c92ed10140e751",
+        "historicalPRs": 223,
+        "strengthValuesAndInputs": 52,
+        "internalExposurePeriods": 6
+      }
+    },
+    "probes": {
+      "chromium": {
+        "rep-cap": {
+          "evaluation": {
+            "candidates": [
+              {
+                "setId": "probe",
+                "trackId": "bench",
+                "structured": true,
+                "eligible": true,
+                "reasons": [
+                  "ordinary_pr_candidate"
+                ],
+                "context": {
+                  "source": "structured",
+                  "resolution": {
+                    "contractVersion": "1.0.0",
+                    "state": "resolved",
+                    "exerciseId": "bench",
+                    "setType": "working",
+                    "objective": "ordinary",
+                    "executionStandard": {
+                      "kind": "unknown"
+                    },
+                    "provenance": {
+                      "objective": "performed_exercise",
+                      "exposure": "performed_exercise",
+                      "executionStandard": "not_recorded"
+                    },
+                    "legacy": {
+                      "intent": "working",
+                      "provenance": "legacy_track",
+                      "exactTokens": [],
+                      "issues": []
+                    },
+                    "issues": [],
+                    "exposure": "productive"
+                  }
+                },
+                "identity": {
+                  "exerciseId": "bench",
+                  "structured": true,
+                  "executionStandard": {
+                    "kind": "unknown"
+                  }
+                }
+              }
+            ],
+            "comparisons": [
+              {
+                "setId": "probe",
+                "metric": "volume",
+                "compatible": true,
+                "reasons": [
+                  "execution_standard_equivalence_unverified"
+                ]
+              },
+              {
+                "setId": "probe",
+                "metric": "weight",
+                "compatible": true,
+                "reasons": [
+                  "execution_standard_equivalence_unverified"
+                ]
+              },
+              {
+                "setId": "probe",
+                "metric": "e1rm",
+                "compatible": true,
+                "reasons": [
+                  "execution_standard_equivalence_unverified"
+                ]
+              }
+            ],
+            "hits": [
+              {
+                "trackId": "bench",
+                "trackName": "Bench Press",
+                "hits": [
+                  "volume",
+                  "weight"
+                ],
+                "volume": {
+                  "weight": 100,
+                  "reps": 21,
+                  "value": 2100
+                },
+                "weight": {
+                  "weight": 100,
+                  "reps": 21
+                }
+              }
+            ],
+            "proposedRecords": [
+              {
+                "trackId": "bench",
+                "updatedAt": 1796385725396,
+                "bestVolumeValue": 2100,
+                "bestVolumeWeight": 100,
+                "bestVolumeReps": 21,
+                "bestVolumeAt": 1796385719914,
+                "bestVolumeSessionId": "probe",
+                "bestWeightValue": 100,
+                "bestWeightReps": 21,
+                "bestWeightAt": 1796385719914,
+                "bestWeightSessionId": "probe",
+                "bestE1RMValue": 112,
+                "bestE1RMWeight": 80,
+                "bestE1RMReps": 12,
+                "bestE1RMAt": 5,
+                "bestE1RMSessionId": "source"
+              }
+            ],
+            "metricOutcomes": [
+              {
+                "trackId": "bench",
+                "metric": "volume",
+                "status": "evaluated"
+              },
+              {
+                "trackId": "bench",
+                "metric": "weight",
+                "status": "evaluated"
+              },
+              {
+                "trackId": "bench",
+                "metric": "e1rm",
+                "status": "unscored"
+              }
+            ]
+          },
+          "session": {
+            "id": "probe",
+            "templateName": "Load-only probe",
+            "startedAt": 1796382120886,
+            "endedAt": 1796385725337,
+            "prsJson": "[{\"trackId\":\"bench\",\"trackName\":\"Bench Press\",\"hits\":[\"volume\",\"weight\"],\"volume\":{\"weight\":100,\"reps\":21,\"value\":2100},\"weight\":{\"weight\":100,\"reps\":21}}]"
+          },
+          "record": {
+            "trackId": "bench",
+            "updatedAt": 1796385725396,
+            "bestVolumeValue": 2100,
+            "bestVolumeWeight": 100,
+            "bestVolumeReps": 21,
+            "bestVolumeAt": 1796385719914,
+            "bestVolumeSessionId": "probe",
+            "bestWeightValue": 100,
+            "bestWeightReps": 21,
+            "bestWeightAt": 1796385719914,
+            "bestWeightSessionId": "probe",
+            "bestE1RMValue": 112,
+            "bestE1RMWeight": 80,
+            "bestE1RMReps": 12,
+            "bestE1RMAt": 5,
+            "bestE1RMSessionId": "source"
+          }
+        },
+        "zero-first": {
+          "evaluation": {
+            "candidates": [
+              {
+                "setId": "probe",
+                "trackId": "bench",
+                "structured": true,
+                "eligible": true,
+                "reasons": [
+                  "ordinary_pr_candidate"
+                ],
+                "context": {
+                  "source": "structured",
+                  "resolution": {
+                    "contractVersion": "1.0.0",
+                    "state": "resolved",
+                    "exerciseId": "bench",
+                    "setType": "working",
+                    "objective": "ordinary",
+                    "executionStandard": {
+                      "kind": "unknown"
+                    },
+                    "provenance": {
+                      "objective": "performed_exercise",
+                      "exposure": "performed_exercise",
+                      "executionStandard": "not_recorded"
+                    },
+                    "legacy": {
+                      "intent": "working",
+                      "provenance": "legacy_track",
+                      "exactTokens": [],
+                      "issues": []
+                    },
+                    "issues": [],
+                    "exposure": "productive"
+                  }
+                },
+                "identity": {
+                  "exerciseId": "bench",
+                  "structured": true,
+                  "executionStandard": {
+                    "kind": "unknown"
+                  }
+                }
+              }
+            ],
+            "comparisons": [
+              {
+                "setId": "probe",
+                "metric": "volume",
+                "compatible": true,
+                "reasons": [
+                  "execution_standard_equivalence_unverified"
+                ]
+              },
+              {
+                "setId": "probe",
+                "metric": "weight",
+                "compatible": true,
+                "reasons": [
+                  "execution_standard_equivalence_unverified"
+                ]
+              },
+              {
+                "setId": "probe",
+                "metric": "e1rm",
+                "compatible": true,
+                "reasons": [
+                  "execution_standard_equivalence_unverified"
+                ]
+              }
+            ],
+            "hits": [
+              {
+                "trackId": "bench",
+                "trackName": "Bench Press",
+                "hits": [
+                  "volume",
+                  "weight"
+                ],
+                "volume": {
+                  "weight": 0,
+                  "reps": 1,
+                  "value": 0
+                },
+                "weight": {
+                  "weight": 0,
+                  "reps": 1
+                }
+              }
+            ],
+            "proposedRecords": [
+              {
+                "trackId": "bench",
+                "updatedAt": 1796385733019,
+                "bestVolumeValue": 0,
+                "bestVolumeWeight": 0,
+                "bestVolumeReps": 1,
+                "bestVolumeAt": 1796385727593,
+                "bestVolumeSessionId": "probe",
+                "bestWeightValue": 0,
+                "bestWeightReps": 1,
+                "bestWeightAt": 1796385727593,
+                "bestWeightSessionId": "probe"
+              }
+            ],
+            "metricOutcomes": [
+              {
+                "trackId": "bench",
+                "metric": "volume",
+                "status": "evaluated"
+              },
+              {
+                "trackId": "bench",
+                "metric": "weight",
+                "status": "evaluated"
+              },
+              {
+                "trackId": "bench",
+                "metric": "e1rm",
+                "status": "unscored"
+              }
+            ]
+          },
+          "session": {
+            "id": "probe",
+            "templateName": "Load-only probe",
+            "startedAt": 1796382128572,
+            "endedAt": 1796385732999,
+            "prsJson": "[{\"trackId\":\"bench\",\"trackName\":\"Bench Press\",\"hits\":[\"volume\",\"weight\"],\"volume\":{\"weight\":0,\"reps\":1,\"value\":0},\"weight\":{\"weight\":0,\"reps\":1}}]"
+          },
+          "record": {
+            "trackId": "bench",
+            "updatedAt": 1796385733019,
+            "bestVolumeValue": 0,
+            "bestVolumeWeight": 0,
+            "bestVolumeReps": 1,
+            "bestVolumeAt": 1796385727593,
+            "bestVolumeSessionId": "probe",
+            "bestWeightValue": 0,
+            "bestWeightReps": 1,
+            "bestWeightAt": 1796385727593,
+            "bestWeightSessionId": "probe"
+          }
+        },
+        "mixed": {
+          "evaluation": {
+            "candidates": [
+              {
+                "setId": "probe",
+                "trackId": "bench",
+                "structured": true,
+                "eligible": true,
+                "reasons": [
+                  "ordinary_pr_candidate"
+                ],
+                "context": {
+                  "source": "structured",
+                  "resolution": {
+                    "contractVersion": "1.0.0",
+                    "state": "resolved",
+                    "exerciseId": "bench",
+                    "setType": "working",
+                    "objective": "ordinary",
+                    "executionStandard": {
+                      "kind": "unknown"
+                    },
+                    "provenance": {
+                      "objective": "performed_exercise",
+                      "exposure": "performed_exercise",
+                      "executionStandard": "not_recorded"
+                    },
+                    "legacy": {
+                      "intent": "working",
+                      "provenance": "legacy_track",
+                      "exactTokens": [],
+                      "issues": []
+                    },
+                    "issues": [],
+                    "exposure": "productive"
+                  }
+                },
+                "identity": {
+                  "exerciseId": "bench",
+                  "structured": true,
+                  "executionStandard": {
+                    "kind": "unknown"
+                  }
+                }
+              },
+              {
+                "setId": "scored",
+                "trackId": "bench",
+                "structured": true,
+                "eligible": true,
+                "reasons": [
+                  "ordinary_pr_candidate"
+                ],
+                "context": {
+                  "source": "structured",
+                  "resolution": {
+                    "contractVersion": "1.0.0",
+                    "state": "resolved",
+                    "exerciseId": "bench",
+                    "setType": "working",
+                    "objective": "ordinary",
+                    "executionStandard": {
+                      "kind": "unknown"
+                    },
+                    "provenance": {
+                      "objective": "performed_exercise",
+                      "exposure": "performed_exercise",
+                      "executionStandard": "not_recorded"
+                    },
+                    "legacy": {
+                      "intent": "working",
+                      "provenance": "legacy_track",
+                      "exactTokens": [],
+                      "issues": []
+                    },
+                    "issues": [],
+                    "exposure": "productive"
+                  }
+                },
+                "identity": {
+                  "exerciseId": "bench",
+                  "structured": true,
+                  "executionStandard": {
+                    "kind": "unknown"
+                  }
+                }
+              }
+            ],
+            "comparisons": [
+              {
+                "setId": "probe",
+                "metric": "volume",
+                "compatible": true,
+                "reasons": [
+                  "execution_standard_equivalence_unverified"
+                ]
+              },
+              {
+                "setId": "probe",
+                "metric": "weight",
+                "compatible": true,
+                "reasons": [
+                  "execution_standard_equivalence_unverified"
+                ]
+              },
+              {
+                "setId": "probe",
+                "metric": "e1rm",
+                "compatible": true,
+                "reasons": [
+                  "execution_standard_equivalence_unverified"
+                ]
+              },
+              {
+                "setId": "scored",
+                "metric": "volume",
+                "compatible": true,
+                "reasons": [
+                  "execution_standard_equivalence_unverified"
+                ]
+              },
+              {
+                "setId": "scored",
+                "metric": "weight",
+                "compatible": true,
+                "reasons": [
+                  "execution_standard_equivalence_unverified"
+                ]
+              },
+              {
+                "setId": "scored",
+                "metric": "e1rm",
+                "compatible": true,
+                "reasons": [
+                  "execution_standard_equivalence_unverified"
+                ]
+              }
+            ],
+            "hits": [
+              {
+                "trackId": "bench",
+                "trackName": "Bench Press",
+                "hits": [
+                  "volume",
+                  "weight"
+                ],
+                "volume": {
+                  "weight": 100,
+                  "reps": 21,
+                  "value": 2100
+                },
+                "weight": {
+                  "weight": 100,
+                  "reps": 21
+                },
+                "e1rm": {
+                  "weight": 90,
+                  "reps": 4,
+                  "value": 102
+                }
+              }
+            ],
+            "proposedRecords": [
+              {
+                "trackId": "bench",
+                "updatedAt": 1796385739889,
+                "bestVolumeValue": 2100,
+                "bestVolumeWeight": 100,
+                "bestVolumeReps": 21,
+                "bestVolumeAt": 1796385735054,
+                "bestVolumeSessionId": "probe",
+                "bestWeightValue": 100,
+                "bestWeightReps": 21,
+                "bestWeightAt": 1796385735054,
+                "bestWeightSessionId": "probe",
+                "bestE1RMValue": 112,
+                "bestE1RMWeight": 80,
+                "bestE1RMReps": 12,
+                "bestE1RMAt": 5,
+                "bestE1RMSessionId": "source"
+              }
+            ],
+            "metricOutcomes": [
+              {
+                "trackId": "bench",
+                "metric": "volume",
+                "status": "evaluated"
+              },
+              {
+                "trackId": "bench",
+                "metric": "weight",
+                "status": "evaluated"
+              },
+              {
+                "trackId": "bench",
+                "metric": "e1rm",
+                "status": "evaluated"
+              }
+            ]
+          },
+          "session": {
+            "id": "probe",
+            "templateName": "Load-only probe",
+            "startedAt": 1796382136013,
+            "endedAt": 1796385739839,
+            "prsJson": "[{\"trackId\":\"bench\",\"trackName\":\"Bench Press\",\"hits\":[\"volume\",\"weight\"],\"volume\":{\"weight\":100,\"reps\":21,\"value\":2100},\"weight\":{\"weight\":100,\"reps\":21},\"e1rm\":{\"weight\":90,\"reps\":4,\"value\":102}}]"
+          },
+          "record": {
+            "trackId": "bench",
+            "updatedAt": 1796385739889,
+            "bestVolumeValue": 2100,
+            "bestVolumeWeight": 100,
+            "bestVolumeReps": 21,
+            "bestVolumeAt": 1796385735054,
+            "bestVolumeSessionId": "probe",
+            "bestWeightValue": 100,
+            "bestWeightReps": 21,
+            "bestWeightAt": 1796385735054,
+            "bestWeightSessionId": "probe",
+            "bestE1RMValue": 112,
+            "bestE1RMWeight": 80,
+            "bestE1RMReps": 12,
+            "bestE1RMAt": 5,
+            "bestE1RMSessionId": "source"
+          }
+        }
+      },
+      "iphone": {
+        "rep-cap": {
+          "evaluation": {
+            "candidates": [
+              {
+                "setId": "probe",
+                "trackId": "bench",
+                "structured": true,
+                "eligible": true,
+                "reasons": [
+                  "ordinary_pr_candidate"
+                ],
+                "context": {
+                  "source": "structured",
+                  "resolution": {
+                    "contractVersion": "1.0.0",
+                    "state": "resolved",
+                    "exerciseId": "bench",
+                    "setType": "working",
+                    "objective": "ordinary",
+                    "executionStandard": {
+                      "kind": "unknown"
+                    },
+                    "provenance": {
+                      "objective": "performed_exercise",
+                      "exposure": "performed_exercise",
+                      "executionStandard": "not_recorded"
+                    },
+                    "legacy": {
+                      "intent": "working",
+                      "provenance": "legacy_track",
+                      "exactTokens": [],
+                      "issues": []
+                    },
+                    "issues": [],
+                    "exposure": "productive"
+                  }
+                },
+                "identity": {
+                  "exerciseId": "bench",
+                  "structured": true,
+                  "executionStandard": {
+                    "kind": "unknown"
+                  }
+                }
+              }
+            ],
+            "comparisons": [
+              {
+                "setId": "probe",
+                "metric": "volume",
+                "compatible": true,
+                "reasons": [
+                  "execution_standard_equivalence_unverified"
+                ]
+              },
+              {
+                "setId": "probe",
+                "metric": "weight",
+                "compatible": true,
+                "reasons": [
+                  "execution_standard_equivalence_unverified"
+                ]
+              },
+              {
+                "setId": "probe",
+                "metric": "e1rm",
+                "compatible": true,
+                "reasons": [
+                  "execution_standard_equivalence_unverified"
+                ]
+              }
+            ],
+            "hits": [
+              {
+                "trackId": "bench",
+                "trackName": "Bench Press",
+                "hits": [
+                  "volume",
+                  "weight"
+                ],
+                "volume": {
+                  "weight": 100,
+                  "reps": 21,
+                  "value": 2100
+                },
+                "weight": {
+                  "weight": 100,
+                  "reps": 21
+                }
+              }
+            ],
+            "proposedRecords": [
+              {
+                "trackId": "bench",
+                "updatedAt": 1796385846371,
+                "bestVolumeValue": 2100,
+                "bestVolumeWeight": 100,
+                "bestVolumeReps": 21,
+                "bestVolumeAt": 1796385839328,
+                "bestVolumeSessionId": "probe",
+                "bestWeightValue": 100,
+                "bestWeightReps": 21,
+                "bestWeightAt": 1796385839328,
+                "bestWeightSessionId": "probe",
+                "bestE1RMValue": 112,
+                "bestE1RMWeight": 80,
+                "bestE1RMReps": 12,
+                "bestE1RMAt": 5,
+                "bestE1RMSessionId": "source"
+              }
+            ],
+            "metricOutcomes": [
+              {
+                "trackId": "bench",
+                "metric": "volume",
+                "status": "evaluated"
+              },
+              {
+                "trackId": "bench",
+                "metric": "weight",
+                "status": "evaluated"
+              },
+              {
+                "trackId": "bench",
+                "metric": "e1rm",
+                "status": "unscored"
+              }
+            ]
+          },
+          "session": {
+            "id": "probe",
+            "templateName": "Load-only probe",
+            "startedAt": 1796382240098,
+            "endedAt": 1796385846196,
+            "prsJson": "[{\"trackId\":\"bench\",\"trackName\":\"Bench Press\",\"hits\":[\"volume\",\"weight\"],\"volume\":{\"weight\":100,\"reps\":21,\"value\":2100},\"weight\":{\"weight\":100,\"reps\":21}}]"
+          },
+          "record": {
+            "trackId": "bench",
+            "updatedAt": 1796385846371,
+            "bestVolumeValue": 2100,
+            "bestVolumeWeight": 100,
+            "bestVolumeReps": 21,
+            "bestVolumeAt": 1796385839328,
+            "bestVolumeSessionId": "probe",
+            "bestWeightValue": 100,
+            "bestWeightReps": 21,
+            "bestWeightAt": 1796385839328,
+            "bestWeightSessionId": "probe",
+            "bestE1RMValue": 112,
+            "bestE1RMWeight": 80,
+            "bestE1RMReps": 12,
+            "bestE1RMAt": 5,
+            "bestE1RMSessionId": "source"
+          }
+        },
+        "zero-first": {
+          "evaluation": {
+            "candidates": [
+              {
+                "setId": "probe",
+                "trackId": "bench",
+                "structured": true,
+                "eligible": true,
+                "reasons": [
+                  "ordinary_pr_candidate"
+                ],
+                "context": {
+                  "source": "structured",
+                  "resolution": {
+                    "contractVersion": "1.0.0",
+                    "state": "resolved",
+                    "exerciseId": "bench",
+                    "setType": "working",
+                    "objective": "ordinary",
+                    "executionStandard": {
+                      "kind": "unknown"
+                    },
+                    "provenance": {
+                      "objective": "performed_exercise",
+                      "exposure": "performed_exercise",
+                      "executionStandard": "not_recorded"
+                    },
+                    "legacy": {
+                      "intent": "working",
+                      "provenance": "legacy_track",
+                      "exactTokens": [],
+                      "issues": []
+                    },
+                    "issues": [],
+                    "exposure": "productive"
+                  }
+                },
+                "identity": {
+                  "exerciseId": "bench",
+                  "structured": true,
+                  "executionStandard": {
+                    "kind": "unknown"
+                  }
+                }
+              }
+            ],
+            "comparisons": [
+              {
+                "setId": "probe",
+                "metric": "volume",
+                "compatible": true,
+                "reasons": [
+                  "execution_standard_equivalence_unverified"
+                ]
+              },
+              {
+                "setId": "probe",
+                "metric": "weight",
+                "compatible": true,
+                "reasons": [
+                  "execution_standard_equivalence_unverified"
+                ]
+              },
+              {
+                "setId": "probe",
+                "metric": "e1rm",
+                "compatible": true,
+                "reasons": [
+                  "execution_standard_equivalence_unverified"
+                ]
+              }
+            ],
+            "hits": [
+              {
+                "trackId": "bench",
+                "trackName": "Bench Press",
+                "hits": [
+                  "volume",
+                  "weight"
+                ],
+                "volume": {
+                  "weight": 0,
+                  "reps": 1,
+                  "value": 0
+                },
+                "weight": {
+                  "weight": 0,
+                  "reps": 1
+                }
+              }
+            ],
+            "proposedRecords": [
+              {
+                "trackId": "bench",
+                "updatedAt": 1796385856781,
+                "bestVolumeValue": 0,
+                "bestVolumeWeight": 0,
+                "bestVolumeReps": 1,
+                "bestVolumeAt": 1796385851134,
+                "bestVolumeSessionId": "probe",
+                "bestWeightValue": 0,
+                "bestWeightReps": 1,
+                "bestWeightAt": 1796385851134,
+                "bestWeightSessionId": "probe"
+              }
+            ],
+            "metricOutcomes": [
+              {
+                "trackId": "bench",
+                "metric": "volume",
+                "status": "evaluated"
+              },
+              {
+                "trackId": "bench",
+                "metric": "weight",
+                "status": "evaluated"
+              },
+              {
+                "trackId": "bench",
+                "metric": "e1rm",
+                "status": "unscored"
+              }
+            ]
+          },
+          "session": {
+            "id": "probe",
+            "templateName": "Load-only probe",
+            "startedAt": 1796382251907,
+            "endedAt": 1796385856703,
+            "prsJson": "[{\"trackId\":\"bench\",\"trackName\":\"Bench Press\",\"hits\":[\"volume\",\"weight\"],\"volume\":{\"weight\":0,\"reps\":1,\"value\":0},\"weight\":{\"weight\":0,\"reps\":1}}]"
+          },
+          "record": {
+            "trackId": "bench",
+            "updatedAt": 1796385856781,
+            "bestVolumeValue": 0,
+            "bestVolumeWeight": 0,
+            "bestVolumeReps": 1,
+            "bestVolumeAt": 1796385851134,
+            "bestVolumeSessionId": "probe",
+            "bestWeightValue": 0,
+            "bestWeightReps": 1,
+            "bestWeightAt": 1796385851134,
+            "bestWeightSessionId": "probe"
+          }
+        },
+        "mixed": {
+          "evaluation": {
+            "candidates": [
+              {
+                "setId": "probe",
+                "trackId": "bench",
+                "structured": true,
+                "eligible": true,
+                "reasons": [
+                  "ordinary_pr_candidate"
+                ],
+                "context": {
+                  "source": "structured",
+                  "resolution": {
+                    "contractVersion": "1.0.0",
+                    "state": "resolved",
+                    "exerciseId": "bench",
+                    "setType": "working",
+                    "objective": "ordinary",
+                    "executionStandard": {
+                      "kind": "unknown"
+                    },
+                    "provenance": {
+                      "objective": "performed_exercise",
+                      "exposure": "performed_exercise",
+                      "executionStandard": "not_recorded"
+                    },
+                    "legacy": {
+                      "intent": "working",
+                      "provenance": "legacy_track",
+                      "exactTokens": [],
+                      "issues": []
+                    },
+                    "issues": [],
+                    "exposure": "productive"
+                  }
+                },
+                "identity": {
+                  "exerciseId": "bench",
+                  "structured": true,
+                  "executionStandard": {
+                    "kind": "unknown"
+                  }
+                }
+              },
+              {
+                "setId": "scored",
+                "trackId": "bench",
+                "structured": true,
+                "eligible": true,
+                "reasons": [
+                  "ordinary_pr_candidate"
+                ],
+                "context": {
+                  "source": "structured",
+                  "resolution": {
+                    "contractVersion": "1.0.0",
+                    "state": "resolved",
+                    "exerciseId": "bench",
+                    "setType": "working",
+                    "objective": "ordinary",
+                    "executionStandard": {
+                      "kind": "unknown"
+                    },
+                    "provenance": {
+                      "objective": "performed_exercise",
+                      "exposure": "performed_exercise",
+                      "executionStandard": "not_recorded"
+                    },
+                    "legacy": {
+                      "intent": "working",
+                      "provenance": "legacy_track",
+                      "exactTokens": [],
+                      "issues": []
+                    },
+                    "issues": [],
+                    "exposure": "productive"
+                  }
+                },
+                "identity": {
+                  "exerciseId": "bench",
+                  "structured": true,
+                  "executionStandard": {
+                    "kind": "unknown"
+                  }
+                }
+              }
+            ],
+            "comparisons": [
+              {
+                "setId": "probe",
+                "metric": "volume",
+                "compatible": true,
+                "reasons": [
+                  "execution_standard_equivalence_unverified"
+                ]
+              },
+              {
+                "setId": "probe",
+                "metric": "weight",
+                "compatible": true,
+                "reasons": [
+                  "execution_standard_equivalence_unverified"
+                ]
+              },
+              {
+                "setId": "probe",
+                "metric": "e1rm",
+                "compatible": true,
+                "reasons": [
+                  "execution_standard_equivalence_unverified"
+                ]
+              },
+              {
+                "setId": "scored",
+                "metric": "volume",
+                "compatible": true,
+                "reasons": [
+                  "execution_standard_equivalence_unverified"
+                ]
+              },
+              {
+                "setId": "scored",
+                "metric": "weight",
+                "compatible": true,
+                "reasons": [
+                  "execution_standard_equivalence_unverified"
+                ]
+              },
+              {
+                "setId": "scored",
+                "metric": "e1rm",
+                "compatible": true,
+                "reasons": [
+                  "execution_standard_equivalence_unverified"
+                ]
+              }
+            ],
+            "hits": [
+              {
+                "trackId": "bench",
+                "trackName": "Bench Press",
+                "hits": [
+                  "volume",
+                  "weight"
+                ],
+                "volume": {
+                  "weight": 100,
+                  "reps": 21,
+                  "value": 2100
+                },
+                "weight": {
+                  "weight": 100,
+                  "reps": 21
+                },
+                "e1rm": {
+                  "weight": 90,
+                  "reps": 4,
+                  "value": 102
+                }
+              }
+            ],
+            "proposedRecords": [
+              {
+                "trackId": "bench",
+                "updatedAt": 1796385801632,
+                "bestVolumeValue": 2100,
+                "bestVolumeWeight": 100,
+                "bestVolumeReps": 21,
+                "bestVolumeAt": 1796385791768,
+                "bestVolumeSessionId": "probe",
+                "bestWeightValue": 100,
+                "bestWeightReps": 21,
+                "bestWeightAt": 1796385791768,
+                "bestWeightSessionId": "probe",
+                "bestE1RMValue": 112,
+                "bestE1RMWeight": 80,
+                "bestE1RMReps": 12,
+                "bestE1RMAt": 5,
+                "bestE1RMSessionId": "source"
+              }
+            ],
+            "metricOutcomes": [
+              {
+                "trackId": "bench",
+                "metric": "volume",
+                "status": "evaluated"
+              },
+              {
+                "trackId": "bench",
+                "metric": "weight",
+                "status": "evaluated"
+              },
+              {
+                "trackId": "bench",
+                "metric": "e1rm",
+                "status": "evaluated"
+              }
+            ]
+          },
+          "session": {
+            "id": "probe",
+            "templateName": "Load-only probe",
+            "startedAt": 1796382192583,
+            "endedAt": 1796385801330,
+            "prsJson": "[{\"trackId\":\"bench\",\"trackName\":\"Bench Press\",\"hits\":[\"volume\",\"weight\"],\"volume\":{\"weight\":100,\"reps\":21,\"value\":2100},\"weight\":{\"weight\":100,\"reps\":21},\"e1rm\":{\"weight\":90,\"reps\":4,\"value\":102}}]"
+          },
+          "record": {
+            "trackId": "bench",
+            "updatedAt": 1796385801632,
+            "bestVolumeValue": 2100,
+            "bestVolumeWeight": 100,
+            "bestVolumeReps": 21,
+            "bestVolumeAt": 1796385791768,
+            "bestVolumeSessionId": "probe",
+            "bestWeightValue": 100,
+            "bestWeightReps": 21,
+            "bestWeightAt": 1796385791768,
+            "bestWeightSessionId": "probe",
+            "bestE1RMValue": 112,
+            "bestE1RMWeight": 80,
+            "bestE1RMReps": 12,
+            "bestE1RMAt": 5,
+            "bestE1RMSessionId": "source"
+          }
+        }
+      }
+    },
+    "setupFailures": [
+      "Initial baseline-module fetch failed because dynamic relative imports were not rewritten by the baseline preparation helper; helper corrected.",
+      "Workspace artifact writes triggered Vite reloads during initial UI runs; final UI artifacts use isolated temporary directories."
+    ],
+    "correctedFixtureFailures": "Both mixed-set cases omitted required RIR on the added scored set; fixture now supplies RIR 2. All six scoring cases pass with existing timeouts.",
+    "changedTimeouts": false,
+    "changedFrozenAssertions": false,
+    "unresolvedProductFailures": [],
+    "artifacts": "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e23-correction-review"
+  },
+  "baselineProbe": {
+    "originalTestSourceExact": true,
+    "testSourceSha256": "80a6155023efd01e0e9e43609604de2a1fda46430adfb7315dee3b1b1fc59f3b",
+    "title": "gated Gym recording and mixed V2 import retain equivalent contexts measurements analytics and PR awards",
+    "project": "iphone",
+    "result": "Original baseline test reproduces the same 30000ms page.evaluate timeout against unchanged canonical modules; presentation modules are not loaded by this fixture."
+  },
+  "typeScript": {
+    "baseline": 230,
+    "current": 230,
+    "normalizedDiagnosticMultisetExact": true,
+    "introduced": [],
+    "removed": []
+  },
+  "literals": {
+    "chromium": {
+      "rows": [
+        {
+          "name": "representative",
+          "exportExact": true,
+          "reportExact": true,
+          "handoffExact": true,
+          "exportBefore": {
+            "characters": 37854,
+            "bytes": 37974
+          },
+          "exportAfter": {
+            "characters": 37854,
+            "bytes": 37974
+          },
+          "handoffBefore": {
+            "characters": 43604,
+            "bytes": 43730
+          },
+          "handoffAfter": {
+            "characters": 43604,
+            "bytes": 43730
+          },
+          "savedLiteral": true,
+          "excludedHelp": true
+        },
+        {
+          "name": "historical",
+          "exportExact": true,
+          "reportExact": true,
+          "handoffExact": true,
+          "exportBefore": {
+            "characters": 76641,
+            "bytes": 76806
+          },
+          "exportAfter": {
+            "characters": 76641,
+            "bytes": 76806
+          },
+          "handoffBefore": {
+            "characters": 82391,
+            "bytes": 82562
+          },
+          "handoffAfter": {
+            "characters": 82391,
+            "bytes": 82562
+          },
+          "savedLiteral": true,
+          "excludedHelp": true
+        }
+      ],
+      "savedUnchanged": true,
+      "baselineHistoricalReportSha256": "100a5b23e29f87d4486e6eaf3e166605e16cab5a5130370dafc884316a0c0719"
+    },
+    "iphone": {
+      "rows": [
+        {
+          "name": "representative",
+          "exportExact": true,
+          "reportExact": true,
+          "handoffExact": true,
+          "exportBefore": {
+            "characters": 37854,
+            "bytes": 37974
+          },
+          "exportAfter": {
+            "characters": 37854,
+            "bytes": 37974
+          },
+          "handoffBefore": {
+            "characters": 43604,
+            "bytes": 43730
+          },
+          "handoffAfter": {
+            "characters": 43604,
+            "bytes": 43730
+          },
+          "savedLiteral": true,
+          "excludedHelp": true
+        },
+        {
+          "name": "historical",
+          "exportExact": true,
+          "reportExact": true,
+          "handoffExact": true,
+          "exportBefore": {
+            "characters": 76641,
+            "bytes": 76806
+          },
+          "exportAfter": {
+            "characters": 76641,
+            "bytes": 76806
+          },
+          "handoffBefore": {
+            "characters": 82391,
+            "bytes": 82562
+          },
+          "handoffAfter": {
+            "characters": 82391,
+            "bytes": 82562
+          },
+          "savedLiteral": true,
+          "excludedHelp": true
+        }
+      ],
+      "savedUnchanged": true,
+      "baselineHistoricalReportSha256": "100a5b23e29f87d4486e6eaf3e166605e16cab5a5130370dafc884316a0c0719"
+    }
+  },
+  "copiedExportByteDelta": 0,
+  "completeHandoffByteDelta": 0,
+  "frozen": {
+    "chromium": {
+      "everyCanonicalAuditFieldExactToE22a": true,
+      "literalExportExactToApprovedGitBaseline": true,
+      "historicalArtifactPredatesAlreadyAcceptedLegendDelta": -29,
+      "auditSha256": "24ae7a5f3197b49a0c6356af4167e2098d9e03b5aa18e7fd83c92ed10140e751",
+      "recordsUnchanged": true,
+      "historicalPRs": 223,
+      "historicalSets": 5608,
+      "strengthValuesAndInputs": 52,
+      "internalExposurePeriods": 6,
+      "newHistoricalMetadata": 0,
+      "protectedExportCharacters": 76615
+    },
+    "iphone": {
+      "everyCanonicalAuditFieldExactToE22a": true,
+      "literalExportExactToApprovedGitBaseline": true,
+      "historicalArtifactPredatesAlreadyAcceptedLegendDelta": -29,
+      "auditSha256": "24ae7a5f3197b49a0c6356af4167e2098d9e03b5aa18e7fd83c92ed10140e751",
+      "recordsUnchanged": true,
+      "historicalPRs": 223,
+      "historicalSets": 5608,
+      "strengthValuesAndInputs": 52,
+      "internalExposurePeriods": 6,
+      "newHistoricalMetadata": 0,
+      "protectedExportCharacters": 76615
+    }
+  },
+  "backupHashBeforeAndAfter": "2FD4B08B5A22A58D7A4924A7FBCF74F87E223044B38F84E154632CA813739B39",
+  "protectedFiles": [
+    "src/db.ts",
+    "src/dbBackup.ts",
+    "src/finalizeSession.ts",
+    "src/domain/import/isolatedStructuredTrainingCapability.ts",
+    "src/domain/import/ifWorkoutV2.ts",
+    "src/domain/import/ironForgeFormattingHelp.ts",
+    "src/domain/sets/canonicalPerformedTrainingContext.ts",
+    "src/domain/sets/persistedTrainingIntent.ts",
+    "src/domain/sets/trainingIntentRepository.ts",
+    "src/domain/sets/recordingIntentWorkflow.ts",
+    "src/domain/sets/techniqueTrainingContract.ts",
+    "src/domain/sets/personalRecordEligibility.ts",
+    "src/domain/strength/strengthSignalIntentEligibility.ts",
+    "src/domain/strength/comparableTrainingContext.ts",
+    "src/domain/strength/gymStrengthReference.ts",
+    "src/domain/training/trainingExposureContext.ts",
+    "src/domain/training/trainingExposureEvidence.ts",
+    "src/domain/training/trainingExposureComparisons.ts",
+    "src/lib/coachExport/buildCoachExportMetrics.ts",
+    "src/lib/coachExport/formatCoachExportText.ts",
+    "src/lib/coachState/buildCoachState.ts",
+    "src/lib/coachReport/buildCoachReport.ts",
+    "src/lib/coachReport/formatCoachReportText.ts",
+    "src/lib/coachReport/formatStructuredTrainingEvidence.ts",
+    "src/lib/coachReport/dailyTrainingExposure.ts",
+    "src/lib/coachReport/compactExposureTables.ts",
+    "src/domain/coaching/aiCoachingProtocol.ts",
+    "src/domain/coaching/gymCoachHandoff.ts",
+    "src/domain/coaching/isolatedWorkoutReturnInstructions.ts",
+    "src/pages/PasteWorkoutPage.tsx",
+    "tests/structured-personal-records-production.spec.ts"
+  ],
+  "transientCompletion": {
+    "transport": "One process-memory result, keyed by session ID and committed endedAt",
+    "publication": "Gym only after successful finalization promise resolves",
+    "capability": "Delivery and reads reuse the unchanged root isolated capability; direct ordinary-server calls remain inactive",
+    "durableWrites": 0,
+    "reloadOrDirectAccess": "Persisted awards only; no historical check reconstruction",
+    "repeatedCompletion": "Missing canonical immediate evaluation clears previous result; persisted awards remain",
+    "failedTransaction": "No delivery or navigation; existing atomic writes unchanged"
+  },
+  "mobile": {
+    "chromium": {
+      "before": [
+        {
+          "width": 320,
+          "pageWidth": 358,
+          "controlRight": 289
+        },
+        {
+          "width": 390,
+          "pageWidth": 390,
+          "controlRight": 359
+        }
+      ],
+      "after": [
+        {
+          "width": 320,
+          "pageWidth": 358,
+          "controlRight": 289
+        },
+        {
+          "width": 390,
+          "pageWidth": 390,
+          "controlRight": 359
+        }
+      ],
+      "completionAndExpandedLimitationsNoOverflowAt": [
+        320,
+        390
+      ],
+      "helpNoOverflowAt": [
+        320,
+        390
+      ],
+      "usableNativeSelectAndFocusReturn": true,
+      "existingGym320Overflow": "358px document at 320px; unchanged. Intent controls remain within viewport."
+    },
+    "iphone": {
+      "before": [
+        {
+          "width": 320,
+          "pageWidth": 358,
+          "controlRight": 289
+        },
+        {
+          "width": 390,
+          "pageWidth": 390,
+          "controlRight": 359
+        }
+      ],
+      "after": [
+        {
+          "width": 320,
+          "pageWidth": 358,
+          "controlRight": 289
+        },
+        {
+          "width": 390,
+          "pageWidth": 390,
+          "controlRight": 359
+        }
+      ],
+      "completionAndExpandedLimitationsNoOverflowAt": [
+        320,
+        390
+      ],
+      "helpNoOverflowAt": [
+        320,
+        390
+      ],
+      "usableNativeSelectAndFocusReturn": true,
+      "existingGym320Overflow": "358px document at 320px; unchanged. Intent controls remain within viewport."
+    }
+  },
+  "screenshots": [
+    "docs/verification/i7e23/before-gym-320-chromium.png",
+    "docs/verification/i7e23/after-gym-320-chromium.png",
+    "docs/verification/i7e23/before-complete-320-chromium.png",
+    "docs/verification/i7e23/after-complete-320-chromium.png",
+    "docs/verification/i7e23/before-gym-390-chromium.png",
+    "docs/verification/i7e23/after-gym-390-chromium.png",
+    "docs/verification/i7e23/before-complete-390-chromium.png",
+    "docs/verification/i7e23/after-complete-390-chromium.png",
+    "docs/verification/i7e23/before-gym-320-iphone.png",
+    "docs/verification/i7e23/after-gym-320-iphone.png",
+    "docs/verification/i7e23/before-complete-320-iphone.png",
+    "docs/verification/i7e23/after-complete-320-iphone.png",
+    "docs/verification/i7e23/before-gym-390-iphone.png",
+    "docs/verification/i7e23/after-gym-390-iphone.png",
+    "docs/verification/i7e23/before-complete-390-iphone.png",
+    "docs/verification/i7e23/after-complete-390-iphone.png",
+    "docs/verification/i7e23/help-320-iphone.png",
+    "docs/verification/i7e23/help-390-iphone.png",
+    "docs/verification/i7e23/source-limited-320-iphone.png",
+    "docs/verification/i7e23/cohort-390-iphone.png",
+    "docs/verification/i7e23/correction-rep-cap-320-iphone.png",
+    "docs/verification/i7e23/correction-rep-cap-390-iphone.png",
+    "docs/verification/i7e23/correction-zero-first-390-iphone.png",
+    "docs/verification/i7e23/correction-mixed-390-iphone.png"
+  ],
+  "build": {
+    "production": true,
+    "viteE2E": "1",
+    "passed": true,
+    "isolatedMarkersAbsent": true,
+    "browserIsolationVerified": true
+  },
+  "whitespacePassed": true,
+  "baselineFailures": [
+    "TypeScript has 230 existing normalized diagnostics; unchanged.",
+    "Original baseline test reproduces the same 30000ms page.evaluate timeout against unchanged canonical modules; presentation modules are not loaded by this fixture.",
+    "Earlier E.2.2a report records a full-history consumer WebKit preparation timeout; this task does not relabel it as physical acceptance."
+  ],
+  "intermediateFindings": [
+    "Initial screenshot attempt reused an ordinary dev server; corrected to a separate isolated server.",
+    "Initial new-test locators used the former Weight label and matched hidden check text; corrected to the Load label and award-card scope.",
+    "Concurrent Playwright processes shared the default artifact directory and Windows server teardown held reports open; restarted with explicit server lifetimes and unique output directories.",
+    "Direct CLI startup lacked cross-env on PATH; final config follows existing explicit-server audit convention.",
+    "First frozen run used the generic timezone and an older comparison mode; restarted untouched assertions with America/New_York and the existing E.2.1a encoding-aware mode, followed by exact canonical-field equality to E.2.2a and literal equality to the actual approved Git baseline; the older audit text predates the accepted -29-character legend correction."
+  ],
+  "intermittentFailures": [
+    "One WebKit historical RIR fill timeout; unchanged focused rerun passed.",
+    "One WebKit forced completion tap did not persist within the existing assertion budget; unchanged rerun passed.",
+    "WebKit viewport resize was sampled before layout settled; the new test now polls the same width assertion with the existing default assertion timeout.",
+    "Initial ordinary-server cold module imports exceeded 30 seconds; unchanged final run results are recorded separately.",
+    "chromium: actual V1 Paste Workout and V2 import preserve equivalent ordinary measurement and analytical evidence; unchanged targeted rerun passed."
+  ],
+  "newUnresolvedFailures": [],
+  "acceptance": {
+    "e22AndE22a": "Accepted and deployed through PR #356",
+    "gymCoachConsumerTests1To4": "Passed",
+    "physicalRepresentativeIphone": "Passed for prior accepted work",
+    "physicalHistoricalIphone": "Outstanding",
+    "thisSlicePhysicalIphone": "Recommended checklist outstanding",
+    "productionActivation": "Not authorized"
+  },
+  "remainingScope": [
+    "E.2.3.2 dedicated V2 identity binding and preview UI",
+    "E.3 separate production activation design/approval",
+    "Deferred Strength Signal confidence and longitudinal comparability initiative"
+  ],
+  "privateArtifacts": "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e23-review"
+}

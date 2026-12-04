@@ -1,0 +1,265 @@
+IronForge I.7.E.2.3.1 — Existing-Screen Terminology, Limitations and Committed-Award Presentation
+
+1. Implementation summary
+Verified clean main and fetched origin/main at eed2da925beac863ad95c6e9ff81dd67f1816b0f.
+Created feature/i7-e23-presentation. Work remains local and uncommitted for review;
+no push, PR publication, merge, deployment or production activation. Protected-main
+and PR-based deployment workflow remains intact. Existing capability expression is
+unchanged. The two presentation slices cover recorded evidence/terminology/help,
+then committed awards and transient completion context. No schema or analytical work.
+
+2. Files changed
+docs/i7-current-acceptance-ledger.txt
+docs/technique-existing-screen-presentation.txt
+docs/verification/i7e23-summary.json
+docs/verification/i7e23/after-complete-320-chromium.png
+docs/verification/i7e23/after-complete-320-iphone.png
+docs/verification/i7e23/after-complete-390-chromium.png
+docs/verification/i7e23/after-complete-390-iphone.png
+docs/verification/i7e23/after-gym-320-chromium.png
+docs/verification/i7e23/after-gym-320-iphone.png
+docs/verification/i7e23/after-gym-390-chromium.png
+docs/verification/i7e23/after-gym-390-iphone.png
+docs/verification/i7e23/before-complete-320-chromium.png
+docs/verification/i7e23/before-complete-320-iphone.png
+docs/verification/i7e23/before-complete-390-chromium.png
+docs/verification/i7e23/before-complete-390-iphone.png
+docs/verification/i7e23/before-gym-320-chromium.png
+docs/verification/i7e23/before-gym-320-iphone.png
+docs/verification/i7e23/before-gym-390-chromium.png
+docs/verification/i7e23/before-gym-390-iphone.png
+docs/verification/i7e23/cohort-390-iphone.png
+docs/verification/i7e23/correction-mixed-390-iphone.png
+docs/verification/i7e23/correction-rep-cap-320-iphone.png
+docs/verification/i7e23/correction-rep-cap-390-iphone.png
+docs/verification/i7e23/correction-zero-first-390-iphone.png
+docs/verification/i7e23/help-320-iphone.png
+docs/verification/i7e23/help-390-iphone.png
+docs/verification/i7e23/source-limited-320-iphone.png
+playwright.e23.config.ts
+scripts/prepare-i7e23-baseline.mjs
+scripts/report-i7e23-verification.mjs
+src/components/AICoachingPromptCard.tsx
+src/components/StrengthEvidenceHelp.tsx
+src/components/TrainingIntentControls.tsx
+src/components/coachDashboard/TrainingExposureCard.tsx
+src/components/performance/StrengthSignalDetailsCard.tsx
+src/config/information/informationRegistry.ts
+src/domain/coaching/completionPresentation.ts
+src/pages/GymPage.tsx
+src/pages/SessionCompletePage.tsx
+src/pages/StrengthPage.tsx
+src/prs.ts
+tests/fixtures/presentationE23Harness.tsx
+tests/operational-personal-records.spec.ts
+tests/presentation-e23-disabled.spec.ts
+tests/presentation-e23-export.spec.ts
+tests/presentation-e23.spec.ts
+tests/strength-cross-consumer.spec.ts
+tests/structured-coach-handoff.spec.ts
+tests/structured-personal-records.spec.ts
+tests/technique-recording-disabled.spec.ts
+tests/technique-recording-workflow.spec.ts
+tests/training-exposure-card.spec.ts
+tests/v2-measurements.spec.ts
+
+3. Findings resolved
+The selector reads "Default for future sets". Completed rows identify "Recorded
+evidence" and retain recorded objective, exposure and execution provenance. Existing
+details disclose recorded defaults and overrides from the frozen snapshot, rather
+than a later occurrence default. Objective/exposure values have readable labels.
+Training Exposure always labels its unchanged total "Qualifying sets". Its help
+distinguishes qualifying productive technique from practice/control exclusions.
+Expected exclusions use neutral text, without error alerts or warning badges.
+Gym exposes existing returned reference limitations through progressive disclosure.
+Strength and Performance share compact explanatory help inside existing surfaces;
+their information entries distinguish aggregate direction from comparable capability.
+No new comparison, confidence, freshness, goal-distance or eligibility calculation.
+
+4. Representative before-and-after screenshots
+See docs/verification/i7e23/ for both engines, Gym and Session Complete, at 320px and
+390px. Additional synthetic screenshots show expanded source/cohort limitations and
+V2/strength help. Before images come from the verified baseline before product edits.
+The baseline completion image shows candidate volume/e1RM despite load-only hits;
+the after image shows only the committed load award. Images are synthetic, not
+private historical screenshots. No clipping rule was added to conceal overflow.
+
+5. Single-metric PR presentation verification
+90×4 after a stored 80×12 record commits only the weight/load hit. The award card
+shows Load: 90×4 and no Volume or Estimated 1RM award. Stored volume remains 960 and
+stored e1RM remains 112, both still pointing to the original source session.
+Independent volume/load/e1RM outcomes, rep ties, cap and zero-valued first-record
+semantics remain covered by existing canonical tests. The focused correction adds only
+transient scoring-outcome metadata to prs.ts; its scoring and award rules are unchanged.
+
+6. Transient completion-result behavior
+Gym publishes the canonical result to process memory only after successful atomic
+finalization returns, then navigates. It is keyed by session ID and committed endedAt.
+Existing prsJson remains the award authority. Collapsed details distinguish committed
+awards, evaluated checks without improvement, unscored metrics and unavailable checks, using canonical
+candidate/comparison reasons. Shared reasons are de-duplicated per exercise. Unknown
+execution equivalence is contextual, not a new confidence grade. Technique/practice
+exclusions remain neutral. Reload/direct access renders persisted awards only, without
+reconstructing historical check outcomes. Repeated finish clears a missing immediate
+evaluation and preserves persisted awards. Failed writes deliver no result and stay
+in Gym; direct access to an unfinished session cannot show completion success.
+No durable limitation storage or changes to transaction/correction/capture behavior.
+Transient delivery and reads reuse the unchanged root capability; direct ordinary
+server calls cannot install or read forged isolated completion context.
+
+7. Mobile layout results
+Chromium and automated iPhone WebKit: completed summary, expanded limitations and
+help fit 320px and 390px without new horizontal overflow. Native selectors, focus,
+touch controls, six exposure periods and information-panel focus return remain tested.
+Existing general Gym overflow is documented separately: document width 358px at a
+320px viewport, before and after; intent control right edge 289px. At 390px document
+width is 390px and control right edge 359px. No broad Gym redesign was attempted.
+Automated WebKit does not constitute physical iPhone acceptance.
+
+8. Export size and literal preservation
+representative: export 37854 characters / 37974 UTF-8 bytes; complete handoff 43604 characters / 43730 bytes. Before and after exact; delta 0.
+historical: export 76641 characters / 76806 UTF-8 bytes; complete handoff 82391 characters / 82562 bytes. Before and after exact; delta 0.
+Chromium and WebKit compare actual report/export and complete-handoff outputs with
+preserved baseline modules for representative and historical evidence. Saved custom
+instructions and Unicode remain literal; added explanatory help is outside the copy
+builder and preview. Public V1 instructions and the accepted compact contract are
+unchanged. Existing handoff workflows also run through canonical Metrics/State/Report.
+
+9. Historical and analytical preservation
+Every canonical field of both private audit JSON outputs equals E.2.2a exactly,
+including all 223 PR records, all 52 Strength Signal values and inputs, contributor
+identities, Metrics/State/Report evidence, six exposure periods, benchmarks, goals,
+Gym references, raw observations and notes. Historical record bytes and the backup
+SHA-256 remain unchanged (2FD4B08B5A22A58D7A4924A7FBCF74F87E223044B38F84E154632CA813739B39). No historical metadata was added.
+The existing frozen assertions were not edited or weakened; the final verification
+also compares every canonical output with E.2.2a and the literal export with the
+actual approved Git baseline formatter. The older raw E.2.2a audit text predates the
+already accepted -29-character legend correction documented in its preserved report.
+That exact historical delta is independently verified; this slice's byte delta is 0.
+Older artifacts remain untouched. Current frozen bare report: 76615 characters.
+
+10. Regression and production isolation results
+focused: 62 passed; 2 unexpected; 2 skipped; 0 runner-flaky.
+focusedRerun: 20 passed; 0 unexpected; 0 skipped; 0 runner-flaky.
+presentationAndHistoryRerun: 18 passed; 0 unexpected; 0 skipped; 0 runner-flaky.
+gatedCompletionFinal: 2 passed; 0 unexpected; 0 skipped; 0 runner-flaky.
+regression: 186 passed; 2 unexpected; 0 skipped; 0 runner-flaky.
+measurementRerun: 3 passed; 1 unexpected; 0 skipped; 0 runner-flaky.
+measurementBaseline: 0 passed; 1 unexpected; 0 skipped; 0 runner-flaky.
+literals: 2 passed; 0 unexpected; 0 skipped; 0 runner-flaky.
+ordinaryIsolation: 8 passed; 0 unexpected; 0 skipped; 0 runner-flaky.
+transientIsolation: 2 passed; 0 unexpected; 0 skipped; 0 runner-flaky.
+productionIsolation: 2 passed; 0 unexpected; 0 skipped; 0 runner-flaky.
+frozen: 2 passed; 0 unexpected; 0 skipped; 0 runner-flaky.
+Two existing opt-in private compact-production UI cases were skipped; the complete
+private frozen audit ran separately and passed in both browsers.
+TypeScript: 230 existing diagnostics; exact normalized multiset, zero introduced or
+removed. Production build with VITE_E2E=1 passed; isolated capability markers absent.
+Actual production browser checks reject URL/local storage/preference activation.
+Ordinary development tests reject explicit isolated operations and direct import/PR
+access as well as preference/query activation. Capability source is unchanged:
+DEV === true AND VITE_E2E === '1'. Whitespace checks pass.
+
+Baseline failures: existing 230 TypeScript diagnostics. The WebKit mixed Gym/V2
+analytical test still exceeds its unchanged 30-second budget; the original baseline
+test source reproduces the same page.evaluate timeout against byte-identical canonical
+modules without loading this slice's presentation modules. No timeout was extended.
+Prior historical WebKit consumer preparation timeout remains a historical finding.
+Intermittent failures: initial WebKit historical RIR fill and forced completion tap;
+unchanged targeted reruns passed. One Chromium V1 import timeout passed unchanged on
+rerun. The new WebKit viewport test sampled before resize settled and now polls the
+same width assertion using the existing default assertion timeout. Initial ordinary
+cold imports timed out before the unchanged final run. New unresolved product failures:
+none. The baseline analytical timeout remains an explicitly reported verification limit.
+Runner/setup findings: initial ordinary-server reuse, outdated new-test selectors,
+shared output-directory contention, Windows managed-server teardown, direct CLI PATH,
+and the initial audit timezone/comparison-mode mismatch are recorded separately in
+the machine summary. No test timeout was increased and no frozen assertion changed.
+
+11. Remaining limitations
+Known execution cohorts cannot receive ordinary trackPrs awards because the registry
+cannot preserve separate cohorts. Assisted and unsupported metric checks remain
+unavailable under existing policy. Missing/source-limited historical records still
+need separate reconciliation; this slice only explains the canonical decision.
+Transient check context intentionally disappears on reload. Existing 320px general
+Gym overflow remains. Full historical physical iPhone handoff acceptance is outstanding.
+The separate Strength Signal confidence/longitudinal comparability initiative remains
+deferred. The current acceptance ledger supersedes historical acceptance statuses
+without editing earlier implementation reports.
+
+12. Recommended physical iPhone acceptance checklist
+[ ] In the isolated build, change a future default after completing ordinary and
+    technique sets; verify recorded evidence/defaults/overrides remain distinguishable.
+[ ] Inspect pending overrides, legacy practice/control rows and historical corrections;
+    verify native pickers, focus return, scrolling and touch targets at narrow widths.
+[ ] Finish the 90×4 load-only probe; verify only Load is awarded, then inspect checks.
+[ ] Inspect source-limited, known-cohort, assisted, productive-technique and practice
+    completion details; expected exclusions should feel neutral.
+[ ] Reload/direct-open completion; verify saved awards without reconstructed checks.
+[ ] Exercise failed finish/retry and repeated finish in a disposable fixture.
+[ ] Open Strength/Performance help and Gym reference limitations; distinguish current,
+    historical, stale, unknown-equivalence and different-cohort evidence.
+[ ] Inspect V2 return help, copy the complete handoff and verify it excludes UI help;
+    saved instructions/public V1 guidance remain unchanged. Do not paste V2 into V1.
+[ ] Complete outstanding full historical native iPhone paste/submit/consumer acceptance
+    without treating browser emulation or prior representative acceptance as a substitute.
+
+13. Remaining E.2.3.2 scope
+Dedicated isolated V2 identity binding and preview/import presentation remains future
+work. This slice adds no binding UI, public V2 import interface, E.3 activation, new PR
+categories/semantics, reconciliation/recomputation, migrations, comprehensive PR audit,
+persistent qualitative coaching context, Daily/Complete Handoff architecture, taxonomy
+reconciliation or unrelated roadmap implementation. Stop after local review delivery.
+
+Reproduction and artifacts
+Start separate servers explicitly: VITE_E2E=1 development on 5185; ordinary VITE_E2E=0
+on 5187; production preview on 5184 after a production build with VITE_E2E=1. Use
+playwright.e23.config.ts, IRONFORGE_E23_ORDINARY=1 for negative ordinary tests, unique
+--output directories and PLAYWRIGHT_JSON_OUTPUT_NAME for JSON reports. Run
+node scripts/prepare-i7e23-baseline.mjs before literal export tests. Frozen audit uses
+IRONFORGE_I7E21A_AUDIT=1 (existing encoding-aware comparison assertions), the explicit
+E23 private directory, and America/New_York, followed by this script's exact E.2.2a
+canonical-field and actual-Git-baseline literal comparison. Never extend timeouts. Generate this report with
+node scripts/report-i7e23-verification.mjs after the named reports are complete.
+14. Focused scoring-status correction (2026-12-04)
+Compatibility no longer implies that a metric was scored. The existing PR kernel
+reports transient evaluated/unscored/unavailable outcomes from its actual candidate
+selection branches. Presentation prioritizes persisted committed hits, then renders
+"Checked; no improvement", "Not scored" or "Check unavailable" from that outcome.
+No scoring rules are duplicated in UI code. No durable field or configuration changed.
+
+100×21: e1RM is compatible but Not scored, never Checked; no improvement. Its existing
+112 e1RM record is preserved. Zero-valued first-record semantics are unchanged: load
+and volume may be committed while e1RM is Not scored. A mixed capped/scored session
+correctly reports evaluated e1RM without improvement. The 90×4 probe still awards
+only Load and retains stored volume 960 and e1RM 112.
+
+Focused Chromium/WebKit: 44 passing cases plus two mixed-fixture failures; both exact
+failed cases pass in the final six-case scoring run after supplying required RIR 2.
+Canonical previews match the actual Git baseline exactly after excluding only the
+new metadata. Negative ordinary isolation: 6 passed. Production isolation: 2 passed.
+Fresh literal export/handoff: 2 passed, byte delta 0. Fresh frozen audits: 2 passed;
+entire JSON outputs equal the previous E.2.3.1 outputs in both engines. All 223 PRs,
+52 Strength values/inputs, historical records and six exposure periods remain exact.
+Fresh production build with VITE_E2E=1 passes. TypeScript remains exactly the same
+230 normalized baseline diagnostics. Whitespace checks pass; no timeouts or frozen
+assertions changed. No new product blocker remains.
+
+Initial setup failures are distinct from product regressions: the baseline helper
+needed dynamic-import path rewriting; artifact writes inside the workspace caused
+Vite reloads. Final runs use private output directories. The mixed fixture correction
+is recorded separately from the earlier intermittent failures. Prior reports remain
+preserved. Existing baseline WebKit 30-second analytical timeout remains a verification
+exception; it was already reproduced on the original baseline and was not rerun here.
+
+New mobile screenshots: correction-rep-cap-{320,390}-iphone.png, zero-first and mixed
+390px screenshots under docs/verification/i7e23. All new probe variants fit 320px and
+390px in Chromium and automated iPhone WebKit; existing general Gym overflow remains.
+Physical acceptance: in a disposable isolated environment finish 100×21, inspect PR
+check details and verify Estimated 1RM: Not scored, with no e1RM award. Repeat 90×4
+to verify only Load is awarded. Production remains capability-disabled; these isolated
+fixtures require the development environment, not production. Physical presentation
+and historical iPhone acceptance remain outstanding, separate from automated WebKit.
+
+Machine summary: docs/verification/i7e23-summary.json. Raw test reports, traces and
+build/TypeScript logs: coverage/i7e23*. Private evidence: C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e23-review.

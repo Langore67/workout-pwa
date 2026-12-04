@@ -1,3 +1,4 @@
+import StrengthEvidenceHelp from '../StrengthEvidenceHelp';
 import React from "react";
 import InfoStubButton from "../information/InfoStubButton";
 
@@ -113,6 +114,7 @@ export default function StrengthSignalDetailsCard({
         {note}
       </div>
 
+      <StrengthEvidenceHelp />
       {showDebug ? (
         <div className="list" style={{ marginTop: 12 }}>
           <div className="card">

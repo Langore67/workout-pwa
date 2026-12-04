@@ -57,7 +57,7 @@ test('normal Gym keypad recording completes and presents only committed ordinary
   await expect.poll(() => page.evaluate(async () => (await (await import('/src/db.ts')).db.sets.get('bench'))?.completedAt)).toBeTruthy();
   await page.getByRole('button', { name: /Finish Session/i }).last().click();
   await expect(page).toHaveURL(/\/complete\/gym/);
-  await expect(page.getByRole('heading', { name: 'PRs (quiet)' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Committed PR awards' })).toBeVisible();
   const result = await page.evaluate(async () => {
     const { db } = await import('/src/db.ts'); return { prs: await db.trackPrs.toArray(), session: await db.sessions.get('gym'), sets: await db.sets.toArray() };
   });
@@ -95,7 +95,7 @@ test('normal V2 commit awards, duplicate refusal, equal observations and literal
   const session = result.committed.sessions.find(s => s.id === result.imported.sessionId);
   expect(JSON.parse(session.prsJson)).toEqual(result.imported.prEvaluation.hits);
   await page.goto(`/complete/${result.imported.sessionId}`);
-  await expect(page.getByRole('heading', { name: 'PRs (quiet)' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Committed PR awards' })).toBeVisible();
   await page.screenshot({ path: `${DIR}/normal-v2-award-${info.project.name}.png`, fullPage: true });
   fs.writeFileSync(`${DIR}/normal-v2-award-${info.project.name}.json`, JSON.stringify(result, null, 2));
 });
@@ -230,7 +230,7 @@ for (const kind of ['technique', 'known-cohort', 'missing-source']) test(`normal
   }, kind);
   await page.goto('/gym/gym'); await page.getByRole('button', { name: /Finish Session/i }).last().click();
   await expect(page).toHaveURL(/\/complete\/gym/);
-  await expect(page.getByRole('heading', { name: 'PRs (quiet)' })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Committed PR awards' })).toHaveCount(0);
   const r = await page.evaluate(async () => { const { db } = await import('/src/db.ts'); return { session: await db.sessions.get('gym'), records: await db.trackPrs.toArray(), sets: await db.sets.toArray() }; });
   expect(r.sets).toHaveLength(2); expect(JSON.parse(r.session!.prsJson!)).toEqual([]);
   expect(r.records).toHaveLength(kind === 'missing-source' ? 2 : 0);
@@ -278,13 +278,13 @@ test('failed normal Gym finish stays open without PR presentation and can retry'
   await page.getByRole('button', { name: /Finish Session/i }).last().click();
   const alert = await dialog; expect(alert.message()).toContain('Injected session PR evidence failure'); await alert.accept();
   await expect(page).toHaveURL(/\/gym\/gym/);
-  await expect(page.getByRole('heading', { name: 'PRs (quiet)' })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Committed PR awards' })).toHaveCount(0);
   const result = await page.evaluate(async () => {
     const { db } = await import('/src/db.ts'); (window as any).__restorePRFailure();
     return { after: JSON.stringify(await Promise.all(db.tables.map(t => t.toArray()))), session: await db.sessions.get('gym'), prs: await db.trackPrs.toArray() };
   });
   expect(result.after).toBe(before); expect(result.session?.endedAt).toBeUndefined(); expect(result.prs).toEqual([]);
   await page.getByRole('button', { name: /Finish Session/i }).last().click();
-  await expect(page).toHaveURL(/\/complete\/gym/); await expect(page.getByRole('heading', { name: 'PRs (quiet)' })).toBeVisible();
+  await expect(page).toHaveURL(/\/complete\/gym/); await expect(page.getByRole('heading', { name: 'Committed PR awards' })).toBeVisible();
   fs.writeFileSync(`${DIR}/failed-ui-retry-${info.project.name}.json`, JSON.stringify({ exactRollback: true, result }, null, 2));
 });

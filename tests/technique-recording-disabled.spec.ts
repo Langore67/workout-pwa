@@ -15,7 +15,7 @@ test('ordinary server exposes no technique controls or preference/query bypass',
   });
   await page.goto('/gym/disabled-session?techniqueRecording=1&VITE_E2E=1');
   await expect(page.getByRole('heading',{name:'Gym Mode',exact:true})).toBeVisible();
-  await expect(page.getByLabel('Exercise objective',{exact:true})).toHaveCount(0);
+  await expect(page.getByLabel('Default for future sets',{exact:true})).toHaveCount(0);
   const result=await page.evaluate(async()=>{
     const{db}=await import('/src/db.ts'),w=await import('/src/domain/sets/recordingIntentWorkflow.ts');
     const before=JSON.stringify(await db.sets.get('disabled-set'));let error='';try{await w.updateRecordingSetSafely('disabled-set',{completedAt:100});}catch(e){error=(e as Error).message;}

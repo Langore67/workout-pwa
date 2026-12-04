@@ -370,7 +370,7 @@ test('normal Gym time and loaded-distance inputs match gated V2 completed observ
   }
   await page.screenshot({path:`${DIR}/gym-measurement-inputs-${info.project.name}.png`,fullPage:true});
   await page.getByRole('button',{name:/Finish Session/i}).last().click(); await expect(page).toHaveURL(/\/complete\/e1-gym/);
-  await expect(page.getByRole('heading',{name:'PRs (quiet)'})).toHaveCount(0);
+  await expect(page.getByRole('heading',{name:'Committed PR awards'})).toHaveCount(0);
   const r=await page.evaluate(async now=>{
     const{db}=await import('/src/db.ts');const v2=await import('/src/domain/import/ifWorkoutV2.ts');
     const repo=await import('/src/domain/sets/trainingIntentRepository.ts');const{buildTrainingExposureEventSource}=await import('/src/domain/training/trainingExposureContext.ts');const{computeStrengthSignalV2}=await import('/src/strength/v2/computeStrengthSignalV2.ts');

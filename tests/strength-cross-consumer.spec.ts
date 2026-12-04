@@ -227,7 +227,7 @@ test('Gym compatible and unavailable references on desktop and iPhone preserve p
   await expect(card.getByText('No compatible ordinary strength observation for this performed context.')).toBeVisible();
   await card.screenshot({ path: `${DIR}/gym-unavailable-${info.project.name}.png` });
   const control = page.getByTestId('training-intent:track');
-  await control.getByLabel('Exercise objective', { exact: true }).selectOption('technique');
+  await control.getByLabel('Default for future sets', { exact: true }).selectOption('technique');
   await expect(card.getByText('No compatible ordinary strength observation for this performed context.')).toBeVisible();
   await card.screenshot({ path: `${DIR}/gym-technique-${info.project.name}.png` });
   const rows = await page.evaluate(async () => { const { db } = await import('/src/db.ts'); return { set: await db.sets.get('manual'), track: await db.tracks.get('track'), prs: await db.trackPrs.toArray() }; });

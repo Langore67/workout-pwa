@@ -271,7 +271,7 @@ export const informationRegistry = {
           "Use Strength Signal as the primary strength trend readout. Compare the current value with recent weekly direction, confidence, and context from bodyweight trend. Relative Strength can still help as a secondary comparison lens, but the main product trend should follow Strength Signal.",
 
         interpretation: [
-          "Stable or rising Strength Signal usually supports a favorable interpretation, especially when bodyweight is moving in the intended direction.",
+          "Aggregate direction can change with the exercise population, exposure or execution cohorts. Current comparable exercise evidence is needed to assess capability; historical best and stale evidence do not establish current performance.",
           "Strength Signal is a blended training-performance indicator, not a direct lab measure of force production or muscle mass.",
           "Missing movement patterns can depress the composite because the system averages across four pattern buckets.",
         ],
@@ -640,12 +640,12 @@ export const informationRegistry = {
               "The score is built from completed working sets in a rolling 28-day window. For each movement pattern, the app scores sets using estimated 1RM, ignores scoring sets above 12 reps for stability, tracks the best top set, averages the best 3 scored working sets, and adds an exposure signal based on hard sets or completed working sets. The pattern score is then normalized by bodyweight using allometric scaling (bodyweight^0.67), and the final Normalized Strength value is the average across squat, hinge, push, and pull patterns.",
       
             howToUseIt:
-              "Look at the current value together with the 14-day change and the vs 90-day best comparison. Stable or rising normalized strength during weight loss is generally a good sign for preservation.",
+              "Read aggregate direction alongside current comparable exercise evidence. The 90-day best is a historical reference; stale evidence does not establish current capability. Unknown execution equivalence remains unverified, and different execution cohorts remain separate.",
       
             interpretation: [
-              "Higher or stable is generally better during a cut.",
+              "Aggregate Strength Signal direction alone does not establish preservation or loss of comparable exercise capability.",
               "A small short-term dip can happen from fatigue, recovery debt, or normal noise.",
-              "A persistent decline, especially without waist improvement, can signal elevated cut risk.",
+              "Interpret aggregate decline with current comparable exercise evidence and the existing independent body-composition assessment.",
             ],
       
             technicalNotes: [
