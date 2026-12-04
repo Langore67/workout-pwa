@@ -6,10 +6,18 @@ Physical representative iPhone acceptance: passed (prior accepted handoff work).
 Physical historical iPhone acceptance: outstanding.
 Production capability activation: not authorized; E.3 remains separately gated.
 
-E.2.3.1: presentation implementation under local review. Its automated iPhone
-WebKit verification is browser emulation, not physical iPhone acceptance of the
-new presentation. See technique-existing-screen-presentation.txt and the current
-machine-readable verification summary for implementation results.
+E.2.3.1: accepted implementation 88a514a merged through PR #357 to main 2b48509.
+Cloudflare Pages reports successful deployment of merged main commit 2b48509.
+Its physical iPhone presentation checklist remains outstanding; automated WebKit
+does not establish physical acceptance. Earlier implementation reports retain
+their original local-review status as historical records.
+
+E.2.3.2: isolated binding/preview/result interface implemented locally for review,
+based on fetched main 2b48509. No commit, push or deployment. See
+technique-isolated-v2-import-presentation.txt and verification/i7e232-summary.json.
+Physical iPhone acceptance of the new interface remains outstanding. Consolidated
+E.3 activation requirements are in section 10 of that report; activation remains
+not authorized and the root capability expression is unchanged.
 
 Earlier implementation reports remain historical records. This ledger records
 the current acceptance state without rewriting their earlier outstanding items.

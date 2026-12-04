@@ -1,0 +1,1279 @@
+{
+  "slice": "I.7.E.2.3.2",
+  "baseline": {
+    "commit": "2b485091079834956edfc73090be677ab37ef88e",
+    "acceptedImplementation": "88a514a83da7744b6e05c0431d036f4e7ecd151b",
+    "pr": 357,
+    "merged": true,
+    "acceptedAndMergeTreesIdentical": true,
+    "cleanAtStart": true,
+    "deployment": "Cloudflare Pages check on merged main commit: success / Deployed successfully",
+    "deploymentId": "2976a99a-8ed7-49ff-97a9-a6bbe75a3e5a",
+    "deploymentUrl": "https://2976a99a.workout-pwa-968.pages.dev",
+    "localMainWas": "eed2da9; left untouched; feature branch created from fetched origin/main"
+  },
+  "branch": "feature/i7-e232-v2-import",
+  "committed": false,
+  "pushed": false,
+  "deployed": false,
+  "productionActivated": false,
+  "implementation": {
+    "newPage": "src/pages/IsolatedV2ImportPage.tsx",
+    "modifiedExistingProductFiles": [
+      "src/App.tsx",
+      "src/components/AICoachingPromptCard.tsx"
+    ],
+    "capabilityExpressionUnchanged": true,
+    "coreModulesUnchanged": [
+      "src/domain/import/isolatedStructuredTrainingCapability.ts",
+      "src/domain/import/ifWorkoutV2.ts",
+      "src/domain/import/ifWorkoutV2Measurements.ts",
+      "src/prs.ts",
+      "src/finalizeSession.ts",
+      "src/db.ts",
+      "src/pages/PasteWorkoutPage.tsx",
+      "src/pages/SessionCompletePage.tsx",
+      "src/domain/coaching/completionPresentation.ts",
+      "src/domain/coaching/gymCoachHandoff.ts",
+      "src/domain/coaching/aiCoachingProtocol.ts",
+      "src/domain/coaching/isolatedWorkoutReturnInstructions.ts",
+      "src/lib/coachExport/formatCoachExportText.ts",
+      "src/lib/coachReport/formatCoachReportText.ts",
+      "tests/structured-personal-records-production.spec.ts",
+      "playwright.config.ts",
+      "playwright.e23.config.ts"
+    ],
+    "confirmationInvalidatedOn": [
+      "text changes",
+      "exercise or track changes",
+      "catalog changes"
+    ],
+    "previewWrites": 0,
+    "import": "Existing transactional importer repeats validation; process-memory completion result delivered only after commit; existing Session Complete renders awards and authoritative statuses."
+  },
+  "tests": {
+    "ui-final": {
+      "source": "coverage/i7e232-ui-final-tests.json",
+      "startTime": "2026-12-04T12:33:49.378Z",
+      "duration": 226530.993,
+      "expected": 8,
+      "skipped": 0,
+      "unexpected": 4,
+      "flaky": 0,
+      "outcomes": [
+        {
+          "title": "explicit bindings, read-only preview, invalidation and mobile measurements",
+          "file": "v2-import-presentation.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "unexpected"
+        },
+        {
+          "title": "load-only: import uses committed awards and authoritative metric results",
+          "file": "v2-import-presentation.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "capped: import uses committed awards and authoritative metric results",
+          "file": "v2-import-presentation.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "validation errors and incompatible tracks never save records",
+          "file": "v2-import-presentation.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "unexpected"
+        },
+        {
+          "title": "failed transaction rolls back, retry succeeds and duplicate is refused",
+          "file": "v2-import-presentation.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "handoff link is outside copied evidence and public V1 is separate",
+          "file": "v2-import-presentation.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "explicit bindings, read-only preview, invalidation and mobile measurements",
+          "file": "v2-import-presentation.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "unexpected"
+        },
+        {
+          "title": "load-only: import uses committed awards and authoritative metric results",
+          "file": "v2-import-presentation.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "capped: import uses committed awards and authoritative metric results",
+          "file": "v2-import-presentation.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "validation errors and incompatible tracks never save records",
+          "file": "v2-import-presentation.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "unexpected"
+        },
+        {
+          "title": "failed transaction rolls back, retry succeeds and duplicate is refused",
+          "file": "v2-import-presentation.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "handoff link is outside copied evidence and public V1 is separate",
+          "file": "v2-import-presentation.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "expected"
+        }
+      ]
+    },
+    "ui-acceptance": {
+      "source": "coverage/i7e232-ui-acceptance-tests.json",
+      "startTime": "2026-12-04T19:09:30.113Z",
+      "duration": 106949.56300000001,
+      "expected": 12,
+      "skipped": 0,
+      "unexpected": 2,
+      "flaky": 0,
+      "outcomes": [
+        {
+          "title": "explicit bindings, read-only preview, invalidation and mobile measurements",
+          "file": "v2-import-presentation.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "input and binding changes invalidate preview and confirmation",
+          "file": "v2-import-presentation.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "unexpected"
+        },
+        {
+          "title": "load-only: import uses committed awards and authoritative metric results",
+          "file": "v2-import-presentation.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "capped: import uses committed awards and authoritative metric results",
+          "file": "v2-import-presentation.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "validation errors and incompatible tracks never save records",
+          "file": "v2-import-presentation.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "failed transaction rolls back, retry succeeds and duplicate is refused",
+          "file": "v2-import-presentation.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "handoff link is outside copied evidence and public V1 is separate",
+          "file": "v2-import-presentation.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "explicit bindings, read-only preview, invalidation and mobile measurements",
+          "file": "v2-import-presentation.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "input and binding changes invalidate preview and confirmation",
+          "file": "v2-import-presentation.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "unexpected"
+        },
+        {
+          "title": "load-only: import uses committed awards and authoritative metric results",
+          "file": "v2-import-presentation.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "capped: import uses committed awards and authoritative metric results",
+          "file": "v2-import-presentation.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "validation errors and incompatible tracks never save records",
+          "file": "v2-import-presentation.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "failed transaction rolls back, retry succeeds and duplicate is refused",
+          "file": "v2-import-presentation.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "handoff link is outside copied evidence and public V1 is separate",
+          "file": "v2-import-presentation.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "expected"
+        }
+      ]
+    },
+    "final-presentation": {
+      "source": "coverage/i7e232-final-presentation-tests.json",
+      "startTime": "2026-12-04T19:12:38.159Z",
+      "duration": 61228.44500000001,
+      "expected": 8,
+      "skipped": 0,
+      "unexpected": 2,
+      "flaky": 0,
+      "outcomes": [
+        {
+          "title": "export and complete handoff bytes remain literal to the approved baseline",
+          "file": "presentation-e23-export.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "export and complete handoff bytes remain literal to the approved baseline",
+          "file": "presentation-e23-export.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "contextual help stays outside copied evidence and fits mobile widths",
+          "file": "presentation-e23.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "contextual help stays outside copied evidence and fits mobile widths",
+          "file": "presentation-e23.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "explicit bindings, read-only preview, invalidation and mobile measurements",
+          "file": "v2-import-presentation.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "input and binding changes invalidate preview and confirmation",
+          "file": "v2-import-presentation.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "execution references and overrides remain factual; exclusions stay neutral",
+          "file": "v2-import-presentation.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "unexpected"
+        },
+        {
+          "title": "explicit bindings, read-only preview, invalidation and mobile measurements",
+          "file": "v2-import-presentation.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "input and binding changes invalidate preview and confirmation",
+          "file": "v2-import-presentation.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "execution references and overrides remain factual; exclusions stay neutral",
+          "file": "v2-import-presentation.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "unexpected"
+        }
+      ]
+    },
+    "execution-final": {
+      "source": "coverage/i7e232-execution-final-tests.json",
+      "startTime": "2026-12-04T19:14:02.902Z",
+      "duration": 23633.807999999997,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "outcomes": [
+        {
+          "title": "execution references and overrides remain factual; exclusions stay neutral",
+          "file": "v2-import-presentation.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "execution references and overrides remain factual; exclusions stay neutral",
+          "file": "v2-import-presentation.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "expected"
+        }
+      ]
+    },
+    "binding-labels-final": {
+      "source": "coverage/i7e232-binding-labels-final-tests.json",
+      "startTime": "2026-12-04T19:18:50.097Z",
+      "duration": 28569.68,
+      "expected": 4,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "outcomes": [
+        {
+          "title": "explicit bindings, read-only preview, invalidation and mobile measurements",
+          "file": "v2-import-presentation.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "execution references and overrides remain factual; exclusions stay neutral",
+          "file": "v2-import-presentation.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "explicit bindings, read-only preview, invalidation and mobile measurements",
+          "file": "v2-import-presentation.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "execution references and overrides remain factual; exclusions stay neutral",
+          "file": "v2-import-presentation.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "expected"
+        }
+      ]
+    },
+    "domain": {
+      "source": "coverage/i7e232-domain-tests.json",
+      "startTime": "2026-12-04T19:11:25.686Z",
+      "duration": 192711.613,
+      "expected": 70,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "outcomes": [
+        {
+          "title": "normal Gym keypad recording completes and presents only committed ordinary awards",
+          "file": "operational-personal-records.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "normal V2 commit awards, duplicate refusal, equal observations and literal restore",
+          "file": "operational-personal-records.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "gym failures roll back complete DB state and permit retry",
+          "file": "operational-personal-records.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "import failures roll back complete DB state and permit retry",
+          "file": "operational-personal-records.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "overlapping normal finish and import requests serialize without duplicate evidence",
+          "file": "operational-personal-records.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "normal import retains explicit limitation reasons and independent metric awards",
+          "file": "operational-personal-records.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "normal workflows preserve independent load volume e1RM comparisons and cap",
+          "file": "operational-personal-records.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "normal Gym technique completion displays no ordinary award",
+          "file": "operational-personal-records.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "normal Gym known-cohort completion displays no ordinary award",
+          "file": "operational-personal-records.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "normal Gym missing-source completion displays no ordinary award",
+          "file": "operational-personal-records.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "normal mixed Gym completion awards legacy and ordinary while snapshots exclude technique practice warmup",
+          "file": "operational-personal-records.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "failed normal Gym finish stays open without PR presentation and can retry",
+          "file": "operational-personal-records.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "normal Gym keypad recording completes and presents only committed ordinary awards",
+          "file": "operational-personal-records.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "normal V2 commit awards, duplicate refusal, equal observations and literal restore",
+          "file": "operational-personal-records.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "gym failures roll back complete DB state and permit retry",
+          "file": "operational-personal-records.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "import failures roll back complete DB state and permit retry",
+          "file": "operational-personal-records.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "overlapping normal finish and import requests serialize without duplicate evidence",
+          "file": "operational-personal-records.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "normal import retains explicit limitation reasons and independent metric awards",
+          "file": "operational-personal-records.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "normal workflows preserve independent load volume e1RM comparisons and cap",
+          "file": "operational-personal-records.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "normal Gym technique completion displays no ordinary award",
+          "file": "operational-personal-records.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "normal Gym known-cohort completion displays no ordinary award",
+          "file": "operational-personal-records.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "normal Gym missing-source completion displays no ordinary award",
+          "file": "operational-personal-records.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "normal mixed Gym completion awards legacy and ordinary while snapshots exclude technique practice warmup",
+          "file": "operational-personal-records.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "failed normal Gym finish stays open without PR presentation and can retry",
+          "file": "operational-personal-records.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "V2 ordinary parse-preview-persist snapshot",
+          "file": "technique-workout-v2.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "V2 technique inheritance parse-preview-persist snapshot",
+          "file": "technique-workout-v2.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "V2 practice and legacy prefix parse-preview-persist snapshot",
+          "file": "technique-workout-v2.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "V2 mixed prospective parse-preview-persist snapshot",
+          "file": "technique-workout-v2.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "V2 one-set override parse-preview-persist snapshot",
+          "file": "technique-workout-v2.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "V2 drop failure and controls parse-preview-persist snapshot",
+          "file": "technique-workout-v2.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "multiple independent identities, raw observations and optional RIR",
+          "file": "technique-workout-v2.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "invalid new metadata is atomic: Objective: Magic",
+          "file": "technique-workout-v2.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "invalid new metadata is atomic: Exposure: magical",
+          "file": "technique-workout-v2.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "invalid new metadata is atomic: Objective Technique",
+          "file": "technique-workout-v2.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "invalid new metadata is atomic: work 95x10 ; Intent: {\"bad\":true}",
+          "file": "technique-workout-v2.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "invalid new metadata is atomic: practice 95x10 ; Intent: {\"exposure\":\"productive\"}",
+          "file": "technique-workout-v2.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "invalid new metadata is atomic: work 95x10 ; Intent: broken",
+          "file": "technique-workout-v2.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "invalid new metadata is atomic: Execution: {\"kind\":\"cohort\",\"exerciseId\":\"trap\",\"cohortId\":\"A\"}",
+          "file": "technique-workout-v2.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "invalid new metadata is atomic: planned 95x10",
+          "file": "technique-workout-v2.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "invalid new metadata is atomic: work 95x10 ; Intent: {\"objective\":null}",
+          "file": "technique-workout-v2.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "invalid new metadata is atomic: Training Goal: Technique",
+          "file": "technique-workout-v2.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "invalid placement, versions and explicit canonical bindings",
+          "file": "technique-workout-v2.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "cohorts are explicit exercise-scoped references; no automatic generation",
+          "file": "technique-workout-v2.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "non-strength tracks require explicit compatible exposure; initial directives are prospective defaults",
+          "file": "technique-workout-v2.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "duplicate protection and failure after writes roll back all records and PRs",
+          "file": "technique-workout-v2.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "public parsers explicitly reject V2 and preserve V1 unspecified metadata",
+          "file": "technique-workout-v2.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "imported snapshots, raw notes and measurements survive backup restore",
+          "file": "technique-workout-v2.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "V2 ordinary parse-preview-persist snapshot",
+          "file": "technique-workout-v2.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "V2 technique inheritance parse-preview-persist snapshot",
+          "file": "technique-workout-v2.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "V2 practice and legacy prefix parse-preview-persist snapshot",
+          "file": "technique-workout-v2.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "V2 mixed prospective parse-preview-persist snapshot",
+          "file": "technique-workout-v2.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "V2 one-set override parse-preview-persist snapshot",
+          "file": "technique-workout-v2.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "V2 drop failure and controls parse-preview-persist snapshot",
+          "file": "technique-workout-v2.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "multiple independent identities, raw observations and optional RIR",
+          "file": "technique-workout-v2.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "invalid new metadata is atomic: Objective: Magic",
+          "file": "technique-workout-v2.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "invalid new metadata is atomic: Exposure: magical",
+          "file": "technique-workout-v2.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "invalid new metadata is atomic: Objective Technique",
+          "file": "technique-workout-v2.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "invalid new metadata is atomic: work 95x10 ; Intent: {\"bad\":true}",
+          "file": "technique-workout-v2.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "invalid new metadata is atomic: practice 95x10 ; Intent: {\"exposure\":\"productive\"}",
+          "file": "technique-workout-v2.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "invalid new metadata is atomic: work 95x10 ; Intent: broken",
+          "file": "technique-workout-v2.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "invalid new metadata is atomic: Execution: {\"kind\":\"cohort\",\"exerciseId\":\"trap\",\"cohortId\":\"A\"}",
+          "file": "technique-workout-v2.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "invalid new metadata is atomic: planned 95x10",
+          "file": "technique-workout-v2.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "invalid new metadata is atomic: work 95x10 ; Intent: {\"objective\":null}",
+          "file": "technique-workout-v2.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "invalid new metadata is atomic: Training Goal: Technique",
+          "file": "technique-workout-v2.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "invalid placement, versions and explicit canonical bindings",
+          "file": "technique-workout-v2.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "cohorts are explicit exercise-scoped references; no automatic generation",
+          "file": "technique-workout-v2.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "non-strength tracks require explicit compatible exposure; initial directives are prospective defaults",
+          "file": "technique-workout-v2.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "duplicate protection and failure after writes roll back all records and PRs",
+          "file": "technique-workout-v2.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "public parsers explicitly reject V2 and preserve V1 unspecified metadata",
+          "file": "technique-workout-v2.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "imported snapshots, raw notes and measurements survive backup restore",
+          "file": "technique-workout-v2.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "expected"
+        }
+      ]
+    },
+    "measurement": {
+      "source": "coverage/i7e232-measurement-tests.json",
+      "startTime": "2026-12-04T19:13:44.206Z",
+      "duration": 65926.18000000001,
+      "expected": 8,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "outcomes": [
+        {
+          "title": "complete mixed preview and atomic import preserve exact measurements and literal restore",
+          "file": "v2-measurements.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "invalid measurements and incompatible bindings fail before any writes with precise lines",
+          "file": "v2-measurements.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "mixed measurement transaction failures roll back every table and retry awards once",
+          "file": "v2-measurements.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "assistance magnitudes signed and existing positive representations remain factual without PR directionality",
+          "file": "v2-measurements.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "complete mixed preview and atomic import preserve exact measurements and literal restore",
+          "file": "v2-measurements.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "invalid measurements and incompatible bindings fail before any writes with precise lines",
+          "file": "v2-measurements.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "mixed measurement transaction failures roll back every table and retry awards once",
+          "file": "v2-measurements.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "assistance magnitudes signed and existing positive representations remain factual without PR directionality",
+          "file": "v2-measurements.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "expected"
+        }
+      ]
+    },
+    "ordinary": {
+      "source": "coverage/i7e232-ordinary-tests.json",
+      "startTime": "2026-12-04T12:34:34.244Z",
+      "duration": 58683.212,
+      "expected": 6,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "outcomes": [
+        {
+          "title": "ordinary direct calls cannot deliver isolated completion context",
+          "file": "presentation-e23-disabled.spec.ts",
+          "project": "chromium",
+          "environment": "ordinary",
+          "status": "expected"
+        },
+        {
+          "title": "ordinary direct calls cannot deliver isolated completion context",
+          "file": "presentation-e23-disabled.spec.ts",
+          "project": "iphone",
+          "environment": "ordinary",
+          "status": "expected"
+        },
+        {
+          "title": "ordinary production-style server cannot activate V2 import",
+          "file": "technique-workout-v2-disabled.spec.ts",
+          "project": "chromium",
+          "environment": "ordinary",
+          "status": "expected"
+        },
+        {
+          "title": "ordinary production-style server cannot activate V2 import",
+          "file": "technique-workout-v2-disabled.spec.ts",
+          "project": "iphone",
+          "environment": "ordinary",
+          "status": "expected"
+        },
+        {
+          "title": "direct V2 screen, storage, preference and URL attempts cannot activate the interface",
+          "file": "v2-import-presentation-disabled.spec.ts",
+          "project": "chromium",
+          "environment": "ordinary",
+          "status": "expected"
+        },
+        {
+          "title": "direct V2 screen, storage, preference and URL attempts cannot activate the interface",
+          "file": "v2-import-presentation-disabled.spec.ts",
+          "project": "iphone",
+          "environment": "ordinary",
+          "status": "expected"
+        }
+      ]
+    },
+    "production": {
+      "source": "coverage/i7e232-production-tests.json",
+      "startTime": "2026-12-04T19:11:14.223Z",
+      "duration": 16357.794,
+      "expected": 4,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "outcomes": [
+        {
+          "title": "actual production bundle keeps V1 handoff despite URL/storage activation attempts",
+          "file": "structured-coach-production-build.spec.ts",
+          "project": "chromium",
+          "environment": "production",
+          "status": "expected"
+        },
+        {
+          "title": "actual production bundle keeps V1 handoff despite URL/storage activation attempts",
+          "file": "structured-coach-production-build.spec.ts",
+          "project": "iphone",
+          "environment": "production",
+          "status": "expected"
+        },
+        {
+          "title": "direct V2 screen, storage, preference and URL attempts cannot activate the interface",
+          "file": "v2-import-presentation-disabled.spec.ts",
+          "project": "chromium",
+          "environment": "production",
+          "status": "expected"
+        },
+        {
+          "title": "direct V2 screen, storage, preference and URL attempts cannot activate the interface",
+          "file": "v2-import-presentation-disabled.spec.ts",
+          "project": "iphone",
+          "environment": "production",
+          "status": "expected"
+        }
+      ]
+    },
+    "frozen": {
+      "source": "coverage/i7e232-frozen-tests.json",
+      "startTime": "2026-12-04T12:32:46.899Z",
+      "duration": 667384.016,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "outcomes": [
+        {
+          "title": "frozen contributor identity reconciliation and protected analytical evidence",
+          "file": "structured-personal-records-production.spec.ts",
+          "project": "chromium",
+          "environment": "isolated",
+          "status": "expected"
+        },
+        {
+          "title": "frozen contributor identity reconciliation and protected analytical evidence",
+          "file": "structured-personal-records-production.spec.ts",
+          "project": "iphone",
+          "environment": "isolated",
+          "status": "expected"
+        }
+      ]
+    }
+  },
+  "latestDistinctChecks": 110,
+  "allLatestChecksPassed": true,
+  "distinctNewUIWorkflowChecks": 16,
+  "frozen": {
+    "chromium": {
+      "entireAuditExactToAcceptedE231": true,
+      "auditSha256": "24ae7a5f3197b49a0c6356af4167e2098d9e03b5aa18e7fd83c92ed10140e751",
+      "historicalPRs": 223,
+      "strengthValuesAndInputs": 52,
+      "historicalSets": 5608,
+      "exposurePeriods": 6,
+      "recordsUnchanged": true
+    },
+    "iphone": {
+      "entireAuditExactToAcceptedE231": true,
+      "auditSha256": "24ae7a5f3197b49a0c6356af4167e2098d9e03b5aa18e7fd83c92ed10140e751",
+      "historicalPRs": 223,
+      "strengthValuesAndInputs": 52,
+      "historicalSets": 5608,
+      "exposurePeriods": 6,
+      "recordsUnchanged": true
+    }
+  },
+  "literals": {
+    "chromium": {
+      "savedInstructionsUnchanged": true,
+      "rows": [
+        {
+          "name": "representative",
+          "exportExact": true,
+          "reportExact": true,
+          "handoffExact": true,
+          "exportBefore": {
+            "characters": 37854,
+            "bytes": 37974
+          },
+          "exportAfter": {
+            "characters": 37854,
+            "bytes": 37974
+          },
+          "handoffBefore": {
+            "characters": 43604,
+            "bytes": 43730
+          },
+          "handoffAfter": {
+            "characters": 43604,
+            "bytes": 43730
+          },
+          "savedLiteral": true,
+          "excludedHelp": true
+        },
+        {
+          "name": "historical",
+          "exportExact": true,
+          "reportExact": true,
+          "handoffExact": true,
+          "exportBefore": {
+            "characters": 76641,
+            "bytes": 76806
+          },
+          "exportAfter": {
+            "characters": 76641,
+            "bytes": 76806
+          },
+          "handoffBefore": {
+            "characters": 82391,
+            "bytes": 82562
+          },
+          "handoffAfter": {
+            "characters": 82391,
+            "bytes": 82562
+          },
+          "savedLiteral": true,
+          "excludedHelp": true
+        }
+      ]
+    },
+    "iphone": {
+      "savedInstructionsUnchanged": true,
+      "rows": [
+        {
+          "name": "representative",
+          "exportExact": true,
+          "reportExact": true,
+          "handoffExact": true,
+          "exportBefore": {
+            "characters": 37854,
+            "bytes": 37974
+          },
+          "exportAfter": {
+            "characters": 37854,
+            "bytes": 37974
+          },
+          "handoffBefore": {
+            "characters": 43604,
+            "bytes": 43730
+          },
+          "handoffAfter": {
+            "characters": 43604,
+            "bytes": 43730
+          },
+          "savedLiteral": true,
+          "excludedHelp": true
+        },
+        {
+          "name": "historical",
+          "exportExact": true,
+          "reportExact": true,
+          "handoffExact": true,
+          "exportBefore": {
+            "characters": 76641,
+            "bytes": 76806
+          },
+          "exportAfter": {
+            "characters": 76641,
+            "bytes": 76806
+          },
+          "handoffBefore": {
+            "characters": 82391,
+            "bytes": 82562
+          },
+          "handoffAfter": {
+            "characters": 82391,
+            "bytes": 82562
+          },
+          "savedLiteral": true,
+          "excludedHelp": true
+        }
+      ]
+    }
+  },
+  "copiedExportByteDelta": 0,
+  "completeHandoffByteDelta": 0,
+  "mobile": {
+    "engines": [
+      "Chromium",
+      "automated iPhone WebKit"
+    ],
+    "widths": [
+      320,
+      390
+    ],
+    "newOverflow": false,
+    "clippingAdded": false,
+    "newFormSelectAndActionMinimumHeight": 44,
+    "physicalIphoneAcceptance": "Outstanding; browser emulation is separate"
+  },
+  "typeScript": {
+    "baseline": 230,
+    "current": 230,
+    "normalizedMultisetExact": true,
+    "introduced": []
+  },
+  "build": {
+    "passed": true,
+    "viteE2E": "1",
+    "productionIsolatedMarkersAbsent": true,
+    "browserIsolationPassed": true
+  },
+  "findings": {
+    "baselineExceptions": [
+      "230 existing TypeScript diagnostics; exact normalized multiset unchanged.",
+      "The prior E.2.3.1 baseline reproduction of the WebKit mixed Gym/V2 analytical 30-second timeout remains recorded; that unrelated long case was not rerun. Existing general Gym overflow at 320px remains outside this slice."
+    ],
+    "correctedTestFindings": [
+      "An initial interrupted run used exact implicit-label selectors that included changing control content; role/name locators now address the same native controls.",
+      "The input-change fixture appended an empty second exercise heading; it now changes a valid set note.",
+      "The execution/control fixture inherited Technique objective, so the canonical technique reason took priority. An explicit Ordinary override now tests the intended control reason without changing canonical behavior.",
+      "The measurement/invalidation scenario was split into focused cases; no test timeout was extended."
+    ],
+    "intermittentFailures": [],
+    "newUnresolvedProductFailures": []
+  },
+  "screenshots": [
+    "docs/verification/i7e232/preview-320-chromium.png",
+    "docs/verification/i7e232/preview-390-chromium.png",
+    "docs/verification/i7e232/load-only-390-chromium.png",
+    "docs/verification/i7e232/capped-390-chromium.png",
+    "docs/verification/i7e232/rollback-chromium.png",
+    "docs/verification/i7e232/execution-reference-chromium.png",
+    "docs/verification/i7e232/preview-320-iphone.png",
+    "docs/verification/i7e232/preview-390-iphone.png",
+    "docs/verification/i7e232/load-only-390-iphone.png",
+    "docs/verification/i7e232/capped-390-iphone.png",
+    "docs/verification/i7e232/rollback-iphone.png",
+    "docs/verification/i7e232/execution-reference-iphone.png"
+  ],
+  "rawPrivateArtifacts": "C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e232-review",
+  "whitespacePassed": true
+}
