@@ -111,7 +111,7 @@ test('contextual help stays outside copied evidence and fits mobile widths', asy
   const handoff = page.getByTestId('gym-coach-handoff');
   await expect(handoff.getByRole('button', { name: 'Copy Gym Coach Handoff' })).toBeEnabled();
   await page.getByText('About the isolated V2 return', { exact: true }).click();
-  await expect(page.getByTestId('isolated-return-help')).toContainText('not available yet');
+  await expect(page.getByTestId('isolated-return-help').getByRole('link', { name: 'Import isolated V2 return' })).toHaveAttribute('href', '/import-workout-v2');
   await page.getByText('How to read strength evidence', { exact: true }).click();
   const help = page.getByTestId('strength-evidence-help');
   for (const text of ['aggregate direction', 'historical best', 'Stale evidence', 'Unknown execution', 'Different recorded execution cohorts', 'reconciliation']) await expect(help).toContainText(text);

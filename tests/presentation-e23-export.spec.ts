@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
-const dir = 'C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e23-review';
+const dir = process.env.IRONFORGE_E23_PRESENTATION_DIRECTORY ?? 'C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e23-review';
 test('export and complete handoff bytes remain literal to the approved baseline', async ({ page }, info) => {
   fs.mkdirSync(dir, { recursive: true });
   const representative = JSON.parse(fs.readFileSync('C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e22a-review/consumer-representative-evidence-chromium.json', 'utf8'));

@@ -1,0 +1,190 @@
+IronForge I.7.E.2.3.2 — Isolated V2 Binding, Preview and Result Presentation
+
+1. Baseline and repository/deployment status
+Clean initial working tree on accepted E.2.3.1 commit 88a514a. PR #357 merged to
+2b485091079834956edfc73090be677ab37ef88e; the merge and accepted implementation trees are identical.
+Cloudflare's check for that merged main commit says Deployed successfully, deployment
+2976a99a-8ed7-49ff-97a9-a6bbe75a3e5a. No separate GitHub deployment object exists.
+Fetched origin/main is the baseline. Local main remains eed2da9, untouched. Created
+feature/i7-e232-v2-import from fetched main. No new commit, push, merge, deployment
+or capability activation. Earlier implementation reports remain historical records.
+
+2. Implementation and files
+New src/pages/IsolatedV2ImportPage.tsx: explicit manual exercise/compatible-track
+bindings per occurrence, read-only canonical preview, confirmation and atomic import.
+src/App.tsx: capability-gated lazy route /import-workout-v2 and More menu entry.
+src/components/AICoachingPromptCard.tsx: contextual link outside copied evidence.
+Tests: v2-import-presentation.spec.ts and v2-import-presentation-disabled.spec.ts;
+existing presentation-e23 tests update only the newly available help expectation and
+reuse the existing artifact-directory environment variable for literal test outputs.
+Documentation/verification: this report, current ledger, i7e232-summary.json, synthetic
+screenshots, and scripts/report-i7e232-verification.mjs. No configuration changes.
+
+3. Binding, factual preview and exclusions
+No name inference, automatic binding, exercise creation, track creation or merging.
+Exercise and track choices show their IDs so duplicate display names are distinguishable.
+Exercise choice resets track choice. Track options reuse canonical identity and the
+existing measurement-binding validator across every set in that occurrence. Final
+preview calls the existing previewIfWorkoutV2 and validates all identities, references,
+measurements and intent. Changes to text, bindings or catalog invalidate preview and
+confirmation; an obsolete asynchronous preview is discarded. Returning an input to
+its earlier text does not resurrect the old confirmation.
+Preview includes session timing and notes, signed recorded loads, assistance magnitude,
+repetitions, duration in seconds, distance in metres, RIR, per-side facts, effective
+objective/exposure, known or unknown execution references, notes and raw set lines.
+Undefined measurements read Not recorded; zero remains 0. Set/session note whitespace
+and Unicode are preserved. Existing parser per-side note annotation remains unchanged;
+the original set line is also available. Intent provenance and analytical context use
+progressive disclosure. Expected technique/practice/control exclusions are neutral
+context, separate from validation alerts. Eligibility is canonical, not recalculated.
+Preview makes no writes and does not claim to score PR metrics or predict awards.
+
+4. Transaction and result presentation
+The existing importIfWorkoutV2ForIsolatedTest repeats preview inside the original
+atomic transaction. It retains rollback, duplicate checks and PR persistence. No
+changes to importer, parser, measurement adapter, db schema, scoring or eligibility.
+Controls lock during import and an immediate guard rejects repeated activation.
+After the importer resolves, its canonical prEvaluation is delivered to the existing
+E.2.3.1 transient completion transport, keyed by committed session ID/endedAt, followed
+by existing Session Complete navigation. No delivery or success/award view follows
+a failed transaction. Failed import clears confirmation; retry requires confirmation.
+The 90x4 probe awards only Load, retaining volume 960 and e1RM 112. 100x21 retains
+e1RM 112 and shows Not scored for that metric, with no e1RM award. Evaluated metrics
+without improvement, unavailable checks and committed hits retain E.2.3.1 semantics.
+Reload displays persisted awards without reconstructing transient check history.
+Preview does not preflight historical duplicate sessions or compare records; final
+import performs its existing duplicate/time-range/record checks transactionally.
+
+5. Verification and reconciliation
+ui-final: 8 passed, 4 initial failures, 0 skipped, 0 runner-flaky.
+ui-acceptance: 12 passed, 2 initial failures, 0 skipped, 0 runner-flaky.
+final-presentation: 8 passed, 2 initial failures, 0 skipped, 0 runner-flaky.
+execution-final: 2 passed, 0 initial failures, 0 skipped, 0 runner-flaky.
+binding-labels-final: 4 passed, 0 initial failures, 0 skipped, 0 runner-flaky.
+domain: 70 passed, 0 initial failures, 0 skipped, 0 runner-flaky.
+measurement: 8 passed, 0 initial failures, 0 skipped, 0 runner-flaky.
+ordinary: 6 passed, 0 initial failures, 0 skipped, 0 runner-flaky.
+production: 4 passed, 0 initial failures, 0 skipped, 0 runner-flaky.
+frozen: 2 passed, 0 initial failures, 0 skipped, 0 runner-flaky.
+All 110 latest distinct checks pass after exact test-case reconciliation,
+including all 16 new UI workflow checks across Chromium and iPhone WebKit. Run totals
+overlap; they are not added as independent coverage. Earlier failed test reports are
+retained separately. Initial locator, invalid-edit fixture and reason-priority fixture
+findings are documented in the machine summary; they required no product-rule changes.
+No frozen assertion or timeout was edited. No new unresolved product failure remains.
+The prior baseline WebKit mixed Gym/V2 analytical timeout and baseline TypeScript
+diagnostics remain exceptions, not newly claimed passing results. That unrelated
+30-second analytical case was not rerun; focused mixed-measurement checks ran instead.
+
+6. Historical, analytical and export preservation
+Both complete fresh frozen audit JSON outputs equal accepted E.2.3.1 outputs exactly:
+all 223 PRs, 52 Strength Signal values and inputs, contributors, Metrics/State/Report,
+six exposure periods, benchmarks, goals, references, raw observations and verbatim
+notes; 5608 historical sets and stored records remain unchanged. No recomputation,
+reconciliation, metadata backfill or durable limitation storage. Canonical source
+modules and frozen test source are byte-identical to the accepted baseline.
+representative: export 37854 characters / 37974 UTF-8 bytes; complete handoff 43604 characters / 43730 UTF-8 bytes; both deltas 0.
+historical: export 76641 characters / 76806 UTF-8 bytes; complete handoff 82391 characters / 82562 UTF-8 bytes; both deltas 0.
+Fresh literal comparisons passed in both engines. Saved coaching instructions,
+public V1 instructions, accepted compact-format contract, Coach Export formatters and
+handoff builder remain unchanged. The new navigation/help stays outside copied text.
+
+7. Mobile and screenshots
+New binding/preview and result workflows fit 320px and 390px in Chromium and automated
+iPhone WebKit. No overflow-hiding/clipping rule was added. Existing native controls,
+44px new form selects/actions, checkbox label target, focused preview heading and
+progressive disclosure are retained. Existing general Gym overflow at 320px remains
+outside scope. Automated WebKit is not physical iPhone acceptance.
+Synthetic screenshots: docs/verification/i7e232/preview-{320,390}-{chromium,iphone}.png,
+load-only-390, capped-390, rollback and execution-reference variants for both engines.
+These are new isolated surfaces; earlier E.2.3.1 before/after images remain untouched.
+
+8. Build, TypeScript, isolation and whitespace
+Production build with VITE_E2E=1 passes. Isolated route/page/handoff markers are absent
+from its JS assets. Four actual production browser checks pass. Six ordinary-server
+negative checks pass, including direct URL, storage, preferences and direct importer
+calls. The unchanged root expression remains DEV === true AND VITE_E2E === '1'.
+Public V1 Paste Workout continues to reject V2; saved instructions remain literal.
+TypeScript is exactly the existing normalized 230-diagnostic multiset, with zero new
+diagnostics. Existing build chunk/Browserslist warnings remain. Whitespace checks pass.
+
+9. Physical iPhone acceptance procedure (outstanding)
+Production:
+[ ] Open current production on Safari and the installed PWA. More contains Paste
+    Workout but no isolated V2 entry; Gym Coach help contains no isolated import link.
+[ ] Direct /import-workout-v2 returns to Start. Query/storage/preferences do not enable
+    it. Public V1 help and saved coaching instructions remain unchanged. Verify normal
+    V1 paste/preview behavior using a disposable known V1 session if importing.
+Isolated development, separate disposable origin/database:
+[ ] Use a trusted private-network development server with VITE_E2E=1. For a LAN test:
+    PowerShell: $env:VITE_E2E='1'; npm run dev -- --host 0.0.0.0 --port 5185 --strictPort
+    Open http://<development-computer-LAN-address>:5185 on the iPhone. This is a local
+    development gate, not a production activation. Stop the server after acceptance.
+[ ] Prepare disposable catalog exercise/track pairs for Bench Press, Assisted Pull Up,
+    Plank (timeSeconds/time) and distance work (metricMode=distance). Preserve a backup;
+    do not conduct destructive failure tests against the production database.
+[ ] Open More > Import isolated V2 or Gym Coach > About the isolated V2 return > Import
+    isolated V2 return. Paste a completed Format Version: 2 block. Verify every heading
+    starts unbound, choose each canonical exercise and compatible track explicitly,
+    and verify a numeric incompatible track cannot be chosen.
+[ ] Include work 0x4 @0, work 95x6, work BW-40x8 @2, work duration 01:30 and work 1km
+    under the appropriate headings. Include Technique, practice/control, a real
+    exercise-scoped execution cohort, an unknown override and whitespace/Unicode notes.
+[ ] Tap Preview. Check 0 versus Not recorded, signed load versus assistance magnitude,
+    90 seconds, 1000 metres, RIR, effective intent, exact execution references and notes.
+    Expand provenance/context. Expected analytical exclusions should remain neutral.
+[ ] Confirm bindings, then edit text or a binding. Preview and confirmation must clear;
+    restoring the prior value must not restore confirmation. Preview again and confirm.
+[ ] Import once; verify History contains one session with literal measurements/notes.
+    Repeat the same text/bindings: duplicate refusal and no additional session or awards.
+[ ] With a separate synthetic prior 80x12 record, import 90x4: Load only, volume 960 and
+    e1RM 112 retained. In another disposable probe import 100x21: e1RM Not scored, no
+    e1RM award. Reload completion: persisted awards remain, transient check details vanish.
+[ ] Correct invalid syntax, incompatible identity or execution ownership errors without
+    losing source text. For storage rollback/retry use the automated disposable fault
+    fixture under remote Safari inspection; do not simulate faults in production.
+[ ] Check native picker, keyboard, scrolling, disclosure and focus in portrait and
+    landscape; record the device's actual CSS viewport width. Confirm no horizontal
+    document overflow. Automated 320px/390px checks remain separate; verify a physical
+    320px device only if available, rather than treating emulation as physical evidence.
+[ ] Copy a representative handoff and inspect literal instructions/evidence; new help
+    and links must be absent. Complete outstanding historical native paste/submit and
+    actual Coach acceptance separately from browser emulation and prior representative
+    iPhone acceptance. Record device/iOS, Safari/PWA, origin, data fixture and results.
+
+10. Consolidated remaining E.3 activation requirements (not implemented)
+Production activation remains NOT AUTHORIZED. The isolated UI does not satisfy E.3.
+E.3 must separately approve a precise supported feature/cohort/metric scope, capability
+configuration and release/rollback design, with production-mode enforcement reverified.
+Explicitly decide acceptance of unknown execution equivalence and per-metric source
+limitations. Known cohorts remain non-awarding in the ordinary track registry; assisted
+PR directionality remains unsupported; duration/distance do not gain PR categories.
+Historical source reconciliation and cohort-aware PR representation remain Q.2 or
+other separately approved work, unless a constrained rollout explicitly accepts the
+existing limitations. Do not infer that every deferred initiative is required to ship
+an explicitly constrained activation, or silently enable its unsupported behavior.
+Complete this interface's physical iPhone presentation acceptance and outstanding full
+historical handoff acceptance. Prior Gym Coach Consumer Tests 1-4 and representative
+physical iPhone handoff acceptance remain passed; they do not substitute for the new UI.
+Review E.2.3.2 evidence, resolve blocking findings, obtain explicit production approval,
+then follow protected-main PR deployment with verified backup/restore, monitoring and
+rollback criteria. No preference/query/storage bypass or new runtime toggle is provided.
+
+11. Remaining limitations and stopping point
+Existing strict V2 grammar, existing catalog bindings only, no automatic identities,
+no planned-set import, no preview PR prediction, and no durable completion context.
+Execution references are recorded identities, not verified execution quality. Existing
+source/cohort/assistance restrictions and the deferred Strength Signal confidence and
+longitudinal comparability work remain unchanged. Physical acceptance is outstanding.
+No migration, new scoring/eligibility rule, analytical engine, historical repair,
+production activation or unrelated/post-I.7 initiative. Work stops for local review.
+
+12. Reproduction and artifacts
+Use existing playwright.e23.config.ts with explicitly started isolated development
+5185 and ordinary development 5187 servers; ordinary tests use IRONFORGE_E23_ORDINARY=1.
+Production preview is 5184 after VITE_E2E=1 npm run build. Use private output/screenshot
+directories to avoid development-server reloads. Frozen audit retains its existing
+IRONFORGE_I7E21A_AUDIT=1 mode, America/New_York timezone and unchanged assertions.
+Raw logs: coverage/i7e232-*. Private evidence: C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e232-review.
+Machine summary: docs/verification/i7e232-summary.json. Generate/recheck this report
+with node scripts/report-i7e232-verification.mjs after the recorded runs finish.
