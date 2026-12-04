@@ -259,7 +259,7 @@ test('normal structured Gym completion commits awards and repeated finish preser
   await page.addInitScript(now => { Date.now = () => now; }, NOW);
   await page.goto('/gym/gym'); await page.getByRole('button', { name: /Finish Session/i }).last().click();
   await expect(page).toHaveURL(/\/complete\/gym/);
-  await expect(page.getByRole('heading', { name: 'PRs (quiet)' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Committed PR awards' })).toBeVisible();
   const r = await page.evaluate(async () => {
     const { db } = await import('/src/db.ts');
     const records = await db.trackPrs.toArray(), session = await db.sessions.get('gym');

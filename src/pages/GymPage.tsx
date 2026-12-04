@@ -38,6 +38,7 @@ import { uuid } from "../utils";
 import { getBestSessionLastNDays } from "../progression";
 import { compatibleGymReferenceSets } from '../domain/strength/gymStrengthReference';
 import { finalizeGymSessionWrites } from "../finalizeSession";
+import { deliverCompletionResult } from '../domain/coaching/completionPresentation';
 import { resolveExercise } from "../domain/exercises/exerciseResolver";
 import { isBodyweightEffectiveLoadExerciseName } from "../strength/Strength";
 import { getNextWorkingRecommendation } from "../domain/coaching/nextWorkingRecommendation";
@@ -1224,14 +1225,15 @@ export default function GymPage() {
      ------------------------------------------------------------------------ */
   async function finalizeCurrentSession() {
     await flushActivePadDraft();
-    await finalizeGymSessionWrites(sessionId, {
+    return finalizeGymSessionWrites(sessionId, {
       notes: sessionNotes,
     });
   }
 
   async function finish() {
     try {
-      await finalizeCurrentSession();
+      const result = await finalizeCurrentSession();
+      deliverCompletionResult(sessionId!, result);
       nav(`/complete/${sessionId}`);
     } catch (err: any) {
       window.alert(err?.message || 'Finish failed. Please try again.');
@@ -2243,6 +2245,10 @@ function ExerciseCard({
                 {bestSummary}
               </div>
             )}
+            {recentBest?.limitations?.length ? <details style={{ marginTop: 6 }}>
+              <summary style={{ minHeight: 44, cursor: 'pointer' }}>Reference limitations</summary>
+              {recentBest.limitations.map(reason => <p className="muted" key={reason}>{reason}</p>)}
+            </details> : null}
 
             {isStrengthTrackType(track.trackType) && suggestion && (
               <div className="muted" style={{ marginTop: 6 }}>

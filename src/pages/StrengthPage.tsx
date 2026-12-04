@@ -1,3 +1,4 @@
+import StrengthEvidenceHelp from '../components/StrengthEvidenceHelp';
 // src/pages/StrengthPage.tsx
 /* ========================================================================== */
 /*  StrengthPage.tsx                                                          */
@@ -684,6 +685,7 @@ export default function StrengthPage() {
 
                 <div className="muted" style={{ marginTop: 8, lineHeight: 1.45 }}>
                   A blended score based on recent working sets, estimated strength, and bodyweight context.
+                  <StrengthEvidenceHelp />
                 </div>
 
                 <div

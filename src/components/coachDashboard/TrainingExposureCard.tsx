@@ -61,7 +61,7 @@ export function TrainingExposureCard({ model, loading = false, error, onRetry }:
         <div className="exposure-summary">
           {[
             { key: 'sessions', name: 'Strength sessions', value: current.qualifyingStrengthSessions, count: comparison.counts.qualifyingStrengthSessions },
-            { key: 'sets', name: current.dropSets || current.failureSets || previous?.dropSets || previous?.failureSets ? 'Qualifying sets' : 'Working sets', value: current.qualifyingSets, count: comparison.counts.qualifyingSets },
+            { key: 'sets', name: 'Qualifying sets', value: current.qualifyingSets, count: comparison.counts.qualifyingSets },
             { key: 'controls', name: 'Control sets', value: current.controlSets, count: comparison.counts.controlSets },
           ].map(metric => <div key={metric.key} data-testid={`exposure-summary-${metric.key}`}><span className="exposure-metric-label">{metric.name}</span><strong className="exposure-metric-value">{metric.value}</strong><Change count={metric.count} hidden={allHistory} /></div>)}
         </div>
@@ -111,8 +111,8 @@ export function TrainingExposureCard({ model, loading = false, error, onRetry }:
         </details>
       </> : null}
       <CoachDetailsPanel id={infoId} title="Training Exposure information">
-        <p>Qualifying sets use the canonical completed-session, exercise-identity and performed-intent rules. Warm-ups and nonqualifying conditioning are excluded; corrective and technique/control work stay separate.</p>
-        <p>Strength sessions means qualifying strength sessions. Working sets excludes warm-ups; when drop or failure sets occur, the headline uses qualifying sets to include them accurately. Control sets means corrective/control sets. Training distribution counts qualifying sets only; Unclassified combines missing, unmapped, invalid, unsupported, conflicting classifications and unresolved identities, distinguished in details.</p>
+        <p>Qualifying sets use the canonical completed-session, exercise-identity and performed-intent rules. Qualifying productive technique can contribute to Training Exposure while remaining excluded from ordinary strength and PR evidence. Practice and control work stay separate; warm-ups and nonqualifying conditioning are excluded.</p>
+        <p>Strength sessions means qualifying strength sessions. Qualifying sets includes qualifying working, drop and failure sets, including productive technique. Control sets means corrective/control sets. Training distribution counts qualifying sets only; Unclassified combines missing, unmapped, invalid, unsupported, conflicting classifications and unresolved identities, distinguished in details.</p>
         <p>Changes are absolute set counts. “—” means comparison unavailable; 0 means no change. Positive and negative changes are descriptive, not evaluations.</p>
         <p>Weeks start Monday. Rolling comparisons shift both boundaries by local calendar days, preserving the elapsed part of the final day. Its unused remainder is intentionally excluded. DST may change elapsed hours.</p>
         {comparison ? <><p>Timezone: {zone}</p><p>Current: {range(comparison.current.boundary, true)}. Start inclusive; end {comparison.current.boundary.endExclusive ? 'exclusive' : 'inclusive'}. Elapsed milliseconds: {comparison.current.boundary.elapsedMilliseconds}.</p>{comparison.previous ? <p>Previous: {range(comparison.previous.boundary, true)}. Start inclusive; end {comparison.previous.boundary.endExclusive ? 'exclusive' : 'inclusive'}. Elapsed milliseconds: {comparison.previous.boundary.elapsedMilliseconds}.</p> : <p>All history has no comparison.</p>}</> : null}

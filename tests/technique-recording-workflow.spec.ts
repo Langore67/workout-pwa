@@ -28,12 +28,12 @@ async function intentRows(page: Page) {
 test('Gym prospective objective, completed snapshots, reload and supported ordinary PR awards',async({page},info)=>{
   await page.goto('/gym/session');
   const control=page.getByTestId('training-intent:rdl-track');
-  await control.getByLabel('Exercise objective',{exact:true}).selectOption('ordinary');
+  await control.getByLabel('Default for future sets',{exact:true}).selectOption('ordinary');
   for(let i=0;i<2;i++){await page.getByLabel('Complete set',{exact:true}).nth(i).click({force:true});await expect.poll(async()=>(await intentRows(page))[i].set.completedAt).toBeTruthy();}
-  await control.getByLabel('Exercise objective',{exact:true}).selectOption('technique');
+  await control.getByLabel('Default for future sets',{exact:true}).selectOption('technique');
   for(let i=2;i<4;i++){await page.getByLabel('Complete set',{exact:true}).nth(i).click({force:true});await expect.poll(async()=>(await intentRows(page))[i].set.completedAt).toBeTruthy();}
   await page.reload();
-  await expect(control.getByLabel('Exercise objective',{exact:true})).toHaveValue('technique');
+  await expect(control.getByLabel('Default for future sets',{exact:true})).toHaveValue('technique');
   const rows=await intentRows(page);
   expect(rows.map(r=>r.result.objective)).toEqual(['ordinary','ordinary','technique_development','technique_development']);
   expect(rows.map(r=>r.set.weight)).toEqual([135,135,115,115]);
@@ -45,7 +45,7 @@ test('Gym prospective objective, completed snapshots, reload and supported ordin
     fs.writeFileSync(`${review}/gym-320-layout.json`,JSON.stringify(layout,null,2));
     expect(layout.controlRight).toBeLessThanOrEqual(320);await page.screenshot({path:`${review}/gym-320.png`,fullPage:true});
   }
-  await control.getByLabel('Exercise objective',{exact:true}).selectOption('ordinary');
+  await control.getByLabel('Default for future sets',{exact:true}).selectOption('ordinary');
   expect((await intentRows(page)).map(r=>r.result.objective)).toEqual(rows.map(r=>r.result.objective));
   await page.getByRole('button',{name:/Finish Session/i}).last().click();
   await expect(page).toHaveURL(/\/complete\/session/);
@@ -56,7 +56,7 @@ test('Gym prospective objective, completed snapshots, reload and supported ordin
 test('pending per-set override, practice, removal, RIR and single-set isolation',async({page})=>{
   await page.goto('/gym/session');
   const control=page.getByTestId('training-intent:rdl-track');
-  await control.getByLabel('Exercise objective',{exact:true}).selectOption('technique');
+  await control.getByLabel('Default for future sets',{exact:true}).selectOption('technique');
   await page.evaluate(async()=>{const api=await import('/src/domain/sets/trainingIntentRepository.ts');await api.setTrainingIntentOverride('set3','occurrence',{executionStandard:{kind:'cohort',exerciseId:'rdl',cohortId:'set-specific-A'}});});
   await control.getByText('Set intent and exceptions',{exact:true}).click();
   await control.getByLabel('Set 1 intent override',{exact:true}).selectOption('ordinary');

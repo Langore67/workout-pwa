@@ -1,0 +1,16 @@
+IronForge I.7 current acceptance ledger — 2026-12-04
+
+E.2.2 and E.2.2a: accepted and deployed through PR #356.
+Gym Coach Consumer Tests 1–4: passed (user-confirmed acceptance).
+Physical representative iPhone acceptance: passed (prior accepted handoff work).
+Physical historical iPhone acceptance: outstanding.
+Production capability activation: not authorized; E.3 remains separately gated.
+
+E.2.3.1: presentation implementation under local review. Its automated iPhone
+WebKit verification is browser emulation, not physical iPhone acceptance of the
+new presentation. See technique-existing-screen-presentation.txt and the current
+machine-readable verification summary for implementation results.
+
+Earlier implementation reports remain historical records. This ledger records
+the current acceptance state without rewriting their earlier outstanding items.
+No production activation, commit, push, merge or deployment is authorized here.

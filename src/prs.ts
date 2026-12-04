@@ -28,6 +28,9 @@ function prOrder(t: PRType): number {
 export type PREvaluation = {
   candidates: PRCandidateDecision[];
   comparisons: { setId: string; metric: PRType; compatible: boolean; reasons: string[] }[];
+  // Transient presentation evidence from the actual metric-selection branches.
+  // Compatibility alone does not establish that a metric was scored.
+  metricOutcomes?: { trackId: string; metric: PRType; status: 'evaluated' | 'unscored' | 'unavailable' }[];
   hits: PRHit[];
   proposedRecords: TrackPRs[];
 };
@@ -122,6 +125,7 @@ async function evaluateSessionPRs(sessionId: string, persist: boolean, structure
     let bestVol: { weight: number; reps: number; value: number; at: number } | null = null;
     let bestWt: { weight: number; reps: number; at: number } | null = null;
     let bestE: { weight: number; reps: number; value: number; at: number } | null = null;
+    let comparableE1RM = false;
 
     for (const s of rows) {
       const w = s.weight as number;
@@ -134,9 +138,19 @@ async function evaluateSessionPRs(sessionId: string, persist: boolean, structure
       if (await compare(s, 'weight')) if (!bestWt || w > bestWt.weight || (w === bestWt.weight && r > bestWt.reps)) bestWt = { weight: w, reps: r, at };
 
       const e = computeScoredE1RM(w, r);
-      if (await compare(s, 'e1rm') && e > 0 && (!bestE || e > bestE.value)) {
+      const comparable = await compare(s, 'e1rm');
+      comparableE1RM ||= comparable;
+      if (comparable && e > 0 && (!bestE || e > bestE.value)) {
         bestE = { weight: w, reps: r, value: e, at };
       }
+    }
+
+    if (evaluation.candidates.some(c => c.trackId === trackId && c.structured)) {
+      (evaluation.metricOutcomes ??= []).push(
+        { trackId, metric: 'volume', status: bestVol ? 'evaluated' : 'unavailable' },
+        { trackId, metric: 'weight', status: bestWt ? 'evaluated' : 'unavailable' },
+        { trackId, metric: 'e1rm', status: bestE ? 'evaluated' : comparableE1RM ? 'unscored' : 'unavailable' },
+      );
     }
 
     const updated: TrackPRs = existing ?? { trackId, updatedAt: Date.now() };

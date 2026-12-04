@@ -144,7 +144,7 @@ test('normal Gym completion through structured handoff to identity-bound atomic 
  await page.getByLabel('Complete set',{exact:true}).first().click({force:true});
  await expect.poll(()=>page.evaluate(async()=> (await (await import('/src/db.ts')).db.sets.get('ordinary'))?.completedAt)).toBeTruthy();
  await page.getByRole('button',{name:/Finish Session/i}).last().click();await expect(page).toHaveURL(/\/complete\/gym/);
- await expect(page.getByRole('heading',{name:'PRs (quiet)'})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Committed PR awards'})).toBeVisible();
  await page.screenshot({path:`${DIR}/gym-completed-${info.project.name}.png`});
  await page.goto('/__e22');
  const result=await page.evaluate(async()=>{
