@@ -1,0 +1,62 @@
+I.7 consolidated physical iPhone acceptance (sanitized checklist)
+
+Use only a disposable trusted local HTTPS origin and the explicit review build.
+Keep normal production storage and the production installed app outside testing.
+Prior individual observations remain accepted; the new remediation needs retesting.
+Record device/iOS/app version, build, viewport, stages, timing and literal errors
+in private evidence. Automated WebKit does not establish physical acceptance.
+
+1. Configure the trusted LAN origin privately using checkpoint-testing.txt.
+Inspect the actual review CA fingerprint before manually trusting it on the phone.
+Do not bypass certificate errors, change existing trusted certificates silently,
+publish audit builds or use public tunnels. Preserve disposable phone work first.
+
+2. Use explicit private fixture paths only for the separately authorized historical
+audit. Keep original backups intact. Representative/history fixtures may retain
+personal catalog or historical data even when synthetic probe rows are added.
+Never commit them or attach them to Coach as Handoff substitutes.
+
+3. Full historical Handoff: wait for complete context and enabled Copy. Record
+preparation time; a slow-load notice must not enable premature copy. Inspect
+opening, complete closing fence/tail, Unicode, every synthetic probe reference,
+recorded objective/exposure and snapshot authority. Use the actual native Copy,
+paste the entire payload into one message in the intended Gym Coach conversation,
+submit, and verify complete receipt/interpretation. Preserve exact private payload,
+character/UTF-8 counts and any missing evidence. Do not shorten/split/serialize
+differently to force a pass. Another conversation's receipt is insufficient.
+
+4. Actual Coach return: supply confirmed completed facts and confirmed existing
+identities. Bind every V2 heading explicitly to compatible canonical identities.
+Review compact measurements, zero versus absent values, timed/distance facts,
+raw notes/Unicode, intent, provenance and limitations. Names never bind themselves.
+Verify read-only preview and confirmation invalidation after text/binding changes.
+Import once, verify History, snapshots and committed awards/per-metric exclusions.
+Repeat identical input and verify duplicate refusal without new session or awards.
+Reload: saved awards remain; transient completion checks may disappear. Verify
+V1 remains accepted by Paste Workout and V2 stays on its explicit import path.
+
+5. Correction and mobile UX: inspect completed measurements/intent. Changing future
+defaults must preserve completed snapshots. Select only the intended completed
+sets, inspect/accept native confirmation, and WAIT for the explicit saved message.
+Navigate away/reopen/reload; verify correction scope/provenance and unchanged
+measurements, notes, unselected sets and existing PRs. Cancel another attempt and
+verify no change. Check controls near selection and retained disclosure/scroll
+context. Record any error rather than interpreting cleared selection as success.
+Test normal text size, portrait/landscape, Safari chrome visible/hidden, native
+pickers/dialogs, keyboard open/closed and no horizontal document overflow.
+
+6. Installed PWA: add the isolated app to Home Screen; repeat clipboard, recording,
+import, reload/offline and update checks. Record actual storage partition behavior.
+For a separately coordinated same-origin local disabled-build rehearsal, preserve
+a backup and unfinished work. Verify the installed client actually updates,
+structured controls/import disappear, unfinished completion fails closed, V1 works
+and historical records/snapshots/PRs remain intact. Restore the compatible enabled
+build and verify retained unfinished work resumes. Server metadata alone does not
+prove client update. Never clear production storage or change production hosting.
+
+7. Report PASS/FAIL/INCONCLUSIVE per criterion before closing acceptance gates.
+After acceptance, stop review services, remove the review CA/profile and isolated
+test app/storage as appropriate, preserving private evidence and production data.
+No production activation is authorized by this checklist.
+
+See i7-current-acceptance-ledger.txt and checkpoint-testing.txt.

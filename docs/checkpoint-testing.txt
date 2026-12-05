@@ -1,0 +1,84 @@
+Portable checkpoint verification
+
+Default regression commands (installed locked dependencies and Playwright browsers):
+  npm run build
+  npm run test:build-info
+  npx playwright test
+
+There is no npm test script. The default Playwright configuration runs synthetic
+regressions against its managed E2E development server. Use --workers=2 when local
+resource limits require it. Existing baseline failures are reported, never hidden
+or repaired by changing application behavior in this portability slice.
+Set PLAYWRIGHT_BASE_URL to a free local origin when the default port is occupied.
+The managed server uses that port and refuses silent port changes. Existing servers
+are reused only when PLAYWRIGHT_REUSE_SERVER=1 is explicitly set. For an isolated
+checkout, leave reuse unset and verify the served source belongs to that checkout.
+
+Private opt-in audits
+Seven legacy export/consumer audit modules read private captures at collection
+time. They are excluded unless IRONFORGE_PRIVATE_AUDITS=1 is explicitly set:
+coach-export-compact-exceptions, coach-export-daily-projection,
+coach-export-daily-scope, coach-export-mobile-handoff, coach-export-mobile,
+structured-coach-export-size and structured-coach-compact (all .spec.ts).
+Their original fixtures, assertions and historical evidence are unchanged.
+Do not enable this flag in ordinary CI; it requires retained private local inputs.
+
+Other retained private audits already require their named environment variables.
+The phone fixture audit additionally requires IRONFORGE_E31_PHONE_FIXTURES=1.
+The literal E.2.3 comparison requires IRONFORGE_E23_PRIVATE_REFERENCE, pointing to
+its accepted private captures plus separately prepared archived baseline modules.
+Archived-module comparisons inside presentation-e23 and strength-cross-consumer
+require IRONFORGE_ARCHIVED_MODULE_AUDIT=1 and the original prepared modules. No
+assertion or original timing bound is weakened by these execution gates.
+
+Local compiled production tests
+Build using node scripts/build-i7e31.mjs <variant>. Supported variants are enabled,
+disabled, missing, e2e-only, audit-enabled and audit-disabled. Outputs stay under
+ignored coverage/i7e31. Start each selected build with
+node scripts/serve-i7e31.mjs <variant> <port>. Run prepared compiled tests with
+npx playwright test --config playwright.e31.config.ts <explicit test files>.
+That configuration marks compiledReview metadata; matrix/lifecycle/bundle-artifact
+checks skip on the ordinary development configuration. Tests needing private
+post-maintenance exports require IRONFORGE_E31_POST_MAINTENANCE_BACKUP and the
+unchanged excluded maintenance artifacts/private verification originals.
+The exact projection comparison also requires IRONFORGE_E31_PRE_MAINTENANCE_BACKUP.
+
+Portable outputs
+IRONFORGE_RECORDING_REVIEW_DIRECTORY, IRONFORGE_V2_PRESENTATION_DIRECTORY and
+IRONFORGE_I7E22_DIRECTORY optionally choose review outputs. Otherwise the three
+portable tests create unique temporary directories. The literal-export test uses
+IRONFORGE_E23_PRESENTATION_DIRECTORY in the same way.
+
+Frozen audit preparation
+Set IRONFORGE_E31_FROZEN_REFERENCE to the accepted captures directory and
+IRONFORGE_E31_FROZEN_BACKUP to the original frozen backup. Optionally set
+IRONFORGE_E31_FROZEN_OUTPUT to a fresh directory; otherwise a unique temporary
+directory is created. Run node scripts/prepare-i7e31-frozen.mjs. The generated
+runner changes only paths/import locations; original assertions, backup hash,
+timestamp and thresholds stay exact. Existing accepted output cannot be reused
+as the output destination. Execute with the original explicit audit-mode flags,
+prepared comparison modules and generated configuration. Nothing runs implicitly.
+
+HTTPS check
+Set IRONFORGE_E31_HTTPS_ORIGIN to the trusted local HTTPS origin. Optional overrides:
+IRONFORGE_E31_BUILD_DIRECTORY, IRONFORGE_E31_TLS_DIRECTORY,
+IRONFORGE_E31_CA_URL and IRONFORGE_E31_HTTPS_RESULT. The checker keeps full TLS
+verification, exact build/fixture/public-CA comparisons and blocked-path probes.
+It neither generates nor replaces certificates. Keep all TLS files local.
+
+Documentation and evidence
+Repository reports and summaries are sanitized historical summaries. They are not
+raw audit inputs. Nine byte-exact private originals and their SHA-256 manifest are
+retained under ignored coverage/private-checkpoint-originals. Original maintenance
+artifacts and associated one-off tests remain local and explicitly ignored.
+Private report generators write coverage/private-checkpoint-reports, never replace
+the sanitized repository summaries, and still require their original inputs.
+Private post-maintenance verification reads the archived original projection.
+Do not regenerate a historical report to represent a new run or new acceptance.
+
+Public reports: technique-production-activation-infrastructure.txt,
+i7e32a-physical-acceptance-remediation.txt, i7-current-acceptance-ledger.txt,
+i7e31-physical-iphone-acceptance.txt and verification/i7e31-summary.json /
+verification/i7e32a-summary.json. Synthetic screenshot links resolve to these
+sanitized reports. Private backups, raw Handoffs, local identities, measurements,
+keys, certificates, credentials and compiled outputs are outside the inventory.

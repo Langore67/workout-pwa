@@ -1,0 +1,232 @@
+{
+  "scope": "E.3.1/E.3.2a checkpoint privacy and portability cleanup",
+  "applicationFunctionalityChanged": false,
+  "analyticalBehaviorChanged": false,
+  "capabilityGatesChanged": false,
+  "historicalEvidenceChanged": false,
+  "originalPrivateReportsArchivedByteExact": 9,
+  "privateMaintenanceArtifactsHashPreserved": 2,
+  "sanitizedHistoricalReports": [
+    "i7e31-summary.json",
+    "i7e32a-summary.json"
+  ],
+  "cleanSourceVerification": {
+    "privateFixturesBuildsTlsAndRawEvidenceCopied": false,
+    "servedSourceRootVerified": true,
+    "applicationFilesCompared": 253,
+    "applicationFileDifferences": 0,
+    "dependencies": "Existing locked dependencies shared from installed node_modules; no fresh dependency installation claimed."
+  },
+  "checks": {
+    "productionBuild": "passed",
+    "buildInfo": {
+      "passed": 3,
+      "failed": 0
+    },
+    "portability": {
+      "passed": 2,
+      "failed": 0
+    },
+    "defaultCollection": {
+      "tests": 2286,
+      "files": 145,
+      "privateFixturesRequired": false
+    },
+    "standardFailFast": {
+      "passed": 9,
+      "failed": 1,
+      "notRunAfterFailure": 2276,
+      "fullSuiteCompleted": false,
+      "failure": [
+        {
+          "file": "aerobic-base-goal.spec.ts",
+          "title": "Cardio Export and Coach reuse goal progress without adequacy language",
+          "project": "chromium",
+          "status": "unexpected"
+        }
+      ],
+      "acceptedBaselineReproduction": {
+        "passed": 0,
+        "failed": 1
+      },
+      "note": "One-failure limit; unrun cases are not passes. The failing aerobic export assertion reproduces on accepted baseline."
+    },
+    "focused": {
+      "startTime": "2026-12-05T10:19:53.979Z",
+      "duration": 341545.093,
+      "expected": 66,
+      "skipped": 14,
+      "unexpected": 8,
+      "flaky": 0,
+      "failures": [
+        {
+          "file": "app-regression-8.spec.ts",
+          "title": "4) Open editor + quick add creates new track and adds to template",
+          "project": "chromium",
+          "status": "unexpected"
+        },
+        {
+          "file": "app-regression-8.spec.ts",
+          "title": "5) Editor catalog click adds an existing track to template",
+          "project": "chromium",
+          "status": "unexpected"
+        },
+        {
+          "file": "app-regression-8.spec.ts",
+          "title": "7) Gym: add a working set + finish -> /complete/:sessionId and stores prsJson",
+          "project": "chromium",
+          "status": "unexpected"
+        },
+        {
+          "file": "app-regression-8.spec.ts",
+          "title": "8) History shows the completed session",
+          "project": "chromium",
+          "status": "unexpected"
+        },
+        {
+          "file": "app-regression-8.spec.ts",
+          "title": "4) Open editor + quick add creates new track and adds to template",
+          "project": "iphone",
+          "status": "unexpected"
+        },
+        {
+          "file": "app-regression-8.spec.ts",
+          "title": "5) Editor catalog click adds an existing track to template",
+          "project": "iphone",
+          "status": "unexpected"
+        },
+        {
+          "file": "app-regression-8.spec.ts",
+          "title": "7) Gym: add a working set + finish -> /complete/:sessionId and stores prsJson",
+          "project": "iphone",
+          "status": "unexpected"
+        },
+        {
+          "file": "app-regression-8.spec.ts",
+          "title": "8) History shows the completed session",
+          "project": "iphone",
+          "status": "unexpected"
+        }
+      ],
+      "additionalFailures": [],
+      "privateAndCompiledAuditSkipped": [
+        {
+          "file": "presentation-e23-export.spec.ts",
+          "title": "export and complete handoff bytes remain literal to the approved baseline",
+          "project": "chromium",
+          "status": "skipped"
+        },
+        {
+          "file": "presentation-e23-export.spec.ts",
+          "title": "export and complete handoff bytes remain literal to the approved baseline",
+          "project": "iphone",
+          "status": "skipped"
+        },
+        {
+          "file": "production-activation-post-maintenance.spec.ts",
+          "title": "post-maintenance backup is already satisfied and capability activation preserves historical analytical evidence",
+          "project": "chromium",
+          "status": "skipped"
+        },
+        {
+          "file": "production-activation-post-maintenance.spec.ts",
+          "title": "post-maintenance backup is already satisfied and capability activation preserves historical analytical evidence",
+          "project": "iphone",
+          "status": "skipped"
+        },
+        {
+          "file": "production-capability-contract.spec.ts",
+          "title": "all clean production build variants omit test seeding and audit entries",
+          "project": "chromium",
+          "status": "skipped"
+        },
+        {
+          "file": "production-capability-contract.spec.ts",
+          "title": "all clean production build variants omit test seeding and audit entries",
+          "project": "iphone",
+          "status": "skipped"
+        },
+        {
+          "file": "production-phone-fixtures.spec.ts",
+          "title": "clean production representative fixture: restore, complete handoff and V2 UI round trip",
+          "project": "chromium",
+          "status": "skipped"
+        },
+        {
+          "file": "production-phone-fixtures.spec.ts",
+          "title": "clean production historical fixture: restore, complete handoff and V2 UI round trip",
+          "project": "chromium",
+          "status": "skipped"
+        },
+        {
+          "file": "production-phone-fixtures.spec.ts",
+          "title": "clean production representative fixture: restore, complete handoff and V2 UI round trip",
+          "project": "iphone",
+          "status": "skipped"
+        },
+        {
+          "file": "production-phone-fixtures.spec.ts",
+          "title": "clean production historical fixture: restore, complete handoff and V2 UI round trip",
+          "project": "iphone",
+          "status": "skipped"
+        },
+        {
+          "file": "production-post-maintenance-evidence.spec.ts",
+          "title": "actual post-maintenance records and all six exposure periods match the reviewed projection",
+          "project": "chromium",
+          "status": "skipped"
+        },
+        {
+          "file": "production-post-maintenance-evidence.spec.ts",
+          "title": "actual post-maintenance records and all six exposure periods match the reviewed projection",
+          "project": "iphone",
+          "status": "skipped"
+        },
+        {
+          "file": "structured-coach-production-build.spec.ts",
+          "title": "actual production bundle keeps V1 handoff despite URL/storage activation attempts",
+          "project": "chromium",
+          "status": "skipped"
+        },
+        {
+          "file": "structured-coach-production-build.spec.ts",
+          "title": "actual production bundle keeps V1 handoff despite URL/storage activation attempts",
+          "project": "iphone",
+          "status": "skipped"
+        }
+      ]
+    },
+    "officialRegression": {
+      "current": {
+        "passed": 8,
+        "failed": 8
+      },
+      "acceptedBaseline": {
+        "passed": 8,
+        "failed": 8
+      },
+      "samePerCaseStatuses": true,
+      "limitation": "Template editor locator assertions and Gym/History timeouts occur in both engines on accepted baseline. No assertions or application behavior were changed to force passes."
+    },
+    "candidates": {
+      "sensitiveFindings": 0,
+      "trackedDiffWhitespace": "passed",
+      "untrackedTextWhitespace": "passed",
+      "javaScriptSyntax": "passed",
+      "publicReportReferences": "resolved",
+      "screenshots": "18 synthetic images reviewed; hashes unchanged"
+    }
+  },
+  "diagnosticRunsExcluded": [
+    "Initial default run reused an existing server and was stopped; not an isolated-checkout result.",
+    "Initial baseline server hit sandbox dependency access denial; unrestricted dedicated-server rerun used instead.",
+    "Initial source-only build-info check lacked Git metadata; final isolated checkout metadata check passed."
+  ],
+  "overall": "Portability/privacy cleanup complete; standard regressions execute without private fixtures but are not green. Full standard suite was not completed after the first reproduced baseline failure.",
+  "remaining": "Review inherited regression failures and physical acceptance separately. No production activation is authorized.",
+  "staged": false,
+  "committed": false,
+  "pushed": false,
+  "merged": false,
+  "deployed": false
+}
