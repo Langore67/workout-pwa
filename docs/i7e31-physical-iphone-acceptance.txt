@@ -2,7 +2,8 @@ I.7 consolidated physical iPhone acceptance (sanitized checklist)
 
 Use only a disposable trusted local HTTPS origin and the explicit review build.
 Keep normal production storage and the production installed app outside testing.
-Prior individual observations remain accepted; the new remediation needs retesting.
+Prior observations remain accepted; use the E.3.2b status below to avoid repeating
+completed retests unnecessarily. Unreported detailed criteria remain outstanding.
 Record device/iOS/app version, build, viewport, stages, timing and literal errors
 in private evidence. Automated WebKit does not establish physical acceptance.
 
@@ -16,14 +17,22 @@ audit. Keep original backups intact. Representative/history fixtures may retain
 personal catalog or historical data even when synthetic probe rows are added.
 Never commit them or attach them to Coach as Handoff substitutes.
 
-3. Full historical Handoff: wait for complete context and enabled Copy. Record
+3. Complete Daily-scoped Handoff generated from the historical database:
+Current UI behavior is intentional. Start > Gym Coach Handoff > Copy Gym Coach
+Handoff uses daily_5_windows_v1; Advanced / Preview displays the same payload.
+Progress > Copy Coach Export uses the same context without the Handoff wrapper.
+There is no all-history scope selector. Complete payload receipt and all-history
+export scope are different concepts. Comprehensive historical coaching export is
+a separate future architectural initiative, not an E.3.2b physical requirement.
+Wait for complete context and enabled Copy. Record
 preparation time; a slow-load notice must not enable premature copy. Inspect
 opening, complete closing fence/tail, Unicode, every synthetic probe reference,
 recorded objective/exposure and snapshot authority. Use the actual native Copy,
 paste the entire payload into one message in the intended Gym Coach conversation,
 submit, and verify complete receipt/interpretation. Preserve exact private payload,
 character/UTF-8 counts and any missing evidence. Do not shorten/split/serialize
-differently to force a pass. Another conversation's receipt is insufficient.
+differently to force a pass. Another conversation's receipt does not establish
+complete intended Gym Coach receipt. The expected daily scope is not truncation.
 
 4. Actual Coach return: supply confirmed completed facts and confirmed existing
 identities. Bind every V2 heading explicitly to compatible canonical identities.
@@ -58,5 +67,29 @@ prove client update. Never clear production storage or change production hosting
 After acceptance, stop review services, remove the review CA/profile and isolated
 test app/storage as appropriate, preserving private evidence and production data.
 No production activation is authorized by this checklist.
+
+E.3.2b physical retest status (2026-12-05; user-reported evidence)
+PASS: Physical iPhone submission succeeded. The complete ending was received twice
+in the architecture conversation. Actual Gym Coach interpretation and V2 return
+generation succeeded. These are separate observations, not byte-equivalence proof.
+PASS, user verified: Mobile History usability; historical correction persistence;
+duplicate V2 import refusal. Do not repeat these completed categories solely due
+to this terminology correction.
+FUTURE ENHANCEMENT: Manual exercise/track binding friction. Explicit compatible
+identity binding remains required in the current workflow.
+UNVERIFIED: Gym Coach's reported truncation. Complete intended-recipient receipt
+still needs recipient-specific evidence. Byte-for-byte physical transport
+equivalence has not been established; a complete ending or useful interpretation
+alone cannot prove every intervening field was received unchanged.
+
+Remaining physical tests: unresolved recipient receipt/truncation evidence;
+detailed completion PR outcomes and reload persistence; read-only preview and
+confirmation invalidation; V1/V2 path separation; unreported correction scope,
+unchanged-record and cancel checks; remaining mobile orientation/chrome/native
+dialog/keyboard/overflow checks; installed-PWA clipboard/recording/import,
+offline/reload/update/storage partition checks; coordinated disabled-build and
+restore/rollback checks. Use steps 3-6 for detailed criteria and retain explicit
+PASS/FAIL/INCONCLUSIVE status. Broad category passes do not imply every unreported
+subcriterion was observed. No automated regression suite was rerun for this update.
 
 See i7-current-acceptance-ledger.txt and checkpoint-testing.txt.

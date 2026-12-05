@@ -15,16 +15,55 @@ History export wording assertions remain failed. Frozen evidence and complete
 archived production graph comparisons pass. TypeScript remains at 230 baseline
 diagnostics. Verification summaries retain these historical outcomes.
 
-Prior physical observations establish individual Safari HTTPS, Daily native
-clipboard/submission, actual Coach V2 return, explicit binding/import, persistence
-and recorded-evidence semantics. They do not accept the new remediation build.
-Complete Daily receipt in another conversation does not resolve the intended
-Gym Coach recipient's apparent truncation or full historical receipt.
+Current Handoff scope and terminology
+The acceptance requirement is: Complete Daily-scoped Handoff generated from the
+historical database. Current UI behavior is intentional: Start > Gym Coach Handoff
+> Copy Gym Coach Handoff uses daily_5_windows_v1. Progress > Copy Coach Export
+uses the same daily-scoped context without the Handoff wrapper. Advanced / Preview
+shows the payload; it does not offer an all-history scope selector.
+Complete payload receipt and all-history export scope are different concepts.
+The historical database supplies the current daily projection; its presence does
+not make the exported evidence all-history. No separate all-history Handoff UI
+exists. Comprehensive historical coaching export remains a separate future
+architectural initiative, outside E.3.2b physical acceptance.
 
-Open: correction saved confirmation/navigation/reload; mobile comfort, selectors,
-dialogs, Safari chrome and keyboard; full historical intended-recipient receipt;
-detailed completion PR outcomes; duplicates; remaining presentation; installed-PWA
-offline/reload/update, disabled-build and restore/rollback requirements.
+E.3.2b physical retest update (2026-12-05; user-reported evidence)
+- Physical iPhone submission of the Handoff succeeded.
+- The complete ending was received twice in the architecture conversation.
+- Actual Gym Coach interpretation and V2 return generation succeeded.
+- Mobile History usability: passed, user verified.
+- Historical correction persistence: passed, user verified.
+- Duplicate V2 import refusal: passed, user verified.
+- Manual exercise/track binding friction: future usability enhancement; existing
+  explicit identity binding remains required.
+These results supplement prior Safari HTTPS, native clipboard/submission, explicit
+binding/import and recorded-evidence observations. They are user-verified physical
+results, not new automated test executions or acceptance of every remaining item.
+
+Transport evidence limits
+Gym Coach's reported truncation remains unverified. Receipt of the complete ending
+twice in the architecture conversation is evidence for that recipient, not proof
+of complete intended Gym Coach receipt. Successful interpretation and V2 return
+generation likewise do not prove receipt of every payload field. Byte-for-byte
+physical transport equivalence has not been established. Keep these limitations
+separate from the expected daily_5_windows_v1 scope; neither demonstrates an
+all-history export requirement or a confirmed application truncation defect.
+
+Remaining physical acceptance
+- Resolve complete intended Gym Coach receipt and the reported truncation with
+  recipient-specific evidence; retain byte-equivalence status as unestablished
+  unless an exact physical transport comparison is actually performed.
+- Detailed completion PR awards/per-metric exclusions and persistence on reload;
+  preview read-only behavior and confirmation invalidation; V1/V2 path separation.
+- Detailed correction scope/provenance, unchanged unselected records/PRs, cancel
+  behavior and saved confirmation where not covered by the user-verified result.
+- Remaining mobile presentation matrix: portrait/landscape, Safari chrome, native
+  selectors/dialogs, keyboard, overflow and selection/disclosure/scroll behavior.
+- Installed-PWA clipboard/recording/import, offline/reload/update and storage
+  partition behavior; coordinated disabled-build and restore/rollback checks.
+The checklist retains these detailed checks; a broad passed category does not
+establish every unreported subcriterion. Existing regression failures and timing
+limitations above remain recorded and unchanged.
 
 Private maintenance records and personal exports are excluded from this checkpoint.
 No maintenance rerun or production data change is requested. Historical evidence,
