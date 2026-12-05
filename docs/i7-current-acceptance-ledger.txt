@@ -1,24 +1,79 @@
-IronForge I.7 current acceptance ledger — 2026-12-04
+I.7 acceptance ledger (sanitized checkpoint)
 
-E.2.2 and E.2.2a: accepted and deployed through PR #356.
-Gym Coach Consumer Tests 1–4: passed (user-confirmed acceptance).
-Physical representative iPhone acceptance: passed (prior accepted handoff work).
-Physical historical iPhone acceptance: outstanding.
-Production capability activation: not authorized; E.3 remains separately gated.
+Accepted baseline: PR #358, main 47a2627. Earlier accepted implementation slices,
+representative physical Handoff and Coach consumer Tests 1-4 retain acceptance.
+Production activation remains unauthorized and separately gated.
 
-E.2.3.1: accepted implementation 88a514a merged through PR #357 to main 2b48509.
-Cloudflare Pages reports successful deployment of merged main commit 2b48509.
-Its physical iPhone presentation checklist remains outstanding; automated WebKit
-does not establish physical acceptance. Earlier implementation reports retain
-their original local-review status as historical records.
+E.3.1: local implementation complete; historical verification 266/269 latest
+distinct checks passed. Two accepted-baseline Learnings assertions and the original
+combined WebKit historical workflow budget remain recorded failures. Separately
+bounded full functional stages passed without replacing the combined timing gate.
 
-E.2.3.2: isolated binding/preview/result interface implemented locally for review,
-based on fetched main 2b48509. No commit, push or deployment. See
-technique-isolated-v2-import-presentation.txt and verification/i7e232-summary.json.
-Physical iPhone acceptance of the new interface remains outstanding. Consolidated
-E.3 activation requirements are in section 10 of that report; activation remains
-not authorized and the root capability expression is unchanged.
+E.3.2a: local remediation complete; historical verification 184/186 current checks
+passed, including 26/26 focused recording/correction checks. Two accepted-baseline
+History export wording assertions remain failed. Frozen evidence and complete
+archived production graph comparisons pass. TypeScript remains at 230 baseline
+diagnostics. Verification summaries retain these historical outcomes.
 
-Earlier implementation reports remain historical records. This ledger records
-the current acceptance state without rewriting their earlier outstanding items.
-No production activation, commit, push, merge or deployment is authorized here.
+Current Handoff scope and terminology
+The acceptance requirement is: Complete Daily-scoped Handoff generated from the
+historical database. Current UI behavior is intentional: Start > Gym Coach Handoff
+> Copy Gym Coach Handoff uses daily_5_windows_v1. Progress > Copy Coach Export
+uses the same daily-scoped context without the Handoff wrapper. Advanced / Preview
+shows the payload; it does not offer an all-history scope selector.
+Complete payload receipt and all-history export scope are different concepts.
+The historical database supplies the current daily projection; its presence does
+not make the exported evidence all-history. No separate all-history Handoff UI
+exists. Comprehensive historical coaching export remains a separate future
+architectural initiative, outside E.3.2b physical acceptance.
+
+E.3.2b physical retest update (2026-12-05; user-reported evidence)
+- Physical iPhone submission of the Handoff succeeded.
+- The complete ending was received twice in the architecture conversation.
+- Actual Gym Coach interpretation and V2 return generation succeeded.
+- Mobile History usability: passed, user verified.
+- Historical correction persistence: passed, user verified.
+- Duplicate V2 import refusal: passed, user verified.
+- Manual exercise/track binding friction: future usability enhancement; existing
+  explicit identity binding remains required.
+These results supplement prior Safari HTTPS, native clipboard/submission, explicit
+binding/import and recorded-evidence observations. They are user-verified physical
+results, not new automated test executions or acceptance of every remaining item.
+
+E.3.3 release-readiness acceptance (2026-12-05; user verified)
+E.3.2 physical acceptance is accepted for release readiness. The actual Gym Coach
+received the Complete Daily-scoped Gym Coach Handoff generated from the historical
+database, including structured observations, the V2 return contract, the final
+illustrative example and closing code fence. PR completion presentation passed,
+including unavailable historical comparisons, technique exclusions and unknown
+execution equivalence. Installed iPhone PWA launch and Start, History and Progress
+navigation passed. These results supplement the E.3.2b passes above.
+
+Retained limits and unperformed physical edge cases
+The earlier reported truncation was never independently established as a defect;
+final recipient receipt is now user confirmed. Byte-for-byte physical transport
+equivalence remains unestablished. Exhaustive orientation/chrome/dialog/keyboard,
+correction cancellation/failure and unchanged-record checks, preview invalidation,
+V1/V2 separation, detailed award reload persistence, installed-PWA offline/update/
+storage partition and disabled-build/restore edge cases were not all physically
+performed. Automated evidence is accepted in lieu of further exhaustive physical
+testing for this personal application; these are retained limits, not open blockers
+to the user's release-readiness acceptance. No unperformed check is called passed.
+Existing regression failures, WebKit timing and TypeScript limitations above and
+in verification/checkpoint-cleanup-summary.json remain unchanged.
+
+Release preparation: 58/58 critical regressions and 14/14 compiled production
+acceptance checks passed in Chromium and iPhone WebKit; build-info 3/3 and standard
+production build passed from a tracked-source snapshot without private fixtures.
+See i7e33-release-preparation.txt for scope, limitations and the authorized-next-step
+procedure. Merge, deployment and production activation still require final approval.
+
+Private maintenance records and personal exports are excluded from this checkpoint.
+No maintenance rerun or production data change is requested. Historical evidence,
+analytical limitations and production capability policy are unchanged.
+
+Reports: technique-production-activation-infrastructure.txt and
+i7e32a-physical-acceptance-remediation.txt.
+Results: verification/i7e31-summary.json and verification/i7e32a-summary.json.
+Physical steps: i7e31-physical-iphone-acceptance.txt.
+Portable configuration: checkpoint-testing.txt.

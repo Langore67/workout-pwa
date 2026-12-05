@@ -3,7 +3,8 @@ import fs from 'node:fs';
 import { decodeStructuredTrainingEvidence } from './helpers/decodeStructuredTrainingEvidence';
 import { decodeCompactTrainingExposure } from './helpers/decodeCompactTrainingExposure';
 import { expectedDaily } from './helpers/dailyExposureOracle';
-const DIR=process.env.IRONFORGE_I7E22_DIRECTORY ?? 'C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e22-review';
+import { reviewOutputDirectory } from './helpers/reviewOutputDirectory';
+const DIR=reviewOutputDirectory('IRONFORGE_I7E22_DIRECTORY', 'ironforge-structured-handoff');
 const NOW=Date.parse('2026-11-27T13:51:00Z');
 
 test('zero-load measurement candidates never become zero scored strength or exceed positive PRs',async({page},info)=>{
@@ -75,7 +76,8 @@ test('every isolated instruction example parses and validates explicit identitie
   return{instructions:getGymCoachReturnInstructions(),examples:out};
  });
  for(const row of result.examples){expect(row.readOnly).toBe(true);expect(row.missing).toContain('binding');expect(row.wrong).toContain('binding');expect(row.preview.occurrences.length).toBeGreaterThan(0);}
- expect(result.instructions).toContain('DEV/E2E only');
+ expect(result.instructions).toContain('IF WORKOUT VERSION 2 RETURN CONTRACT');
+ expect(result.instructions).not.toContain('DEV/E2E only');
  fs.writeFileSync(`${DIR}/verified-instructions-${info.project.name}.json`,JSON.stringify(result,null,2));
 });
 
@@ -239,7 +241,7 @@ test('normal Gym completion through structured handoff to identity-bound atomic 
  await page.goto('/');const card=page.getByTestId('gym-coach-handoff');
  await card.getByRole('button',{name:'Copy Gym Coach Handoff'}).click();await expect(card.getByRole('status')).toContainText('Gym Coach Handoff copied');
  await card.getByRole('button',{name:'Advanced / Preview'}).click();const copied=await page.evaluate(()=>(window as any).__handoffCopy);
- expect(copied).toBe(await card.getByLabel('Gym Coach Handoff preview').inputValue());expect(copied).toContain('ISOLATED IF WORKOUT VERSION 2');expect(copied).toContain('Structured completed observations');
+ expect(copied).toBe(await card.getByLabel('Gym Coach Handoff preview').inputValue());expect(copied).toContain('IF WORKOUT VERSION 2');expect(copied).toContain('Structured completed observations');
  await card.getByRole('button',{name:'Copy Gym Coach Handoff'}).scrollIntoViewIfNeeded();await page.screenshot({path:`${DIR}/start-copy-${info.project.name}.png`});
  fs.writeFileSync(`${DIR}/actual-start-copy-${info.project.name}.json`,JSON.stringify({exact:true,characters:copied.length,contextCount:copied.split('COACH CONTEXT\n').length-1,physicalIphoneAcceptance:false},null,2));
 });

@@ -1,10 +1,13 @@
 import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
-const dir = process.env.IRONFORGE_E23_PRESENTATION_DIRECTORY ?? 'C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e23-review';
+import path from 'node:path';
+import { reviewOutputDirectory } from './helpers/reviewOutputDirectory';
+const dir = reviewOutputDirectory('IRONFORGE_E23_PRESENTATION_DIRECTORY', 'ironforge-literal-export');
 test('export and complete handoff bytes remain literal to the approved baseline', async ({ page }, info) => {
+  test.skip(!process.env.IRONFORGE_E23_PRIVATE_REFERENCE, 'Requires explicit IRONFORGE_E23_PRIVATE_REFERENCE and prepared historical baseline modules.');
   fs.mkdirSync(dir, { recursive: true });
-  const representative = JSON.parse(fs.readFileSync('C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e22a-review/consumer-representative-evidence-chromium.json', 'utf8'));
-  const historical = JSON.parse(fs.readFileSync('C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e22a-review/after-chromium.json', 'utf8')).protectedEvidence;
+  const representative = JSON.parse(fs.readFileSync(path.join(process.env.IRONFORGE_E23_PRIVATE_REFERENCE!, 'consumer-representative-evidence-chromium.json'), 'utf8'));
+  const historical = JSON.parse(fs.readFileSync(path.join(process.env.IRONFORGE_E23_PRIVATE_REFERENCE!, 'after-chromium.json'), 'utf8')).protectedEvidence;
   await page.route('**/__literal', r => r.fulfill({ contentType: 'text/html', body: 'Literal export verification' }));
   await page.goto('/__literal');
   const results = await page.evaluate(async fixtures => {

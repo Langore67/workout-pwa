@@ -70,6 +70,7 @@ import type { CoachState } from "../lib/coachState/coachStateTypes";
 import { buildCoachReport } from "../lib/coachReport/buildCoachReport";
 import type { CoachReport } from "../lib/coachReport/coachReportTypes";
 import { buildCoachDashboardModel } from "../lib/coachDashboard/buildCoachDashboardModel";
+import { awaitCoachDashboardMetrics } from "../lib/coachDashboard/awaitCoachDashboardMetrics";
 import {
   COACH_DASHBOARD_REFRESH_EVENT,
   dispatchCoachDashboardRefresh,
@@ -141,23 +142,6 @@ function getCoachDashboardLoadTimeoutMs() {
     }
   } catch {}
   return COACH_DASHBOARD_LOAD_TIMEOUT_MS;
-}
-
-async function withTimeout<T>(promise: Promise<T>, timeoutMs: number, label: string): Promise<T> {
-  let timeoutId: number | undefined;
-  const timeoutPromise = new Promise<T>((_, reject) => {
-    timeoutId = window.setTimeout(() => {
-      reject(new Error(`${label} timed out after ${timeoutMs}ms`));
-    }, timeoutMs);
-  });
-
-  try {
-    return await Promise.race([promise, timeoutPromise]);
-  } finally {
-    if (timeoutId != null) {
-      window.clearTimeout(timeoutId);
-    }
-  }
 }
 
 type TemplatePreviewRow = {
@@ -250,6 +234,7 @@ export default function StartPage() {
   const [coachReport, setCoachReport] = useState<CoachReport | null>(null);
   const [coachExportText, setCoachExportText] = useState("");
   const [coachLoading, setCoachLoading] = useState<boolean>(true);
+  const [coachSlow, setCoachSlow] = useState(false);
   const [exposureCard, setExposureCard] = useState<TrainingExposureCardModel | null>(null);
   const [exposureLoading, setExposureLoading] = useState(true);
   const [exposureError, setExposureError] = useState<string | null>(null);
@@ -302,6 +287,7 @@ export default function StartPage() {
     const startedAt = Date.now();
     const shouldShowLoading = reason === "initial" || !preserveExisting;
     setExposureLoading(true);
+    setCoachSlow(false);
 
     if (shouldShowLoading) {
       setCoachLoading(true);
@@ -316,10 +302,14 @@ export default function StartPage() {
       const priorComparisonSnapshot = await loadPersistedCoachComparisonSnapshot();
       coachDashboardLog(`[${requestId}] buildCoachExportMetrics start`);
       const metricsStartedAt = Date.now();
-      const metrics = await withTimeout(
+      const metrics = await awaitCoachDashboardMetrics(
         buildCoachExportMetrics(),
         getCoachDashboardLoadTimeoutMs(),
-        "buildCoachExportMetrics"
+        () => {
+          if (!mountedRef.current || requestId !== refreshRequestIdRef.current) return;
+          setCoachSlow(true);
+          coachDashboardLog(`[${requestId}] metrics still running`);
+        }
       );
       coachDashboardLog(`[${requestId}] buildCoachExportMetrics complete`, {
         elapsedMs: Date.now() - metricsStartedAt,
@@ -379,6 +369,7 @@ export default function StartPage() {
       }
     } finally {
       if (!mountedRef.current || requestId !== refreshRequestIdRef.current) return;
+      setCoachSlow(false);
       if (shouldShowLoading) {
         setCoachLoading(false);
       }
@@ -878,6 +869,7 @@ export default function StartPage() {
         {coachLoading && !hasLoadedCoachDashboard ? (
           <div className="card" data-testid="coach-dashboard-loading" style={{ marginTop: 12 }}>
             <div style={{ fontWeight: 800 }}>Building coach dashboard...</div>
+            {coachSlow ? <div role="status">Your history is taking longer to prepare. The complete Coach context is still loading.</div> : null}
           </div>
         ) : !coachMetrics && coachStateError ? (
           <div className="card" data-testid="coach-dashboard-error" style={{ marginTop: 12 }}>

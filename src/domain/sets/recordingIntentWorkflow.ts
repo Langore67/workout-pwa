@@ -5,7 +5,7 @@ import { addTrainingIntentSet, patchTrainingIntentRecordingSet } from './trainin
 
 export const TECHNIQUE_RECORDING_ENABLED = V2_ISOLATED_IMPORT_ENABLED;
 export function requireTechniqueRecording() {
-  if (!TECHNIQUE_RECORDING_ENABLED) throw new Error('Technique recording is inactive pending analytical and PR safety approval.');
+  if (!TECHNIQUE_RECORDING_ENABLED) throw new Error('Technique recording is inactive in this build.');
 }
 export async function intentOccurrence(sessionId: string, trackId: string, create = false): Promise<SessionItem | undefined> {
   const items = (await db.sessionItems.where('sessionId').equals(sessionId).toArray()).filter(i => i.trackId === trackId);

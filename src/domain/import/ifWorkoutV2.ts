@@ -11,8 +11,7 @@ import { captureTrainingIntentContext } from '../sets/persistedTrainingIntent';
 import { resolvePRCandidate, ordinaryPRAwardCompatibility } from '../sets/personalRecordEligibility';
 import { V2_ISOLATED_IMPORT_ENABLED } from './isolatedStructuredTrainingCapability';
 
-/** Not advertised or connected to any recording UI. Never enable in a production
- * build before analytical intent integration AND PR safety have been accepted. */
+/** Shared recording/import/handoff capability; production requires build-time opt-in. */
 export { V2_ISOLATED_IMPORT_ENABLED } from './isolatedStructuredTrainingCapability';
 export type V2Step = { line: number; defaults: TechniqueDesignation } | {
   line: number; rawLine: string; measurement: V2Measurement; set: Pick<SetEntry, 'setType' | 'weight' | 'reps' | 'seconds' | 'distance' | 'distanceUnit' | 'rir' | 'notes'>; override?: TechniqueDesignation;
@@ -182,11 +181,11 @@ export async function previewIfWorkoutV2(text: string, bindings: V2Binding[]) {
   return { workout, occurrences };
 }
 
-/** Internal isolated-test capability only. Public parsers keep rejecting V2.
- * Requires an explicit test call AND a build-time E2E capability; no preference,
- * URL parameter, storage flag or production UI can activate this path. */
+/** Retain the established API and explicit caller authorization. The historical
+ * isolatedTest argument is not an activation switch: the shared build capability
+ * must also be enabled. V1 Paste Workout continues rejecting V2. */
 export async function importIfWorkoutV2ForIsolatedTest(text: string, bindings: V2Binding[], capability: { isolatedTest: true }) {
-  if (!V2_ISOLATED_IMPORT_ENABLED || capability?.isolatedTest !== true) throw new V2ImportError(1, 'Version 2 import is inactive pending analytical and PR safety integration.');
+  if (!V2_ISOLATED_IMPORT_ENABLED || capability?.isolatedTest !== true) throw new V2ImportError(1, 'Version 2 import is inactive or caller authorization is missing.');
   return db.transaction('rw', [db.exercises, db.tracks, db.sessions, db.sessionItems, db.sets, db.trackPrs], async () => {
     const { workout, occurrences } = await previewIfWorkoutV2(text, bindings);
     const clock = (time = '12:00') => new Date(`${workout.date}T${time}:00`).getTime();

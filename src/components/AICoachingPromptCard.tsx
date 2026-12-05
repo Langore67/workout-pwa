@@ -127,9 +127,9 @@ export function AICoachingPromptCard({
       </div>
 
       {V2_ISOLATED_IMPORT_ENABLED && <details style={{ marginTop: 10 }} data-testid="isolated-return-help">
-        <summary style={{ minHeight: 44, cursor: 'pointer' }}>About the isolated V2 return</summary>
-        <p className="muted">This development handoff requests the isolated IF Workout V2 return contract. Use the isolated import interface to bind exercises and tracks and review the completed return. Public Paste Workout accepts V1.</p>
-        <a className="btn" style={{ minHeight: 44 }} href="/import-workout-v2">Import isolated V2 return</a>
+        <summary style={{ minHeight: 44, cursor: 'pointer' }}>About the V2 workout return</summary>
+        <p className="muted">This handoff requests an IF Workout V2 return of confirmed completed facts. Use Import V2 workout to bind exercises and tracks and review the return. Paste Workout accepts V1. Do not import work already logged in Gym.</p>
+        <a className="btn" style={{ minHeight: 44 }} href="/import-workout-v2">Import V2 workout</a>
       </details>}
       <div style={{ marginTop: 12, display: "grid", gap: 3 }} data-testid="gym-coach-handoff:today">
         <span className="muted" style={{ fontSize: 11, fontWeight: 800, letterSpacing: "0.06em" }}>TODAY</span>

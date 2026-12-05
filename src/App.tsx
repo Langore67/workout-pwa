@@ -286,7 +286,7 @@ function TopNav() {
               >
                 Paste Workout
               </NavLink>
-              {V2_ISOLATED_IMPORT_ENABLED && <NavLink to="/import-workout-v2" onClick={closeMore} style={{ padding: '8px 10px', borderRadius: 8 }}>Import isolated V2</NavLink>}
+              {V2_ISOLATED_IMPORT_ENABLED && <NavLink to="/import-workout-v2" onClick={closeMore} style={{ padding: '8px 10px', borderRadius: 8 }}>Import V2 workout</NavLink>}
 
               <NavLink
                 to="/export"

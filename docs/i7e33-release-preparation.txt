@@ -1,0 +1,108 @@
+I.7.E.3.3 - Production activation preparation (2026-12-05)
+
+Status: physical release readiness accepted by the user. Final release
+authorization is pending; no PR, merge, production deployment or activation done.
+
+Scope review
+Compared feature/i7-e31-production-activation to main 47a2627: 80 files before this
+documentation checkpoint. Product changes are the accepted build-time capability,
+production seed isolation, complete slow Coach loading, correction feedback and
+mobile History/import presentation. No schema, scoring, historical evidence or
+PR policy changes. Other changes are reviewed tests, infrastructure, exclusions,
+sanitized evidence and workflow documentation. No new application changes here.
+Origin was fetched; feature HEAD matched its remote and the tree was clean before
+this documentation update. Main and origin/main remained 47a2627.
+
+Release verification
+Tracked-source snapshot of 7684360; dependencies reused, private fixtures absent.
+- Standard npm run build: passed; npm run test:build-info: 3/3 passed.
+- Critical Playwright regression: 58/58 passed, Chromium and iPhone WebKit.
+  Files: coach-dashboard-readiness, physical-acceptance-remediation,
+  technique-recording-workflow, structured-coach-handoff, v2-import-presentation,
+  structured-personal-records-lifecycle (all tests/*.spec.ts); --workers=2.
+- Compiled acceptance: 14/14 passed with playwright.e31.config.ts.
+  Files: production-capability-contract, production-activation-matrix,
+  production-activation-lifecycle. Fresh enabled/disabled/missing/e2e-only builds;
+  same-origin rollback uses enabled/disabled compiled audit modules.
+- Gates reject runtime URL/storage bypasses; V1 stays available; production E2E
+  cannot seed; clean artifacts contain no test-seed or supplemental audit entries.
+- Disable/restore preserves records, snapshots, PRs, readers and saved instructions;
+  unfinished structured work fails closed and resumes after compatible re-enable.
+- Read-only public production check: main 47a2627, V2 disabled, unchanged HTML hash.
+Raw logs and disposable builds are local under ignored coverage/i7e33.
+The first sandbox browser run was interrupted after dependency access errors;
+the complete permitted rerun above passed. The broad audit-entry build helper
+requires archived baseline modules absent from the clean snapshot. A temporary
+local helper restricted supplemental entries to the unchanged lifecycle test's
+imports; both audit builds and original lifecycle assertions passed. Clean
+production builds used the original helper unchanged. No thresholds were relaxed.
+
+Retained limitations
+Full standard suite and private frozen audits were not rerun. Prior E.3.1/E.3.2a,
+baseline Learnings/History wording failures, combined historical WebKit budget,
+230 TypeScript diagnostics and cleanup baseline failures/unrun cases remain in
+the ledger and historical summaries. No claim of a wholly green standard suite.
+Physical acceptance/waived exhaustive edge cases are recorded in the ledger and
+checklist; physical byte-equivalence remains unestablished.
+
+Production configuration and data isolation
+Required build: PROD=true with VITE_STRUCTURED_TRAINING_ENABLED=1. Missing, 0 or
+other values fail closed. VITE_E2E must be absent for the release build; DEV=false
+prevents test seeding even if mistakenly supplied. Use npm run build, output dist,
+never a coverage review/audit directory. The clean tracked-source build includes
+only static app assets, not private fixtures, backups, certificates or review
+sessions. Acceptance IndexedDB belongs to its isolated origin, not production.
+No automatic fixture restore exists in the release path. Manual backup import can
+still introduce data: do not restore review backups or copy synthetic sessions
+into production. Keep existing production storage and origin unchanged.
+Hosting dashboard settings were not accessed or changed. Verify the actual
+Production branch, build/output and environment scope before the authorized merge;
+the compiled configuration contract and current public disabled behavior are verified.
+
+Exact procedure AFTER separate release authorization
+1. Refresh refs and require a clean tree and feature/origin agreement:
+   git fetch origin
+   git status --short
+   git rev-list --left-right --count HEAD...origin/feature/i7-e31-production-activation
+   git diff --check origin/main...HEAD
+   If main advanced beyond the reviewed baseline, review/retest the new merge result.
+2. Create the PR (not created during preparation):
+   gh pr create --base main --head feature/i7-e31-production-activation --title "Activate structured training with accepted mobile remediation" --body "Adds explicit production opt-in and seed isolation, complete slow Coach preparation, and accepted History/import remediation. Physical E.3.2 readiness accepted. Critical regressions 58/58, compiled acceptance 14/14, build-info 3/3 and production build passed. Existing regression and physical edge-case limitations retained. See docs/i7e33-release-preparation.txt. Production activation requires explicit release authorization."
+3. In Cloudflare Workers & Pages > workout-pwa > Settings, verify production branch
+   main, build command npm run build, output dist, and existing production origin.
+   Keep VITE_STRUCTURED_TRAINING_ENABLED absent/0 and VITE_E2E absent while merging.
+   Review PR diff/checks, record merge SHA, then merge only with release approval:
+   gh pr checks <PR-number>
+   gh pr merge <PR-number> --merge --match-head-commit <reviewed-feature-HEAD>
+   A main push may deploy automatically. Confirm that deployment is the merged
+   commit and remains capability-disabled before the activation step.
+4. Preserve a fresh private production Backup DB (JSON) and record the successful
+   merged, capability-disabled deployment as the compatible rollback target.
+   In Production environment variables only, set
+   VITE_STRUCTURED_TRAINING_ENABLED=1; ensure VITE_E2E is absent. Rebuild/redeploy
+   that exact merged commit (Deployments > matching production deployment > retry).
+   This is build-time configuration; changing a variable alone cannot activate an
+   already-built bundle. Do not alter preview settings or publish review artifacts.
+5. Verify deployed build/commit, enabled recording/import and V2 Handoff contract;
+   retain V1 and existing History/PRs. Reopen the installed production PWA and verify
+   it loaded the new build after service-worker update. Do not import synthetic
+   acceptance sessions or clear storage. Record the deployment and smoke outcome.
+
+Compatible rollback
+Set the Production activation variable to 0 (or remove it), then use Deployments >
+the retained merged capability-disabled production deployment > Rollback to this
+deployment. Verify active build and actual PWA update; server success alone does
+not prove a client update. Alternatively rebuild the same merged code disabled.
+Prefer this compatible disabled release to older main code lacking the tested
+fail-closed behavior for new unfinished structured work. Preserve user data; never
+clear IndexedDB or restore an older backup over newer work as a rollback step.
+Confirm V2 controls are hidden, unfinished structured completion fails closed, V1
+works and recorded evidence/PRs remain. Re-enable compatible code to resume work.
+Rollback retains data; disabling omits gated structured export presentation.
+
+Cloudflare references (checked for this procedure):
+https://developers.cloudflare.com/pages/configuration/branch-build-controls/
+https://developers.cloudflare.com/pages/get-started/git-integration/
+https://developers.cloudflare.com/pages/configuration/rollbacks/
+Only retained successful production deployments are rollback targets; preview
+deployments are not. Confirm target availability before activation.

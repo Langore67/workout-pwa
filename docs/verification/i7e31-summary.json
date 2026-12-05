@@ -1,0 +1,248 @@
+{
+  "slice": "I.7.E.3.1",
+  "sanitized": true,
+  "evidenceStatus": "Historical pre-checkpoint results; not a new test run or physical acceptance.",
+  "baselineCommit": "47a262768685fdb20b89e98c9aae1271c0fe30ad",
+  "implementation": "Completed locally; production activation remains unauthorized.",
+  "tests": {
+    "production-workflows": {
+      "startTime": "2026-12-04T21:40:22.782Z",
+      "duration": 582129.142,
+      "expected": 146,
+      "unexpected": 34,
+      "skipped": 0,
+      "flaky": 0,
+      "runnerErrors": 0
+    },
+    "workflow-recheck": {
+      "startTime": "2026-12-04T21:52:50.042Z",
+      "duration": 395011.164,
+      "expected": 92,
+      "unexpected": 8,
+      "skipped": 0,
+      "flaky": 0,
+      "runnerErrors": 0
+    },
+    "final-rechecks": {
+      "startTime": "2026-12-04T22:02:54.293Z",
+      "duration": 41830.034,
+      "expected": 8,
+      "unexpected": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "runnerErrors": 0
+    },
+    "matrix": {
+      "startTime": "2026-12-04T21:43:38.070Z",
+      "duration": 42541.184,
+      "expected": 0,
+      "unexpected": 8,
+      "skipped": 0,
+      "flaky": 0,
+      "runnerErrors": 0
+    },
+    "lifecycle": {
+      "startTime": "2026-12-04T21:45:20.366Z",
+      "duration": 21827.444000000003,
+      "expected": 0,
+      "unexpected": 2,
+      "skipped": 0,
+      "flaky": 0,
+      "runnerErrors": 0
+    },
+    "activation-final": {
+      "startTime": "2026-12-04T21:46:39.051Z",
+      "duration": 57775.001,
+      "expected": 7,
+      "unexpected": 3,
+      "skipped": 0,
+      "flaky": 0,
+      "runnerErrors": 0
+    },
+    "activation-verified": {
+      "startTime": "2026-12-04T21:49:01.815Z",
+      "duration": 68186.611,
+      "expected": 10,
+      "unexpected": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "runnerErrors": 0
+    },
+    "matrix-final": {
+      "startTime": "2026-12-04T21:55:25.669Z",
+      "duration": 37621.245,
+      "expected": 12,
+      "unexpected": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "runnerErrors": 0
+    },
+    "lifecycle-final": {
+      "startTime": "2026-12-04T22:04:05.483Z",
+      "duration": 28791.634,
+      "expected": 2,
+      "unexpected": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "runnerErrors": 0
+    },
+    "disabled-workflows": {
+      "startTime": "2026-12-04T22:03:14.155Z",
+      "duration": 33643.049,
+      "expected": 12,
+      "unexpected": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "runnerErrors": 0
+    },
+    "phone-fixtures": {
+      "startTime": "2026-12-04T21:56:42.825Z",
+      "duration": 406750.391,
+      "expected": 2,
+      "unexpected": 2,
+      "skipped": 0,
+      "flaky": 0,
+      "runnerErrors": 0
+    },
+    "phone-historical-recheck": {
+      "startTime": "2026-12-04T22:09:19.760Z",
+      "duration": 217619.481,
+      "expected": 1,
+      "unexpected": 1,
+      "skipped": 0,
+      "flaky": 0,
+      "runnerErrors": 0
+    },
+    "frozen": {
+      "startTime": "2026-12-04T21:47:58.246Z",
+      "duration": 647534.764,
+      "expected": 0,
+      "unexpected": 2,
+      "skipped": 0,
+      "flaky": 0,
+      "runnerErrors": 0
+    },
+    "frozen-accepted": {
+      "startTime": "2026-12-04T22:02:42.712Z",
+      "duration": 592891.527,
+      "expected": 2,
+      "unexpected": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "runnerErrors": 0
+    },
+    "post-maintenance": {
+      "startTime": "2026-12-04T22:29:17.342Z",
+      "duration": 956238.2,
+      "expected": 2,
+      "unexpected": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "runnerErrors": 0
+    },
+    "post-maintenance-projection": {
+      "startTime": "2026-12-04T22:46:05.836Z",
+      "duration": 4370.182,
+      "expected": 2,
+      "unexpected": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "runnerErrors": 0
+    },
+    "readiness-unit": {
+      "startTime": "2026-12-04T22:34:08.277Z",
+      "duration": 6147.456,
+      "expected": 6,
+      "unexpected": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "runnerErrors": 0
+    },
+    "dashboard-remediation": {
+      "startTime": "2026-12-04T22:36:39.147Z",
+      "duration": 253444.392,
+      "expected": 36,
+      "unexpected": 2,
+      "skipped": 0,
+      "flaky": 0,
+      "runnerErrors": 0
+    },
+    "phone-remediation-chromium": {
+      "startTime": "2026-12-04T22:39:36.641Z",
+      "duration": 55314.475,
+      "expected": 2,
+      "unexpected": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "runnerErrors": 0
+    },
+    "phone-remediation-initial-iphone": {
+      "startTime": "2026-12-04T22:43:37.979Z",
+      "duration": 268349.684,
+      "expected": 1,
+      "unexpected": 1,
+      "skipped": 0,
+      "flaky": 0,
+      "runnerErrors": 0
+    },
+    "phone-remediation-iphone": {
+      "startTime": "2026-12-04T22:55:01.530Z",
+      "duration": 184178.36800000002,
+      "expected": 0,
+      "unexpected": 1,
+      "skipped": 0,
+      "flaky": 0,
+      "runnerErrors": 0
+    },
+    "matrix-remediation": {
+      "startTime": "2026-12-04T22:42:01.207Z",
+      "duration": 34735.159,
+      "expected": 12,
+      "unexpected": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "runnerErrors": 0
+    },
+    "lifecycle-remediation": {
+      "startTime": "2026-12-04T22:53:52.737Z",
+      "duration": 30494.513,
+      "expected": 2,
+      "unexpected": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "runnerErrors": 0
+    },
+    "phone-stages": {
+      "startTime": "2026-12-04T23:04:31.772Z",
+      "duration": 260773.21899999998,
+      "expected": 1,
+      "unexpected": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "runnerErrors": 0
+    }
+  },
+  "passed": 266,
+  "distinctChecks": 269,
+  "retainedLimitations": [
+    "Two accepted-baseline Learnings assertions fail.",
+    "Original combined historical WebKit workflow exceeds its 180-second budget; separate stage verification does not replace it."
+  ],
+  "frozenEvidence": {
+    "entireAcceptedAuditExactInBothEngines": true,
+    "originalFixturesAssertionsAndCapturesPreserved": true
+  },
+  "typeScript": {
+    "baselineDiagnostics": 230,
+    "finalDiagnostics": 230,
+    "introduced": 0,
+    "cleanTypecheck": false
+  },
+  "builds": "Historical default, enabled and audit build checks passed.",
+  "physicalAcceptance": "Partial prior observations only; correction persistence, mobile native behavior, full historical intended-recipient receipt, duplicates, detailed PR outcomes and installed-PWA lifecycle remain open.",
+  "privacy": "Backup data, private record IDs, personal measurements, production-derived counts, hashes of personal exports, account paths, LAN and certificate details are omitted. Private originals are retained unchanged outside the commit inventory.",
+  "relatedReports": [
+    "../technique-production-activation-infrastructure.txt",
+    "../i7e31-physical-iphone-acceptance.txt"
+  ]
+}

@@ -840,7 +840,7 @@ test.describe("Start Coach Dashboard", () => {
     await expect(cardio).toContainText("3 walks");
   });
 
-  test("falls back to unavailable when the dashboard build stalls", async ({ page }) => {
+  test("a slow dashboard recovers complete context instead of abandoning the read", async ({ page }) => {
     await resetDexieDb(page);
     await page.evaluate(() => {
       localStorage.clear();
@@ -848,9 +848,10 @@ test.describe("Start Coach Dashboard", () => {
     await setCoachDashboardTimeoutOverride(page, 1);
     await page.goto("/", { waitUntil: "domcontentloaded" });
 
-    await expect(page.getByTestId("coach-dashboard-error")).toBeVisible({ timeout: 10000 });
+    await expect(page.getByRole('button', { name: 'Copy Gym Coach Handoff', exact: true })).toBeEnabled({ timeout: 10000 });
     await expect(page.getByTestId("coach-dashboard-loading")).toBeHidden({ timeout: 10000 });
-    await expect(page.getByText("Coach dashboard unavailable.", { exact: false })).toBeVisible();
+    await expect(page.getByTestId("coach-dashboard-error")).toBeHidden();
+    await expect(page.getByTestId('gym-coach-handoff')).toContainText('Coach context current');
   });
 
   test("dispatches a refresh after body metric add and delete mutations", async ({ page }) => {

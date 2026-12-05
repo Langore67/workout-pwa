@@ -80,6 +80,8 @@ test.describe("history and ad hoc session workflows", () => {
     await goto(page, `/session/${seeded.sessionId}`);
     await expect(page.getByTestId("session-detail")).toBeVisible({ timeout: 15000 });
 
+    await page.getByText('Activity and cardio details', { exact: true }).click();
+
     await expect(page.getByLabel("Activity Type")).toHaveValue("hike");
     await expect(page.getByLabel("Cardio Intent")).toHaveValue("adventure");
     await expect(page.getByLabel("Cardio Format")).toHaveValue("intervals");

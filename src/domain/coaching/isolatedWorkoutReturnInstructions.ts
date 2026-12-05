@@ -56,7 +56,7 @@ failure 95x12
 test 100x3`,
 ] as const;
 
-const V2_INSTRUCTIONS = `ISOLATED IF WORKOUT VERSION 2 RETURN CONTRACT (DEV/E2E only)
+const V2_INSTRUCTIONS = `IF WORKOUT VERSION 2 RETURN CONTRACT
 Return confirmed completed facts only, never plans, estimates or example results. IronForge determines canonical classification, analytical eligibility and PRs; Gym Coach interprets. Never invent measurements, RIR, identities, objective/exposure, cohorts or historical intent. Ask for missing required facts; omit unknown optional values and unperformed work. Never re-import work already logged in Gym.
 When requested, return one completed workout in one plain-text code block. Required exact envelope: IF Workout; exactly one Format Version: 2; Session: nonempty; Date: YYYY-MM-DD. Optional Start:/End: HH:mm local; absent Start=midday, absent End=Start, End>=Start. Session fields precede exercise headings.
 Each exercise has a unique bare heading and completed set lines. Import requires separate user-confirmed existing canonical exerciseId and compatible trackId per exerciseIndex. Names are not bindings. Request missing bindings; never invent, rename, merge or create identities, change track modes, or place guessed binding metadata in the workout. Example identities are fixtures, not user IDs.

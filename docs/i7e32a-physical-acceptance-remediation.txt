@@ -1,0 +1,43 @@
+I.7.E.3.2a - Physical acceptance remediation (sanitized implementation report)
+
+Implementation and recorded automated verification completed before the reboot.
+Physical acceptance remains open. Existing E.3.1 work is retained.
+
+Historical correction diagnosis and resolution
+The oversized sticky History summary obstructed mobile set selection. A separate
+transaction-feedback defect cleared selection before the enclosing transaction
+committed. A forced outer abort rolled back data after selection had cleared.
+The old handler persists confirmed corrections when the header is isolated.
+The actual physical stale-set incident remains unverified: confirmation acceptance
+and commit were not independently observed. Do not assign it a speculative cause.
+
+Selection and correction choice are frozen for confirmation. Selection clears and
+saved feedback appear only after commit. Failure keeps selection and reports an
+error. Cancellation explicitly reports no change. Confirmed corrections survive
+navigation/reload and do not retroactively award PRs.
+
+Mobile remediation
+History metadata scrolls away below 760 CSS pixels. Cardio and diagnostics collapse.
+Measurements, RIR and recorded intent appear together. Evidence details and the
+alternate measurement table remain available. Future defaults remain separate
+from completed snapshots. Correction controls follow selected sets; stable keys
+retain open details. V2 labels are concise and disambiguated, with explicit full
+identities accessible. Compact preview preserves raw fields, provenance, notes
+and analytical limitations. There is no new nested vertical review scroller.
+Mobile input fonts, 44px primary targets and safe-area spacing improve access.
+
+Historical verification
+184/186 distinct current checks passed; 26/26 focused correction/recording checks
+and both final mobile cases passed. The two export wording failures reproduce on
+accepted baseline pages. Frozen whole-audit and archived production Handoff/export/
+report comparisons are exact in both engines. Saved instructions are unchanged.
+Builds passed. TypeScript retains exactly the same 230 baseline diagnostics.
+Earlier harness failures and superseded references remain documented in the
+unchanged private evidence; they are not relabelled as passes.
+
+No application repository/schema/analytical/PR or Handoff serialization change
+was introduced by this remediation. No full historical physical acceptance is
+claimed by automated WebKit or reduced-viewport checks.
+
+See verification/i7e32a-summary.json, verification/i7e32a/README.txt,
+i7-current-acceptance-ledger.txt and i7e31-physical-iphone-acceptance.txt.

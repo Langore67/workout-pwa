@@ -1,6 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import fs from 'node:fs';
-const review = 'C:/Users/jeffa/AppData/Local/Temp/ironforge-i7c3-review';
+import { reviewOutputDirectory } from './helpers/reviewOutputDirectory';
+const review = reviewOutputDirectory('IRONFORGE_RECORDING_REVIEW_DIRECTORY', 'ironforge-recording');
 test.beforeEach(async ({ page }) => {
   await page.route('**/__intent-recording', r => r.fulfill({ contentType: 'text/html', body: '<html>Isolated recording fixture</html>' }));
   await page.goto('/__intent-recording');
@@ -81,7 +82,7 @@ test('History explicit single/bulk correction, measurement preservation and resp
     await db.sessions.update('session',{endedAt:Date.now()});
   });
   await page.goto('/session/session');const control=page.getByTestId('training-intent:rdl-track');
-  await control.getByText('Set intent and historical corrections',{exact:true}).click();
+  // Structured History shows recorded sets directly; correction is still explicit.
   await control.getByLabel('Select set 1 for correction',{exact:true}).check();
   await control.getByLabel('Historical correction intent',{exact:true}).selectOption('ordinary');
   page.once('dialog',d=>d.accept());await control.getByRole('button',{name:'Correct 1 selected set(s)',exact:true}).click();
@@ -90,6 +91,7 @@ test('History explicit single/bulk correction, measurement preservation and resp
   await control.getByLabel('Historical correction intent',{exact:true}).selectOption('practice');
   page.once('dialog',d=>d.accept());await control.getByRole('button',{name:'Correct 2 selected set(s)',exact:true}).click();
   await expect.poll(async()=>(await intentRows(page))[1].result.exposure).toBe('practice');
+  await control.getByTestId('effective-intent:set1').getByText('Evidence details',{exact:true}).click();
   await control.getByText('Edit set 1 measurements and observation',{exact:true}).click();
   const before=(await intentRows(page))[0].set.trainingIntent;
   await control.getByLabel('Set 1 weight',{exact:true}).fill('125');await control.getByLabel('Set 1 weight',{exact:true}).blur();
@@ -106,7 +108,7 @@ test('legacy inspection is read-only and distinguishes technique practice',async
   await page.evaluate(async()=>{const{db}=await import('/src/db.ts');await db.sets.update('set1',{notes:'technique',completedAt:100});await db.sessions.update('session',{endedAt:200});});
   const before=await page.evaluate(async()=>{const{db}=await import('/src/db.ts');return JSON.stringify({sets:await db.sets.toArray(),items:await db.sessionItems.toArray()});});
   await page.goto('/session/session');const control=page.getByTestId('training-intent:rdl-track');await control.getByText('Set intent and historical corrections',{exact:true}).click();
-  await expect(control.getByText(/Legacy technique practice\/control/)).toBeVisible();
+  await expect(control.getByText(/^Recorded evidence: Legacy technique practice\/control/)).toBeVisible();
   expect(await page.evaluate(async()=>{const{db}=await import('/src/db.ts');return JSON.stringify({sets:await db.sets.toArray(),items:await db.sessionItems.toArray()});})).toBe(before);
 });
 

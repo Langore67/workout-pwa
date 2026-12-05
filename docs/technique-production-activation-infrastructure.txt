@@ -1,0 +1,30 @@
+I.7.E.3.1 - Production activation infrastructure (sanitized implementation report)
+
+Implementation completed locally against accepted PR #358, baseline 47a2627.
+This records the pre-checkpoint implementation; it does not approve production
+activation or establish physical acceptance. No hosting configuration was changed.
+
+The existing shared capability supports explicit production build-time opt-in.
+Missing/disabled settings fail closed; development still requires its E2E flag.
+Production E2E flags cannot seed fixtures. Recording, import, completion and
+Handoff retain the same capability root. V1 remains separate from V2 explicit
+binding. No schema, analytical, historical evidence or PR policy was changed.
+
+Start previously discarded a still-running metrics calculation after 4500ms.
+It now reports a slow load at that threshold and awaits the same complete result.
+Copy remains disabled until ready. Request/unmount guards and real errors remain.
+
+Historical verification: 266/269 latest distinct checks passed. Two Learnings
+expectations reproduce against accepted baseline pages. The original combined
+180-second historical WebKit workflow still fails its total budget. Independent
+restore and round-trip stages passed with original assertions; that separate
+result does not replace the combined timing gate. Frozen whole-audit equality
+passes in both engines. TypeScript retains exactly 230 baseline diagnostics.
+
+Production build matrix, lifecycle and readiness tests use synthetic fixtures.
+Private post-maintenance and phone audits are explicitly opt-in. No private
+backups, raw Handoffs, certificates or compiled artifacts belong in Git.
+
+See verification/i7e31-summary.json for sanitized historical results,
+i7e31-physical-iphone-acceptance.txt for remaining physical criteria, and
+checkpoint-testing.txt for portable configuration and regression commands.

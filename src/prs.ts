@@ -48,7 +48,7 @@ export async function computeAndStorePRsForSession(sessionId: string, options?: 
     // Dynamic loading keeps ordinary Node parser imports independent of Vite's
     // capability module. Keep any caller transaction alive during that import.
     const { requireTechniqueRecording } = await Dexie.waitFor(import('./domain/sets/recordingIntentWorkflow'));
-    requireTechniqueRecording(); // DEV + E2E only; no public activation
+    requireTechniqueRecording(); // Same build capability as recording and import.
     const evaluation = await db.transaction('rw', [db.sessions, db.sets, db.sessionItems, db.tracks, db.exercises, db.trackPrs], async () =>
       evaluateSessionPRs(sessionId, true, true));
     // Workflow callers need the deterministic candidate/comparison reasons as

@@ -110,8 +110,8 @@ test('contextual help stays outside copied evidence and fits mobile widths', asy
   await page.goto('/__presentation-help');
   const handoff = page.getByTestId('gym-coach-handoff');
   await expect(handoff.getByRole('button', { name: 'Copy Gym Coach Handoff' })).toBeEnabled();
-  await page.getByText('About the isolated V2 return', { exact: true }).click();
-  await expect(page.getByTestId('isolated-return-help').getByRole('link', { name: 'Import isolated V2 return' })).toHaveAttribute('href', '/import-workout-v2');
+  await page.getByText('About the V2 workout return', { exact: true }).click();
+  await expect(page.getByTestId('isolated-return-help').getByRole('link', { name: 'Import V2 workout' })).toHaveAttribute('href', '/import-workout-v2');
   await page.getByText('How to read strength evidence', { exact: true }).click();
   const help = page.getByTestId('strength-evidence-help');
   for (const text of ['aggregate direction', 'historical best', 'Stale evidence', 'Unknown execution', 'Different recorded execution cohorts', 'reconciliation']) await expect(help).toContainText(text);
@@ -137,6 +137,7 @@ test('recorded evidence and recorded defaults stay distinct from the future sele
   await control.getByText('Set intent and exceptions', { exact: true }).click();
   await expect(control.getByTestId('effective-intent:probe')).toContainText('Recorded evidence: Ordinary training');
   await expect(control.getByTestId('effective-intent:probe')).toContainText('Recorded exercise default');
+  await control.getByTestId('effective-intent:probe').getByText('Evidence details', { exact: true }).click();
   await control.getByText('Recorded defaults and overrides', { exact: true }).click();
   await expect(control).toContainText('Recorded exercise default: Ordinary training');
   await expect(control).toContainText('Recorded set override: None');
@@ -148,6 +149,7 @@ test('recorded evidence and recorded defaults stay distinct from the future sele
 });
 
 for (const kind of ['rep-cap', 'zero-first', 'mixed']) test(`${kind}: completion status follows authoritative metric scoring`, async ({ page }, info) => {
+  test.skip(process.env.IRONFORGE_ARCHIVED_MODULE_AUDIT !== '1', 'Requires explicitly prepared archived comparison modules.');
   test.skip(before, 'After-only acceptance');
   await page.evaluate(async kind => {
     const { db } = await import('/src/db.ts');

@@ -1,0 +1,242 @@
+{
+  "slice": "I.7.E.3.2a",
+  "sanitized": true,
+  "evidenceStatus": "Historical pre-checkpoint results; not a new test run or physical acceptance.",
+  "baselineCommit": "47a262768685fdb20b89e98c9aae1271c0fe30ad",
+  "implementation": "Completed locally; production activation remains unauthorized.",
+  "tests": {
+    "production-focused": {
+      "startTime": "2026-12-05T01:50:50.493Z",
+      "duration": 263036.43100000004,
+      "expected": 67,
+      "unexpected": 7,
+      "skipped": 0,
+      "flaky": 0,
+      "runnerErrors": 0
+    },
+    "final-recheck": {
+      "startTime": "2026-12-05T02:01:29.229Z",
+      "duration": 116012.531,
+      "expected": 26,
+      "unexpected": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "runnerErrors": 0
+    },
+    "mobile-final": {
+      "startTime": "2026-12-05T02:13:18.184Z",
+      "duration": 18007.272999999997,
+      "expected": 2,
+      "unexpected": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "runnerErrors": 0
+    },
+    "disabled-final": {
+      "startTime": "2026-12-05T02:05:38.708Z",
+      "duration": 10914.395,
+      "expected": 8,
+      "unexpected": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "runnerErrors": 0
+    },
+    "handoff-current-baseline": {
+      "startTime": "2026-12-05T02:01:29.682Z",
+      "duration": 28284.459,
+      "expected": 2,
+      "unexpected": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "runnerErrors": 0
+    },
+    "frozen": {
+      "startTime": "2026-12-05T01:37:02.814Z",
+      "duration": 529208.585,
+      "expected": 2,
+      "unexpected": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "runnerErrors": 0
+    },
+    "legacy-history-recheck": {
+      "startTime": "2026-12-05T02:01:31.673Z",
+      "duration": 460792.392,
+      "expected": 85,
+      "unexpected": 17,
+      "skipped": 0,
+      "flaky": 0,
+      "runnerErrors": 0
+    },
+    "v1-unseeded-recheck": {
+      "startTime": "2026-12-05T02:10:34.947Z",
+      "duration": 67923.675,
+      "expected": 16,
+      "unexpected": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "runnerErrors": 0
+    },
+    "history-wording-recheck": {
+      "startTime": "2026-12-05T02:11:36.369Z",
+      "duration": 22616.13,
+      "expected": 2,
+      "unexpected": 2,
+      "skipped": 0,
+      "flaky": 0,
+      "runnerErrors": 0
+    }
+  },
+  "passed": 184,
+  "distinctChecks": 186,
+  "retainedLimitations": [
+    "Two History Coach Export wording assertions fail in both current and accepted-baseline pages.",
+    "Original legacy DEV/E2E Handoff reference differs from accepted production wording; archived production graph comparison passes.",
+    "Earlier E.3.1 limitations remain recorded separately."
+  ],
+  "frozenEvidence": {
+    "entireAcceptedAuditExactInBothEngines": true,
+    "originalFixturesAssertionsAndCapturesPreserved": true
+  },
+  "typeScript": {
+    "baselineDiagnostics": 230,
+    "finalDiagnostics": 230,
+    "introduced": 0,
+    "cleanTypecheck": false
+  },
+  "builds": "Historical default, enabled and audit build checks passed.",
+  "physicalAcceptance": "Partial prior observations only; correction persistence, mobile native behavior, full historical intended-recipient receipt, duplicates, detailed PR outcomes and installed-PWA lifecycle remain open.",
+  "privacy": "Backup data, private record IDs, personal measurements, production-derived counts, hashes of personal exports, account paths, LAN and certificate details are omitted. Private originals are retained unchanged outside the commit inventory.",
+  "relatedReports": [
+    "../i7e32a-physical-acceptance-remediation.txt",
+    "../i7-current-acceptance-ledger.txt"
+  ],
+  "focusedCorrectionRecording": {
+    "passed": 26,
+    "total": 26
+  },
+  "mobileFinal": {
+    "passed": 2,
+    "total": 2,
+    "widths": [
+      320,
+      390
+    ],
+    "reducedHeight": 420,
+    "physicalDevice": false
+  },
+  "completeHandoffExportReport": {
+    "archivedProductionGraphExactInBothEngines": true,
+    "savedInstructionsExact": true
+  },
+  "screenshots": [
+    {
+      "file": "docs/verification/i7e32a/before/binding-320-iphone.png",
+      "sha256": "b365b9de7fa35ac7c0bf6534bcccfaaf5cfcce3d765280ad9ee472ed61b07982",
+      "syntheticOnly": true,
+      "physicalDevice": false
+    },
+    {
+      "file": "docs/verification/i7e32a/before/binding-390-iphone.png",
+      "sha256": "ce2bf91ebef3f4ba54a88888547d8950fe2f0729828469dccaf060bf25b36a1e",
+      "syntheticOnly": true,
+      "physicalDevice": false
+    },
+    {
+      "file": "docs/verification/i7e32a/before/history-sets-320-iphone.png",
+      "sha256": "2ba0075f90762e37d10bb5964793f2f82b428281bfbbad9f59a1dd11a5a8f322",
+      "syntheticOnly": true,
+      "physicalDevice": false
+    },
+    {
+      "file": "docs/verification/i7e32a/before/history-sets-390-iphone.png",
+      "sha256": "09fb8d1fe58f74f41cdd9253c6039559f8ed0c62fb84fea9207d869f4a850992",
+      "syntheticOnly": true,
+      "physicalDevice": false
+    },
+    {
+      "file": "docs/verification/i7e32a/before/history-top-320-iphone.png",
+      "sha256": "2ba0075f90762e37d10bb5964793f2f82b428281bfbbad9f59a1dd11a5a8f322",
+      "syntheticOnly": true,
+      "physicalDevice": false
+    },
+    {
+      "file": "docs/verification/i7e32a/before/history-top-390-iphone.png",
+      "sha256": "09fb8d1fe58f74f41cdd9253c6039559f8ed0c62fb84fea9207d869f4a850992",
+      "syntheticOnly": true,
+      "physicalDevice": false
+    },
+    {
+      "file": "docs/verification/i7e32a/before/preview-320-iphone.png",
+      "sha256": "49e6416c3c769303f20ebba8c08c8d3fc92e5aeb4fa0461372c756b450ce7da2",
+      "syntheticOnly": true,
+      "physicalDevice": false
+    },
+    {
+      "file": "docs/verification/i7e32a/before/preview-390-iphone.png",
+      "sha256": "5e495fd9680e7f929a6bd5e150c7bed6d786d707efe23b812e2635332de64b97",
+      "syntheticOnly": true,
+      "physicalDevice": false
+    },
+    {
+      "file": "docs/verification/i7e32a/after/binding-320-iphone.png",
+      "sha256": "8339d509fae173a262ad49681aaaf3be4e9f6a260a7b12eab7207cb7e65b0177",
+      "syntheticOnly": true,
+      "physicalDevice": false
+    },
+    {
+      "file": "docs/verification/i7e32a/after/binding-390-iphone.png",
+      "sha256": "deb814e98e0e50463077799cfc03eaedcc6a2662445728b3976b43b147670784",
+      "syntheticOnly": true,
+      "physicalDevice": false
+    },
+    {
+      "file": "docs/verification/i7e32a/after/history-correction-320-iphone.png",
+      "sha256": "b5fb8db37d37bc6b1efd7acb5ba0fc2e6493590623a18445fa7c47a00160a919",
+      "syntheticOnly": true,
+      "physicalDevice": false
+    },
+    {
+      "file": "docs/verification/i7e32a/after/history-correction-390-iphone.png",
+      "sha256": "6b809c4bd0e048392fb4fb585c9c96235981681ea77a7a8aa8d33b25f3ba63f3",
+      "syntheticOnly": true,
+      "physicalDevice": false
+    },
+    {
+      "file": "docs/verification/i7e32a/after/history-sets-320-iphone.png",
+      "sha256": "62274b503cabdf43b36a512b717d5311ed6b22f7344050d096a8e9c7a221c5cc",
+      "syntheticOnly": true,
+      "physicalDevice": false
+    },
+    {
+      "file": "docs/verification/i7e32a/after/history-sets-390-iphone.png",
+      "sha256": "5db978ad6002d8e755521a1740bb1e71b3147391146e1f2676a484847134611d",
+      "syntheticOnly": true,
+      "physicalDevice": false
+    },
+    {
+      "file": "docs/verification/i7e32a/after/history-top-320-iphone.png",
+      "sha256": "14c97c079739f0b1d9198543a404b4d5c5448dd033956b3b0162da91f3d1c255",
+      "syntheticOnly": true,
+      "physicalDevice": false
+    },
+    {
+      "file": "docs/verification/i7e32a/after/history-top-390-iphone.png",
+      "sha256": "71429bda7ad782bbcf4d9e7d592fcadbe709fa14cfc679d2dcb8b9dc330fe462",
+      "syntheticOnly": true,
+      "physicalDevice": false
+    },
+    {
+      "file": "docs/verification/i7e32a/after/preview-320-iphone.png",
+      "sha256": "517936bc3e022ab0ba33cc4f540381505e9e7a649245c2b95a07b9a6b8773279",
+      "syntheticOnly": true,
+      "physicalDevice": false
+    },
+    {
+      "file": "docs/verification/i7e32a/after/preview-390-iphone.png",
+      "sha256": "22463bb92474397f56e3eb8aefc89fcc6d9f59b885488c15dbd8145a70de53b7",
+      "syntheticOnly": true,
+      "physicalDevice": false
+    }
+  ]
+}
