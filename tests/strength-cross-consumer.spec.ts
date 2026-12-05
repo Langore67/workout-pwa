@@ -1,7 +1,8 @@
 import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
 const NOW = Date.parse('2026-11-27T13:51:00Z');
-const DIR = 'C:/Users/jeffa/AppData/Local/Temp/ironforge-i7d42-review';
+import { reviewOutputDirectory } from './helpers/reviewOutputDirectory';
+const DIR = reviewOutputDirectory('IRONFORGE_CROSS_CONSUMER_DIRECTORY', 'ironforge-cross-consumer');
 
 test.beforeEach(async ({ page }) => {
   await page.route('**/__consistency', r => r.fulfill({ contentType: 'text/html', body: '<html>Isolated reference fixture</html>' }));
@@ -144,6 +145,7 @@ test('aggregate cohort scope never conflicts across exercises and preservation p
 });
 
 test('legacy Gym rules remain exact and structured context is never inferred from prose or measurements', async ({ page }, info) => {
+  test.skip(process.env.IRONFORGE_ARCHIVED_MODULE_AUDIT !== '1', 'Requires explicitly prepared archived comparison modules.');
   const r = await page.evaluate(async () => {
     const f = (window as any).__d42;
     const { getBestSessionLastNDays } = await import('/src/progression.ts');

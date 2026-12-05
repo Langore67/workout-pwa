@@ -641,13 +641,8 @@ export default function SessionDetailPage() {
          Breadcrumb 3 — Sticky header + actions + warmup toggle
          -------------------------------------------------------------------- */}
       <div
-        className="card"
+        className="card session-detail-summary"
         data-testid="session-summary"
-        style={{
-          position: "sticky",
-          top: 12,
-          zIndex: 10,
-        }}
       >
         <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 12 }}>
           <div>
@@ -691,9 +686,9 @@ export default function SessionDetailPage() {
             </div>
 
             {/* Import/debug line (quiet but useful) */}
-            <div className="muted" style={{ marginTop: 8, fontSize: 12, opacity: 0.8 }}>
+            <details className="muted" style={{ marginTop: 8, fontSize: 12, opacity: 0.8 }}><summary>Session diagnostics</summary>
               Render sources: planned={plannedCount} • setTracks={setDrivenCount} • showing={renderCount}
-            </div>
+            </details>
           </div>
 
           {/* Actions + calm warmups toggle */}
@@ -728,6 +723,7 @@ export default function SessionDetailPage() {
         </div>
 
         <hr />
+        <details className="session-cardio-details"><summary>Activity and cardio details</summary>
         <label htmlFor="session-activity-type">Activity Type</label>
         <select
           id="session-activity-type"
@@ -782,6 +778,7 @@ export default function SessionDetailPage() {
             </option>
           ))}
         </select>
+        </details>
         <label>Session notes</label>
         <div
           className="input"
@@ -935,6 +932,8 @@ export default function SessionDetailPage() {
                - Warmups: rendered only when showWarmups === true
                - Working: always rendered (working + drop + failure)
                ================================================================ */}
+            <details open={TECHNIQUE_RECORDING_ENABLED && [...bucket.warmup, ...workingRows].some(s => s.trainingIntent) ? undefined : true} className={TECHNIQUE_RECORDING_ENABLED && [...bucket.warmup, ...workingRows].some(s => s.trainingIntent) ? 'structured-measurement-table' : 'legacy-measurement-table'}>
+            <summary>Measurement table</summary>
             <div data-testid={`exercise-sets:${track.id}`}>
               {showWarmups && (
                 <div
@@ -978,6 +977,7 @@ export default function SessionDetailPage() {
 	                      <p className="muted">No logged sets.</p>
               )}
             </div>
+            </details>
           </div>
         );
       })}

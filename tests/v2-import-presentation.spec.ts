@@ -1,6 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import fs from 'node:fs';
-const DIR = 'C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e232-review';
+import { reviewOutputDirectory } from './helpers/reviewOutputDirectory';
+const DIR = reviewOutputDirectory('IRONFORGE_V2_PRESENTATION_DIRECTORY', 'ironforge-v2-presentation');
 const header = 'IF Workout\nFormat Version: 2\nSession: V2 presentation probe\nDate: 2026-12-04\nStart: 08:00\nEnd: 09:00\n';
 async function tables(page: Page) {
   return page.evaluate(async () => { const { db } = await import('/src/db.ts'); return Object.fromEntries(await Promise.all(db.tables.map(async t => [t.name, await t.toArray()]))); });
@@ -33,7 +34,7 @@ test.beforeEach(async ({ page }) => {
     await (await import('/src/prs.ts')).computeAndStorePRsForSession('source');
   });
   await page.goto('/import-workout-v2');
-  await expect(page.getByRole('heading', { name: 'Import isolated V2 workout' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Import V2 workout' })).toBeVisible();
 });
 
 test('explicit bindings, read-only preview, invalidation and mobile measurements', async ({ page }, info) => {
@@ -182,8 +183,8 @@ test('failed transaction rolls back, retry succeeds and duplicate is refused', a
 test('handoff link is outside copied evidence and public V1 is separate', async ({ page }) => {
   await page.goto('/');
   const help = page.getByTestId('isolated-return-help');
-  await help.getByText('About the isolated V2 return', { exact: true }).click();
-  await help.getByRole('link', { name: 'Import isolated V2 return' }).click();
+  await help.getByText('About the V2 workout return', { exact: true }).click();
+  await help.getByRole('link', { name: 'Import V2 workout' }).click();
   await expect(page.getByTestId('isolated-v2-import')).toBeVisible();
   await page.goto('/paste-workout');
   await expect(page.getByTestId('isolated-v2-import')).toHaveCount(0);

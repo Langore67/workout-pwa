@@ -1,5 +1,6 @@
 import {test,expect} from '@playwright/test';
 import fs from 'node:fs';
+import { reviewOutputDirectory } from './helpers/reviewOutputDirectory';
 test('actual production bundle keeps V1 handoff despite URL/storage activation attempts',async({page},info)=>{
  test.skip(!process.env.IRONFORGE_E22_PRODUCTION_URL,'Requires an explicit local production preview.');
  await page.addInitScript(()=>{
@@ -20,8 +21,8 @@ test('actual production bundle keeps V1 handoff despite URL/storage activation a
  await page.reload();const card=page.getByTestId('gym-coach-handoff');
  await card.getByRole('button',{name:'Copy Gym Coach Handoff'}).click();await expect(card.getByRole('status')).toContainText('Gym Coach Handoff copied');
  const text=await page.evaluate(()=>(window as any).__copied);
- expect(text).toContain('Format Version: 1');expect(text).not.toContain('ISOLATED IF WORKOUT VERSION 2');expect(text).not.toContain('Structured completed observations');
+ expect(text).toContain('Format Version: 1');expect(text).not.toContain('IF WORKOUT VERSION 2');expect(text).not.toContain('Structured completed observations');
  await card.getByRole('button',{name:'Copy Gym Coach Handoff'}).scrollIntoViewIfNeeded();
- const dir=process.env.IRONFORGE_I7E22_DIRECTORY ?? 'C:/Users/jeffa/AppData/Local/Temp/ironforge-i7e22-review';await page.screenshot({path:`${dir}/production-v1-${info.project.name}.png`});
+ const dir=reviewOutputDirectory('IRONFORGE_I7E22_DIRECTORY', 'ironforge-production-v1');await page.screenshot({path:`${dir}/production-v1-${info.project.name}.png`});
  fs.writeFileSync(`${dir}/production-bundle-${info.project.name}.json`,JSON.stringify({realProductionBundle:true,v1:true,structuredHidden:true,urlAndStorageBypassRejected:true,characters:text.length}));
 });

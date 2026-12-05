@@ -7,7 +7,7 @@ import { registerSW } from 'virtual:pwa-register';
 
 import { seedForE2E } from "./testSeed";
 
-if ((import.meta as any).env?.VITE_E2E === "1") {
+if (import.meta.env.DEV === true && import.meta.env.VITE_E2E === "1") {
   seedForE2E();
 }
 

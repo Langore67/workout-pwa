@@ -1,4 +1,23 @@
 /* BUILD_ID: 2026-02-11-UI-02 */
+.session-detail-summary { position: sticky; top: 12px; z-index: 10; }
+.session-cardio-details { margin-bottom: 12px; }
+.legacy-measurement-table > summary { display: none; }
+.training-intent-controls summary, .session-cardio-details > summary,
+.structured-measurement-table > summary { min-height: 44px; cursor: pointer; padding-top: 8px; box-sizing: border-box; }
+.prospective-intent { border-left: 3px solid var(--line); padding: 8px 10px; margin-bottom: 8px; }
+.recorded-set-measurements { font-size: 15px; font-variant-numeric: tabular-nums; }
+.recorded-intent-details { font-size: 13px; }
+.v2-binding-identity { font-size: 13px; }
+.v2-binding-identity code { overflow-wrap: anywhere; }
+.v2-recorded-set { padding: 10px 0; border-top: 1px solid var(--border); }
+.v2-recorded-set p { margin: 4px 0; }
+@media (max-width: 760px) {
+  .session-detail-summary { position: static; z-index: auto; }
+  [data-testid="session-detail"], [data-testid="isolated-v2-import"] { padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+  .training-intent-controls input, .training-intent-controls select, .training-intent-controls textarea,
+  [data-testid="isolated-v2-import"] select, [data-testid="isolated-v2-import"] textarea { font-size: 16px; }
+  .training-intent-controls select { width: 100%; }
+}
 /* =========================================
    Strong-like LIGHT Theme + Resets
    ========================================= */
