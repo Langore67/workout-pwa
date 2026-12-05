@@ -1,0 +1,39 @@
+I.8.A.1 - V2 workout formatting assistance
+
+Implementation accepted by the user on 2026-12-05. Feature checkpoint and PR
+authorized on feature/i8a1-v2-formatting-assistance; merge authorization pending.
+No production deployment or capability activation is authorized by this acceptance.
+
+Navigation: Import V2 workout > Need help formatting a workout? >
+Copy V2 formatting instructions. View complete V2 instructions expands a read-only
+copyable prompt. The section starts collapsed, following the existing V1 pattern.
+Copy success/failure is announced; failure offers manual copying and retry.
+
+getV2WorkoutFormattingPrompt in isolatedWorkoutReturnInstructions.ts prepends only
+the requested conversation guidance to the existing canonical V2 contract.
+The contract and both illustrative examples are unchanged; Gym Coach Handoff uses
+the same contract. No history, Coach Export or today's prescription is appended.
+The UI remains behind the existing V2 capability. No parser, binding, persistence,
+analytical, capability-gate or V1 implementation changes.
+
+Verification (Chromium and iPhone WebKit)
+- New formatting-assistance tests: 14/14 passed. Visibility, both disclosures,
+  exact clipboard payload/feedback, fallback, failure/retry, complete examples and
+  closing fences, actual Handoff equivalence, unchanged draft/database, V1 parity
+  and mobile controls/overflow at 320 and 390 CSS pixels.
+- Existing V1 formatting, V2 import presentation and structured Handoff tests:
+  32/32 passed, including validation, explicit bindings, preview invalidation,
+  rollback/retry, duplicate refusal and measurement/evidence preservation.
+- Fresh enabled and disabled production builds: passed. Compiled enabled UI/mobile
+  checks: 6/6 passed; compiled disabled-capability regression: 2/2 passed.
+- Initial new-test failures were corrected test assumptions: Handoff's existing
+  final newline and the draft locator after editing. All new tests then passed;
+  no contract or application behavior was changed to satisfy those assertions.
+- Privacy and whitespace checks passed. Raw logs/builds remain in ignored coverage.
+  Full standard suite and private historical audits were not rerun. Existing
+  baseline regression/TypeScript limitations remain; physical native clipboard
+  and device acceptance are not established by intercepted browser clipboard tests.
+
+Synthetic iPhone WebKit screenshots (visually inspected; no personal records):
+verification/i8a1/v2-formatting-help-320.png
+verification/i8a1/v2-formatting-help-390.png

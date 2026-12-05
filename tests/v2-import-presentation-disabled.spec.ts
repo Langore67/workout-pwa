@@ -30,6 +30,7 @@ test('direct V2 screen, storage, preference and URL attempts cannot activate the
   await page.goto(`${base}/import-workout-v2?VITE_E2E=1&formatVersion=2`);
   await expect(page).toHaveURL(/\/$/);
   await expect(page.getByTestId('isolated-v2-import')).toHaveCount(0);
+  await expect(page.getByTestId('v2-formatting-help')).toHaveCount(0);
   await expect(page.getByTestId('isolated-return-help')).toHaveCount(0);
   await page.getByRole('button', { name: /^More/ }).click();
   await expect(page.getByRole('link', { name: 'Import V2 workout', exact: true })).toHaveCount(0);

@@ -8,6 +8,7 @@ import { canonicalTrainingExerciseId } from '../domain/sets/persistedTrainingInt
 import { validateV2MeasurementBinding } from '../domain/import/ifWorkoutV2Measurements';
 import { deliverCompletionResult, presentationReason } from '../domain/coaching/completionPresentation';
 import { recordedSetMeasurements } from '../components/RecordedSetMeasurements';
+import { V2WorkoutFormattingHelp } from '../components/V2WorkoutFormattingHelp';
 
 type Preview = Awaited<ReturnType<typeof previewIfWorkoutV2>>;
 const recorded = (value: number | undefined, unit = '') => value === undefined ? 'Not recorded' : `${value}${unit}`;
@@ -106,6 +107,7 @@ function V2ImportForm() {
   return <div className="card" data-testid="isolated-v2-import" style={{ minWidth: 0, overflowWrap: 'anywhere' }}>
     <h2>Import V2 workout</h2>
     <p className="muted">Import confirmed completed IF Workout V2 returns. Bind each exercise and track, then review before importing. Paste Workout continues to accept V1. Do not import work already logged in Gym.</p>
+    <V2WorkoutFormattingHelp />
     <label style={{ display: 'grid', gap: 6 }}>
       <span>Completed V2 workout</span>
       <textarea value={text} disabled={busy === 'import'} rows={5} style={{ width: '100%', minWidth: 0, resize: 'vertical' }} onChange={e => { invalidate(); setBindings([]); setText(e.target.value); }} />
