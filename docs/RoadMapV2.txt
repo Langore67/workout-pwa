@@ -212,3 +212,15 @@ Phase-driven signal rules
 ?? Then
 Signal confidence system
 Coaching layer integration
+I.8.A.1 status update - 2026-12-05
+V2 Workout Formatting Assistance: implementation accepted by the user.
+The V2 return page now offers collapsed formatting help, a prominent copy action,
+clipboard feedback and complete instructions, reusing the canonical V2 contract
+with a short conversation-aware preface. No historical Coach Export or prescription
+is included. V1 and import/analytical behavior remain unchanged.
+Verification: 14 new help checks, 32 existing regressions and 8 compiled acceptance
+checks passed; enabled/disabled production builds and 320/390 CSS-pixel layouts
+passed. See i8a1-v2-formatting-assistance.txt and i7-current-acceptance-ledger.txt.
+Feature checkpoint, push and PR authorized; merge awaits explicit authorization.
+Production activation and comprehensive historical coaching export remain separate
+initiatives; no additional functionality is authorized by this status update.

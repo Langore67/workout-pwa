@@ -66,7 +66,23 @@ Release preparation: 58/58 critical regressions and 14/14 compiled production
 acceptance checks passed in Chromium and iPhone WebKit; build-info 3/3 and standard
 production build passed from a tracked-source snapshot without private fixtures.
 See i7e33-release-preparation.txt for scope, limitations and the authorized-next-step
-procedure. Merge, deployment and production activation still require final approval.
+procedure. That preparation checkpoint required separate release approval.
+Subsequently approved PR #359 merged as 365b4be; its successful production deployment
+remains capability-disabled. Production activation still requires separate approval.
+
+I.8.A.1 - V2 workout formatting assistance (2026-12-05)
+Implementation accepted by the user; feature checkpoint, push and PR authorized.
+Collapsed V2 help reuses the canonical return contract with conversation guidance,
+complete inspectable instructions and clipboard success/failure/manual-copy support.
+No historical Coach Export or today's prescription is included. Existing V1,
+parsing, import, binding, persistence, analytics and capability gates are unchanged.
+Verification: 14/14 new help checks, 32/32 existing V1/import/Handoff regressions,
+6/6 compiled enabled checks and 2/2 compiled disabled checks passed in Chromium and
+iPhone WebKit; both production builds passed. Synthetic 320/390 CSS-pixel evidence
+is repository-safe. Physical native clipboard/device acceptance and the full
+standard suite were not rerun; prior regression limitations remain recorded.
+Report: i8a1-v2-formatting-assistance.txt. Merge awaits explicit authorization;
+production capability activation and comprehensive historical export remain separate.
 
 Private maintenance records and personal exports are excluded from this checkpoint.
 No maintenance rerun or production data change is requested. Historical evidence,

@@ -72,3 +72,8 @@ ${ISOLATED_V2_RETURN_EXAMPLES.map(example => '```text\n'+example+'\n```').join('
 export function getGymCoachReturnInstructions(): string {
   return V2_ISOLATED_IMPORT_ENABLED ? V2_INSTRUCTIONS : IRONFORGE_HANDOFF_RETURN_INSTRUCTIONS;
 }
+
+/** Standalone formatting assistance: the same contract, without Coach context. */
+export function getV2WorkoutFormattingPrompt(): string {
+  return `Gym Coach: Use the confirmed completed workout results already established in this conversation. Apply the user's latest explicit corrections. Do not ask again for information already confirmed. Return one completed workout in the required V2 plain-text code block. Never fabricate missing measurements or intent; ask only for missing required facts.\n\n${V2_INSTRUCTIONS}`;
+}
