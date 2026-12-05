@@ -77,19 +77,25 @@ duplicate V2 import refusal. Do not repeat these completed categories solely due
 to this terminology correction.
 FUTURE ENHANCEMENT: Manual exercise/track binding friction. Explicit compatible
 identity binding remains required in the current workflow.
-UNVERIFIED: Gym Coach's reported truncation. Complete intended-recipient receipt
-still needs recipient-specific evidence. Byte-for-byte physical transport
-equivalence has not been established; a complete ending or useful interpretation
-alone cannot prove every intervening field was received unchanged.
+E.3.3 final physical acceptance (2026-12-05; user verified)
+PASS: Complete Daily-scoped Gym Coach Handoff generated from the historical database
+received by actual Gym Coach; structured observations and V2 return contract
+present; final illustrative example and closing code fence confirmed.
+PASS: PR completion presentation, including unavailable historical comparisons,
+technique exclusions and unknown execution equivalence.
+PASS: Installed iPhone PWA launch and Start, History and Progress navigation.
+E.3.2 physical acceptance is accepted for release readiness. Automated evidence
+is accepted instead of further exhaustive physical testing for this personal app.
+The earlier truncation report remains unverified as a defect. Byte-for-byte
+physical transport equivalence has not been established.
 
-Remaining physical tests: unresolved recipient receipt/truncation evidence;
-detailed completion PR outcomes and reload persistence; read-only preview and
-confirmation invalidation; V1/V2 path separation; unreported correction scope,
-unchanged-record and cancel checks; remaining mobile orientation/chrome/native
-dialog/keyboard/overflow checks; installed-PWA clipboard/recording/import,
-offline/reload/update/storage partition checks; coordinated disabled-build and
-restore/rollback checks. Use steps 3-6 for detailed criteria and retain explicit
-PASS/FAIL/INCONCLUSIVE status. Broad category passes do not imply every unreported
-subcriterion was observed. No automated regression suite was rerun for this update.
+Unperformed physical edge cases remain documented, not reported as passes:
+detailed award reload persistence; preview invalidation and V1/V2 path separation;
+unreported correction scope/unchanged-record/cancel/failure checks; exhaustive
+orientation/chrome/native dialog/keyboard/overflow checks; installed-PWA offline,
+update and storage partition behavior; disabled-build and restore/rollback checks.
+Steps 3-6 retain their criteria for future targeted testing. See the ledger and
+i7e33-release-preparation.txt for accepted automated coverage and regression limits.
+No production merge, deployment or activation is authorized by physical acceptance.
 
 See i7-current-acceptance-ledger.txt and checkpoint-testing.txt.

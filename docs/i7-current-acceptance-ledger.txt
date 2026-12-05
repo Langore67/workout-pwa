@@ -40,30 +40,33 @@ These results supplement prior Safari HTTPS, native clipboard/submission, explic
 binding/import and recorded-evidence observations. They are user-verified physical
 results, not new automated test executions or acceptance of every remaining item.
 
-Transport evidence limits
-Gym Coach's reported truncation remains unverified. Receipt of the complete ending
-twice in the architecture conversation is evidence for that recipient, not proof
-of complete intended Gym Coach receipt. Successful interpretation and V2 return
-generation likewise do not prove receipt of every payload field. Byte-for-byte
-physical transport equivalence has not been established. Keep these limitations
-separate from the expected daily_5_windows_v1 scope; neither demonstrates an
-all-history export requirement or a confirmed application truncation defect.
+E.3.3 release-readiness acceptance (2026-12-05; user verified)
+E.3.2 physical acceptance is accepted for release readiness. The actual Gym Coach
+received the Complete Daily-scoped Gym Coach Handoff generated from the historical
+database, including structured observations, the V2 return contract, the final
+illustrative example and closing code fence. PR completion presentation passed,
+including unavailable historical comparisons, technique exclusions and unknown
+execution equivalence. Installed iPhone PWA launch and Start, History and Progress
+navigation passed. These results supplement the E.3.2b passes above.
 
-Remaining physical acceptance
-- Resolve complete intended Gym Coach receipt and the reported truncation with
-  recipient-specific evidence; retain byte-equivalence status as unestablished
-  unless an exact physical transport comparison is actually performed.
-- Detailed completion PR awards/per-metric exclusions and persistence on reload;
-  preview read-only behavior and confirmation invalidation; V1/V2 path separation.
-- Detailed correction scope/provenance, unchanged unselected records/PRs, cancel
-  behavior and saved confirmation where not covered by the user-verified result.
-- Remaining mobile presentation matrix: portrait/landscape, Safari chrome, native
-  selectors/dialogs, keyboard, overflow and selection/disclosure/scroll behavior.
-- Installed-PWA clipboard/recording/import, offline/reload/update and storage
-  partition behavior; coordinated disabled-build and restore/rollback checks.
-The checklist retains these detailed checks; a broad passed category does not
-establish every unreported subcriterion. Existing regression failures and timing
-limitations above remain recorded and unchanged.
+Retained limits and unperformed physical edge cases
+The earlier reported truncation was never independently established as a defect;
+final recipient receipt is now user confirmed. Byte-for-byte physical transport
+equivalence remains unestablished. Exhaustive orientation/chrome/dialog/keyboard,
+correction cancellation/failure and unchanged-record checks, preview invalidation,
+V1/V2 separation, detailed award reload persistence, installed-PWA offline/update/
+storage partition and disabled-build/restore edge cases were not all physically
+performed. Automated evidence is accepted in lieu of further exhaustive physical
+testing for this personal application; these are retained limits, not open blockers
+to the user's release-readiness acceptance. No unperformed check is called passed.
+Existing regression failures, WebKit timing and TypeScript limitations above and
+in verification/checkpoint-cleanup-summary.json remain unchanged.
+
+Release preparation: 58/58 critical regressions and 14/14 compiled production
+acceptance checks passed in Chromium and iPhone WebKit; build-info 3/3 and standard
+production build passed from a tracked-source snapshot without private fixtures.
+See i7e33-release-preparation.txt for scope, limitations and the authorized-next-step
+procedure. Merge, deployment and production activation still require final approval.
 
 Private maintenance records and personal exports are excluded from this checkpoint.
 No maintenance rerun or production data change is requested. Historical evidence,
