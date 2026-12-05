@@ -1,0 +1,42 @@
+import fs from 'node:fs';
+import https from 'node:https';
+import http from 'node:http';
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import path from 'node:path';
+if (!process.env.IRONFORGE_E31_HTTPS_ORIGIN) throw new Error('Set IRONFORGE_E31_HTTPS_ORIGIN explicitly.');
+const originUrl = new URL(process.env.IRONFORGE_E31_HTTPS_ORIGIN);
+assert.equal(originUrl.protocol, 'https:');
+assert(!originUrl.username && !originUrl.password && originUrl.pathname === '/' && !originUrl.search && !originUrl.hash, 'Supply an HTTPS origin without credentials, path or query.');
+const origin = originUrl.origin;
+const buildRoot = path.resolve(process.env.IRONFORGE_E31_BUILD_DIRECTORY ?? 'coverage/i7e31/enabled');
+const tlsRoot = path.resolve(process.env.IRONFORGE_E31_TLS_DIRECTORY ?? 'coverage/i7e31/tls');
+const resultFile = path.resolve(process.env.IRONFORGE_E31_HTTPS_RESULT ?? 'coverage/i7e31/https-remediation-check.json');
+const ca = fs.readFileSync(path.join(tlsRoot, 'ca.pem'));
+const get = (client, url, options = {}) => new Promise((resolve, reject) => {
+  const request = client.get(url, options, response => {
+    const chunks = [];
+    response.on('data', b => chunks.push(b));
+    response.on('end', () => resolve({ status: response.statusCode, bytes: Buffer.concat(chunks) }));
+  });
+  request.on('error', reject);
+  request.setTimeout(10000, () => request.destroy(new Error('Local acceptance server timed out')));
+});
+const main = await get(https, origin, { ca });
+assert.equal(main.status, 200);
+assert.deepEqual(main.bytes, fs.readFileSync(path.join(buildRoot, 'index.html')));
+for (const pathname of ['/src/main.tsx', '/server-key.pem', '/.git/config']) assert.equal((await get(https, origin + pathname, { ca })).status, 404);
+const fixture = await get(https, origin + '/review/manifest.json', { ca });
+assert.equal(fixture.status, 200);
+assert.deepEqual(fixture.bytes, fs.readFileSync(path.join(buildRoot, 'review/manifest.json')));
+const bootstrap = new URL(process.env.IRONFORGE_E31_CA_URL ?? `http://${originUrl.hostname}:5197/activation-review-ca.cer`);
+assert.equal(bootstrap.protocol, 'http:');
+assert(!bootstrap.username && !bootstrap.password, 'CA URL must not contain credentials.');
+const publicCa = await get(http, bootstrap);
+assert.equal(publicCa.status, 200);
+assert.deepEqual(publicCa.bytes, fs.readFileSync(path.join(tlsRoot, 'activation-review-ca.cer')));
+const result = { origin, certificateVerifiedUsingLocalCA: true, currentCleanBuildExact: true, updatedFixtureManifestExact: true, sourceAndPrivateKeysBlocked: true, publicBootstrapExact: true,
+  indexSha256: createHash('sha256').update(main.bytes).digest('hex'), checkedAt: new Date().toISOString(), physicalNetworkAndTrustAcceptance: 'Manual; not established by PC checks.' };
+fs.mkdirSync(path.dirname(resultFile), { recursive: true });
+fs.writeFileSync(resultFile, JSON.stringify(result, null, 2));
+console.log(JSON.stringify(result));

@@ -11,3 +11,10 @@ test-results/
 playwright-report/
 coverage/
 *.last-run.json
+
+# Private, database-specific maintenance records and their one-off audits.
+maintenance/carry-pallof-taxonomy-2026-12-04.*.json
+docs/carry-pallof-taxonomy-review-2026-12-04.txt
+docs/verification/carry-pallof-taxonomy-2026-12-04*.json
+tests/carry-pallof-maintenance-review.spec.ts
+tests/carry-pallof-maintenance-approval.spec.ts
