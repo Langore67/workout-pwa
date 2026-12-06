@@ -224,3 +224,11 @@ passed. See i8a1-v2-formatting-assistance.txt and i7-current-acceptance-ledger.t
 Feature checkpoint, push and PR authorized; merge awaits explicit authorization.
 Production activation and comprehensive historical coaching export remain separate
 initiatives; no additional functionality is authorized by this status update.
+I.8.A.2 - Coaching Protocol V2 default and persistence (Standard)
+Implemented for Cloudflare Preview acceptance: supplied V2.0 text is the single
+current default; exact recognized v1.2/v1.3 defaults upgrade conservatively, while
+custom and ambiguous saved instructions remain unchanged. Advanced / Preview shows
+the default version and customization state and offers protocol-only copying.
+Existing app_meta backup/restore is reused; no schema or analytical changes.
+Physical iPhone Preview acceptance and merge authorization remain pending.
+Physical acceptance correction: all 12 authoritative sections and the exact closing sentence are retained; the exact incomplete V2.0 Preview default upgrades without replacing customized variants.
