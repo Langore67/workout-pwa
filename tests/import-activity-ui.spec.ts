@@ -121,7 +121,10 @@ test('cardio source evidence, estimates and timestamp review remain separate fro
   await page.getByRole('textbox', { name: 'Energy estimate source', exact: true }).fill('Synthetic watch');
   await page.getByRole('textbox', { name: 'Energy estimate calculation basis', exact: true }).fill('Explicit device energy model');
   const preview = page.getByRole('region', { name: 'Activity preview' });
-  await expect(preview).toContainText('Storage anchor (not observed)'); await expect(preview).toContainText('Observed start: 2026-12-06T08:00:00 (local)');
+  await expect(preview).toContainText('Observed start: Dec 6, 2026, 8:00:00 AM (local time)');
+  await expect(preview.getByText(/Storage anchor \(not observed\)/)).toBeHidden();
+  await preview.getByText('Timestamp diagnostics', { exact: true }).click();
+  await expect(preview).toContainText('Storage anchor (not observed)');
   for (const expected of ['Active duration', 'Elapsed duration', 'Legacy duration', 'Activity Type', 'Cardio Intent', 'Explicit device energy model', 'Synthetic/001']) await expect(preview).toContainText(expected);
   await expect(page.getByRole('combobox')).toHaveCount(0);
   await confirm(page).check(); await importButton(page).click(); await saved(page);
@@ -140,6 +143,143 @@ test('old V1, V2 and CSV routes remain available', async ({ page }) => {
   for (const [route, heading] of [['/paste-workout', 'Paste Workout'], ['/import-workout-v2', 'Import V2 workout'], ['/import', 'Import CSV']] as const) {
     await page.goto(route); await expect(page.getByRole('heading', { name: heading, exact: typeof heading === 'string' })).toBeVisible();
   }
+});
+
+test('duration and timestamp review is readable, concise and rejects invalid duration', async ({ page }) => {
+  await paste(page, cardio.replace('20:00', '43:00').replace('22:30', '1:00:00').replace('21:00', '58:00') + '\nStart: 15:00\nEnd: 16:00');
+  const preview = page.getByRole('region', { name: 'Activity preview' });
+  for (const [label, value] of [['Active duration', '43:00'], ['Elapsed duration', '1:00:00'], ['Legacy duration', '58:00']]) {
+    await expect(preview.locator('dl > div').filter({ has: page.getByText(label, { exact: true }) })).toContainText(value);
+  }
+  await expect(preview).toContainText('3:00:00 PM (local time)');
+  await expect(preview).toContainText('4:00:00 PM (local time)');
+  await expect(page.getByText('Local clock evidence is retained without inventing an offset or resolving daylight-saving ambiguity.', { exact: true })).toHaveCount(1);
+  await expect(page.getByText(/Local clock evidence is retained/)).toBeHidden();
+  await confirm(page).check();
+  await page.getByRole('textbox', { name: 'Completed activity', exact: true }).fill(cardio.replace('20:00', '43:99'));
+  await expect(page.getByRole('alert').first()).toBeVisible();
+  await expect(importButton(page)).toHaveCount(0);
+  await page.getByRole('button', { name: 'Clear', exact: true }).click();
+  await expect(page.getByRole('alert')).toHaveCount(0);
+  expect(await page.evaluate(async () => (await import('/src/db.ts')).db.sessions.count())).toBe(0);
+});
+
+test('same-day same-name walks retain identity and sort by observed local starts, not shared anchors', async ({ page }) => {
+  const ids: Record<string, string> = {};
+  for (const [time, intent] of [['15:00', 'Recovery'], ['07:00', 'Fitness'], ['17:00', 'Fitness']]) {
+    await page.goto('/import-activity');
+    await paste(page, cardio.replace('Recovery', intent) + `\nStart: ${time}`);
+    const duplicate = page.getByRole('checkbox', { name: /^I reviewed possible duplicate/ });
+    if (Object.keys(ids).length) {
+      const review = page.getByRole('article', { name: 'Existing activity duplicate review' }).first();
+      for (const detail of ['SYNTHETIC shared import', '2026-12-06', '3:00:00 PM', 'walk', 'recovery', '1.25 mi', '20:00']) await expect(review).toContainText(detail);
+      await expect(confirm(page)).toBeDisabled();
+      for (const checkbox of await duplicate.all()) await checkbox.check();
+    }
+    await confirm(page).check(); await importButton(page).click(); await saved(page);
+    ids[time] = page.url().split('/').pop()!;
+  }
+  const rows = await page.evaluate(async () => (await import('/src/db.ts')).db.sessions.toArray());
+  expect(rows).toHaveLength(3); expect(new Set(rows.map(row => row.startedAt)).size).toBe(1);
+  expect(rows.every(row => row.cardioEvidence?.storageAnchor?.observed === false)).toBe(true);
+  await page.goto('/history');
+  await expect(page.locator('[data-testid^="history-template:"]')).toHaveCount(3);
+  expect(await page.locator('[data-testid^="history-template:"]').evaluateAll(elements => elements.map(el => el.getAttribute('data-testid')))).toEqual(['17:00', '15:00', '07:00'].map(time => 'history-template:' + ids[time]));
+});
+
+test('confirmed provider duplicates block import without override and link to the existing activity', async ({ page }) => {
+  const text = cardio + '\nProvider: MapMyWalk\nProvider Workout ID: SYNTHETIC/Opaque:001\nStart: 07:00';
+  async function supplyNamespace() {
+    await page.getByText('Additional cardio source evidence', { exact: true }).click();
+    await page.getByRole('textbox', { name: 'Provider identity namespace (optional)' }).fill('Synthetic-account');
+  }
+  await paste(page, text); await supplyNamespace(); await expect(confirm(page)).toBeEnabled();
+  await confirm(page).check(); await importButton(page).click(); await saved(page);
+  const savedUrl = page.url();
+  await page.goto('/import-activity'); await paste(page, text); await supplyNamespace();
+  await expect(page.getByText('This activity already exists and cannot be imported again.', { exact: true })).toBeVisible();
+  await expect(page.getByRole('checkbox')).toHaveCount(0); await expect(importButton(page)).toHaveCount(0);
+  const review = page.getByRole('article', { name: 'Existing activity duplicate review' });
+  for (const value of ['7:00:00 AM', 'MapMyWalk', 'SYNTHETIC/Opaque:001']) await expect(review).toContainText(value);
+  await expect(review.getByText(/Session ID:/)).toBeHidden();
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
+  await review.getByRole('link', { name: 'View existing activity' }).click(); await expect(page).toHaveURL(savedUrl);
+  expect(await page.evaluate(async () => (await import('/src/db.ts')).db.sessions.count())).toBe(1);
+});
+
+test('Clear resets evidence, duplicate decisions, confirmations, bindings and pending previews without writes', async ({ page }) => {
+  await paste(page, cardio); await confirm(page).check(); await importButton(page).click(); await saved(page);
+  const before = await page.evaluate(async () => (await import('/src/db.ts')).db.sessions.toArray());
+  await page.goto('/import-activity');
+  const input = page.getByRole('textbox', { name: 'Completed activity', exact: true });
+  async function clearAndVerify() {
+    await page.getByRole('button', { name: 'Clear', exact: true }).click();
+    await expect(input).toHaveValue('');
+    await expect(page.getByRole('region', { name: 'Activity preview' })).toHaveCount(0);
+    await expect(page.getByRole('status')).toHaveCount(0); await expect(page.getByRole('alert')).toHaveCount(0);
+    await expect(page.getByRole('checkbox')).toHaveCount(0); await expect(page.getByRole('combobox')).toHaveCount(0);
+    await expect(page.getByText('Additional cardio source evidence', { exact: true })).toHaveCount(0);
+    await expect(importButton(page)).toHaveCount(0);
+  }
+  const rich = cardio + '\nEnergy: 20 kcal\nProvider: MapMyWalk\nProvider Workout ID: SYNTHETIC/Rich';
+  await input.fill(rich);
+  await page.getByText('Additional cardio source evidence', { exact: true }).click();
+  await page.getByRole('textbox', { name: 'Provider identity namespace (optional)' }).fill('Synthetic-account');
+  await page.getByRole('textbox', { name: 'Energy estimate source', exact: true }).fill('Synthetic device');
+  await page.getByRole('textbox', { name: 'Energy estimate calculation basis', exact: true }).fill('Confirmed device model');
+  const duplicate = page.getByRole('checkbox', { name: /^I reviewed possible duplicate/ });
+  await duplicate.check(); await confirm(page).check(); await clearAndVerify();
+  await input.fill(rich); await page.getByText('Additional cardio source evidence', { exact: true }).click();
+  for (const name of ['Provider identity namespace (optional)', 'Energy estimate source', 'Energy estimate calculation basis']) await expect(page.getByRole('textbox', { name, exact: true })).toHaveValue('');
+  await expect(page.getByRole('alert').first()).toBeVisible(); await clearAndVerify();
+  await paste(page, cardio); await expect(duplicate).not.toBeChecked(); await expect(confirm(page)).toBeDisabled(); await clearAndVerify();
+  await input.fill(v1.replace('Version: 1', 'Version: 2'));
+  await page.getByRole('combobox', { name: 'Exercise for occurrence 1', exact: true }).selectOption('press');
+  await page.getByRole('combobox', { name: 'Track for occurrence 1', exact: true }).selectOption('press');
+  await expect(confirm(page)).toBeEnabled(); await confirm(page).check(); await clearAndVerify();
+  await input.fill(v1.replace('Version: 1', 'Version: 2'));
+  await expect(page.getByRole('combobox', { name: 'Exercise for occurrence 1', exact: true })).toHaveValue('');
+  await expect(importButton(page)).toHaveCount(0); await clearAndVerify();
+  // Clear while preparation is pending, then switch formats; late work cannot repopulate it.
+  await input.fill(cardio); await clearAndVerify(); await input.fill(v1);
+  await expect(page.getByRole('status')).toContainText('V1 workout'); await expect(confirm(page)).toBeEnabled();
+  expect(await page.evaluate(async () => (await import('/src/db.ts')).db.sessions.toArray())).toEqual(before);
+});
+
+test('History display ordering is deterministic for unknown or incomparable clocks and preserves historical ordering', async ({ page }) => {
+  const result = await page.evaluate(async () => {
+    const { compareHistoryActivities, readableActivityDuration } = await import('/src/lib/activityImportPresentation.ts');
+    const legacy = [{ id: 'older', startedAt: 10 }, { id: 'newer', startedAt: 20 }];
+    const canonical = (id: string, start?: any) => ({ id, startedAt: 1796576400000, cardioEvidence: { version: '1.0' as const, completed: true as const, activityDate: '2026-12-06', provenance: { method: 'text' as const, source: 'Synthetic' }, ...(start ? { observedTimestamps: { start } } : {}) } });
+    const rows = [canonical('unknown-b'), canonical('local-7', { kind: 'local', value: '2026-12-06T07:00:00' }), canonical('unknown-a'), canonical('other-zone', { kind: 'local', value: '2026-12-06T19:00:00', timeZone: 'Pacific/Honolulu' }), canonical('local-17', { kind: 'local', value: '2026-12-06T17:00:00' })];
+    return { legacy: legacy.sort(compareHistoryActivities).map(r => r.id), forward: rows.slice().sort(compareHistoryActivities).map(r => r.id), reverse: rows.slice().reverse().sort(compareHistoryActivities).map(r => r.id), fractional: readableActivityDuration(2580.125) };
+  });
+  expect(result.legacy).toEqual(['newer', 'older']); expect(result.forward).toEqual(result.reverse);
+  expect(result.forward.indexOf('local-17')).toBeLessThan(result.forward.indexOf('local-7'));
+  expect(result.forward.slice(-2)).toEqual(['unknown-a', 'unknown-b']); expect(result.fractional).toBe('43:00.125');
+});
+
+test('Clear resets V1 exercise resolution, remembered alias and separate-exercise decisions', async ({ page }) => {
+  await page.evaluate(async () => { await (await import('/src/db.ts')).db.exercises.update('row', { name: 'Lat Pulldown', normalizedName: 'lat pulldown' }); });
+  const text = header + 'Lat Pull Down\nwork 50x10';
+  const select = page.getByRole('combobox', { name: 'Existing exercise for Lat Pull Down' });
+  const separate = page.getByRole('checkbox', { name: /^I reviewed possible exercise matches/ });
+  await paste(page, text); await separate.check(); await confirm(page).check();
+  await select.selectOption('row');
+  await page.getByRole('checkbox', { name: 'Remember this name as an alias' }).check();
+  await expect(confirm(page)).toBeEnabled(); await confirm(page).check();
+  await page.getByRole('button', { name: 'Clear', exact: true }).click();
+  await expect(select).toHaveCount(0); await expect(separate).toHaveCount(0);
+  await paste(page, text); await expect(select).toHaveValue('');
+  await expect(separate).not.toBeChecked(); await expect(confirm(page)).toBeDisabled();
+  await select.selectOption('row');
+  await expect(page.getByRole('checkbox', { name: 'Remember this name as an alias' })).not.toBeChecked();
+  const row = await page.evaluate(async () => (await import('/src/db.ts')).db.exercises.get('row'));
+  expect(row?.aliases ?? []).toEqual([]);
+  expect(await page.evaluate(async () => (await import('/src/db.ts')).db.sessions.count())).toBe(0);
 });
 
 test('320px and 390px layouts are readable with accessible controls and synthetic screenshots', async ({ page }, info) => {

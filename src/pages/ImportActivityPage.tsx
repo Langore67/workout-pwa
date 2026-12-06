@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { db } from '../db';
 import { detectActivityFormat } from '../domain/import/activityFormatDetection';
 import { prepareActivityImport, commitActivityImport, type PreparedActivityImport, type ActivityImportOptions } from '../domain/import/activityImportAdapters';
@@ -12,6 +12,8 @@ import { deliverCompletionResult } from '../domain/coaching/completionPresentati
 import { V2BindingControls, V2WorkoutReview } from '../components/import/V2ImportReview';
 import { formatParsedSetPreview } from '../domain/import/legacyWorkoutImport';
 import { ActivityFormattingHelp } from '../components/ActivityFormattingHelp';
+import { readableActivityDuration, readableObservedTime } from '../lib/activityImportPresentation';
+import { canonicalCardioEvidence } from '../lib/cardio/cardioEvidence';
 import './ImportActivityPage.css';
 
 const formatNames = { v2: 'V2 strength workout', v1: 'V1 workout / mixed session', legacy: 'Legacy workout', 'cardio-v1': 'Dedicated cardio (V1)' };
@@ -25,9 +27,9 @@ function CardioReview({ review }: { review: CardioImportReview }) {
     ['Activity Type', candidate.activityType ?? 'Not supplied'], ['Cardio Intent', candidate.cardioIntent ?? 'Not supplied'],
     ['Cardio format', candidate.cardioFormat ?? 'Not supplied'],
     ['Distance', m?.distance === undefined ? 'Not supplied' : `${m.distance} ${m.distanceUnit}`],
-    ['Active duration', m?.activeDurationSeconds === undefined ? 'Not supplied' : `${m.activeDurationSeconds} seconds`],
-    ['Elapsed duration', m?.elapsedDurationSeconds === undefined ? 'Not supplied' : `${m.elapsedDurationSeconds} seconds`],
-    ['Legacy duration', m?.durationSeconds === undefined ? 'Not supplied' : `${m.durationSeconds} seconds`],
+    ['Active duration', m?.activeDurationSeconds === undefined ? 'Not supplied' : readableActivityDuration(m.activeDurationSeconds)],
+    ['Elapsed duration', m?.elapsedDurationSeconds === undefined ? 'Not supplied' : readableActivityDuration(m.elapsedDurationSeconds)],
+    ['Legacy duration', m?.durationSeconds === undefined ? 'Not supplied' : readableActivityDuration(m.durationSeconds)],
     ['Average HR', m?.avgHrBpm === undefined ? 'Not supplied' : `${m.avgHrBpm} bpm`],
     ['Maximum HR', m?.maxHrBpm === undefined ? 'Not supplied' : `${m.maxHrBpm} bpm`],
     ['Elevation gain', m?.elevationGain === undefined ? 'Not supplied' : `${m.elevationGain} ${m.elevationUnit}`],
@@ -39,16 +41,44 @@ function CardioReview({ review }: { review: CardioImportReview }) {
     <h4>{candidate.title}</h4><p>Activity date: {candidate.activityDate}</p>
     <dl>{fields.filter(([, value], i) => i < 2 || value !== 'Not supplied').map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
     {!m && <p>No measurements supplied. Duration remains unavailable.</p>}
-    {m?.heartRateZones && <p>Heart-rate zones ({m.heartRateZones.source ?? 'source not supplied'}): {m.heartRateZones.zones.map(z => `Zone ${z.zone}: ${z.seconds} seconds`).join('; ')}</p>}
+    {m?.heartRateZones && <p>Heart-rate zones ({m.heartRateZones.source ?? 'source not supplied'}): {m.heartRateZones.zones.map(z => `Zone ${z.zone}: ${readableActivityDuration(z.seconds)}`).join('; ')}</p>}
     <h4>Timestamp evidence</h4>
-    {(['start', 'end'] as const).map(key => <p key={key}>Observed {key}: {candidate.timestamps?.[key] ? `${candidate.timestamps[key]!.value} (${candidate.timestamps[key]!.kind}${candidate.timestamps[key]!.timeZone ? `, ${candidate.timestamps[key]!.timeZone}` : ''})` : 'Not supplied'}</p>)}
-    {evidence?.storageAnchor && <p>Storage anchor (not observed): {new Date(evidence.storageAnchor.epochMilliseconds).toLocaleString()} ({evidence.storageAnchor.timeZone}). This is a storage fallback, not a measured start or duration.</p>}
+    {(['start', 'end'] as const).map(key => <p key={key}>Observed {key}: {readableObservedTime(candidate.timestamps?.[key])}</p>)}
+    <details><summary>Timestamp diagnostics</summary>
+      {evidence?.storageAnchor && <p>Storage anchor (not observed): {new Date(evidence.storageAnchor.epochMilliseconds).toLocaleString()} ({evidence.storageAnchor.timeZone}). This is a storage fallback, not a measured start or duration.</p>}
+      <pre>{JSON.stringify(candidate.timestamps ?? {}, null, 2)}</pre>
+      {[...new Set(review.diagnostics.filter(d => ['local_timestamp_unresolved', 'synthetic_storage_anchor'].includes(d.code)).map(d => d.message))].map(message => <p key={message}>{message}</p>)}
+    </details>
     <h4>Source and provenance</h4>
     <p>{candidate.provenance.source} · {candidate.provenance.method}</p>
     {candidate.identity ? <dl>{[['Provider', candidate.identity.provider], ['Provider workout ID', candidate.identity.providerWorkoutId], ['Identity namespace', candidate.identity.namespace]].filter(([, value]) => value !== undefined).map(([label, value]) => <div key={label}><dt>{label}</dt><dd style={{ whiteSpace: 'pre-wrap' }}>{value}</dd></div>)}</dl> : <p>External identity not supplied.</p>}
     {candidate.estimates?.map((estimate, i) => <p key={i}>Estimated {estimate.field === 'heartRateZoneSeconds' ? `HR Zone ${estimate.zone}` : estimate.field}: {estimate.source}. Basis: {estimate.calculationBasis}</p>)}
     {candidate.observations?.map((observation, i) => <p key={i} style={{ whiteSpace: 'pre-wrap' }}>{observation.text}</p>)}
   </>;
+}
+
+function DuplicateActivityReview({ id, blocked, message, diagnostics, checked, onChange }: {
+  id: string; blocked: boolean; message: string; diagnostics?: string; checked: boolean; onChange: (checked: boolean) => void;
+}) {
+  const session = useLiveQuery(() => db.sessions.get(id), [id]);
+  const evidence = session && canonicalCardioEvidence(session), m = session?.cardioMetrics;
+  return <article aria-label="Existing activity duplicate review">
+    <h4>{session?.templateName || 'Existing activity'}</h4><p>{message}</p>
+    {session && <dl>{[
+      ['Activity date', evidence?.activityDate ?? new Date(session.startedAt).toLocaleDateString()],
+      ['Observed start', evidence ? readableObservedTime(evidence.observedTimestamps?.start) : 'Not established'],
+      ['Activity Type', session.activityType ?? 'Not supplied'], ['Cardio Intent', session.conditioningIntent ?? 'Not supplied'],
+      ['Distance', m?.distance === undefined ? 'Not supplied' : `${m.distance} ${m.distanceUnit}`],
+      ['Active duration', m?.activeDurationSeconds === undefined ? 'Not supplied' : readableActivityDuration(m.activeDurationSeconds)],
+      ['Elapsed duration', m?.elapsedDurationSeconds === undefined ? 'Not supplied' : readableActivityDuration(m.elapsedDurationSeconds)],
+      ['Legacy duration', m?.durationSeconds === undefined ? 'Not supplied' : readableActivityDuration(m.durationSeconds)],
+      ['Provider', evidence?.identity?.provider ?? m?.provider ?? 'Not supplied'],
+      ['Provider workout ID', evidence?.identity?.providerWorkoutId ?? m?.providerWorkoutId ?? 'Not supplied'],
+    ].filter(([, value]) => value !== 'Not supplied').map(([label, value]) => <div key={label}><dt>{label}</dt><dd style={{ whiteSpace: 'pre-wrap' }}>{value}</dd></div>)}</dl>}
+    {session && !session.deletedAt && <Link to={`/session/${id}`}>View existing activity</Link>}
+    {!blocked && <label className="check"><input type="checkbox" checked={checked} onChange={e => onChange(e.target.checked)} />I reviewed possible duplicate activity and confirm this is a separate activity.</label>}
+    <details><summary>Duplicate diagnostics</summary><p>Session ID: {id}</p>{diagnostics && <p>{diagnostics}</p>}</details>
+  </article>;
 }
 
 export default function ImportActivityPage() {
@@ -93,6 +123,12 @@ export default function ImportActivityPage() {
   const preview = active?.preview;
 
   function invalidate() { sequence.current++; setConfirmed(false); setError(''); }
+  function clear() {
+    // Invalidate in-flight read-only preparation before clearing every input/decision.
+    invalidate(); setPrepared(undefined); setBusy(undefined); setText(''); setBindings([]);
+    setSelected({}); setAliases({}); setNamespace(''); setEstimateInputs({});
+    setDuplicateIds([]); setSeparateExercises(false); setRefresh(0);
+  }
   useEffect(() => {
     const version = ++sequence.current;
     setConfirmed(false); setDuplicateIds([]); setSeparateExercises(false); setError(''); setPrepared(undefined);
@@ -107,10 +143,21 @@ export default function ImportActivityPage() {
     return () => { window.clearTimeout(timer); if (sequence.current === version) sequence.current++; };
   }, [key]);
   useEffect(() => { if (error) heading.current?.focus(); }, [error]);
-  const duplicates = preview?.kind === 'cardio-v1' ? preview.review.duplicates.map(d => ({ id: d.sessionId, text: `${d.kind.replaceAll('_', ' ')}${d.deleted ? ' (deleted activity)' : ''}: ${d.reasons.join(' ')}${d.conflictingFields.length ? ` Conflicting fields: ${d.conflictingFields.join(', ')}` : ''}` }))
-    : preview && (preview.kind === 'v1' || preview.kind === 'legacy') && preview.review.duplicateSessionId ? [{ id: preview.review.duplicateSessionId, text: preview.review.duplicateSessionLabel ?? 'Possible existing session' }] : [];
+  const duplicates = preview?.kind === 'cardio-v1' ? preview.review.duplicates.map(d => ({
+    id: d.sessionId, blocked: ['external_identity', 'identity_conflict', 'deleted_identity'].includes(d.kind),
+    text: d.kind === 'deleted_identity' ? 'This activity matches a deleted activity. Review it separately; it cannot be imported again here.'
+      : d.kind === 'identity_conflict' ? 'This activity already exists with different measurements. It cannot be imported again or overwritten.'
+      : d.kind === 'external_identity' ? 'This activity already exists and cannot be imported again.'
+      : d.kind === 'namespace_review' ? 'The provider and workout ID match. Check whether this is a separate activity from a different provider account.'
+      : 'This activity has similar recorded measurements on the same date. Review the existing activity before confirming a separate import.',
+    diagnostics: `${d.reasons.join(' ')}${d.conflictingFields.length ? ` Conflicting fields: ${d.conflictingFields.join(', ')}` : ''}`,
+  })) : preview && (preview.kind === 'v1' || preview.kind === 'legacy') && preview.review.duplicateSessionId ? [{ id: preview.review.duplicateSessionId, blocked: false, text: 'A similar workout already exists. Review it before confirming a separate import.', diagnostics: preview.review.duplicateSessionLabel }] : [];
   const unresolved = preview && (preview.kind === 'v1' || preview.kind === 'legacy') ? preview.review.reviewExerciseNames.filter(name => !selected[name]) : [];
-  const decisionsComplete = duplicates.every(d => duplicateIds.includes(d.id)) && (!unresolved.length || separateExercises);
+  const decisionsComplete = duplicates.every(d => !d.blocked && duplicateIds.includes(d.id)) && (!unresolved.length || separateExercises);
+  const visibleDiagnostics = active?.diagnostics.filter(d => !(preview?.kind === 'cardio-v1' && (
+    ['local_timestamp_unresolved', 'synthetic_storage_anchor'].includes(d.code) ||
+    (duplicates.length && ['external_identity', 'identity_conflict', 'deleted_identity', 'ambiguous_external_identity'].includes(d.code))
+  ))) ?? [];
 
   async function commit() {
     if (!active?.canCommit || !confirmed || !decisionsComplete || busy || importing.current || prepared?.key !== latestKey.current) return;
@@ -136,7 +183,8 @@ export default function ImportActivityPage() {
     <p className="muted">Paste one confirmed completed workout or cardio activity. Review the detected format and recorded results before saving. Do not import work already logged in Gym.</p>
     <ActivityFormattingHelp />
     <fieldset disabled={busy === 'import'}>
-      <label>Completed activity<textarea rows={5} value={text} onChange={e => {
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}><span>Completed activity</span><button type="button" className="btn" onClick={clear}>Clear</button></div>
+      <label><textarea aria-label="Completed activity" rows={5} value={text} onChange={e => {
         invalidate(); setBindings([]); setSelected({}); setAliases({}); setNamespace(''); setEstimateInputs({}); setText(e.target.value);
       }} /></label>
       {text.trim() && <p role="status">Detected format: <strong>{detection.format ? formatNames[detection.format] : 'Unrecognized / ambiguous'}</strong>{busy === 'preview' ? ' · Preparing review…' : ''}</p>}
@@ -149,7 +197,7 @@ export default function ImportActivityPage() {
           <label>{row.label} calculation basis<input value={estimateInputs[row.key]?.basis ?? ''} onChange={e => { invalidate(); setEstimateInputs(values => ({ ...values, [row.key]: { ...values[row.key], source: values[row.key]?.source ?? '', basis: e.target.value } })); }} /></label>
         </div>)}
       </details>}
-      {active?.diagnostics.length ? <div aria-label="Validation feedback">{active.diagnostics.map((d, i) => <p key={i} role={d.severity === 'error' ? 'alert' : undefined}>{d.severity === 'error' ? 'Cannot import: ' : 'Review: '}{d.message}{d.line ? ` (line ${d.line})` : ''}</p>)}</div> : null}
+      {visibleDiagnostics.length ? <div aria-label="Validation feedback">{visibleDiagnostics.map((d, i) => <p key={i} role={d.severity === 'error' ? 'alert' : undefined}>{d.severity === 'error' ? 'Cannot import: ' : 'Review: '}{d.message}{d.line ? ` (line ${d.line})` : ''}</p>)}</div> : null}
       {active?.diagnostics.some(d => d.code === 'v2_unavailable') && <p>Request a supported V1 completed-workout return from your coach. Your pasted text is preserved.</p>}
       {v2Workout && <V2BindingControls workout={v2Workout} catalog={catalog} bindings={bindings} disabled={busy === 'import'} onBind={(index, exerciseId, trackId) => { invalidate(); setBindings(rows => [...rows.filter(b => b.exerciseIndex !== index), { exerciseIndex: index, exerciseId, trackId }]); }} />}
       {preview && <section aria-label="Activity preview">
@@ -174,7 +222,7 @@ export default function ImportActivityPage() {
           </div>)}
           {!!unresolved.length && <label className="check"><input type="checkbox" checked={separateExercises} onChange={e => { setConfirmed(false); setSeparateExercises(e.target.checked); }} />I reviewed possible exercise matches and want separate exercises for unresolved names.</label>}
         </>}
-        {!!duplicates.length && <div><h4>Duplicate review</h4>{duplicates.map(d => <div key={d.id}><p>{d.text}</p><label className="check"><input type="checkbox" checked={duplicateIds.includes(d.id)} onChange={e => { setConfirmed(false); setDuplicateIds(ids => e.target.checked ? [...ids, d.id] : ids.filter(id => id !== d.id)); }} />I reviewed possible duplicate {d.id} and confirm this is a separate activity.</label></div>)}</div>}
+        {!!duplicates.length && <div><h4>Duplicate review</h4>{duplicates.map(d => <DuplicateActivityReview key={d.id} id={d.id} blocked={duplicates.some(row => row.blocked)} message={d.text} diagnostics={d.diagnostics} checked={duplicateIds.includes(d.id)} onChange={checked => { setConfirmed(false); setDuplicateIds(ids => checked ? [...ids, d.id] : ids.filter(id => id !== d.id)); }} />)}</div>}
         {active?.canCommit && <><label className="check"><input type="checkbox" checked={confirmed} disabled={!decisionsComplete || !!busy} onChange={e => setConfirmed(e.target.checked)} />I confirm the detected format, bindings where required, and completed activity preview.</label>
           <button className="btn primary" disabled={!confirmed || !decisionsComplete || !!busy} onClick={() => void commit()}>{busy === 'import' ? 'Importing…' : 'Import activity'}</button></>}
       </section>}

@@ -44,6 +44,7 @@ import {
   type RecentNotesHandoffWindow,
 } from "../domain/coaching/recentNotesHandoff";
 import { copyTextToClipboard } from "../lib/clipboard/copyTextToClipboard";
+import { compareHistoryActivities } from '../lib/activityImportPresentation';
 
 /* =============================================================================
    Breadcrumb 0 — Types + helpers
@@ -272,7 +273,7 @@ export default function HistoryPage() {
 
   const sessions = useLiveQuery(async () => {
     const all = (await db.sessions.toArray()) as any[];
-    all.sort((a, b) => (b.startedAt ?? 0) - (a.startedAt ?? 0));
+    all.sort(compareHistoryActivities);
     return all as SessionRow[];
   }, []);
 

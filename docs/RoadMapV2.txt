@@ -254,3 +254,20 @@ passed, including complete clipboard content, parser-verified examples and
 with no new diagnostic identities. Prior import/persistence evidence reused.
 Feature checkpoint and capability-enabled Preview await integrated physical
 acceptance; no merge or production deployment authorized.
+
+I.8.A.3h.1 - Integrated acceptance remediation (Standard)
+Clear resets import inputs, bindings, source evidence, duplicate decisions and
+confirmation, invalidating pending reviews without changing saved activities.
+Cardio previews use readable durations and local timestamp evidence, with
+storage details collapsed. Duplicate review shows existing activity details and
+links; confirmed duplicates have no override or import action.
+History display sorts comparable observed starts newest-first rather than using
+synthetic anchors. Within each date, absolute/historical times, local clock
+contexts and unknown times form deterministic groups; unknowns sort last, with
+session ID ties. Local clocks with different zone contexts are not equated.
+Verification: 54 Chromium/WebKit acceptance checks passed across the main run
+and focused V1 Clear checks, including 320/390px layouts and full contracts.
+Build passed; 205 existing TypeScript diagnostics remain with no new identities.
+Accepted service-level evidence reused. No parser, persistence, duplicate-policy,
+schema or analytical changes. Capability-enabled Preview awaits physical retest;
+no merge or production deployment authorized.
