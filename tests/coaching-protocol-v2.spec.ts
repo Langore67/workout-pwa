@@ -5,7 +5,23 @@ import { LEGACY_AI_COACHING_DEFAULTS } from '../src/domain/coaching/legacyCoachi
 
 test('the complete supplied V2.0 body remains verbatim and separate from the return contract', () => {
   expect(AI_COACHING_PROTOCOL_VERSION).toBe('2.0');
-  expect(createHash('sha256').update(DEFAULT_AI_COACHING_PROTOCOL).digest('hex')).toBe('719f0ee9a79c38278b4dd8a45d9aa4955db9d53ef6bb95c83bad255aa78c5b0c');
+  // Digest of the supplied Sections 1–4 plus Sections 5–12, joined by one blank line.
+  expect(createHash('sha256').update(DEFAULT_AI_COACHING_PROTOCOL).digest('hex')).toBe('45b5e878ef9963e0fdd493e231ac180c1db3590f813bfeb8f87edfd3e733f876');
+  expect([...DEFAULT_AI_COACHING_PROTOCOL.matchAll(/^## (\d+)\. (.+)$/gm)].map(match => match[0])).toEqual([
+    '## 1. Coaching Role',
+    '## 2. Evidence and Historical Context',
+    '## 3. Workout Planning',
+    '## 4. Interactive Workout Coaching',
+    '## 5. Running Workout Record',
+    '## 6. Structured Training Intent',
+    '## 7. Technique and Execution Quality',
+    '## 8. Adaptive Coaching and Progression',
+    '## 9. Qualitative Observations and Learnings',
+    '## 10. Workout Completion',
+    '## 11. IronForge V2 Workout Return',
+    '## 12. Communication Style',
+  ]);
+  expect(DEFAULT_AI_COACHING_PROTOCOL.endsWith('Your role is to help me make better training decisions, not simply agree with me.')).toBe(true);
   expect(DEFAULT_AI_COACHING_PROTOCOL).not.toMatch(/IF WORKOUT VERSION 2 RETURN CONTRACT|Format Version: 2/);
 });
 
@@ -78,6 +94,8 @@ test('custom, near-match, unknown-version and ambiguous rows are never overwritt
     { ...previous, protocolVersion: 'unknown', updatedAt: 10 },
     { instructionText: previous.instructionText, updatedAt: 10 },
     { ...previous, futureMetadata: 'unrecognized shape', updatedAt: 10 },
+    { ...LEGACY_AI_COACHING_DEFAULTS[2], instructionText: LEGACY_AI_COACHING_DEFAULTS[2].instructionText + '\nMy customization.', updatedAt: 10 },
+    { ...LEGACY_AI_COACHING_DEFAULTS[2], instructionText: LEGACY_AI_COACHING_DEFAULTS[2].instructionText + '\n', updatedAt: 10 },
   ];
   for (const saved of cases) {
     await page.evaluate(async saved => {
@@ -162,8 +180,28 @@ test('standalone copy failure gives manual-copy feedback', async ({ page }) => {
   await expect(card.getByLabel('Coaching instructions', { exact: true })).toBeVisible();
 });
 
-test('real backup download and restore preserve customized instructions and unrelated records exactly', async ({ page }) => {
-  const custom = '  Synthetic backup instructions é🙂\nKeep exact leading and trailing spaces.  ';
+test('all 12 default sections remain identical in the effective default, editor, clipboard and Handoff', async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (text: string) => { (window as any).__protocolCopy = text; } } }));
+  const card = await openAdvanced(page);
+  const editor = card.getByLabel('Coaching instructions', { exact: true });
+  expect((await readProtocol(page)).instructionText).toBe(DEFAULT_AI_COACHING_PROTOCOL);
+  await expect(editor).toHaveValue(DEFAULT_AI_COACHING_PROTOCOL);
+  expect(await editor.getAttribute('maxlength')).toBeNull();
+  await card.getByRole('button', { name: 'Copy Coaching Instructions', exact: true }).click();
+  expect(await page.evaluate(() => (window as any).__protocolCopy)).toBe(DEFAULT_AI_COACHING_PROTOCOL);
+  await expect(card.getByRole('button', { name: 'Copy Gym Coach Handoff', exact: true })).toBeEnabled();
+  await card.getByRole('button', { name: 'Copy Gym Coach Handoff', exact: true }).click();
+  const handoff = await page.evaluate(() => (window as any).__protocolCopy as string);
+  expect(handoff).toBe(await card.getByLabel('Gym Coach Handoff preview').inputValue());
+  expect(handoff.split('COACHING INSTRUCTIONS\n')[1].split('\n\n---\n\nTODAY\n')[0]).toBe(DEFAULT_AI_COACHING_PROTOCOL);
+  const contract = await page.evaluate(async () => (await import('/src/domain/coaching/isolatedWorkoutReturnInstructions.ts')).getGymCoachReturnInstructions());
+  expect(handoff.endsWith(contract + '\n')).toBe(true);
+});
+
+for (const [kind, custom] of [
+  ['customized', '  Synthetic backup instructions é🙂\nKeep exact leading and trailing spaces.  '],
+  ['complete 12-section default', DEFAULT_AI_COACHING_PROTOCOL],
+] as const) test(`real backup download and restore preserve ${kind} instructions and unrelated records exactly`, async ({ page }) => {
   await page.evaluate(async custom => (await import('/src/domain/coaching/aiCoachingProtocol.ts')).setAICoachingProtocol(custom), custom);
   const before = await protocolRow(page);
   const downloaded = page.waitForEvent('download');

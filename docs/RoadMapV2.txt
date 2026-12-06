@@ -231,3 +231,4 @@ custom and ambiguous saved instructions remain unchanged. Advanced / Preview sho
 the default version and customization state and offers protocol-only copying.
 Existing app_meta backup/restore is reused; no schema or analytical changes.
 Physical iPhone Preview acceptance and merge authorization remain pending.
+Physical acceptance correction: all 12 authoritative sections and the exact closing sentence are retained; the exact incomplete V2.0 Preview default upgrades without replacing customized variants.
