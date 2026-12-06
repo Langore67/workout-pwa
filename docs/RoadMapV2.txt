@@ -242,3 +242,15 @@ Verification: 44 UI/presentation checks passed across the initial run and focuse
 fixture rechecks; two compiled gate-disabled checks passed. Build passed; existing
 TypeScript baseline limitations remain. Synthetic 320/390px screenshots reviewed.
 Checkpoint/Preview for physical acceptance; no merge or production authorization.
+
+I.8.A.3g - Formatting contracts and navigation (Standard)
+Import Activity now provides compact expandable, copyable V2, dedicated cardio
+and legacy V1 instructions. Existing V1/V2 contracts are reused unchanged; the
+cardio contract documents supported syntax and explicit source-evidence controls.
+Start and More now use Import Activity; old routes, CSV and Gym Coach remain.
+Verification: 14 Chromium/WebKit checks and two compiled gate-disabled checks
+passed, including complete clipboard content, parser-verified examples and
+320/390px layouts. Build passed; TypeScript retains 205 baseline diagnostics
+with no new diagnostic identities. Prior import/persistence evidence reused.
+Feature checkpoint and capability-enabled Preview await integrated physical
+acceptance; no merge or production deployment authorized.

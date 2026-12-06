@@ -11,6 +11,7 @@ import type { CardioImportReview } from '../lib/cardio/cardioImport';
 import { deliverCompletionResult } from '../domain/coaching/completionPresentation';
 import { V2BindingControls, V2WorkoutReview } from '../components/import/V2ImportReview';
 import { formatParsedSetPreview } from '../domain/import/legacyWorkoutImport';
+import { ActivityFormattingHelp } from '../components/ActivityFormattingHelp';
 import './ImportActivityPage.css';
 
 const formatNames = { v2: 'V2 strength workout', v1: 'V1 workout / mixed session', legacy: 'Legacy workout', 'cardio-v1': 'Dedicated cardio (V1)' };
@@ -133,6 +134,7 @@ export default function ImportActivityPage() {
   return <div className="card activity-import" data-testid="import-activity">
     <h2>Import Activity</h2>
     <p className="muted">Paste one confirmed completed workout or cardio activity. Review the detected format and recorded results before saving. Do not import work already logged in Gym.</p>
+    <ActivityFormattingHelp />
     <fieldset disabled={busy === 'import'}>
       <label>Completed activity<textarea rows={5} value={text} onChange={e => {
         invalidate(); setBindings([]); setSelected({}); setAliases({}); setNamespace(''); setEstimateInputs({}); setText(e.target.value);

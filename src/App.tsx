@@ -277,7 +277,7 @@ function TopNav() {
              </NavLink>
               
               <NavLink
-                to="/paste-workout"
+                to="/import-activity"
                 className={({ isActive }) => (isActive ? "active" : "")}
                 onClick={closeMore}
                 style={{
@@ -285,9 +285,8 @@ function TopNav() {
                   borderRadius: 8,
                 }}
               >
-                Paste Workout
+                Import Activity
               </NavLink>
-              {V2_ISOLATED_IMPORT_ENABLED && <NavLink to="/import-workout-v2" onClick={closeMore} style={{ padding: '8px 10px', borderRadius: 8 }}>Import V2 workout</NavLink>}
 
               <NavLink
                 to="/export"
