@@ -5,6 +5,7 @@ import { classifyStrengthPattern } from "../../domain/exercises/strengthPatternC
 import { isSetEligibleForStrengthSignal } from "../../domain/strength/strengthSignalFilter";
 import { calcEffectiveStrengthWeightLb, computeScoredE1RM } from "../../strength/Strength";
 import type { CardioWalkEvent } from "../cardio/cardioTypes";
+import { observedCardioTime } from '../cardio/cardioEvidence';
 import { isStrengthBuildingSession } from "./strengthBuildingSessions";
 import { buildTrainingExposureEventSource } from '../../domain/training/trainingExposureContext';
 
@@ -133,12 +134,15 @@ export function buildCardioStrengthInterferenceContext(args: {
 
   const historyByExercise = new Map<string, Array<{ at: number; value: number; identity: StrengthComparisonIdentity }>>();
   const observations: CardioStrengthInterferenceObservation[] = [];
-  const cardio = (args.cardioEvents ?? []).filter((event) => finite(event.endedAt ?? event.startedAt)).slice().sort((a, b) => b.startedAt - a.startedAt);
+  const eventTime = (event: CardioWalkEvent) => event.cardioEvidence
+    ? observedCardioTime(event.cardioEvidence, 'end') ?? observedCardioTime(event.cardioEvidence, 'start')
+    : event.endedAt ?? event.startedAt;
+  const cardio = (args.cardioEvents ?? []).filter((event) => finite(eventTime(event))).slice().sort((a, b) => Number(eventTime(b)) - Number(eventTime(a)));
 
   for (const row of sessionRows) {
     const priorCardio = cardio
-      .filter((event) => Number(event.endedAt ?? event.startedAt) <= row.at)
-      .map((event) => ({ event, at: Number(event.endedAt ?? event.startedAt) }))
+      .filter((event) => Number(eventTime(event)) <= row.at)
+      .map((event) => ({ event, at: Number(eventTime(event)) }))
       .filter(({ at }) => row.at - at <= CARDIO_STRENGTH_PAIRING_WINDOW_HOURS * HOUR_MS)
       .sort((a, b) => b.at - a.at)[0];
 
@@ -164,7 +168,7 @@ export function buildCardioStrengthInterferenceContext(args: {
       observations.push({
         cardio: {
           sessionId: event.sessionId,
-          dateTime: new Date(event.startedAt).toISOString(),
+          dateTime: new Date(event.cardioEvidence ? priorCardio.at : event.startedAt).toISOString(),
           ...(finite(event.durationSeconds) ? { durationMinutes: event.durationSeconds / 60 } : {}),
           ...(finite(event.distanceMeters) ? { distanceMiles: event.distanceMeters / 1609.344 } : {}),
           ...(event.activityType ? { activityType: event.activityType } : {}),

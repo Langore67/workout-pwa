@@ -4,6 +4,7 @@ import { buildCardioProgressionContext, CARDIO_PROGRESSION_LOOKBACK_DAYS } from 
 import { parseCardioActivityType } from "../cardio/cardioActivityType";
 import { parseCardioIntent } from "../cardio/cardioIntent";
 import { parseCardioFormat } from "../cardio/cardioFormat";
+import { cardioInWindow } from '../cardio/cardioEvidence';
 import { buildCardioStrengthInterferenceContext } from "./cardioStrengthInterferenceContext";
 import { buildTrainingExposureContext } from "../../domain/training/trainingExposureContext";
 import { localCalendarDayDifference } from "../../domain/training/trainingCalendarContext";
@@ -96,7 +97,7 @@ export function buildCoachProgrammingContext(args: {
   const cardioEvents = args.metrics.cardioSummary?.normalizedWalks ?? [];
   const cardioWindowStart = args.asOf - CARDIO_PROGRESSION_LOOKBACK_DAYS * DAY_MS;
   const cardioContextEvents = cardioEvents.filter((event) =>
-    event.startedAt >= cardioWindowStart && event.startedAt <= args.asOf
+    cardioInWindow(event, cardioWindowStart, args.asOf)
   );
   const cardio = args.metrics.cardioSummary && args.metrics.cardioSummary.last28d.count > 0
     ? {

@@ -37,3 +37,10 @@ export function formatCardioWalkDateTime(ms: number) {
     minute: "2-digit",
   });
 }
+
+/** New imports show confirmed dates and source clock evidence, never anchor clock times. */
+export function formatCardioEventDateTime(event: import('./cardioTypes').CardioWalkEvent): string {
+  if (!event.cardioEvidence) return formatCardioWalkDateTime(event.startedAt);
+  const observed = event.cardioEvidence.observedTimestamps?.start;
+  return observed ? `${event.date} · Observed start ${observed.value}` : `${event.date} · Start not recorded`;
+}

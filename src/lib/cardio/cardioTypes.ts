@@ -16,6 +16,8 @@ export type CardioWalkEvent = {
   sessionId: string;
   startedAt: number;
   endedAt?: number;
+  /** Present only for canonical dedicated imports. startedAt may be a storage anchor. */
+  cardioEvidence?: import('./cardioEvidence').PersistedCardioEvidence;
   date: string;
   name: string;
   activityType?: CardioActivityType;

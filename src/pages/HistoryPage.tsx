@@ -27,8 +27,9 @@ import { db, SetEntry, type Exercise, type Track, type BodyMetricEntry, type Ses
 import { ActionMenu as SharedActionMenu, MenuIcons, MenuItem } from "../components/ActionMenu";
 import { safeParsePrsCount } from "../lib/safeParsePrsCount";
 import { computeSessionTotalLifted } from "../lib/sessionTotalLifted";
-import { summarizeSessionActivityMetrics } from "../lib/activityMetrics";
+import { summarizeSessionActivityMetrics, formatDistanceLabel } from "../lib/activityMetrics";
 import { buildCardioWalkSummary } from "../lib/cardio/buildCardioWalkSummary";
+import { canonicalCardioEvidence, reportedCardioDuration } from '../lib/cardio/cardioEvidence';
 import { dispatchCoachDashboardRefresh } from "../lib/coachDashboardEvents";
 import type { PRHit } from "../prs";
 import {
@@ -54,6 +55,8 @@ type SessionRow = {
   startedAt: number;
   endedAt?: number;
   prsJson?: string;
+  cardioEvidence?: Session['cardioEvidence'];
+  cardioMetrics?: Session['cardioMetrics'];
 };
 
 type HistorySessionKind = "workout" | "class" | "walk";
@@ -522,6 +525,7 @@ export default function HistoryPage() {
   const IN_PROGRESS_RECENT_MS = 18 * 60 * 60 * 1000; // 18h: safe for gym reality + imports
 
   function isSessionInProgress(s: SessionRow): boolean {
+    if (canonicalCardioEvidence(s)) return false;
     // If endedAt is set and valid => not in progress
     const endedAt = Number((s as any)?.endedAt);
     if (Number.isFinite(endedAt) && endedAt > 0) return false;
@@ -537,6 +541,10 @@ export default function HistoryPage() {
   }
 
   function getSessionDurationLabel(s: SessionRow, showInProgress: boolean): string {
+    if (canonicalCardioEvidence(s)) {
+      const duration = reportedCardioDuration(s);
+      return duration === undefined ? '—' : formatDurationShortFromMs(duration * 1000);
+    }
     if (showInProgress) return "—";
 
     // Prefer real endedAt
@@ -585,7 +593,7 @@ export default function HistoryPage() {
     const byKey = new Map<string, { key: string; label: string; sessions: SessionRow[] }>();
 
     for (const session of visibleCompleted) {
-      const key = formatHistoryMonthLabel(session.startedAt);
+      const key = formatHistoryMonthLabel(canonicalCardioEvidence(session) ? new Date(session.cardioEvidence!.activityDate + 'T12:00:00').getTime() : session.startedAt);
       const existing = byKey.get(key);
       if (existing) {
         existing.sessions.push(session);
@@ -650,11 +658,12 @@ export default function HistoryPage() {
      ============================================================================= */
 
   function RowMeta({ s, showInProgress }: { s: SessionRow; showInProgress: boolean }) {
-    const date = fmtDayShort(s.startedAt);
+    const date = canonicalCardioEvidence(s)?.activityDate ?? fmtDayShort(s.startedAt);
     const dur = getSessionDurationLabel(s, showInProgress);
     const total = totalsBySession.get(s.id) ?? 0;
     const activityMetrics = activityMetricsBySession.get(s.id);
-    const activityPart = activityMetrics?.distanceLabel
+    const canonical = canonicalCardioEvidence(s);
+    const activityPart = canonical ? formatDistanceLabel(s.cardioMetrics?.distance, s.cardioMetrics?.distanceUnit) || null : activityMetrics?.distanceLabel
       ? activityMetrics.distanceLabel
       : !showInProgress && activityMetrics?.durationLabel && activityMetrics.durationLabel !== dur
         ? activityMetrics.durationLabel
@@ -666,7 +675,7 @@ export default function HistoryPage() {
     const metaParts = [
       date,
       !showInProgress && dur !== "—" ? dur : null,
-      activityPart ?? `${fmtTotal(total)} lb`,
+      activityPart ?? (canonical ? (reportedCardioDuration(s) === undefined ? 'Measurements unavailable' : null) : `${fmtTotal(total)} lb`),
     ].filter((value): value is string => !!value);
 
     return (

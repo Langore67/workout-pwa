@@ -40,7 +40,7 @@ import { buildCardioWalkSummary } from "../lib/cardio/buildCardioWalkSummary";
 import {
   formatCardioDuration,
   formatCardioPace,
-  formatCardioWalkDateTime,
+  formatCardioEventDateTime,
   formatDistanceMiKm,
   pluralizeWalk,
 } from "../lib/cardio/formatCardioWalk";
@@ -199,7 +199,7 @@ function WalkRow({ walk, suspiciousPace }: { walk: CardioWalkEvent; suspiciousPa
       }}
     >
       <div className="muted" style={{ fontSize: 12, marginBottom: 2 }}>
-        {formatCardioWalkDateTime(walk.startedAt)}
+        {formatCardioEventDateTime(walk)}
       </div>
       <div style={{ fontWeight: 850, color: "var(--text, #111827)", lineHeight: 1.2 }}>{walk.name}</div>
       {meta.length ? (

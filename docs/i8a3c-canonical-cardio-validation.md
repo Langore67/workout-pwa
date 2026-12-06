@@ -1,7 +1,9 @@
 # I.8.A.3c — Canonical cardio candidate and read-only validation
 
-Governance: High Risk. Status: implemented for review; no application integration,
+Governance: High Risk. Status: accepted at checkpoint 635c46a; no application integration,
 persistence implementation, production activation or historical reinterpretation.
+
+Follow-on persistence and reader safeguards: [I.8.A.3d acceptance ledger](i8a3d-cardio-persistence.md).
 
 ## Scope and architecture
 
