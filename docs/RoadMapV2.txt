@@ -232,3 +232,13 @@ the default version and customization state and offers protocol-only copying.
 Existing app_meta backup/restore is reused; no schema or analytical changes.
 Physical iPhone Preview acceptance and merge authorization remain pending.
 Physical acceptance correction: all 12 authoritative sections and the exact closing sentence are retained; the exact incomplete V2.0 Preview default upgrades without replacing customized variants.
+
+I.8.A.3f - Centralized Import Activity interface (Standard)
+Implemented /import-activity with one paste field and the accepted format adapters.
+V2 bindings/intent, V1 compatibility/duplicate review and dedicated cardio evidence
+are reviewed before explicit confirmation. Old routes and CSV remain available;
+navigation and formatting-contract consolidation remain I.8.A.3g scope.
+Verification: 44 UI/presentation checks passed across the initial run and focused
+fixture rechecks; two compiled gate-disabled checks passed. Build passed; existing
+TypeScript baseline limitations remain. Synthetic 320/390px screenshots reviewed.
+Checkpoint/Preview for physical acceptance; no merge or production authorization.
