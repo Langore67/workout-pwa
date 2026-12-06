@@ -1,21 +1,112 @@
-# Development workflow guardrails
+# Risk-based development governance
 
-Unless the user explicitly directs otherwise:
+Unless the user explicitly directs otherwise, apply the pathway and safeguards
+below. These govern development activities, not application runtime behavior.
 
-- Commit each accepted implementation slice before beginning the next slice.
-- Push accepted checkpoints to the remote feature branch. Do not leave substantial
-  accepted implementation work uncommitted at the end of a development session.
-- Before staging, review the exact candidate list for sensitive data and portability.
-  Stage approved paths explicitly; do not use indiscriminate staging when unrelated
-  or private artifacts are present.
-- Keep private fixtures, personal backups, credentials, certificates, private keys
-  and personal verification evidence in Git-ignored locations.
-- Produce repository-safe verification documentation by default. Preserve private
-  originals separately and exclude personal or sensitive details from public reports.
-- Use portable test configuration, configurable input/output paths and temporary
-  directories. Explicitly gate tests that depend on private fixtures or local audits.
-- Before each commit, inspect the staged contents and verify whitespace and
-  sensitive-data exclusions. Report verification failures and outstanding checks
-  accurately; do not describe skipped or unrun checks as passes.
-- Feature-branch checkpoints do not authorize a PR, merge to main, production
-  deployment or capability activation. Obtain separate explicit authorization.
+## Classification
+
+- Identify the governance pathway for every development slice. A user-assigned
+  pathway takes precedence, while material risks must still be identified.
+- If unspecified, recommend a pathway based on the consequences of failure, not
+  file count, code size or estimated effort.
+- If implementation reveals materially higher risk, stop before expanding scope
+  and request reclassification. Do not silently add High Risk requirements to a
+  Lightweight or Standard slice; identify the specific risk that justifies them.
+
+## Lightweight
+
+Presentation, help text, labels, styling and minor usability changes without
+changes to persistence, analytical semantics or data contracts.
+
+- State a brief objective and acceptance criteria.
+- Run focused tests appropriate to the change and verify the build when applicable.
+  Do not run broad regressions unless a specific dependency warrants them.
+- Cloudflare Preview and physical acceptance are optional.
+- Provide a concise completion summary. No separate implementation report,
+  acceptance ledger or closure report is required.
+- Follow the normal PR, CI and production deployment workflow below.
+
+## Standard
+
+New functionality, charts, dashboards, navigation and workflow enhancements that
+do not materially alter data integrity or analytical semantics.
+
+- Define scope and acceptance criteria.
+- Run focused automated tests, affected-area regressions and build verification.
+- Use Cloudflare Preview acceptance when appropriate.
+- Provide a concise implementation summary and update the roadmap where applicable.
+  No separate acceptance ledger or closure report is mandatory.
+- Follow the normal PR, CI and production deployment workflow, including a focused
+  production smoke test.
+
+## High Risk
+
+Schema, migrations, persistence, import contracts, historical corrections, exercise
+identity, analytical calculations, PR eligibility, security and other changes with
+material data-integrity consequences.
+
+- Define explicit architecture, scope and acceptance criteria.
+- Run focused and broader risk-based regressions; reconcile historical evidence
+  where applicable. Verify atomicity, rollback and compatibility where applicable.
+- Require Cloudflare Preview and physical acceptance for affected user-facing
+  workflows, unless the user explicitly accepts an alternative.
+- Document verification evidence and an acceptance ledger. Produce closure
+  documentation proportionate to the change.
+- Obtain explicit production authorization and perform risk-based production smoke
+  testing through the PR/deployment workflow below.
+
+## Environment strategy
+
+- Use the local laptop for development, automated regressions and build verification.
+- Prefer Cloudflare Preview for physical iPhone and PWA acceptance, using stable
+  feature-branch preview URLs. Verify environment flags and production data isolation;
+  use synthetic acceptance data by default and consider preview access restrictions.
+  Never publish private workout data in deployed assets.
+- Use Cloudflare Production for normal daily use and post-deployment smoke tests.
+- Do not establish laptop-hosted HTTPS servers, custom certificates or firewall
+  modifications for routine physical acceptance when Cloudflare Preview suffices.
+
+## Lean PR and deployment workflow
+
+After implementation acceptance, within the user's authorized scope:
+
+1. Review the exact intended files for privacy, portability and whitespace.
+2. Explicitly stage approved paths, commit and push the feature branch.
+3. Create the PR if one does not already exist; review its contents.
+4. Verify required CI checks.
+5. Merge following user authorization. Never bypass branch protection or push
+   directly to main. A merge may automatically trigger production deployment;
+   ensure that deployment is within the authorization before merging.
+6. Confirm Cloudflare production deployment and perform pathway-appropriate smoke
+   testing. A successful build or preview alone does not prove production is current.
+7. Synchronize local main and verify a clean working tree.
+
+- Do not repeat passed tests unless relevant code or conditions changed. Reuse
+  existing verification evidence; do not generate redundant reports or acceptance
+  artifacts. Do not initiate unrelated cleanup, refactoring or investigation.
+- Bound deployment monitoring to five minutes unless another bound is agreed.
+  If already stalled, report promptly with the commit, deployment reference and
+  recommended recovery action. Do not repeatedly attempt authentication, browser
+  automation or infrastructure recovery.
+- Never alter production configuration, capability activation or production data
+  without explicit authorization. A feature checkpoint alone does not authorize
+  merge, production deployment or capability activation.
+
+## Standing safeguards for every pathway
+
+- Preserve data integrity, existing work and historical evidence. Keep Git
+  checkpoints recoverable; do not discard unrelated or private work.
+- Commit each accepted slice before beginning the next, and push accepted feature
+  checkpoints. Do not leave substantial accepted work uncommitted at session end.
+- Review the exact candidate inventory before staging and staged contents before
+  committing, including sensitive-data exclusions and whitespace. Never use
+  indiscriminate staging when unrelated or private artifacts are present.
+- Keep private fixtures, backups, credentials, certificates, private keys, personal
+  workout data and personal verification evidence in Git-ignored locations.
+- When documentation or evidence is produced, make it repository-safe by default.
+  Preserve private originals separately and unchanged; exclude sensitive details.
+  This safeguard does not require additional reports under leaner pathways.
+- Use portable paths, configurable test inputs/outputs and temporary directories.
+  Explicitly gate tests that depend on private fixtures or local audits.
+- Report results and verification limits accurately. Skipped, interrupted, failed
+  or unrun checks must not be described as passes.
