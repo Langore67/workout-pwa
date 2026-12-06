@@ -27,6 +27,7 @@ export function AICoachingPromptCard({
 }: AICoachingPromptCardProps) {
   const [advanced, setAdvanced] = useState(false);
   const [instructions, setInstructions] = useState("");
+  const [savedInstructions, setSavedInstructions] = useState("");
   const [storedVersion, setStoredVersion] = useState(AI_COACHING_PROTOCOL_VERSION);
   const [sessionNote, setSessionNote] = useState("");
   const [loadingInstructions, setLoadingInstructions] = useState(true);
@@ -40,6 +41,7 @@ export function AICoachingPromptCard({
       .then((stored) => {
         if (cancelled) return;
         setInstructions(stored.instructionText);
+        setSavedInstructions(stored.instructionText);
         setStoredVersion(stored.protocolVersion);
       })
       .catch((cause) => {
@@ -71,6 +73,7 @@ export function AICoachingPromptCard({
     try {
       const stored = await setAICoachingProtocol(instructions);
       setInstructions(stored.instructionText);
+      setSavedInstructions(stored.instructionText);
       setStoredVersion(stored.protocolVersion);
       setFeedback("Instructions saved.");
     } catch (cause) {
@@ -81,13 +84,14 @@ export function AICoachingPromptCard({
   }
 
   async function reset() {
-    if (!window.confirm("Reset coaching instructions to the concise IronForge default?")) return;
+    if (!window.confirm(`Reset coaching instructions to IronForge default v${AI_COACHING_PROTOCOL_VERSION}?`)) return;
     setSaving(true);
     setFeedback("");
     setError("");
     try {
       const stored = await resetAICoachingProtocol();
       setInstructions(DEFAULT_AI_COACHING_PROTOCOL);
+      setSavedInstructions(stored.instructionText);
       setStoredVersion(stored.protocolVersion);
       setFeedback("Instructions reset to the default.");
     } catch (cause) {
@@ -108,6 +112,18 @@ export function AICoachingPromptCard({
     } catch {
       setAdvanced(true);
       setError("Could not copy the handoff. Select the preview and copy it manually.");
+    }
+  }
+
+  async function copyInstructions() {
+    setFeedback("");
+    setError("");
+    try {
+      const result = await copyTextToClipboard(instructions);
+      if (!result.ok) throw new Error(result.detail);
+      setFeedback("Coaching instructions copied.");
+    } catch {
+      setError("Could not copy coaching instructions. Select the coaching instructions above and copy them manually.");
     }
   }
 
@@ -164,11 +180,12 @@ export function AICoachingPromptCard({
 
       {advanced ? (
         <div id="gym-coach-handoff-advanced" style={{ marginTop: 14, display: "grid", gap: 12 }}>
-          {storedVersion !== AI_COACHING_PROTOCOL_VERSION ? (
-            <div role="status" style={{ color: "#92400e", fontSize: 13 }}>
-              Saved customization uses protocol v{storedVersion}; bundled default is v{AI_COACHING_PROTOCOL_VERSION}. Your customization was preserved.
-            </div>
-          ) : null}
+          <div style={{ fontSize: 13 }}>
+            <div>Application default protocol: v{AI_COACHING_PROTOCOL_VERSION}</div>
+            <strong data-testid="coaching-protocol-source">{loadingInstructions ? 'Loading instructions…' : instructions === DEFAULT_AI_COACHING_PROTOCOL ? 'Application-default instructions' : 'Customized instructions'}</strong>
+            {instructions !== savedInstructions && !loadingInstructions ? <div className="muted">Unsaved changes</div> : null}
+            {storedVersion !== AI_COACHING_PROTOCOL_VERSION ? <div className="muted">Saved instructions version: {storedVersion}. Your saved instructions were preserved.</div> : null}
+          </div>
           <label style={{ display: "grid", gap: 6 }}>
             <span style={{ fontWeight: 800 }}>Edit coaching instructions</span>
             <textarea
@@ -176,15 +193,19 @@ export function AICoachingPromptCard({
               value={instructions}
               onChange={(event) => setInstructions(event.target.value)}
               rows={9}
-              style={{ width: "100%", resize: "vertical", fontFamily: "inherit" }}
+              disabled={loadingInstructions || saving}
+              style={{ width: "100%", minWidth: 0, resize: "vertical", fontFamily: "inherit", fontSize: 16 }}
             />
           </label>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-            <button className="btn" type="button" disabled={saving} onClick={() => void save()}>
+            <button className="btn" type="button" style={{ minHeight: 44 }} disabled={loadingInstructions || saving} onClick={() => void save()}>
               {saving ? "Saving…" : "Save Instructions"}
             </button>
-            <button className="btn" type="button" disabled={saving} onClick={() => void reset()}>
+            <button className="btn" type="button" style={{ minHeight: 44 }} disabled={loadingInstructions || saving} onClick={() => void reset()}>
               Reset to Default
+            </button>
+            <button className="btn" type="button" style={{ minHeight: 44, whiteSpace: 'normal' }} disabled={loadingInstructions || saving || !instructions.trim()} onClick={() => void copyInstructions()}>
+              Copy Coaching Instructions
             </button>
           </div>
           <label style={{ display: "grid", gap: 6 }}>

@@ -96,6 +96,9 @@ test('copy failure offers manual copying and a successful retry clears the error
     const { db } = await import('/src/db.ts');
     return db.transaction('r', db.tables, async () => Object.fromEntries(await Promise.all(db.tables.map(async table => [table.name, await table.toArray()]))));
   });
+  // E2E application seeding is asynchronous; compare only after its transaction
+  // commits, so fixture initialization is not mistaken for a clipboard write.
+  await page.waitForFunction(async () => (await (await import('/src/db.ts')).db.templates.count()) > 0);
   const before = await records();
   const help = page.getByTestId('v2-formatting-help');
   await help.locator('summary').first().click();
