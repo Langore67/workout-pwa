@@ -1,7 +1,8 @@
 # I.8.A.3d — Dedicated cardio persistence and evidence
 
 Governance: High Risk. Base: accepted I.8.A.3c checkpoint `635c46a`.
-Status: implemented and verified for feature-checkpoint review. No centralized
+Status: accepted at `adf26d4`. Follow-on detector/adapter work is recorded in the
+[I.8.A.3e ledger](i8a3e-import-adapters.md). No centralized
 import UI, format detection, networking, production configuration or activation.
 
 ## Service and transaction guarantees
