@@ -271,3 +271,15 @@ Build passed; 205 existing TypeScript diagnostics remain with no new identities.
 Accepted service-level evidence reused. No parser, persistence, duplicate-policy,
 schema or analytical changes. Capability-enabled Preview awaits physical retest;
 no merge or production deployment authorized.
+
+Future Import Activity usability enhancements (Lightweight when implemented):
+- Sort exercise binding dropdown choices alphabetically by display name.
+- Add searchable exercise selection while preserving explicit compatible track
+  binding and current V2 validation. Deferred; no functionality changed.
+
+I.8.A.3h - Integrated release acceptance (High Risk release)
+All eight physical retests passed on 8f5f923, user verified. I.8.A.3 is accepted
+for PR-based production release; automated evidence and known limits are reused.
+Alphabetical binding dropdown sorting and searchable selection remain deferred
+as recorded above. Production smoke testing is assigned to the user.
+See i7-current-acceptance-ledger.txt for acceptance and rollback compatibility.
