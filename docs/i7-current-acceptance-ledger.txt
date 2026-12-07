@@ -93,3 +93,24 @@ i7e32a-physical-acceptance-remediation.txt.
 Results: verification/i7e31-summary.json and verification/i7e32a-summary.json.
 Physical steps: i7e31-physical-iphone-acceptance.txt.
 Portable configuration: checkpoint-testing.txt.
+
+I.8.A.3h - Integrated acceptance and production release (2026-12-06)
+High Risk release of the previously accepted I.8.A.3 implementation.
+All eight physical acceptance retests passed on Preview checkpoint 8f5f923,
+user verified. This includes acceptance of the integrated release after the
+remediation and supported synthetic exercise/weighted-repetition track setup.
+This is the user-reported aggregate physical result, not a new automated run.
+Accepted checkpoints: 635c46a, adf26d4, 6b01e3e, 456579c, b3c31ac, 8f5f923.
+Reuse the 3c/3d/3e evidence in their existing reports and 3f/3g/3h.1 roadmap
+entries. Final remediation: 54 browser checks passed, build passed; no new
+TypeScript diagnostic identities (205 baseline diagnostics remain). Previously
+reported baseline regression failures and limits are retained, not cleared.
+Production release via consolidated PR is authorized; production smoke testing
+will be performed by the user. No additional regression suites were rerun.
+Rollback must retain adf26d4-or-later evidence-aware persistence/readers; schema
+version remains 19. Pre-initiative main baa056a is not semantically safe for new
+anchored cardio records. Retain accepted source checkpoint 8f5f923 and the first
+successful production deployment of this release as a compatible rollback
+baseline. A Preview deployment is not a one-click production rollback target.
+Rollback restores application assets only; never restore an acceptance database
+or discard production data. No Cloudflare configuration changes are authorized.

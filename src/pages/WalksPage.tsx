@@ -23,7 +23,7 @@ import { getCardioActivityTypeLabel } from "../lib/cardio/cardioActivityType";
 import {
   formatCardioDuration,
   formatCardioPace,
-  formatCardioWalkDateTime,
+  formatCardioEventDateTime,
   formatDistanceMiKm,
   pluralizeWalk,
 } from "../lib/cardio/formatCardioWalk";
@@ -72,7 +72,7 @@ function WalkListRow({ walk, suspiciousPace }: { walk: CardioWalkEvent; suspicio
       }}
     >
       <div className="muted" style={{ fontSize: 12, marginBottom: 3 }}>
-        {formatCardioWalkDateTime(walk.startedAt)}
+        {formatCardioEventDateTime(walk)}
       </div>
       <div style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0, flexWrap: "wrap" }}>
         <div style={{ fontWeight: 900, lineHeight: 1.25 }}>{walk.name}</div>

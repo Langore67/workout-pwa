@@ -40,6 +40,7 @@ import MpsPage from "./pages/MpsPage";
 import PasteWorkoutPage from "./pages/PasteWorkoutPage";
 import { V2_ISOLATED_IMPORT_ENABLED } from './domain/import/isolatedStructuredTrainingCapability';
 const IsolatedV2ImportPage = V2_ISOLATED_IMPORT_ENABLED ? React.lazy(() => import('./pages/IsolatedV2ImportPage')) : undefined;
+const ImportActivityPage = React.lazy(() => import('./pages/ImportActivityPage'));
 
 import PerformanceDashboardPage from "./pages/PerformanceDashboardPage";
 import ProfilePage from "./pages/ProfilePage";
@@ -276,7 +277,7 @@ function TopNav() {
              </NavLink>
               
               <NavLink
-                to="/paste-workout"
+                to="/import-activity"
                 className={({ isActive }) => (isActive ? "active" : "")}
                 onClick={closeMore}
                 style={{
@@ -284,9 +285,8 @@ function TopNav() {
                   borderRadius: 8,
                 }}
               >
-                Paste Workout
+                Import Activity
               </NavLink>
-              {V2_ISOLATED_IMPORT_ENABLED && <NavLink to="/import-workout-v2" onClick={closeMore} style={{ padding: '8px 10px', borderRadius: 8 }}>Import V2 workout</NavLink>}
 
               <NavLink
                 to="/export"
@@ -409,6 +409,7 @@ export default function App() {
 	    <Route path="/import" element={<ImportCsvPage />} />
 	    <Route path="/export" element={<ExportPage />} />
 	    <Route path="/paste-workout" element={<PasteWorkoutPage />} />
+            <Route path="/import-activity" element={<React.Suspense fallback={<p>Loading import…</p>}><ImportActivityPage /></React.Suspense>} />
             {IsolatedV2ImportPage && <Route path="/import-workout-v2" element={<React.Suspense fallback={<p>Loading import…</p>}><IsolatedV2ImportPage /></React.Suspense>} />}
             <Route path="/profile" element={<ProfilePage />} />
 

@@ -965,9 +965,9 @@ export default function StartPage() {
           />
 
           <StartActionCard
-            title="Paste Workout"
-            subtitle="Convert Coach GPT / IF text into a History session"
-            onClick={() => navigate("/paste-workout")}
+            title="Import Activity"
+            subtitle="Review and import a completed workout or cardio activity"
+            onClick={() => navigate("/import-activity")}
           />
 
           <StartActionCard

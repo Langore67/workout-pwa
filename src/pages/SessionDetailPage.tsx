@@ -43,6 +43,7 @@ import {
   formatCompletedSetForSessionSnapshot,
 } from "../domain/coaching/sessionSnapshot";
 import { safeParsePrsCount } from "../lib/safeParsePrsCount";
+import { canonicalCardioEvidence, reportedCardioDuration } from '../lib/cardio/cardioEvidence';
 import { computeSessionTotalLifted } from "../lib/sessionTotalLifted";
 import {
   formatDistanceLabel,
@@ -279,7 +280,7 @@ export default function SessionDetailPage() {
      Breadcrumb 2b — Data loading (Dexie)
      --------------------------------------------------------------------------- */
   const session = useLiveQuery(
-    () => (sessionId ? db.sessions.get(sessionId) : Promise.resolve(undefined)),
+    async () => (sessionId ? await db.sessions.get(sessionId) : undefined),
     [sessionId]
   );
 
@@ -441,7 +442,9 @@ export default function SessionDetailPage() {
      Breadcrumb 2h — Session summary stats
      --------------------------------------------------------------------------- */
   const summary = useMemo(() => {
-    const dur = fmtDuration(session?.startedAt, session?.endedAt);
+    const canonical = session && canonicalCardioEvidence(session);
+    const reportedDuration = session && reportedCardioDuration(session);
+    const dur = canonical ? (reportedDuration === undefined ? '—' : fmtDuration(1, 1 + reportedDuration * 1000)) : fmtDuration(session?.startedAt, session?.endedAt);
     const total = computeSessionTotalLifted({
       sets: sets ?? [],
       sessionAt: Number(session?.endedAt ?? session?.startedAt),
@@ -454,10 +457,14 @@ export default function SessionDetailPage() {
       trackById,
       exerciseById,
     });
+    if (canonical && session) {
+      activity.distanceLabel = formatDistanceLabel(session.cardioMetrics?.distance, session.cardioMetrics?.distanceUnit) || undefined;
+      activity.durationLabel = formatDurationShortFromSeconds(reportedDuration) || undefined;
+    }
 
     const prs = safeParsePrsCount(session?.prsJson);
     return { dur, total, prs, activity };
-  }, [session?.startedAt, session?.endedAt, session?.prsJson, sets, trackById, exerciseById, bodyMetrics]);
+  }, [session?.startedAt, session?.endedAt, session?.prsJson, session?.cardioEvidence, session?.cardioMetrics, sets, trackById, exerciseById, bodyMetrics]);
 
   const currentTrackId = useMemo(() => {
     if (!renderTrackIds.length) return null;
@@ -552,6 +559,7 @@ export default function SessionDetailPage() {
   }, [currentTrack, currentTrackItem]);
 
   async function onCopySessionSnapshot() {
+    if (!session) return;
     const totalExercises = renderTrackIds.length;
     const completedExercises = renderTrackIds.filter((trackId) =>
       (rawSetsByTrackId.get(String(trackId)) ?? []).some((se) => !!se.completedAt)
@@ -581,9 +589,10 @@ export default function SessionDetailPage() {
       ];
     });
 
-    const txt = buildSessionSnapshotText({
+    const evidence = canonicalCardioEvidence(session);
+    const txt = (evidence ? `Confirmed activity date: ${evidence.activityDate}\nCardio evidence: ${JSON.stringify(evidence)}\n\n` : '') + buildSessionSnapshotText({
       sessionLabel: session.templateName ?? "Ad-hoc",
-      startedAt: session.startedAt,
+      startedAt: evidence ? undefined : session.startedAt,
       sessionNotes: session.notes,
       totalExercises,
       completedExercises,
@@ -628,7 +637,8 @@ export default function SessionDetailPage() {
   }
 
   const title = session.templateName ?? "Session";
-  const dateLine = fmtDayDate(session.startedAt);
+  const evidence = canonicalCardioEvidence(session);
+  const dateLine = evidence ? `${evidence.activityDate} · ${evidence.observedTimestamps?.start ? `Observed start ${evidence.observedTimestamps.start.value}` : 'Start not recorded'}` : fmtDayDate(session.startedAt);
 
   // Helpful debug counts (for import troubleshooting)
   const plannedCount = plannedItems.length;
@@ -678,7 +688,7 @@ export default function SessionDetailPage() {
                   ? `Distance ${summary.activity.distanceLabel}`
                   : summary.activity.durationLabel
                     ? `Time ${summary.activity.durationLabel}`
-                    : `🏋️ ${fmtTotal(summary.total)} lb`}
+                    : evidence ? 'Measurements unavailable' : `🏋️ ${fmtTotal(summary.total)} lb`}
               </span>
               <span className="muted" data-testid="session-prs">
                 🏆 {summary.prs} PR{summary.prs === 1 ? "" : "s"}

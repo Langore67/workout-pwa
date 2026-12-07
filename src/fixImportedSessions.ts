@@ -6,6 +6,7 @@
    ============================================================================ */
 
 import { db } from "./db";
+import { canonicalCardioEvidence } from './lib/cardio/cardioEvidence';
 
 export async function fixImportedSessions(): Promise<{ updated: number; linked: number; completed: number }> {
   const [templates, sessions] = await Promise.all([db.templates.toArray(), db.sessions.toArray()]);
@@ -21,6 +22,7 @@ export async function fixImportedSessions(): Promise<{ updated: number; linked: 
   let completed = 0;
 
   const patched = sessions.map((s: any) => {
+    if (canonicalCardioEvidence(s)) return s;
     let changed = false;
 
     // Link template if possible

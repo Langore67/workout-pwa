@@ -12,7 +12,7 @@
 
    Notes
    - CSV footer lines start with "# " so most tools ignore them gracefully.
-   - We do NOT change your existing column order/headers.
+   - Existing columns retain their order; dedicated cardio evidence is additive.
    - If you want *pure* CSV with no footer, we can gate footers behind an option.
    ============================================================================ */
 
@@ -190,9 +190,11 @@ function templateItemsCSV(rows: any[]): string {
 }
 
 function sessionsCSV(rows: any[]): string {
-  let out = "sessionId,templateId,templateName,startedAt,endedAt,notes\n";
+  const hasCanonicalCardio = rows.some(s => s.cardioEvidence?.version === '1.0');
+  let out = "sessionId,templateId,templateName,startedAt,endedAt,notes" + (hasCanonicalCardio ? ',cardioEvidence,cardioMetrics,activityType,conditioningIntent,cardioFormat' : '') + '\n';
   for (const s of rows.sort((a, b) => (a.startedAt ?? 0) - (b.startedAt ?? 0))) {
-    out += `${s.id},${s.templateId ?? ""},${q(s.templateName)},${iso(s.startedAt)},${s.endedAt ? iso(s.endedAt) : ""},${q(s.notes)}\n`;
+    out += `${s.id},${s.templateId ?? ""},${q(s.templateName)},${iso(s.startedAt)},${s.endedAt ? iso(s.endedAt) : ""},${q(s.notes)}` +
+      (hasCanonicalCardio ? `,${q(s.cardioEvidence ? JSON.stringify(s.cardioEvidence) : '')},${q(s.cardioMetrics ? JSON.stringify(s.cardioMetrics) : '')},${q(s.activityType)},${q(s.conditioningIntent)},${q(s.cardioFormat)}` : '') + '\n';
   }
   return out;
 }

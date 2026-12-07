@@ -7,6 +7,8 @@ import type { CardioWalkEvent } from "./cardioTypes";
 
 export const SIMILAR_HR_TOLERANCE_BPM = 3;
 export const MATERIAL_HR_DIFFERENCE_BPM = 5;
+import { cardioInWindow } from './cardioEvidence';
+
 export const CARDIO_PROGRESSION_LOOKBACK_DAYS = 28;
 export const MAX_CARDIO_PROGRESSION_OBSERVATIONS = 5;
 export const MAX_CARDIO_PROGRESSION_GROUPS = 3;
@@ -19,6 +21,7 @@ export type CardioProgressionObservation = {
   sessionId: string;
   date: string;
   startedAt: number;
+  cardioEvidence?: import('./cardioEvidence').PersistedCardioEvidence;
   activityType: CardioActivityType;
   intent?: CardioIntent;
   format: CardioFormat;
@@ -51,6 +54,8 @@ export type CardioComparableGroup = {
   observationCount: number;
   observations: number;
   latestObservationAt: number;
+  latestActivityDate?: string;
+  latestTimestampIsStorageAnchor?: boolean;
   direction: CardioProgressionDirection;
   signal: CardioProgressionDirection;
   bestRecentObservation?: CardioProgressionObservation;
@@ -80,7 +85,7 @@ function elevationMeters(event: CardioWalkEvent) {
 
 function observation(event: CardioWalkEvent): CardioProgressionObservation {
   return {
-    sessionId: event.sessionId, date: event.date, startedAt: event.startedAt, activityType: event.activityType!, intent: event.conditioningIntent, format: event.cardioFormat!,
+    sessionId: event.sessionId, date: event.date, startedAt: event.startedAt, ...(event.cardioEvidence ? { cardioEvidence: event.cardioEvidence } : {}), activityType: event.activityType!, intent: event.conditioningIntent, format: event.cardioFormat!,
     distance: event.distance, distanceUnit: event.distanceUnit, distanceMeters: event.distanceMeters, durationSeconds: event.durationSeconds,
     paceSecondsPerMile: event.paceSecondsPerMile, paceSecondsPerKm: finite(event.paceSecondsPerMile) ? event.paceSecondsPerMile / 1.609344 : undefined,
     avgHrBpm: event.avgHr, maxHrBpm: event.maxHr, avgHr: event.avgHr,
@@ -118,6 +123,7 @@ function limitations(events: CardioWalkEvent[], comparability: CardioComparabili
   if (events.some((event) => !finite(event.avgHr))) result.push("Average HR is unavailable for one or more observations.");
   if (events.some((event) => event.elevationGain == null)) result.push("Structured elevation is unavailable for one or more observations.");
   if (events.some((event) => Object.values(event.metricProvenance ?? {}).includes("legacy_notes"))) result.push("One or more measurements use legacy note-derived data.");
+  if (events.some(event => event.cardioEvidence?.storageAnchor)) result.push('Some activity timestamps are storage anchors; within-day ordering is not observed.');
   const provenance = new Set(events.flatMap((event) => Object.values(event.metricProvenance ?? {})));
   if (provenance.size > 1) result.push("Measurements use mixed provenance.");
   if (events.length >= 2) {
@@ -139,7 +145,7 @@ export function buildCardioProgressionContext(events: readonly CardioWalkEvent[]
   const cutoff = asOf - lookbackDays * 86400000;
   const grouped = new Map<string, CardioWalkEvent[]>();
   for (const event of source) {
-    if (event.startedAt < cutoff || event.startedAt > asOf || !event.activityType || !event.cardioFormat) continue;
+    if (!cardioInWindow(event, cutoff, asOf) || !event.activityType || !event.cardioFormat) continue;
     if (finite(event.paceSecondsPerMile) && getCardioPaceQuality(event) === "suspicious") continue;
     const identity = getCardioComparisonIdentity(event);
     if (!identity) continue;
@@ -152,17 +158,19 @@ export function buildCardioProgressionContext(events: readonly CardioWalkEvent[]
     const observations = capped.map(observation); const recent = observations[0]; const prior = observations[1];
     const routeFamily = getCardioComparisonIdentity(sorted[0])!;
     const comparability: CardioComparability = routeFamily.startsWith("route-id:") ? "exact_route" : sorted[0].route ? "same_activity_format_intent" : "route_unknown";
-    const direction = prior ? getCardioProgressionSignal(recent, prior) : "insufficient_context";
+    const orderUncertain = !!prior && recent.date === prior.date && !!(recent.cardioEvidence?.storageAnchor || prior.cardioEvidence?.storageAnchor);
+    const direction = prior && !orderUncertain ? getCardioProgressionSignal(recent, prior) : "insufficient_context";
     return {
       identity, label: sorted[0].route?.trim() || sorted[0].name.trim() || sorted[0].activityType!, activityType: sorted[0].activityType!, intent: sorted[0].conditioningIntent,
       cardioFormat: sorted[0].cardioFormat!, routeFamily, comparability, observationCount: sorted.length, observations: sorted.length,
       latestObservationAt: recent.startedAt, direction, signal: direction,
+      ...(recent.cardioEvidence ? { latestActivityDate: recent.date, latestTimestampIsStorageAnchor: !!recent.cardioEvidence.storageAnchor } : {}),
       bestRecentObservation: observations.some((row) => finite(row.paceSecondsPerMile))
         ? observations.slice().sort((a, b) => (a.paceSecondsPerMile ?? Infinity) - (b.paceSecondsPerMile ?? Infinity))[0]
         : undefined,
       recent, prior, recentObservations: observations, limitations: limitations(capped, comparability),
-      ...(prior ? { paceDifferenceSecondsPerMile: recent.paceSecondsPerMile! - prior.paceSecondsPerMile! } : {}),
-      ...(prior && finite(recent.avgHrBpm) && finite(prior.avgHrBpm) ? { averageHrDifferenceBpm: recent.avgHrBpm - prior.avgHrBpm } : {}),
+      ...(prior && !orderUncertain ? { paceDifferenceSecondsPerMile: recent.paceSecondsPerMile! - prior.paceSecondsPerMile! } : {}),
+      ...(prior && !orderUncertain && finite(recent.avgHrBpm) && finite(prior.avgHrBpm) ? { averageHrDifferenceBpm: recent.avgHrBpm - prior.avgHrBpm } : {}),
     } satisfies CardioComparableGroup;
   });
   allGroups.sort((a, b) => Number(b.intent === "fitness" && b.observationCount >= 2) - Number(a.intent === "fitness" && a.observationCount >= 2) || Number(b.comparability === "exact_route" && b.observationCount >= 2) - Number(a.comparability === "exact_route" && a.observationCount >= 2) || Number(b.observationCount >= 2) - Number(a.observationCount >= 2) || b.latestObservationAt - a.latestObservationAt || a.identity.localeCompare(b.identity));

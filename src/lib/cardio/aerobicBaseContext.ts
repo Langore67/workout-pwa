@@ -3,12 +3,14 @@ import type { CardioActivityType } from "./cardioActivityType";
 import type { CardioFormat } from "./cardioFormat";
 import type { CardioIntent } from "./cardioIntent";
 import type { CardioWalkEvent } from "./cardioTypes";
+import { cardioInWindow } from './cardioEvidence';
 
 export type AerobicBaseDerivationMethod = "mapmywalk_zone_3_proxy" | "unavailable";
 
 export type AerobicBaseObservation = {
   sessionId: string;
   startedAt: number;
+  cardioEvidence?: import('./cardioEvidence').PersistedCardioEvidence;
   activityType?: CardioActivityType;
   intent?: CardioIntent;
   format?: CardioFormat;
@@ -64,6 +66,7 @@ export function deriveAerobicBaseObservation(event: CardioWalkEvent): AerobicBas
   const base = {
     sessionId: event.sessionId,
     startedAt: event.startedAt,
+    ...(event.cardioEvidence ? { cardioEvidence: event.cardioEvidence } : {}),
     ...(event.activityType ? { activityType: event.activityType } : {}),
     ...(event.conditioningIntent ? { intent: event.conditioningIntent } : {}),
     ...(event.cardioFormat ? { format: event.cardioFormat } : {}),
@@ -94,8 +97,7 @@ function buildWindow(args: {
   status: AerobicBaseWindowStatus;
   observationLimit: number;
 }): AerobicBaseWindow {
-  const inRange = (at: number) => at >= args.startAt && (args.endExclusive ? at < args.endAt : at <= args.endAt);
-  const observations = args.observations.filter((observation) => inRange(observation.startedAt));
+  const observations = args.observations.filter(observation => cardioInWindow(observation, args.startAt, args.endAt, args.endExclusive));
   const contributing = observations.filter((observation) => observation.method === "mapmywalk_zone_3_proxy" && observation.aerobicBaseSeconds != null);
   const withZoneData = observations.filter((observation) => observation.hasZoneData).length;
   const withoutUsable = observations.length - contributing.length;
@@ -129,7 +131,7 @@ export function buildAerobicBaseContext(
   const observationLimit = Math.max(0, Math.floor(options.observationLimit ?? 5));
   const boundaries = buildTrainingCalendarBoundaries(generatedAt);
   const observations = events
-    .filter((event) => Number.isFinite(event.startedAt) && event.startedAt <= generatedAt)
+    .filter((event) => Number.isFinite(event.startedAt) && cardioInWindow(event, Number.NEGATIVE_INFINITY, generatedAt))
     .map(deriveAerobicBaseObservation)
     .sort((a, b) => b.startedAt - a.startedAt);
   return {

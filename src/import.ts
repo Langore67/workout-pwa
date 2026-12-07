@@ -186,6 +186,9 @@ export async function importTemplateItems(csvText: string, opts: ImportOptions =
 
 export async function importSessions(csvText: string, opts: ImportOptions = {}) {
   const { rows } = parseCsvAsObjects(csvText, REQUIRED.sessions);
+  if (rows.some(row => row.cardioEvidence?.trim())) {
+    throw new Error('Legacy CSV import cannot preserve canonical cardio evidence. Restore a JSON database backup to retain timestamps, anchors and source provenance.');
+  }
   const items = rows.map((r) => ({
     id: req(r, "sessionId"),
     templateId: emptyToUndef(opt(r, "templateId")),

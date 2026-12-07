@@ -232,3 +232,54 @@ the default version and customization state and offers protocol-only copying.
 Existing app_meta backup/restore is reused; no schema or analytical changes.
 Physical iPhone Preview acceptance and merge authorization remain pending.
 Physical acceptance correction: all 12 authoritative sections and the exact closing sentence are retained; the exact incomplete V2.0 Preview default upgrades without replacing customized variants.
+
+I.8.A.3f - Centralized Import Activity interface (Standard)
+Implemented /import-activity with one paste field and the accepted format adapters.
+V2 bindings/intent, V1 compatibility/duplicate review and dedicated cardio evidence
+are reviewed before explicit confirmation. Old routes and CSV remain available;
+navigation and formatting-contract consolidation remain I.8.A.3g scope.
+Verification: 44 UI/presentation checks passed across the initial run and focused
+fixture rechecks; two compiled gate-disabled checks passed. Build passed; existing
+TypeScript baseline limitations remain. Synthetic 320/390px screenshots reviewed.
+Checkpoint/Preview for physical acceptance; no merge or production authorization.
+
+I.8.A.3g - Formatting contracts and navigation (Standard)
+Import Activity now provides compact expandable, copyable V2, dedicated cardio
+and legacy V1 instructions. Existing V1/V2 contracts are reused unchanged; the
+cardio contract documents supported syntax and explicit source-evidence controls.
+Start and More now use Import Activity; old routes, CSV and Gym Coach remain.
+Verification: 14 Chromium/WebKit checks and two compiled gate-disabled checks
+passed, including complete clipboard content, parser-verified examples and
+320/390px layouts. Build passed; TypeScript retains 205 baseline diagnostics
+with no new diagnostic identities. Prior import/persistence evidence reused.
+Feature checkpoint and capability-enabled Preview await integrated physical
+acceptance; no merge or production deployment authorized.
+
+I.8.A.3h.1 - Integrated acceptance remediation (Standard)
+Clear resets import inputs, bindings, source evidence, duplicate decisions and
+confirmation, invalidating pending reviews without changing saved activities.
+Cardio previews use readable durations and local timestamp evidence, with
+storage details collapsed. Duplicate review shows existing activity details and
+links; confirmed duplicates have no override or import action.
+History display sorts comparable observed starts newest-first rather than using
+synthetic anchors. Within each date, absolute/historical times, local clock
+contexts and unknown times form deterministic groups; unknowns sort last, with
+session ID ties. Local clocks with different zone contexts are not equated.
+Verification: 54 Chromium/WebKit acceptance checks passed across the main run
+and focused V1 Clear checks, including 320/390px layouts and full contracts.
+Build passed; 205 existing TypeScript diagnostics remain with no new identities.
+Accepted service-level evidence reused. No parser, persistence, duplicate-policy,
+schema or analytical changes. Capability-enabled Preview awaits physical retest;
+no merge or production deployment authorized.
+
+Future Import Activity usability enhancements (Lightweight when implemented):
+- Sort exercise binding dropdown choices alphabetically by display name.
+- Add searchable exercise selection while preserving explicit compatible track
+  binding and current V2 validation. Deferred; no functionality changed.
+
+I.8.A.3h - Integrated release acceptance (High Risk release)
+All eight physical retests passed on 8f5f923, user verified. I.8.A.3 is accepted
+for PR-based production release; automated evidence and known limits are reused.
+Alphabetical binding dropdown sorting and searchable selection remain deferred
+as recorded above. Production smoke testing is assigned to the user.
+See i7-current-acceptance-ledger.txt for acceptance and rollback compatibility.

@@ -34,7 +34,8 @@ test('direct V2 screen, storage, preference and URL attempts cannot activate the
   await expect(page.getByTestId('isolated-return-help')).toHaveCount(0);
   await page.getByRole('button', { name: /^More/ }).click();
   await expect(page.getByRole('link', { name: 'Import V2 workout', exact: true })).toHaveCount(0);
-  await expect(page.getByRole('link', { name: 'Paste Workout', exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Paste Workout', exact: true })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Import Activity', exact: true })).toBeVisible();
   if (!production) {
     const gate = await page.evaluate(async () => {
       const v2 = await import('/src/domain/import/ifWorkoutV2.ts');

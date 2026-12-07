@@ -132,7 +132,8 @@ function formatWalkRow(walk: CardioWalkEvent, suspiciousPaceSessionIds: Set<stri
     (zone) => `HR Zone ${zone.zone}: ${formatClockDuration(zone.seconds)}`
   );
   const fields = [
-    formatDateTime(walk.startedAt),
+    walk.cardioEvidence ? `${walk.date} (confirmed activity date)` : formatDateTime(walk.startedAt),
+    walk.cardioEvidence ? `Cardio evidence: ${JSON.stringify(walk.cardioEvidence)}` : undefined,
     cleanInline(walk.name) ?? "Walk",
     formatActivityType(walk),
     formatWalkIntent(walk),
@@ -226,13 +227,14 @@ export function buildCardioExportText(
   });
   const suspiciousPaceSessionIds = new Set(summary.dataQuality.suspiciousPaceSessionIds);
   const fitnessWalks = summary.normalizedWalks.filter(
-    (walk) => isFitnessWalk(walk) || (!isRecoveryWalk(walk) && !isAdventureWalk(walk))
+    (walk) => isFitnessWalk(walk) || (!walk.cardioEvidence && !isRecoveryWalk(walk) && !isAdventureWalk(walk))
   );
   const recoveryWalks = summary.normalizedWalks.filter(isRecoveryWalk);
   const adventureWalks = summary.normalizedWalks.filter(isAdventureWalk);
   const fitnessTotals = sumCardioActivity(fitnessWalks);
   const recoveryTotals = sumCardioActivity(recoveryWalks);
   const adventureTotals = sumCardioActivity(adventureWalks);
+  const unspecifiedIntentTotals = sumCardioActivity(summary.normalizedWalks.filter(walk => walk.cardioEvidence && walk.conditioningIntent === undefined));
   const activityTypeTotals = CARDIO_ACTIVITY_TYPES.map((activityType) => ({
     label: getCardioActivityTypeLabel(activityType),
     totals: sumCardioActivity(summary.normalizedWalks.filter((walk) => walk.activityType === activityType)),
@@ -278,6 +280,7 @@ export function buildCardioExportText(
     formatActivityTotals("Recovery", recoveryTotals),
     formatActivityTotals("Adventure", adventureTotals)
   );
+  if (unspecifiedIntentTotals.count) lines.push(formatActivityTotals('Intent unspecified', unspecifiedIntentTotals));
 
   lines.push("", "Activity Type Summary");
   lines.push(...activityTypeTotals.map(({ label, totals }) => formatActivityTotals(label, totals)));

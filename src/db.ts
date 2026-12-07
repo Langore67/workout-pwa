@@ -259,6 +259,7 @@ export interface Session {
   conditioningIntent?: CardioIntent;
   cardioFormat?: CardioFormat;
   cardioMetrics?: CardioMetrics;
+  cardioEvidence?: import('./lib/cardio/cardioEvidence').PersistedCardioEvidence;
   startedAt: number;
   endedAt?: number;
   notes?: string;

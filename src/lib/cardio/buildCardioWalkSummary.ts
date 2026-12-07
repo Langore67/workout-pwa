@@ -12,6 +12,7 @@ import { inferCardioActivityType, parseCardioActivityType } from "./cardioActivi
 import { getCardioPaceQuality } from "./cardioPaceQuality";
 import { parseCardioSessionNotes } from "./parseCardioSessionNotes";
 import { cardioDistanceMeters } from "./cardioMetrics";
+import { canonicalCardioEvidence, reportedCardioDuration } from './cardioEvidence';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const METERS_PER_MILE = 1609.344;
@@ -92,6 +93,7 @@ function convertDistanceToMeters(distance?: number, unit?: string): number | und
 }
 
 function getSessionDurationSeconds(session: Session): number | undefined {
+  if (canonicalCardioEvidence(session)) return undefined;
   const startedAt = Number(session.startedAt);
   const endedAt = Number(session.endedAt);
   if (!Number.isFinite(startedAt) || !Number.isFinite(endedAt) || endedAt <= startedAt) return undefined;
@@ -141,6 +143,7 @@ function classifyCardioSession(args: {
   trackById: Map<string, Track>;
   exerciseById: Map<string, Exercise>;
 }): CardioWalkConfidence | null {
+  if (canonicalCardioEvidence(args.session)) return 'high';
   if (parseCardioActivityType(args.session.activityType)) {
     let hasStrengthEvidence = false;
     let hasConditioningEvidence = false;
@@ -160,7 +163,9 @@ function classifyCardioSession(args: {
 
 function buildWindowSummary(walks: CardioWalkEvent[], now: number, days: number): CardioWalkWindowSummary {
   const start = now - days * DAY_MS;
-  const windowWalks = walks.filter((walk) => walk.startedAt >= start && walk.startedAt <= now);
+  const windowWalks = walks.filter((walk) => walk.cardioEvidence
+    ? walk.date >= localDateKey(start) && walk.date <= localDateKey(now)
+    : walk.startedAt >= start && walk.startedAt <= now);
   const durationWalks = windowWalks.filter((walk) => typeof walk.durationSeconds === "number");
   const distanceWalks = windowWalks.filter((walk) => typeof walk.distanceMeters === "number");
   const paceWalks = windowWalks.filter(
@@ -293,10 +298,11 @@ export function buildCardioWalkSummary(input: BuildCardioWalkSummaryInput): Card
       const fallbackDurationSeconds = hasDuration ? undefined : getSessionDurationSeconds(session);
       const metrics = session.cardioMetrics;
       const structuredActivityDuration = metrics?.activeDurationSeconds ?? metrics?.durationSeconds;
-      const durationSeconds = structuredActivityDuration
+      const evidence = canonicalCardioEvidence(session);
+      const durationSeconds = evidence ? reportedCardioDuration(session) : structuredActivityDuration
         ?? (hasDuration ? totalDurationSeconds : metrics?.elapsedDurationSeconds ?? fallbackDurationSeconds);
       const distanceMeters = cardioDistanceMeters(metrics) ?? (hasDistance ? totalDistanceMeters : undefined);
-      const parsedNotes = parseCardioSessionNotes(session.notes);
+      const parsedNotes = evidence ? {} : parseCardioSessionNotes(session.notes);
       const derivedPace =
         (durationSeconds != null && distanceMeters != null && distanceMeters > 0
           ? durationSeconds / (distanceMeters / METERS_PER_MILE)
@@ -306,7 +312,8 @@ export function buildCardioWalkSummary(input: BuildCardioWalkSummaryInput): Card
         sessionId: session.id,
         startedAt: session.startedAt,
         endedAt: session.endedAt,
-        date: localDateKey(session.startedAt),
+        ...(evidence ? { cardioEvidence: evidence } : {}),
+        date: evidence?.activityDate ?? localDateKey(session.startedAt),
         name: session.templateName ?? "Walk",
         activityType: session.activityType,
         conditioningIntent: session.conditioningIntent,
