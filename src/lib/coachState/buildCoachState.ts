@@ -193,6 +193,7 @@ export function buildCoachStateFromExportMetrics(metrics: CoachExportMetrics | n
       resolved: coachingMemory?.resolvedItems?.map((item) => item.text) ?? [],
     },
     programmingContext: source.programmingContext,
+    plannedWorkoutTemplates: source.plannedWorkoutTemplates,
     recentExerciseProgression: source.recentExerciseProgression ?? [],
     strengthGoalProgress: source.strengthGoalProgress ?? [],
     cardioProgression: source.cardioProgression,

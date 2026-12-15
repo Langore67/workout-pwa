@@ -140,6 +140,7 @@ export type CoachState = {
   goals: CoachStateGoals;
   learnings: CoachStateLearnings;
   programmingContext?: CoachProgrammingContext;
+  plannedWorkoutTemplates?: import('../coachExport/plannedWorkoutTemplates').PlannedWorkoutTemplates;
   recentExerciseProgression?: CoachExportMetrics["recentExerciseProgression"];
   strengthGoalProgress?: CoachExportMetrics["strengthGoalProgress"];
   cardioProgression?: CoachExportMetrics["cardioProgression"];
