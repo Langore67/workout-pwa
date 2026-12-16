@@ -97,17 +97,22 @@ evidence in Coach Export; neither becomes completed training evidence.
 `npm run build` passes. Fourteen prescription-specific checks passed across
 Chromium and iPhone WebKit emulation, including the synthetic atomic rollback,
 template editor, repeated-occurrence, and backup/restore cases. The shared export
-suite's fixture was corrected to provide a measurement mode and to expect explicit
-zero overrides. Its final local rerun was interrupted by Vite dependency scanning
-errors (`Cannot read directory "../../..": Access is denied`) and failed server
-startup; Preview verification remains pending. The TypeScript check reports 206
-diagnostics against the repository's documented 205-diagnostic baseline. The new
-prescription domain modules have no reported diagnostics; the one-diagnostic delta
-has not yet been reconciled and is disclosed for review.
+suite's fixture provides a measurement mode and expects explicit zero overrides.
+Its local rerun was interrupted by Vite dependency scanning errors
+(`Cannot read directory "../../..": Access is denied`) and failed server startup.
 
-The Cloudflare Preview for PR #365 is
-`https://035e8990.workout-pwa-968.pages.dev`, deployed from commit `cb80bff`.
-Chromium and iPhone WebKit Preview acceptance, including Start-to-Gym UI behavior,
-will be recorded after the latest reusable UI acceptance test is published and
-executed. Physical iPhone acceptance remains reserved for interactions that browser
-automation cannot establish.
+The branch Preview acceptance passed in Chromium and iPhone WebKit on
+`https://feature-i8a4b-structured-pre.workout-pwa-968.pages.dev`. It creates a
+repeated-track template through the actual UI with distinct working-set targets,
+starts the workout through Start, changes one session target, edits the template
+after launch, resumes and reloads, and verifies that the frozen prescriptions remain
+2 and 4 while the session-only adjustment stays separate. Read-only IndexedDB checks
+verified occurrence-linked pending rows, adjustment persistence, no completed sets,
+and no PR rows. The Gym Coach Handoff retained the V2 return contract and reflected
+the edited planned template. No database seeding was used in this Preview scenario.
+
+The TypeScript check reports 206 diagnostics against the repository's documented
+205-diagnostic baseline. The new prescription domain modules have no reported
+diagnostics; the one-diagnostic delta remains unreconciled and is disclosed for
+review. Physical iPhone acceptance remains reserved for behavior browser automation
+cannot establish.

@@ -81,7 +81,7 @@ test("Preview UI freezes repeated prescriptions, isolates adjustments and keeps 
   await firstAdjustment.getByLabel("Working sets adjustment").selectOption("value");
   await firstAdjustment.getByLabel("Working sets adjustment value").fill("1");
   await firstAdjustment.getByRole("button", { name: "Save session targets" }).click();
-  await expect(firstAdjustment.getByRole("status")).toContainText("start-time prescription is unchanged");
+  await expect.poll(async () => (await readSessionRows(page, sessionId)).items[0].prescriptionAdjustments.length).toBe(1);
   rows = await readSessionRows(page, sessionId);
   expect(rows.sets.filter(set => set.setType === "working")).toHaveLength(5);
   expect(rows.sets.filter(set => set.setType === "warmup")).toHaveLength(4);
