@@ -62,7 +62,7 @@ async function importPlan(page: Page, document: unknown) {
   await confirmation.check();
   await page.getByRole("button",{name:"Import draft mesocycle",exact:true}).click();
   await expect(page).toHaveURL(/\/mesocycles$/);
-  await expect(page.getByText((document as any).mesocycle.name,{exact:true})).toBeVisible();
+  await expect(page.getByRole("button",{name:new RegExp((document as any).mesocycle.name)})).toBeVisible();
 }
 
 test("isolated Preview starts empty with no planned training or storage writes",async({page})=>{
@@ -73,7 +73,7 @@ test("isolated Preview starts empty with no planned training or storage writes",
   await page.goto("/import-activity");
   const example={format:"ironforge.mesocycle",version:1,mesocycle:{sourceId:"bad",name:"",startDate:"bad",endDate:"bad",revision:{}},weeks:[],workoutDefinitions:[],scheduledOccurrences:[]};
   await page.getByLabel("Completed activity").fill(JSON.stringify(example));
-  await expect(page.getByText(/Cannot import/)).toBeVisible();
+  await expect(page.getByRole("alert").filter({hasText:"Cannot import"}).first()).toBeVisible();
   const after=await page.evaluate(async()=>{const request=indexedDB.open("workout_mvp_db");const database=await new Promise<IDBDatabase>((resolve,reject)=>{request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error)});const counts=await Promise.all(["sessions","sets","trackPrs","mesocycles"].map(name=>new Promise<number>((resolve,reject)=>{const tx=database.transaction(name,"readonly"),r=tx.objectStore(name).count();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})));database.close();return counts});
   expect(after).toEqual(before);
 });
