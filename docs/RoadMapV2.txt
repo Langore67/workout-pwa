@@ -316,12 +316,13 @@ The Templates UI has no supported template-override editor, so override-edit fre
 remains untested and outside this slice. The original physical discrepancy remains
 unresolved and was accepted as a release limitation.
 I.8.A.4b - Structured Training Prescriptions and Frozen Session Targets (High Risk)
-In implementation for review on feature/i8a4b-structured-prescriptions. Reuses the
-existing Dexie records without a table/index/schema migration: optional structured
-fields on Track/TemplateItem and per-occurrence SessionItem snapshots/adjustments.
-Template launch atomically writes the session, one occurrence snapshot per item, and
-pending sets linked by sessionItemId. Resumption uses the stored occurrence snapshot;
-legacy sessions remain unsnapshotted and are never backfilled. Backup/restore retains
-new fields while accepting old payloads. Template editing, Gym adjustments and Coach
-Export share a typed precedence/provenance resolver. No import, mesocycle or analytics
-work is included. See i8a4b-structured-prescriptions.md for architecture and evidence.
+  Implemented on the continuing PR #365 branch. Reuses existing Track/TemplateItem
+  fields and stores per-occurrence SessionItem snapshots and adjustments. Template
+  launch writes the session, snapshots, and pending sets atomically. Resumption uses
+  the frozen snapshot; legacy sessions are never backfilled. Backup/restore is covered.
+I.8.A.4c-e - Integrated Mesocycle Management (High Risk)
+  In implementation on the same PR #365 capability. Adds a versioned interchange
+  contract, read-only validation/preview, transactional plan/revision/schedule storage,
+  lifecycle and Gym execution links, factual comparisons, and scoped Coach Export
+  context. Integrated Preview and regression acceptance follow after completion.
+  See i8a4c-e-integrated-mesocycle-management.md for consolidated decisions and evidence.

@@ -579,6 +579,8 @@ async function addTrackToSession(args: {
       createdAt: Date.now(),
       prescriptionSnapshot,
       prescriptionAdjustments: [],
+      ...(args.replaceSessionItemId && args.existingSessionItems.find((row: any) => row.id === args.replaceSessionItemId)?.plannedExerciseOccurrenceId
+        ? { substitutesPlannedExerciseOccurrenceId: args.existingSessionItems.find((row: any) => row.id === args.replaceSessionItemId).plannedExerciseOccurrenceId } : {}),
     } as any);
     if (args.replaceSessionItemId) {
       const replaced = await db.sessionItems.get(args.replaceSessionItemId);
@@ -928,7 +930,7 @@ export default function GymPage() {
      Breadcrumb 05.1 — Session read
      ------------------------------------------------------------------------ */
   const session = useLiveQuery(
-    () => (sessionId ? db.sessions.get(sessionId) : Promise.resolve(undefined)),
+    async () => (sessionId ? await db.sessions.get(sessionId) : undefined),
     [sessionId]
   );
 
@@ -1285,16 +1287,23 @@ export default function GymPage() {
      Breadcrumb 05.13 — Cancel pipeline
      ------------------------------------------------------------------------ */
   async function cancelSession() {
+    if (!sessionId || !session) return;
+    const plannedOccurrenceId = session.plannedOccurrenceId;
+    if (plannedOccurrenceId && ((sets ?? []) as SetEntryX[]).some(row => row.completedAt)) {
+      window.alert("This planned workout has completed sets. Finish it or leave it open; cancellation would erase linked training history.");
+      return;
+    }
     const ok = window.confirm(
       "Cancel this session?\n\nThis will delete all logged sets and remove the session from history."
     );
     if (!ok) return;
 
     try {
-      await db.transaction('rw', [db.sets, db.sessionItems, db.sessions], async () => {
-        await db.sets.where("sessionId").equals(sessionId).delete();
+      await db.transaction('rw', [db.sets, db.sessionItems, db.sessions, db.mesocycleOccurrences], async () => {
+        await db.sets.where("sessionId").equals(sessionId!).delete();
         await db.sessionItems.where('sessionId').equals(sessionId!).delete();
-        await db.sessions.delete(sessionId);
+        await db.sessions.delete(sessionId!);
+        if (plannedOccurrenceId) await db.mesocycleOccurrences.update(plannedOccurrenceId, { status: "scheduled", sessionId: undefined });
       });
       dispatchCoachDashboardRefresh("session:delete");
       nav("/history");
@@ -1306,7 +1315,7 @@ export default function GymPage() {
   async function leaveSession() {
     await flushActivePadDraft();
     const hasLoggedData = ((sets ?? []) as SetEntryX[]).some((se) => hasMeaningfulSetData(se));
-    const isOpenAdHoc = !session.templateId && !session.endedAt;
+    const isOpenAdHoc = !session.templateId && !session.plannedOccurrenceId && !session.endedAt;
 
     try {
       if (isOpenAdHoc && !hasLoggedData) {
@@ -1391,7 +1400,8 @@ export default function GymPage() {
             onFlushActivePad={flushActivePadDraft}
             onRemoveOccurrence={(sessionItems ?? []).some((row: any) => row.id === item.id) ? async () => {
               if (!window.confirm("Remove this occurrence from the active workout? Its recorded sets will be retained.")) return;
-              await db.sessionItems.update(item.id, { removedAt: Date.now() });
+              const planned = (sessionItems ?? []).find((row: any) => row.id === item.id)?.plannedExerciseOccurrenceId;
+              await db.sessionItems.update(item.id, { removedAt: Date.now(), ...(planned ? { skippedAt: Date.now() } : {}) });
             } : undefined}
             onReplaceOccurrence={(sessionItems ?? []).some((row: any) => row.id === item.id) ? () => {
               setReplaceSessionItemId(item.id); setShowAddExercise(true);

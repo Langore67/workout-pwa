@@ -141,6 +141,7 @@ export type CoachState = {
   learnings: CoachStateLearnings;
   programmingContext?: CoachProgrammingContext;
   plannedWorkoutTemplates?: import('../coachExport/plannedWorkoutTemplates').PlannedWorkoutTemplates;
+  mesocyclePlanning?: import('../coachExport/mesocyclePlanning').MesocycleCoachEvidence;
   recentExerciseProgression?: CoachExportMetrics["recentExerciseProgression"];
   strengthGoalProgress?: CoachExportMetrics["strengthGoalProgress"];
   cardioProgression?: CoachExportMetrics["cardioProgression"];

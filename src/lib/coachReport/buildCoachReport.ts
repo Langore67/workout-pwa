@@ -1542,6 +1542,7 @@ export function buildCoachReport({
     cardio,
     programmingContext: coachState.programmingContext ?? metrics.programmingContext,
     plannedWorkoutTemplates: metrics.plannedWorkoutTemplates,
+    mesocyclePlanning: metrics.mesocyclePlanning,
     trainingExposure: coachState.trainingExposure ?? metrics.trainingExposure,
     trainingExposureEvidence: coachState.trainingExposureEvidence ?? metrics.trainingExposureEvidence,
     ...((coachState.structuredTrainingEvidence ?? metrics.structuredTrainingEvidence) ? { structuredTrainingEvidence: coachState.structuredTrainingEvidence ?? metrics.structuredTrainingEvidence } : {}),

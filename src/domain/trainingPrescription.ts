@@ -1,6 +1,6 @@
 import type { Exercise, TemplateItem, Track } from "../db";
 
-export type PrescriptionSource = "template_override" | "track_default" | "session_adjustment" | "none";
+export type PrescriptionSource = "template_override" | "track_default" | "session_adjustment" | "mesocycle" | "none";
 export type PrescriptionField<T> =
   | { status: "value"; value: T; source: Exclude<PrescriptionSource, "none"> }
   | { status: "unknown"; source: Exclude<PrescriptionSource, "none"> }
@@ -37,7 +37,10 @@ export interface SessionPrescriptionSnapshot {
   templateId?: string;
   templateName?: string;
   templateItemId?: string;
-  source: "template" | "manual_add";
+  source: "template" | "manual_add" | "mesocycle";
+  plannedOccurrenceId?: string;
+  mesocycleRevisionId?: string;
+  plannedExerciseOccurrenceId?: string;
   occurrenceId: string;
   trackId: string;
   sourceExerciseId: string;
@@ -165,7 +168,8 @@ export function resolveTrainingPrescription(item: Partial<TemplateItem>, track: 
 export function buildSessionPrescriptionSnapshot(args: {
   item: Partial<TemplateItem>; track: Track; exercise?: Exercise; mode: MetricMode;
   occurrenceId: string; createdAt: number; templateId?: string; templateName?: string;
-  source: "template" | "manual_add"; canonicalExerciseId?: string; orderIndex?: number;
+  source: "template" | "manual_add" | "mesocycle"; canonicalExerciseId?: string; orderIndex?: number;
+  plannedOccurrenceId?: string; mesocycleRevisionId?: string; plannedExerciseOccurrenceId?: string;
 }): SessionPrescriptionSnapshot {
   const { item, track } = args;
   const prescription = resolveTrainingPrescription(item, track, args.mode);
@@ -176,6 +180,8 @@ export function buildSessionPrescriptionSnapshot(args: {
   return {
     version: 1, createdAt: args.createdAt, templateId: args.templateId, templateName: args.templateName,
     templateItemId: item.id, source: args.source, occurrenceId: args.occurrenceId, trackId: track.id,
+    plannedOccurrenceId: args.plannedOccurrenceId, mesocycleRevisionId: args.mesocycleRevisionId,
+    plannedExerciseOccurrenceId: args.plannedExerciseOccurrenceId,
     sourceExerciseId: track.exerciseId, canonicalExerciseId: args.canonicalExerciseId ?? null,
     modeContext: { trackingMode: track.trackingMode, trackType: track.trackType, metricMode: args.mode },
     variantId: track.variantId, orderIndex: args.orderIndex ?? item.orderIndex ?? 0,

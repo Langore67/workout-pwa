@@ -10,14 +10,18 @@ import { parseStructuredCardioMetrics } from '../../lib/cardio/cardioMetrics';
 import { parseCardioActivityType } from '../../lib/cardio/cardioActivityType';
 import { parseCardioIntent } from '../../lib/cardio/cardioIntent';
 import { parseCardioFormat } from '../../lib/cardio/cardioFormat';
+import { validateMesocycleDocument, validateMesocycleBindings, resolveMesocycleExerciseReferences, mesocycleFingerprint, type MesocyclePlanDocument, type MesocycleIssue } from '../mesocycle/contract';
+import { previewMesocyclePrescriptions } from '../mesocycle/persistence';
 
 export type ActivityImportOptions = {
   bindings?: V2Binding[];
   cardioEvidence?: CardioTextEvidence;
   selectedExistingByName?: Record<string, string>;
   rememberAliasByName?: Record<string, boolean>;
+  mesocycleExerciseChoices?: Record<string, string>;
 };
 export type ActivityPreview =
+  | { kind: 'mesocycle'; document: MesocyclePlanDocument; issues: MesocycleIssue[]; duplicate: boolean; conflict?: string; fingerprint: string; resolvedPrescriptions: ReturnType<typeof previewMesocyclePrescriptions> }
   | { kind: 'cardio-v1'; review: CardioImportReview }
   | { kind: 'v2'; parsed: ReturnType<typeof parseIfWorkoutV2>; bound?: Awaited<ReturnType<typeof previewIfWorkoutV2>> }
   | { kind: 'v1' | 'legacy'; parsed: ParsedWorkout; review: PreviewSummary };
@@ -42,6 +46,11 @@ const databaseRevision = () => db.transaction('r', db.tables, async () => JSON.s
 export async function parseActivityImport(text: string, options: ActivityImportOptions = {}) {
   const detection = detectActivityFormat(text);
   if (errors(detection.diagnostics)) return { detection };
+  if (detection.format === 'mesocycle') {
+    const parsed = validateMesocycleDocument(JSON.parse(detection.parserText));
+    if (!parsed.document) return { detection, mesocycleIssues: parsed.issues };
+    return { detection, mesocycle: parsed.document, mesocycleIssues: parsed.issues };
+  }
   if (detection.format === 'v2') {
     if (!V2_ISOLATED_IMPORT_ENABLED) return { detection, unavailable: 'V2 workout import is unavailable because structured training is disabled.' };
     return { detection, v2: parseIfWorkoutV2(detection.parserText) };
@@ -70,6 +79,29 @@ export async function prepareActivityImport(text: string, options: ActivityImpor
     // Snapshot before reads: concurrent mutations make this review stale, not writable.
     if (prepared.detection.format === 'v1' || prepared.detection.format === 'legacy') revision = await databaseRevision();
     const parsed = await parseActivityImport(text, safeOptions);
+    if (prepared.detection.format === 'mesocycle') {
+      const issues = parsed.mesocycleIssues ?? [];
+      if (parsed.mesocycle) {
+        const [exercises, tracks] = await Promise.all([db.exercises.toArray(), db.tracks.toArray()]);
+        const references = resolveMesocycleExerciseReferences(parsed.mesocycle, { exercises, tracks }, safeOptions.mesocycleExerciseChoices);
+        const document = references.document;
+        issues.push(...references.issues, ...validateMesocycleBindings(document, { exercises, tracks }));
+        const fingerprint = await mesocycleFingerprint(document);
+        const existing = await db.mesocycles.where('sourceId').equals(document.mesocycle.sourceId).first();
+        const [sameContent, sourceRevisions] = await Promise.all([db.mesocycleRevisions.where('contentFingerprint').equals(fingerprint).first(), existing ? db.mesocycleRevisions.where('mesocycleId').equals(existing.id).toArray() : []]);
+        const duplicate = !!sameContent;
+        const sourceConflict = sourceRevisions.some(row => row.sourceRevisionId === document.mesocycle.revision.sourceRevisionId);
+        const stale = sourceRevisions.length > 0 && document.mesocycle.revision.number <= Math.max(...sourceRevisions.map(row => row.revisionNumber));
+        const conflict = sourceConflict ? 'This source revision ID is already used with different content.' : stale ? 'This source revision number is stale; import a higher revision.' : undefined;
+        const resolvedPrescriptions = previewMesocyclePrescriptions(document, exercises, tracks);
+        prepared.preview = { kind: 'mesocycle', document, issues, duplicate, ...(conflict ? { conflict } : {}), fingerprint, resolvedPrescriptions };
+        prepared.diagnostics.push(...issues);
+        prepared.canCommit = !duplicate && !conflict && !issues.some(issue => issue.severity === 'error');
+        if (duplicate) prepared.diagnostics.push({ severity: 'error', code: 'duplicate_mesocycle', message: 'This exact source revision and content were already imported.' });
+        if (conflict) prepared.diagnostics.push({ severity: 'error', code: 'mesocycle_revision_conflict', message: conflict });
+        prepared.confirmationRequirements = ['Confirm the mesocycle calendar, bindings and prescriptions shown in this preview.'];
+      } else prepared.diagnostics.push(...issues);
+    }
     if (parsed.unavailable) prepared.diagnostics.push({ severity: 'error', code: 'v2_unavailable', message: parsed.unavailable });
     if (parsed.cardio) {
       const review = await prepareCardioImport(parsed.cardio.candidate);
@@ -110,6 +142,10 @@ export async function commitActivityImport(prepared: PreparedActivityImport, con
   if (!ticket || ticket.snapshot !== JSON.stringify(prepared) || confirmation?.confirmed !== true || confirmation.preparationId !== prepared.id || !prepared.canCommit || !prepared.preview) throw Error('Confirm an unchanged, valid preparation before importing.');
   tickets.delete(prepared); // Single use, including failures; never automatically retry writes.
   const preview = prepared.preview;
+  if (preview.kind === 'mesocycle') {
+    const { commitMesocycleImport } = await import('../mesocycle/persistence');
+    return commitMesocycleImport(preview.document, preview.fingerprint);
+  }
   if (preview.kind === 'cardio-v1') return commitCardioImport(preview.review, {
     confirmed: true, reviewId: preview.review.reviewId, revision: preview.review.revision,
     acknowledgedDuplicateSessionIds: confirmation.acknowledgedDuplicateSessionIds ?? [],
