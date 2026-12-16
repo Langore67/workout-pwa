@@ -114,3 +114,22 @@ successful production deployment of this release as a compatible rollback
 baseline. A Preview deployment is not a one-click production rollback target.
 Rollback restores application assets only; never restore an acceptance database
 or discard production data. No Cloudflare configuration changes are authorized.
+
+I.8.A.4c-e integrated mesocycle management (2026-12-16; implementation review)
+High Risk capability implemented on the continuing PR #365 branch. Schema v20 adds
+plan/revision/workout-definition/scheduled-occurrence stores and optional explicit
+session links. A versioned JSON import validates seven-day week calendars, stable
+identities, catalog bindings, prescriptions and revisions; preview is read-only and
+confirmation is bound to reviewed content. Draft/active/completed/retired lifecycle,
+explicit start/resume snapshots, session-local adjustments, factual comparisons,
+backup v3 and scoped Coach Export context are integrated. No personal plan values,
+production data or configuration were used or changed.
+Verification: build passed; TypeScript reported 193 diagnostics versus the accepted
+205 baseline; mesocycle contract/comparison 7/7, persistence/rollback/backup 1/1,
+planned-template shared export 5/5 and Cloudflare Preview UI 4/4 passed. Existing
+shared activity import UI passed 19/20; the remaining timezone expectation failure
+(3:00 PM expected, 7:00 AM displayed in browser local time) was not tied to changed
+code and was not baseline-retested. No physical iPhone acceptance was performed.
+See i8a4c-e-integrated-mesocycle-management.md for data model, sample contract,
+compatibility, scope boundaries and the full verification record. PR #365 awaits one
+integrated release review; merge and production deployment are not authorized.

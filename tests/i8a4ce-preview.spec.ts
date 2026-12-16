@@ -65,10 +65,28 @@ async function importPlan(page: Page, document: unknown) {
   await expect(page.getByRole("button",{name:new RegExp((document as any).mesocycle.name)})).toBeVisible();
 }
 
+async function expectHandoffContains(page: Page, text: string) {
+  const preview = page.getByLabel("Gym Coach Handoff preview");
+  if (!(await preview.count())) await page.getByRole("button",{name:"Advanced / Preview"}).click();
+  await expect(page.getByLabel("Gym Coach Handoff preview")).toHaveValue(new RegExp(text));
+}
+async function handoffPayload(page: Page) {
+  const preview = page.getByLabel("Gym Coach Handoff preview");
+  if (!(await preview.count())) await page.getByRole("button",{name:"Advanced / Preview"}).click();
+  return preview.inputValue();
+}
+function section(value: string, title: string) {
+  const index = value.indexOf(title);
+  if (index < 0) return "";
+  const next = value.indexOf("\n\n", index);
+  return value.slice(index, next < 0 ? undefined : next).trimEnd();
+}
+
 test("isolated Preview starts empty with no planned training or storage writes",async({page})=>{
   await page.goto("/");
   await expect(page.getByTestId("gym-coach-handoff")).toBeVisible();
-  await expect(page.getByText(/Mesocycle Planning Context/)).toHaveCount(0);
+  const emptyHandoff=await handoffPayload(page);
+  expect(emptyHandoff).not.toContain("Mesocycle Planning Context");
   const before=await page.evaluate(async()=>{const request=indexedDB.open("workout_mvp_db");const database=await new Promise<IDBDatabase>((resolve,reject)=>{request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error)});const counts=await Promise.all(["sessions","sets","trackPrs","mesocycles"].map(name=>new Promise<number>((resolve,reject)=>{const tx=database.transaction(name,"readonly"),r=tx.objectStore(name).count();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})));database.close();return counts});
   await page.goto("/import-activity");
   const example={format:"ironforge.mesocycle",version:1,mesocycle:{sourceId:"bad",name:"",startDate:"bad",endDate:"bad",revision:{}},weeks:[],workoutDefinitions:[],scheduledOccurrences:[]};
@@ -79,6 +97,7 @@ test("isolated Preview starts empty with no planned training or storage writes",
 });
 
 test("UI import, two consecutive cycles, explicit activation, frozen occurrence and Coach Export context",async({page})=>{
+  await page.addInitScript(() => Object.defineProperty(navigator,"clipboard",{configurable:true,value:{writeText:async(text:string)=>{(window as any).__copied=text;}}}));
   const start=dateString(new Date()), name=`${run} Template`, sourceId=`${run}-cycle-a`;
   await page.goto("/"); await makeTemplate(page,name,"Bench Press");
   const binding=await readTemplateBinding(page,name); expect(binding.exerciseId).toBeTruthy(); expect(binding.trackId).toBeTruthy();
@@ -105,8 +124,21 @@ test("UI import, two consecutive cycles, explicit activation, frozen occurrence 
   await page.goto("/");
   await expect(page.getByTestId("today-mesocycle-workout")).toBeVisible();
   await expect(page.getByText("Synthetic Upper",{exact:true})).toBeVisible();
-  await expect(page.getByTestId("gym-coach-handoff")).toContainText("Mesocycle Planning Context");
-  await expect(page.getByTestId("gym-coach-handoff")).toContainText("TODAY PLANNED (not completed evidence)");
+  await expectHandoffContains(page,"Mesocycle Planning Context");
+  await expectHandoffContains(page,"TODAY PLANNED \\(not completed evidence\\)");
+  const previewText=await handoffPayload(page);
+  await page.getByRole("button",{name:"Copy Gym Coach Handoff"}).click();
+  await expect.poll(()=>page.evaluate(()=>((window as any).__copied as string)??"")).toContain("Mesocycle Planning Context");
+  expect(await page.evaluate(()=>((window as any).__copied as string)??"")).toBe(previewText);
+  await page.getByRole("button",{name:"Copy Coaching Instructions"}).click();
+  const protocolText=await page.evaluate(()=>((window as any).__copied as string)??"");
+  expect(protocolText).not.toContain("Mesocycle Planning Context");
+  await page.goto("/progress");
+  await page.getByRole("button",{name:"Copy Coach Export",exact:true}).click();
+  await expect.poll(()=>page.evaluate(()=>((window as any).__copied as string)??"")).toContain("Mesocycle Planning Context");
+  const progressExport=await page.evaluate(()=>((window as any).__copied as string)??"");
+  expect(section(progressExport,"Mesocycle Planning Context")).toBe(section(previewText,"Mesocycle Planning Context"));
+  await page.goto("/");
   await page.getByRole("button",{name:"Review and start",exact:true}).click();
   await page.getByRole("checkbox").nth(1).check();
   await page.getByRole("button",{name:"Start this planned workout",exact:true}).click();
@@ -124,11 +156,9 @@ test("UI import, two consecutive cycles, explicit activation, frozen occurrence 
   const resumedRows=await readRows(page,["sessionItems"]);
   const resume=resumedRows.sessionItems.filter((item:any)=>item.sessionId===sessionId).sort((a:any,b:any)=>a.orderIndex-b.orderIndex).map((item:any)=>item.prescriptionSnapshot.prescription.workingSets.value);
   expect(resume).toEqual([1,2]);
-  const handoff=page.getByTestId("gym-coach-handoff");
-  await page.goto("/"); await expect(page.getByTestId("gym-coach-handoff")).toContainText("Mesocycle Planning Context");
-  await expect(page.getByTestId("gym-coach-handoff")).toContainText("TODAY PLANNED (not completed evidence)");
+  await page.goto("/"); await expectHandoffContains(page,"Mesocycle Planning Context");
+  await expectHandoffContains(page,"TODAY PLANNED \\(not completed evidence\\)");
   const finalRows=await readRows(page,["sessions","mesocycleOccurrences","sets","trackPrs"]);
   const final={session:finalRows.sessions.find((row:any)=>row.id===sessionId),occ:finalRows.mesocycleOccurrences.find((row:any)=>row.sessionId===sessionId),sets:finalRows.sets.filter((row:any)=>row.sessionId===sessionId),prs:finalRows.trackPrs};
   expect(final.session.endedAt).toBeUndefined(); expect(final.occ.status).toBe("started"); expect(final.sets.every((row:any)=>!row.completedAt)).toBeTruthy(); expect(final.prs).toHaveLength(0);
-  expect(handoff).toBeTruthy();
 });

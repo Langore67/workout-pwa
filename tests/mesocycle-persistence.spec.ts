@@ -49,13 +49,27 @@ test("mesocycle revisions, occurrence snapshots, rollback, backup restore and ol
   saved = await page.evaluate(async (id: string) => ({ items: await (window as any).__db.sessionItems.where("sessionId").equals(id).sortBy("orderIndex") }), launch.sessionId);
   expect(saved.items.map((row: any) => row.prescriptionSnapshot.prescription.workingSets.value)).toEqual([0, 4]);
 
+  await page.evaluate(async (id: string) => {
+    const db = (window as any).__db, set = await db.sets.where("sessionId").equals(id).first();
+    await db.transaction("rw", [db.sessions, db.sets, db.mesocycleOccurrences], async () => {
+      await db.sessions.update(id, { endedAt: 200 });
+      await db.sets.update(set.id, { completedAt: 150, weight: 100, reps: 8, rir: 2 });
+      await db.mesocycleOccurrences.where("sessionId").equals(id).modify({ status: "completed" });
+    });
+  }, launch.sessionId);
+  await page.goto("/mesocycles");
+  await page.getByRole("button", { name: /Persistence fixture/ }).click();
+  await expect(page.getByLabel("Mesocycle comparison summary")).toContainText("1 linked completed workout comparison");
+  await expect(page.getByText("Planned versus completed evidence", { exact: true })).toBeVisible();
+
   const failedPlan = plan("synthetic-rollback");
   const rollback = await page.evaluate(async (document: any) => {
     const db = (window as any).__db, { commitMesocycleImport } = await import("/src/domain/mesocycle/persistence.ts"), { mesocycleFingerprint } = await import("/src/domain/mesocycle/contract.ts");
-    const hook = db.mesocycleOccurrences.hook("creating").subscribe(() => { throw new Error("injected transaction failure"); });
+    const event = db.mesocycleOccurrences.hook("creating"), fail = () => { throw new Error("injected transaction failure"); };
+    event.subscribe(fail);
     try { await commitMesocycleImport(document, await mesocycleFingerprint(document)); return false; }
     catch { return (await db.mesocycles.where("sourceId").equals(document.mesocycle.sourceId).count()) === 0 && (await db.mesocycleRevisions.count()) === 1 && (await db.mesocycleWorkoutDefinitions.count()) === 1; }
-    finally { hook.unsubscribe(); }
+    finally { event.unsubscribe(fail); }
   }, failedPlan);
   expect(rollback).toBeTruthy();
 

@@ -321,8 +321,8 @@ I.8.A.4b - Structured Training Prescriptions and Frozen Session Targets (High Ri
   launch writes the session, snapshots, and pending sets atomically. Resumption uses
   the frozen snapshot; legacy sessions are never backfilled. Backup/restore is covered.
 I.8.A.4c-e - Integrated Mesocycle Management (High Risk)
-  In implementation on the same PR #365 capability. Adds a versioned interchange
+  Implementation and integrated automated acceptance are complete on PR #365. Adds a versioned interchange
   contract, read-only validation/preview, transactional plan/revision/schedule storage,
   lifecycle and Gym execution links, factual comparisons, and scoped Coach Export
-  context. Integrated Preview and regression acceptance follow after completion.
+  context. Preview acceptance passed in Chromium and iPhone WebKit emulation. Awaiting one integrated review; merge and production still require explicit authorization.
   See i8a4c-e-integrated-mesocycle-management.md for consolidated decisions and evidence.
