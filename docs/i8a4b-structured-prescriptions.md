@@ -102,7 +102,8 @@ Its local rerun was interrupted by Vite dependency scanning errors
 (`Cannot read directory "../../..": Access is denied`) and failed server startup.
 
 The branch Preview acceptance passed in Chromium and iPhone WebKit on
-`https://feature-i8a4b-structured-pre.workout-pwa-968.pages.dev`. It creates a
+`https://feature-i8a4b-structured-pre.workout-pwa-968.pages.dev`, deployed from
+`9ec6c50` with a successful Cloudflare Pages check. It creates a
 repeated-track template through the actual UI with distinct working-set targets,
 starts the workout through Start, changes one session target, edits the template
 after launch, resumes and reloads, and verifies that the frozen prescriptions remain
@@ -110,6 +111,10 @@ after launch, resumes and reloads, and verifies that the frozen prescriptions re
 verified occurrence-linked pending rows, adjustment persistence, no completed sets,
 and no PR rows. The Gym Coach Handoff retained the V2 return contract and reflected
 the edited planned template. No database seeding was used in this Preview scenario.
+
+One final Chromium rerun briefly showed a blank page immediately after reload; its
+single-project retry passed. iPhone WebKit passed in that same run. No repeatable
+application defect was established.
 
 The TypeScript check reports 206 diagnostics against the repository's documented
 205-diagnostic baseline. The new prescription domain modules have no reported
