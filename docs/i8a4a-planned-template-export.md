@@ -131,7 +131,14 @@ shared export consumers, historical sections unchanged, and no database writes.
 - PASS: removing only the planned section leaves the historical export identical.
 - PASS: whitespace review; only the 13-file approved inventory is staged. No personal
   plan copies or deployed assets are included.
-- NOT RUN: Cloudflare Preview and physical iPhone/PWA acceptance. No production work.
+- PASS: isolated Cloudflare Preview UI acceptance in Chromium and iPhone WebKit;
+  4/4 end-to-end tests passed. The original physical discrepancy was not reproduced.
+- LIMITATION: the original physical discrepancy remains unresolved; its browser
+  origin/storage context and cause were not established. The user accepted release
+  with this limitation on 2026-12-16.
+- LIMITATION: template-specific override editing is not exposed in the Templates UI
+  and was not tested. Template editing changes remain outside this slice.
+- NOT RUN: production smoke test. This remains for the authorized post-merge step.
 
 The test harness leaves the mounted app before guarding export generation. Existing
 UI initialization and comparison-cache behavior is outside this projection and is
@@ -165,22 +172,30 @@ I.8.A.4 follows the roadmap's I.8.A.3 initiative. The pre-existing untracked oau
 was not opened, modified or staged. Local command output and
 synthetic browser artifacts are under Git-ignored coverage/test-results paths.
 
-## Recommended Preview acceptance
+## I.8.A.4a.1 Preview acceptance
 
-Use an isolated Cloudflare feature Preview with synthetic records only. No Preview
-was created in this checkpoint. On physical iPhone/PWA:
+Automated acceptance ran against `https://b72dd5e4.workout-pwa-968.pages.dev`, the
+deployed `f37f488` implementation, using isolated browser contexts and UI-created
+synthetic templates (no IndexedDB seeding). The four tests passed across Chromium
+and iPhone WebKit:
 
-1. Create scheduled, unscheduled, empty and archived synthetic templates; confirm
-   only nonarchived templates appear, including those in archived folders.
-2. Copy Progress Coach Export and Start Gym Coach Handoff. Compare the planned
-   section with Advanced / Preview; confirm it appears once and remains readable
-   when pasted into the coaching conversation.
-3. Confirm zero overrides, unknown RIR maximum, stored rest versus timer behavior,
-   free-text notes, missing references and repeated-track warnings are unambiguous.
-4. Confirm protocol V2.0 and canonical completed-workout return instructions remain
-   intact; History notes/session exports retain their prior scope.
-5. Confirm no imported activities, template edits, schedule activation or completed
-   evidence changes occur from generating/copying the exports.
+1. Empty context produced `Templates: none.`
+2. UI-created M1 with two exercises appeared on Start without a reload, in order,
+   with distinct canonical exercise and track IDs and supported stored defaults.
+3. A later template appeared in the next handoff; archive excluded it.
+4. Templates survived reload. Progress Coach Export and Start Advanced / Preview
+   contained identical planned sections; clipboard text matched the preview.
+5. Copy Coaching Instructions remained protocol-only. The handoff retained the full
+   V2 return contract. No copy-time IndexedDB write was observed; sessions, sets and
+   track PRs remained empty in the synthetic browser database.
+
+The acceptance-test/documentation checkpoint `0a5da2c` was subsequently deployed
+successfully at `https://cfd27c39.workout-pwa-968.pages.dev`; it contained no
+application-source changes. Automated acceptance did not reproduce the earlier
+discrepancy; the result on the original physical PWA context remains unresolved and
+was accepted as a release limitation. The browser/storage-origin hypothesis is
+unverified. The Templates UI has no template-override editing control, so
+override-edit freshness remains untested.
 
 Limits: templates reflect current storage, not historical prescriptions. No inferred
 name-only schedule bindings, note parsing, prescription scoring, frozen execution
