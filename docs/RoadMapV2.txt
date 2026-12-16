@@ -286,10 +286,13 @@ See i7-current-acceptance-ledger.txt for acceptance and rollback compatibility.
 
 I.8.A.4 - Mesocycle Planning and Coach Export Integration (High Risk initiative)
 Recommended sequence: a) existing planned-template export; b) prescription execution
-and snapshots; c) versioned eight-week contract and read-only import preview;
-d) atomic import, duplicate prevention, revisions, undo and backup/restore;
-e) revision-aware planned-versus-completed evidence. I.8.A.4a and 4b are separately
-accepted for implementation; later subslices require separate scope acceptance.
+and snapshots; c) versioned mesocycle interchange and read-only import preview;
+d) atomic plan persistence, revisions, lifecycle, schedule/Gym integration and
+backup/restore; e) factual planned-versus-completed evidence and Coach Export.
+These subslices form one integrated capability and may be delivered through one
+feature branch/PR with recoverable implementation checkpoints. I.8.A.4a is
+released; 4b and 4c-e are continuing on PR #365. Merge and production deployment
+still require explicit authorization.
 
 I.8.A.4a - Planned Workout Templates in Coach Export (High Risk, read-only)
 Implemented locally for review through the shared Metrics/State/Report/formatter.
