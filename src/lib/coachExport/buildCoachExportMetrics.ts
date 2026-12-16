@@ -1,3 +1,4 @@
+import { buildPlannedWorkoutTemplates } from './plannedWorkoutTemplates';
 import {
   db,
   type BodyMetricEntry,
@@ -235,7 +236,7 @@ async function buildStrengthSignal(now: number) {
 
 
 async function buildAnchorLifts(generatedAt: number): Promise<CoachExportAnchorLift[]> {
-  const result = await computeStrengthSignalV2();
+  const result = await computeStrengthSignalV2({ persistConfigDefaults: false });
 
   const anchorForExport = {
     hinge: result.anchors.hinge,
@@ -429,7 +430,7 @@ export function buildTrainingSignalsFromRecentSessions(args: {
 
 export async function buildCoachExportMetrics(): Promise<CoachExportMetrics> {
   const generatedAt = Date.now();
-  const currentPhase = await getCurrentPhase();
+  const currentPhase = await getCurrentPhase({ persistDefaultIfMissing: false });
   const profileGoals = await getProfileGoals();
   const heightIn = await readProfileHeightIn();
   const bodyRows = sortedBodyRows(((await db.bodyMetrics.toArray()) ?? []) as BodyMetricEntry[]);
@@ -530,7 +531,7 @@ export async function buildCoachExportMetrics(): Promise<CoachExportMetrics> {
   });
   const strengthSignalBuild = await buildStrengthSignal(generatedAt);
   const strengthSignal = strengthSignalBuild.value;
-  const [sessions, sets, tracks, exercises, strengthGoals, weeklySchedule, templates, aerobicBaseGoal, sessionItems] = await Promise.all([
+  const [sessions, sets, tracks, exercises, strengthGoals, weeklySchedule, templates, aerobicBaseGoal, sessionItems, templateItems, folders, variants] = await Promise.all([
     db.sessions.toArray(),
     db.sets.toArray(),
     db.tracks.toArray(),
@@ -540,6 +541,9 @@ export async function buildCoachExportMetrics(): Promise<CoachExportMetrics> {
     db.templates.toArray(),
     getAerobicBaseGoal(),
     db.sessionItems.toArray(),
+    db.templateItems.toArray(),
+    db.folders.toArray(),
+    db.exerciseVariants.toArray(),
   ]);
   const intendedWeeklySchedule = resolveIntendedWeeklySchedule(weeklySchedule, templates ?? []);
   const cardioSummary = buildCardioWalkSummary({
@@ -745,6 +749,9 @@ export async function buildCoachExportMetrics(): Promise<CoachExportMetrics> {
   metrics.coachIntelligence = buildCoachIntelligence({
     ...metrics,
     bodyComp: coachBodyComp,
+  });
+  metrics.plannedWorkoutTemplates = buildPlannedWorkoutTemplates({
+    templates, items: templateItems, folders, tracks, exercises, variants, schedule: intendedWeeklySchedule,
   });
   metrics.programmingContext = buildCoachProgrammingContext({
     sessionItems,

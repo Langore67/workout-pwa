@@ -1,3 +1,4 @@
+import { formatPlannedWorkoutTemplates } from '../coachExport/plannedWorkoutTemplates';
 import type { CoachReport, CoachReportSection } from "./coachReportTypes";
 import { getTrainingRoleLabel } from "../../domain/trainingRole";
 import { getCardioActivityTypeLabel, parseCardioActivityType } from "../cardio/cardioActivityType";
@@ -790,6 +791,7 @@ export function formatCoachReportText(
     ...formatStructuredTrainingEvidence(report.structuredTrainingEvidence, report.recentSessionObservations),
     ...renderAerobicBaseContext(report.aerobicBase ?? report.programmingContext?.aerobicBase),
     ...renderProgrammingContext(report.programmingContext, { performanceAnchor: performance?.anchor, cardio }),
+    ...formatPlannedWorkoutTemplates(report.plannedWorkoutTemplates),
     ...(exportOnly
       ? [
           ...(!hasFactualTrainingExposure ? renderSection(exportOnly.currentMovementFocus) : []),

@@ -149,12 +149,12 @@ function normalizeStrengthSignalConfig(raw: unknown): StrengthSignalConfig {
   };
 }
 
-export async function getStrengthSignalConfig(): Promise<StrengthSignalConfig> {
+export async function getStrengthSignalConfig(options: { persistDefaultIfMissing?: boolean } = {}): Promise<StrengthSignalConfig> {
   const row = await db.app_meta.get(STRENGTH_SIGNAL_CONFIG_META_KEY);
   const parsed = parseStoredJson(row?.valueJson);
   const config = normalizeStrengthSignalConfig(parsed);
 
-  if (!row?.valueJson) {
+  if (!row?.valueJson && options.persistDefaultIfMissing !== false) {
     await setStrengthSignalConfig(config);
   }
 

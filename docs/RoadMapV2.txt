@@ -283,3 +283,32 @@ for PR-based production release; automated evidence and known limits are reused.
 Alphabetical binding dropdown sorting and searchable selection remain deferred
 as recorded above. Production smoke testing is assigned to the user.
 See i7-current-acceptance-ledger.txt for acceptance and rollback compatibility.
+
+I.8.A.4 - Mesocycle Planning and Coach Export Integration (High Risk initiative)
+Recommended sequence: a) existing planned-template export; b) prescription execution
+and snapshots; c) versioned eight-week contract and read-only import preview;
+d) atomic import, duplicate prevention, revisions, undo and backup/restore;
+e) revision-aware planned-versus-completed evidence. Only I.8.A.4a is currently
+authorized for implementation. Later subslices require separate scope acceptance.
+
+I.8.A.4a - Planned Workout Templates in Coach Export (High Risk, read-only)
+Implemented locally for review through the shared Metrics/State/Report/formatter.
+Includes every nonarchived template, explicit schedule references, exact canonical
+exercise/track and variant references, order/grouping, defaults, overrides, notes
+and execution limitations. Plans never become completed evidence. No schema,
+import, schedule activation, template edits or analytical calculation changes.
+Export configuration reads do not initialize missing defaults; other callers keep
+their existing initialization behavior. See i8a4a-planned-template-export.md for
+prototype gaps, acceptance evidence, synthetic example and Preview checks.
+I.8.A.4a and I.8.A.4a.1 accepted for release on 2026-12-16. PR #364 merge
+authorized; production deployment and smoke verification follow the protected PR
+workflow. No direct production configuration or data changes are authorized.
+I.8.A.4a.1 automated Preview acceptance (Standard): isolated Chromium and iPhone
+WebKit UI tests passed for empty exports, UI-created templates, navigation freshness,
+order and canonical identities, supported track defaults, archive exclusion, reload
+persistence, Start/Progress export parity, protocol-only copying, V2 handoff contract,
+no export-time IndexedDB writes and no completed-session/set/PR evidence. The earlier
+physical discrepancy was not reproduced; its original cause remains unverified.
+The Templates UI has no supported template-override editor, so override-edit freshness
+remains untested and outside this slice. The original physical discrepancy remains
+unresolved and was accepted as a release limitation.

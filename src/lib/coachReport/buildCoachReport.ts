@@ -1541,6 +1541,7 @@ export function buildCoachReport({
     learnings,
     cardio,
     programmingContext: coachState.programmingContext ?? metrics.programmingContext,
+    plannedWorkoutTemplates: metrics.plannedWorkoutTemplates,
     trainingExposure: coachState.trainingExposure ?? metrics.trainingExposure,
     trainingExposureEvidence: coachState.trainingExposureEvidence ?? metrics.trainingExposureEvidence,
     ...((coachState.structuredTrainingEvidence ?? metrics.structuredTrainingEvidence) ? { structuredTrainingEvidence: coachState.structuredTrainingEvidence ?? metrics.structuredTrainingEvidence } : {}),

@@ -86,6 +86,8 @@ export type StrengthSignalV2Result = {
 };
 
 type ComputeStrengthSignalV2Options = {
+  /** Read-only consumers must not initialize missing configuration records. */
+  persistConfigDefaults?: boolean;
   now?: number;
 };
 
@@ -570,8 +572,8 @@ export async function computeStrengthSignalV2(
 ): Promise<StrengthSignalV2Result> {
   const now = finiteNumber(options.now) ?? Date.now();
   const [phase, config, sets, tracks, exercises, bodyRows, sessionItems] = await Promise.all([
-    getCurrentPhase(),
-    getStrengthSignalConfig(),
+    getCurrentPhase({ persistDefaultIfMissing: options.persistConfigDefaults }),
+    getStrengthSignalConfig({ persistDefaultIfMissing: options.persistConfigDefaults }),
     db.sets.toArray(),
     db.tracks.toArray(),
     db.exercises.toArray(),
