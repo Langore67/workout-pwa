@@ -301,4 +301,11 @@ Export configuration reads do not initialize missing defaults; other callers kee
 their existing initialization behavior. See i8a4a-planned-template-export.md for
 prototype gaps, acceptance evidence, synthetic example and Preview checks.
 Checkpoint commit, feature-branch push and PR creation requested; no merge, deployment or production data changes authorized.
-Physical iPhone/PWA Preview acceptance remains pending.
+I.8.A.4a.1 automated Preview acceptance (Standard): isolated Chromium and iPhone
+WebKit UI tests passed for empty exports, UI-created templates, navigation freshness,
+order and canonical identities, supported track defaults, archive exclusion, reload
+persistence, Start/Progress export parity, protocol-only copying, V2 handoff contract,
+no export-time IndexedDB writes and no completed-session/set/PR evidence. The earlier
+physical discrepancy was not reproduced; its original cause remains unverified.
+The Templates UI has no supported template-override editor, so override-edit freshness
+remains untested and outside this slice. Physical retest remains pending.
