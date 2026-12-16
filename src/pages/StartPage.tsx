@@ -42,6 +42,7 @@ import { useLiveQuery } from "dexie-react-hooks";
 import { useNavigate } from "react-router-dom";
 import { db, Template, TemplateItem, Track, Folder, Session } from "../db";
 import { uuid } from "../utils";
+import { createTemplateWorkout } from "../domain/startTemplateWorkout";
 import { Page, Section } from "../components/Page.tsx";
 import { ActionMenu, MenuIcons, MenuItem } from "../components/ActionMenu";
 import { BodyCard } from "../components/coachDashboard/BodyCard";
@@ -224,6 +225,16 @@ export default function StartPage() {
   const tracks = useLiveQuery(() => db.tracks.toArray(), []);
   const sessions = useLiveQuery(() => db.sessions.toArray(), []);
   const weeklySchedule = useLiveQuery(() => getWeeklyTrainingSchedule(), []);
+  const todayMesocycle = useLiveQuery(async () => {
+    const today = new Date(), date = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+    const plans = await db.mesocycles.where("status").equals("active").toArray();
+    const plan = plans.find(row => row.startDate <= date && row.endDate >= date);
+    if (!plan) return undefined;
+    const rows = await db.mesocycleOccurrences.where("date").equals(date).toArray();
+    const occurrences = rows.filter(row => row.mesocycleId === plan.id && row.revisionId === plan.currentRevisionId && ["scheduled", "started", "completed"].includes(row.status));
+    const definitions = await db.mesocycleWorkoutDefinitions.bulkGet([...new Set(occurrences.map(row => row.workoutDefinitionId))]);
+    return { plan, date, rows: occurrences.map(row => ({ occurrence: row, definition: definitions.find(def => def?.id === row.workoutDefinitionId) })) };
+  }, []);
 
   /* --------------------------------------------------------------------------
      Breadcrumb 4 — UI state
@@ -379,6 +390,17 @@ export default function StartPage() {
       });
     }
   }, []);
+
+  // Coach Export is a prepared snapshot, while the planned workout card is a
+  // live query. Refresh that shared snapshot when today's active occurrence is
+  // loaded or changes state so navigation/resumption cannot leave stale plan
+  // context in the Handoff.
+  const mesocycleExportKey = todayMesocycle
+    ? `${todayMesocycle.plan.id}:${todayMesocycle.plan.currentRevisionId}:${todayMesocycle.rows.map(row => `${row.occurrence.id}-${row.occurrence.status}`).join(",")}`
+    : "";
+  useEffect(() => {
+    if (mesocycleExportKey) void refreshCoachDashboard("background");
+  }, [mesocycleExportKey, refreshCoachDashboard]);
 
   useEffect(() => {
     mountedRef.current = true;
@@ -711,68 +733,14 @@ export default function StartPage() {
   }
 
   async function startFromTemplate(t: Template) {
-    const sessionId = uuid();
-    const now = Date.now();
-
-    await db.transaction("rw", db.sessions, db.templates, db.templateItems, db.tracks, db.sets, async () => {
-      await db.sessions.add({
-        id: sessionId,
-        templateId: t.id,
-        templateName: t.name,
-        startedAt: now,
-      } as any);
-
-      const items = await db.templateItems.where("templateId").equals(t.id).sortBy("orderIndex");
-      if (!items.length) return;
-
-      const trackIds = items.map((i) => i.trackId);
-      const trs = await db.tracks.where("id").anyOf(trackIds).toArray();
-      const tmap = new Map(trs.map((x) => [x.id, x] as const));
-
-      let tick = 0;
-      const setRows: any[] = [];
-
-      for (const it of items) {
-        const tr = tmap.get(it.trackId);
-        if (!tr) continue;
-
-        const warmups =
-          typeof (it as any).warmupSetsOverride === "number"
-            ? (it as any).warmupSetsOverride
-            : (tr as any).warmupSetsDefault ?? 0;
-
-        const workings =
-          typeof (it as any).workingSetsOverride === "number"
-            ? (it as any).workingSetsOverride
-            : (tr as any).workingSetsDefault ?? 0;
-
-        for (let i = 0; i < Math.max(0, warmups); i++) {
-          setRows.push({
-            id: uuid(),
-            sessionId,
-            trackId: tr.id,
-            setType: "warmup",
-            createdAt: now + tick++,
-          });
-        }
-
-        for (let i = 0; i < Math.max(0, workings); i++) {
-          setRows.push({
-            id: uuid(),
-            sessionId,
-            trackId: tr.id,
-            setType: "working",
-            createdAt: now + tick++,
-          });
-        }
-      }
-
-      if (setRows.length) await db.sets.bulkAdd(setRows as any);
-    });
-
-    dispatchCoachDashboardRefresh("workout:add");
-    closeModal();
-    navigate(`/gym/${sessionId}`);
+    try {
+      const { sessionId } = await createTemplateWorkout(t.id);
+      dispatchCoachDashboardRefresh("workout:add");
+      closeModal();
+      navigate(`/gym/${sessionId}`);
+    } catch (error) {
+      window.alert(error instanceof Error ? error.message : "Could not start this template workout.");
+    }
   }
 
   /* --------------------------------------------------------------------------
@@ -810,7 +778,17 @@ export default function StartPage() {
      ----------------------------------------------------------------------- */
   return (
     <Page title="Today" subtitle="Start, continue, import, or review your latest training.">
-      {todaySchedule ? (
+      {todayMesocycle ? <Section>
+        <div className="card" data-testid="today-mesocycle-workout" style={{ padding: 14 }}>
+          <div className="muted" style={{ fontSize: 12, fontWeight: 800 }}>ACTIVE MESOCYCLE · {todayMesocycle.plan.name.toUpperCase()}</div>
+          <div style={{ fontWeight: 900, fontSize: 20, marginTop: 6 }}>Week {todayMesocycle.plan.weeks.find(week => week.startDate <= todayMesocycle.date && week.endDate >= todayMesocycle.date)?.number ?? "—"}</div>
+          {todayMesocycle.rows.length ? todayMesocycle.rows.map(({ occurrence, definition }) => <div key={occurrence.id} style={{ marginTop: 8 }}>
+            <strong>{definition?.name ?? "Planned workout"}</strong>
+            {occurrence.sessionId ? <button className="btn" onClick={() => navigate(`/gym/${occurrence.sessionId}`)}>Continue planned workout</button>
+              : occurrence.status === "scheduled" ? <button className="btn primary" onClick={() => navigate(`/mesocycles/start/${occurrence.id}`)}>Review and start</button> : <span> · {occurrence.status}</span>}
+          </div>) : <p>No scheduled mesocycle workout today. The active plan governs this date, so the legacy weekly schedule is paused for today.</p>}
+        </div>
+      </Section> : todaySchedule ? (
         <Section>
           <div className="card" data-testid="today-scheduled-workout" style={{ padding: 14 }}>
             <div className="muted" style={{ fontSize: 12, fontWeight: 800, letterSpacing: "0.06em" }}>

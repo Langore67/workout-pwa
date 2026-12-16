@@ -1,4 +1,5 @@
 import { buildPlannedWorkoutTemplates } from './plannedWorkoutTemplates';
+import { buildMesocycleCoachEvidence } from './mesocyclePlanning';
 import {
   db,
   type BodyMetricEntry,
@@ -531,7 +532,7 @@ export async function buildCoachExportMetrics(): Promise<CoachExportMetrics> {
   });
   const strengthSignalBuild = await buildStrengthSignal(generatedAt);
   const strengthSignal = strengthSignalBuild.value;
-  const [sessions, sets, tracks, exercises, strengthGoals, weeklySchedule, templates, aerobicBaseGoal, sessionItems, templateItems, folders, variants] = await Promise.all([
+  const [sessions, sets, tracks, exercises, strengthGoals, weeklySchedule, templates, aerobicBaseGoal, sessionItems, templateItems, folders, variants, mesocycles, mesocycleRevisions, mesocycleWorkoutDefinitions, mesocycleOccurrences] = await Promise.all([
     db.sessions.toArray(),
     db.sets.toArray(),
     db.tracks.toArray(),
@@ -544,6 +545,10 @@ export async function buildCoachExportMetrics(): Promise<CoachExportMetrics> {
     db.templateItems.toArray(),
     db.folders.toArray(),
     db.exerciseVariants.toArray(),
+    db.mesocycles.toArray(),
+    db.mesocycleRevisions.toArray(),
+    db.mesocycleWorkoutDefinitions.toArray(),
+    db.mesocycleOccurrences.toArray(),
   ]);
   const intendedWeeklySchedule = resolveIntendedWeeklySchedule(weeklySchedule, templates ?? []);
   const cardioSummary = buildCardioWalkSummary({
@@ -753,6 +758,8 @@ export async function buildCoachExportMetrics(): Promise<CoachExportMetrics> {
   metrics.plannedWorkoutTemplates = buildPlannedWorkoutTemplates({
     templates, items: templateItems, folders, tracks, exercises, variants, schedule: intendedWeeklySchedule,
   });
+  metrics.mesocyclePlanning = buildMesocycleCoachEvidence({ asOf: generatedAt, plans: mesocycles, revisions: mesocycleRevisions,
+    definitions: mesocycleWorkoutDefinitions, occurrences: mesocycleOccurrences, sessions, sessionItems, sets, tracks, exercises });
   metrics.programmingContext = buildCoachProgrammingContext({
     sessionItems,
     metrics,

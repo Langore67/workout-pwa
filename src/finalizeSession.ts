@@ -25,7 +25,7 @@ export async function finalizeGymSessionWrites(
 
   if (await sessionHasTrainingIntent(sessionId)) {
     requireTechniqueRecording();
-    const result = await db.transaction('rw', [db.sessions, db.sets, db.sessionItems, db.tracks, db.exercises, db.trackPrs, db.templates], async () => {
+    const result = await db.transaction('rw', [db.sessions, db.sets, db.sessionItems, db.tracks, db.exercises, db.trackPrs, db.templates, db.mesocycleOccurrences], async () => {
       const current = await db.sessions.get(sessionId);
       if (!current || current.deletedAt) throw new Error('Session is unavailable.');
       // Serialize overlapping finish requests. Never erase committed evidence or
@@ -33,6 +33,7 @@ export async function finalizeGymSessionWrites(
       if (current.endedAt) return { endedAt: current.endedAt, prsJson: current.prsJson ?? '[]', prHits: [] as PRHit[] };
       const endedAt = Date.now();
       await db.sessions.update(sessionId, { endedAt, notes: (opts?.notes ?? current.notes ?? '').trim() || undefined });
+      if (current.plannedOccurrenceId) await db.mesocycleOccurrences.update(current.plannedOccurrenceId, { status: "completed" });
       const prEvaluation = await computeAndStorePRsForSession(sessionId, { structuredWorkflow: 'gym' });
       const prHits = prEvaluation.hits, prsJson = JSON.stringify(prHits);
       await db.sessions.update(sessionId, { prsJson });
@@ -41,6 +42,19 @@ export async function finalizeGymSessionWrites(
     });
     dispatchCoachDashboardRefresh('session:update');
     return result;
+  }
+
+  if (sess.plannedOccurrenceId) {
+    const endedAt = Date.now();
+    await db.transaction("rw", [db.sessions, db.mesocycleOccurrences], async () => {
+      await db.sessions.update(sessionId, { notes, endedAt });
+      await db.mesocycleOccurrences.update(sess.plannedOccurrenceId!, { status: "completed" });
+    });
+    const prHits = await computeAndStorePRsForSession(sessionId);
+    const prsJson = JSON.stringify(prHits ?? []);
+    await db.sessions.update(sessionId, { prsJson });
+    dispatchCoachDashboardRefresh("session:update");
+    return { endedAt, prsJson, prHits };
   }
 
   const endedAt = Date.now();
@@ -85,10 +99,14 @@ export async function finalizeSession(
 
   // Load session items for exercise count
   const sessionItems = await db.sessionItems.where("sessionId").equals(sessionId).toArray();
+  const sessionSets = await db.sets.where("sessionId").equals(sessionId).toArray();
+  const completedRemovedOccurrences = new Set(sessionSets
+    .filter(set => !!set.completedAt && !!set.sessionItemId)
+    .map(set => set.sessionItemId!));
   const exerciseCount =
     sessionItems.length > 0
-      ? sessionItems.length
-      : (await db.sets.where("sessionId").equals(sessionId).toArray()).reduce((acc, s) => {
+      ? sessionItems.filter(item => !item.removedAt || completedRemovedOccurrences.has(item.id)).length
+      : sessionSets.reduce((acc, s) => {
           acc.add(s.trackId);
           return acc;
         }, new Set<string>()).size;

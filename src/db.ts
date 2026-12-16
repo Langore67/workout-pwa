@@ -202,6 +202,14 @@ export interface Track {
   restSecondsDefault: number;
   rirTargetMin?: number;
   rirTargetMax?: number;
+  /** Optional structured defaults added in I.8.A.4b; omitted legacy fields stay unknown. */
+  startingLoadDefault?: number | null;
+  startingLoadUnitDefault?: "lb" | "kg" | null;
+  durationSecondsMinDefault?: number | null;
+  durationSecondsMaxDefault?: number | null;
+  distanceMinDefault?: number | null;
+  distanceMaxDefault?: number | null;
+  distanceUnitDefault?: "m" | "km" | "mi" | "steps" | null;
   weightJumpDefault: number;
 
   schemeJson?: string;
@@ -236,10 +244,20 @@ export interface TemplateItem {
   trackId: UUID;
   notes?: string;
 
-  warmupSetsOverride?: number;
-  workingSetsOverride?: number;
-  repMinOverride?: number;
-  repMaxOverride?: number;
+  warmupSetsOverride?: number | null;
+  workingSetsOverride?: number | null;
+  repMinOverride?: number | null;
+  repMaxOverride?: number | null;
+  rirMinOverride?: number | null;
+  rirMaxOverride?: number | null;
+  restSecondsOverride?: number | null;
+  startingLoadOverride?: number | null;
+  startingLoadUnitOverride?: "lb" | "kg" | null;
+  durationSecondsMinOverride?: number | null;
+  durationSecondsMaxOverride?: number | null;
+  distanceMinOverride?: number | null;
+  distanceMaxOverride?: number | null;
+  distanceUnitOverride?: "m" | "km" | "mi" | "steps" | null;
 
   groupId?: UUID;
   groupType?: "superset";
@@ -255,6 +273,9 @@ export interface Session {
   id: UUID;
   templateId?: UUID;
   templateName?: string;
+  /** Exact planned occurrence/revision, when explicitly started from a mesocycle. */
+  plannedOccurrenceId?: UUID;
+  mesocycleRevisionId?: UUID;
   activityType?: CardioActivityType;
   conditioningIntent?: CardioIntent;
   cardioFormat?: CardioFormat;
@@ -270,6 +291,77 @@ export interface Session {
   deletedAt?: number;
 }
 
+export type MesocycleStatus = "draft" | "active" | "completed" | "retired";
+export interface Mesocycle {
+  id: UUID;
+  sourceId: string;
+  name: string;
+  objective?: string;
+  startDate: string;
+  endDate: string;
+  status: MesocycleStatus;
+  currentRevisionId: UUID;
+  createdAt: number;
+  updatedAt: number;
+  programmingNotes?: string[];
+  weeks: Array<{ number: number; startDate: string; endDate: string; type: "training" | "recovery"; notes?: string[] }>;
+}
+export interface MesocycleRevision {
+  id: UUID;
+  mesocycleId: UUID;
+  revisionNumber: number;
+  sourceRevisionId: string;
+  contentFingerprint: string;
+  importedAt: number;
+  sourceCreatedAt?: string;
+  formatVersion: 1;
+}
+export interface MesocycleWorkoutDefinition {
+  id: UUID;
+  revisionId: UUID;
+  sourceId: string;
+  name: string;
+  templateId?: UUID;
+  selectionMode: "all" | "choose_one";
+  exerciseOccurrences: Array<{
+    id: string;
+    exerciseId: UUID;
+    trackId: UUID;
+    orderIndex: number;
+    group?: { id?: string; type?: "superset"; order?: number; withinGroupOrder?: number };
+    variantId?: UUID;
+    notes?: string;
+    selection: "required" | "optional" | "alternating" | "trial";
+    alternateGroupId?: string;
+    prescription: import("./domain/trainingPrescription").ResolvedTrainingPrescription;
+  }>;
+}
+export interface MesocycleOccurrence {
+  id: UUID;
+  mesocycleId: UUID;
+  revisionId: UUID;
+  workoutDefinitionId: UUID;
+  sourceOccurrenceId: string;
+  weekNumber: number;
+  date: string;
+  orderIndex: number;
+  status: "scheduled" | "started" | "completed" | "skipped" | "retired";
+  sessionId?: UUID;
+  exercisePrescriptions?: Array<{
+    sourceExerciseOccurrenceId: string;
+    exerciseId: UUID;
+    trackId: UUID;
+    orderIndex: number;
+    group?: { id?: string; type?: "superset"; order?: number; withinGroupOrder?: number };
+    variantId?: UUID;
+    notes?: string;
+    selection: "required" | "optional" | "alternating" | "trial";
+    alternateGroupId?: string;
+    prescription: import("./domain/trainingPrescription").ResolvedTrainingPrescription;
+  }>;
+  createdAt: number;
+}
+
 export interface SessionItem {
   trainingIntent?: import('./domain/sets/persistedTrainingIntent').OccurrenceTrainingIntent;
   id: UUID;
@@ -277,6 +369,16 @@ export interface SessionItem {
   orderIndex: number;
   trackId: UUID;
   notes?: string;
+  /** Frozen start-time targets for this exact exercise occurrence. Absent on legacy sessions. */
+  prescriptionSnapshot?: import("./domain/trainingPrescription").SessionPrescriptionSnapshot;
+  /** Append-only session-local changes; they never rewrite the original snapshot or template. */
+  prescriptionAdjustments?: import("./domain/trainingPrescription").SessionPrescriptionAdjustment[];
+  templateItemId?: UUID;
+  plannedExerciseOccurrenceId?: string;
+  substitutesPlannedExerciseOccurrenceId?: string;
+  skippedAt?: number;
+  removedAt?: number;
+  substitutedBySessionItemId?: UUID;
   createdAt: number;
 }
 
@@ -285,6 +387,8 @@ export interface SetEntry {
   id: UUID;
   sessionId: UUID;
   trackId: UUID;
+  /** Exact session exercise occurrence; absent on legacy records. */
+  sessionItemId?: UUID;
   createdAt: number;
   setType: SetType;
 
@@ -446,6 +550,10 @@ export class WorkoutDB extends Dexie {
   bodyMetrics!: Table<BodyMetricEntry, UUID>;
   bodyMeasurements!: Table<BodyMeasurementEntry, UUID>;
   fitnessTestResults!: Table<FitnessTestResult, UUID>;
+  mesocycles!: Table<Mesocycle, UUID>;
+  mesocycleRevisions!: Table<MesocycleRevision, UUID>;
+  mesocycleWorkoutDefinitions!: Table<MesocycleWorkoutDefinition, UUID>;
+  mesocycleOccurrences!: Table<MesocycleOccurrence, UUID>;
   app_meta!: Table<AppMeta, string>;
   appLogs!: Table<AppLogEntry, UUID>;
 
@@ -1170,6 +1278,30 @@ export class WorkoutDB extends Dexie {
             });
           });
     // ===== END OF v19 =====
+
+    // v20 adds isolated planning records. No legacy rows are rewritten.
+    this.version(20).stores({
+      exercises: "id, &normalizedName, name, bodyPart, category, equipment, archivedAt, mergedIntoExerciseId, createdAt",
+      exerciseVariants: "id, exerciseId, [exerciseId+normalizedName], name, archivedAt, mergedIntoVariantId, createdAt",
+      tracks: "id, exerciseId, variantId, trackType, displayName, createdAt",
+      folders: "id, orderIndex, name, archivedAt, createdAt",
+      templates: "id, name, createdAt, folderId, archivedAt, orderIndex, lastPerformedAt",
+      templateItems: "id, templateId, orderIndex, trackId, groupId, createdAt",
+      sessions: "id, startedAt, endedAt, templateId, plannedOccurrenceId, mesocycleRevisionId, updatedAt, deletedAt",
+      sessionItems: "id, sessionId, orderIndex, trackId, createdAt",
+      sets: "id, sessionId, trackId, createdAt, setType, completedAt, updatedAt, deletedAt",
+      walks: "id, date, updatedAt, deletedAt",
+      trackPrs: "trackId, updatedAt",
+      bodyMetrics: "id, measuredAt, takenAt, createdAt, weightLb, waistIn, bodyFatPct, bodyFatMassLb, leanMassLb, skeletalMuscleMassLb, visceralFatIndex, bodyWaterPct, icwLb, ecwLb, mineralMassLb",
+      bodyMeasurements: "id, measurementKey, measuredAt, createdAt, updatedAt, [measurementKey+measuredAt]",
+      fitnessTestResults: "id, date, category, testName, status, updatedAt, deletedAt",
+      app_meta: "key, updatedAt",
+      appLogs: "id, createdAt, type, level",
+      mesocycles: "id, &sourceId, status, startDate, endDate, currentRevisionId, updatedAt",
+      mesocycleRevisions: "id, mesocycleId, [mesocycleId+revisionNumber], &contentFingerprint, sourceRevisionId",
+      mesocycleWorkoutDefinitions: "id, revisionId, sourceId, templateId",
+      mesocycleOccurrences: "id, mesocycleId, revisionId, workoutDefinitionId, date, weekNumber, status, sessionId, [mesocycleId+date]",
+    });
   }
 }
 

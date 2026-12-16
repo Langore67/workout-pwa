@@ -1,5 +1,5 @@
 /** Structural routing only: no parser probes, capability switches or database access. */
-export type ActivityImportFormat = 'v2' | 'v1' | 'legacy' | 'cardio-v1';
+export type ActivityImportFormat = 'v2' | 'v1' | 'legacy' | 'cardio-v1' | 'mesocycle';
 export type ActivityImportDiagnostic = { severity: 'error' | 'warning'; code: string; line?: number; message: string };
 export type ActivityFormatDetection = {
   originalText: string;
@@ -23,6 +23,17 @@ export function detectActivityFormat(originalText: string): ActivityFormatDetect
   const lines = originalText.replace(/\r\n?/g, '\n').split('\n');
   const occupied = lines.flatMap((line, i) => line.trim() ? [i] : []);
   if (!occupied.length) { issue('empty_input', 'Paste one completed activity.'); return result; }
+  if (lines[occupied[0]].trimStart().startsWith('{')) {
+    try {
+      const candidate = JSON.parse(originalText);
+      if (candidate?.format === 'ironforge.mesocycle') { result.format = 'mesocycle'; result.parserText = originalText; result.contractText = originalText; return result; }
+    } catch {
+      if (/"format"\s*:\s*"ironforge\.mesocycle"/.test(originalText)) {
+        result.format = 'mesocycle'; result.parserText = originalText; result.contractText = originalText;
+        issue('invalid_json', 'Mesocycle plan must be valid JSON.'); return result;
+      }
+    }
+  }
   const first = occupied[0], last = occupied[occupied.length - 1];
   if (/^```/.test(lines[first].trim())) {
     if (!/^```(?:text|plaintext|txt)?\s*$/i.test(lines[first].trim()) || first === last || lines[last].trim() !== '```') {

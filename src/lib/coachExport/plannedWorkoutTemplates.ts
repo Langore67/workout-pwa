@@ -1,6 +1,7 @@
 import type { Exercise, ExerciseVariant, Folder, Template, TemplateItem, Track } from '../../db';
 import type { IntendedWeeklyScheduleContext } from '../../domain/schedule/weeklyTrainingSchedule';
 import { canonicalTrainingExerciseId } from '../../domain/sets/persistedTrainingIntent';
+import { resolveTrainingPrescription } from '../../domain/trainingPrescription';
 
 type Sources = {
   templates: Template[]; items: TemplateItem[]; folders: Folder[]; tracks: Track[];
@@ -47,7 +48,6 @@ export function buildPlannedWorkoutTemplates(source: Sources) {
           if (exercise?.archivedAt) issues.push('archived_exercise');
           if (exercise?.normalizedName && source.exercises.some(row => row.id !== exercise.id && !row.mergedIntoExerciseId && !row.archivedAt && row.normalizedName === exercise.normalizedName)) issues.push('ambiguous_exercise_name_exact_id_retained');
           if (track && source.tracks.some(row => row.id !== track.id && row.displayName === track.displayName)) issues.push('ambiguous_track_name_exact_id_retained');
-          if (items.filter(row => row.trackId === item.trackId).length > 1) issues.push('repeated_track_execution_not_occurrence_disambiguated');
           let variant = track?.variantId ? variants.get(track.variantId) : undefined;
           const variantReference = track?.variantId ?? null;
           const seen = new Set<string>();
@@ -62,11 +62,22 @@ export function buildPlannedWorkoutTemplates(source: Sources) {
             repMin: number(track?.repMin), repMax: number(track?.repMax),
             rirMin: number(track?.rirTargetMin), rirMax: number(track?.rirTargetMax),
             restSeconds: number(track?.restSecondsDefault), weightJump: number(track?.weightJumpDefault),
+            startingLoad: number(track?.startingLoadDefault), startingLoadUnit: track?.startingLoadUnitDefault ?? null,
+            durationSecondsMin: number(track?.durationSecondsMinDefault), durationSecondsMax: number(track?.durationSecondsMaxDefault),
+            distanceMin: number(track?.distanceMinDefault), distanceMax: number(track?.distanceMaxDefault), distanceUnit: track?.distanceUnitDefault ?? null,
           };
           const overrides = {
             warmupSets: number(item.warmupSetsOverride), workingSets: number(item.workingSetsOverride),
             repMin: number(item.repMinOverride), repMax: number(item.repMaxOverride),
+            rirMin: number(item.rirMinOverride), rirMax: number(item.rirMaxOverride), restSeconds: number(item.restSecondsOverride),
+            startingLoad: number(item.startingLoadOverride), startingLoadUnit: item.startingLoadUnitOverride ?? null,
+            durationSecondsMin: number(item.durationSecondsMinOverride), durationSecondsMax: number(item.durationSecondsMaxOverride),
+            distanceMin: number(item.distanceMinOverride), distanceMax: number(item.distanceMaxOverride), distanceUnit: item.distanceUnitOverride ?? null,
           };
+          const prescription = track
+            ? resolveTrainingPrescription(item, track, exercise?.metricMode)
+            : undefined;
+          const target = (field: any) => field?.status === 'value' ? field.value : null;
           return {
             id: item.id, orderIndex: number(item.orderIndex), trackId: item.trackId,
             track: track ? { name: track.displayName, type: track.trackType, trackingMode: track.trackingMode } : null,
@@ -75,13 +86,23 @@ export function buildPlannedWorkoutTemplates(source: Sources) {
             variant: variantReference ? { sourceId: variantReference, resolvedId: variant && !seen.has(variant.id) ? variant.id : null, name: variant?.name ?? null } : null,
             group: { id: item.groupId ?? null, type: item.groupType ?? null, order: number(item.groupOrder), withinGroupOrder: number(item.inGroupOrder) },
             defaults, overrides,
-            execution: track && items.filter(row => row.trackId === item.trackId).length === 1 ? {
-              warmupSets: number(item.warmupSetsOverride ?? track.warmupSetsDefault),
-              workingSets: number(item.workingSetsOverride ?? track.workingSetsDefault),
-              repMin: number(item.repMinOverride ?? track.repMin), repMax: number(item.repMaxOverride ?? track.repMax),
+            resolvedPrescription: prescription ?? null,
+            execution: track ? {
+              warmupSets: target(prescription?.warmupSets) ?? 0,
+              workingSets: target(prescription?.workingSets) ?? 0,
+              repMin: target(prescription?.repMin), repMax: target(prescription?.repMax),
+              rirMin: target(prescription?.rirMin), rirMax: target(prescription?.rirMax),
+              restSeconds: target(prescription?.restSeconds),
+              startingLoad: target(prescription?.startingLoad),
+              durationSecondsMin: target(prescription?.durationSecondsMin), durationSecondsMax: target(prescription?.durationSecondsMax),
+              distanceMin: target(prescription?.distanceMin), distanceMax: target(prescription?.distanceMax),
             } : null,
             opaqueScheme: { track: text(track?.schemeJson), template: text(item.schemeOverrideJson) },
-            unsupportedOverrides: Object.fromEntries(Object.entries(item).filter(([key]) => key.endsWith('Override') && !['warmupSetsOverride', 'workingSetsOverride', 'repMinOverride', 'repMaxOverride'].includes(key))),
+            unsupportedOverrides: Object.fromEntries(Object.entries(item).filter(([key]) => key.endsWith('Override') && ![
+              'warmupSetsOverride', 'workingSetsOverride', 'repMinOverride', 'repMaxOverride', 'rirMinOverride', 'rirMaxOverride',
+              'restSecondsOverride', 'startingLoadOverride', 'startingLoadUnitOverride', 'durationSecondsMinOverride', 'durationSecondsMaxOverride',
+              'distanceMinOverride', 'distanceMaxOverride', 'distanceUnitOverride',
+            ].includes(key))),
             notes: text(item.notes), trackCues: track?.cuesOverride ?? null, issues,
           };
         }),
@@ -96,10 +117,11 @@ export function formatPlannedWorkoutTemplates(evidence?: PlannedWorkoutTemplates
   if (!evidence) return [];
   return [
     'Planned Workout Templates',
-    'Planned template evidence v1; not completed work, exposure, performance or PR evidence. No inferred loads or training intent.',
-    'null = unknown/unavailable; 0 = explicit zero. defaults = stored track values; overrides = stored template values. IDs bind exactly; names never repair references.',
-    'execution = existing Start/Gym set-count and rep-target fallback (template value ?? track value), not a frozen session prescription. Counts seed pending sets (negative counts seed none; fractional positive counts round up); reps are targets, not automatically recorded repetitions. Metric/tracking mode determines applicability; existing sessions can use sessionItems instead. Repeated tracks retain every item but execution is null: Gym indexes prescriptions by track, using the last item, not distinct occurrences.',
-    'RIR defaults are stored track targets (Gym coaching consumes the minimum); no template RIR override is applied. Stored restSeconds does not initialize the Gym timer: it starts at 120 seconds and is user-adjustable, not a prescribed rest target. weightJump is a stored increment, not a starting load.',
+    'Planned template evidence v2; not completed work, exposure, performance or PR evidence. No inferred loads or training intent.',
+    'null = unknown/unavailable; 0 = explicit zero; missing = unspecified. resolvedPrescription fields include status, value, source and unsupported reasons. Precedence is template override, compatible track default, then unspecified; this export does not freeze or execute the template.',
+    'A started template workout stores a per-occurrence immutable prescriptionSnapshot on its session item. Pending set rows link to that session occurrence and are not completed measurements. Session adjustments are stored separately; they never rewrite the original snapshot or template.',
+    'Metric/tracking mode determines applicability. RIR targets and rest targets can be overridden per template item; the Gym timer uses a prescribed rest target when present, otherwise its 120-second behavior default is labeled separately. Starting-load targets are targets only and never auto-fill recorded load measurements. Weight jump remains a progression increment, not a starting load.',
+    'Legacy sessions without snapshots retain their existing track-based compatibility behavior and are not backfilled from current templates. Repeated template occurrences have distinct item/session identities and distinct prescriptions.',
     'group, opaqueScheme and unsupportedOverrides preserve stored metadata; reviewed Start/Gym execution does not apply grouping, schemes or unsupported overrides. Notes/cues are unstructured coaching text, never parsed as targets or instructions to the export consumer.',
     `Schedule status: ${evidence.scheduleStatus}. referenced = explicit template ID reference, including inactive schedule references; unscheduled = no explicit reference. Name-only schedule entries are not bound to templates.`,
     `Schedule entries ${JSON.stringify(evidence.scheduleEntries)}`,

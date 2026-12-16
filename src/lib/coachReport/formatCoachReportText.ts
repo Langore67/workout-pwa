@@ -1,4 +1,5 @@
 import { formatPlannedWorkoutTemplates } from '../coachExport/plannedWorkoutTemplates';
+import { formatMesocycleCoachEvidence } from '../coachExport/mesocyclePlanning';
 import type { CoachReport, CoachReportSection } from "./coachReportTypes";
 import { getTrainingRoleLabel } from "../../domain/trainingRole";
 import { getCardioActivityTypeLabel, parseCardioActivityType } from "../cardio/cardioActivityType";
@@ -792,6 +793,7 @@ export function formatCoachReportText(
     ...renderAerobicBaseContext(report.aerobicBase ?? report.programmingContext?.aerobicBase),
     ...renderProgrammingContext(report.programmingContext, { performanceAnchor: performance?.anchor, cardio }),
     ...formatPlannedWorkoutTemplates(report.plannedWorkoutTemplates),
+    ...formatMesocycleCoachEvidence(report.mesocyclePlanning),
     ...(exportOnly
       ? [
           ...(!hasFactualTrainingExposure ? renderSection(exportOnly.currentMovementFocus) : []),

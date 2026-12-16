@@ -1,0 +1,80 @@
+import type { Mesocycle, MesocycleOccurrence, MesocycleRevision, MesocycleWorkoutDefinition, Session, SessionItem, SetEntry, Track, Exercise } from "../../db";
+import { compareMesocycleOccurrence } from "../../domain/mesocycle/comparison";
+import { summarizePrescription } from "../../domain/mesocycle/contract";
+
+export interface MesocycleCoachEvidence {
+  scope: string;
+  status: "active" | "upcoming";
+  mesocycle: { id: string; name: string; objective?: string; startDate: string; endDate: string; revisionId: string; revisionNumber: number; currentWeekNumber?: number };
+  today?: { date: string; workouts: Array<{ occurrenceId: string; name: string; weekNumber: number; exercises: Array<{ exerciseId: string; exerciseName?: string; trackId: string; selection: string; prescription: string }> }> };
+  upcoming: Array<{ date: string; name: string; weekNumber: number }>;
+  recentComparisons: Array<{ date: string; weekNumber: number; status: string; exercises: Array<{ exerciseId: string; status: string; originalPrescription: string; adjustedTarget?: string; completedWorkingSets: number; targetWorkingSets?: number }> }>;
+  limitations: string[];
+}
+
+function localDate(timestamp: number) {
+  const date = new Date(timestamp); return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`;
+}
+
+export function buildMesocycleCoachEvidence(input: {
+  asOf: number; plans: Mesocycle[]; revisions: MesocycleRevision[]; definitions: MesocycleWorkoutDefinition[]; occurrences: MesocycleOccurrence[];
+  sessions: Session[]; sessionItems: SessionItem[]; sets: SetEntry[]; exercises: Exercise[]; tracks: Track[];
+}): MesocycleCoachEvidence | undefined {
+  const date = localDate(input.asOf), plan = input.plans.find(row => row.status === "active" && row.startDate <= date && row.endDate >= date)
+    ?? input.plans.filter(row => row.status === "active" && row.startDate > date).sort((a,b) => a.startDate.localeCompare(b.startDate))[0];
+  if (!plan) return undefined;
+  const revision = input.revisions.find(row => row.id === plan.currentRevisionId);
+  if (!revision) return undefined;
+  const planOccurrences = input.occurrences.filter(row => row.mesocycleId === plan.id && row.revisionId === revision.id);
+  const definitions = new Map(input.definitions.filter(row => row.revisionId === revision.id).map(row => [row.id, row]));
+  const tracks = new Map(input.tracks.map(row => [row.id, row])), exercises = new Map(input.exercises.map(row => [row.id, row]));
+  const week = plan.weeks.find(row => row.startDate <= date && row.endDate >= date)?.number;
+  const todayRows = planOccurrences.filter(row => row.date === date && row.status !== "retired").sort((a,b) => a.orderIndex-b.orderIndex);
+  const today = todayRows.length ? { date, workouts: todayRows.flatMap(row => {
+    const definition = definitions.get(row.workoutDefinitionId); if (!definition) return [];
+    const items = row.exercisePrescriptions ?? definition.exerciseOccurrences.map(item => ({ sourceExerciseOccurrenceId: item.id, ...item }));
+    return [{ occurrenceId: row.id, name: definition.name, weekNumber: row.weekNumber, exercises: items.map(item => ({ exerciseId: item.exerciseId,
+      exerciseName: exercises.get(item.exerciseId)?.name, trackId: item.trackId, selection: item.selection,
+      prescription: summarizePrescription(item.prescription) })) }];
+  }) } : undefined;
+  const nextDate = new Date(input.asOf); nextDate.setDate(nextDate.getDate()+7); const until = localDate(nextDate.getTime());
+  const upcoming = planOccurrences.filter(row => row.date > date && row.date <= until && row.status === "scheduled").sort((a,b) => a.date.localeCompare(b.date) || a.orderIndex-b.orderIndex).slice(0, 8).flatMap(row => {
+    const definition = definitions.get(row.workoutDefinitionId); return definition ? [{ date: row.date, name: definition.name, weekNumber: row.weekNumber }] : [];
+  });
+  const sessionById = new Map(input.sessions.map(row => [row.id, row]));
+  const recentComparisons = planOccurrences.filter(row => row.sessionId && sessionById.get(row.sessionId)?.endedAt)
+    .sort((a,b) => (sessionById.get(b.sessionId!)?.endedAt ?? 0) - (sessionById.get(a.sessionId!)?.endedAt ?? 0)).slice(0,4).flatMap(row => {
+      const definition = definitions.get(row.workoutDefinitionId), session = sessionById.get(row.sessionId!); if (!definition || !session) return [];
+      const comparison = compareMesocycleOccurrence({ occurrence: row, definition, session,
+        sessionItems: input.sessionItems.filter(item => item.sessionId === session.id), sets: input.sets.filter(set => set.sessionId === session.id) });
+      return [{ date: localDate(session.endedAt!), weekNumber: row.weekNumber, status: comparison.workoutStatus,
+        exercises: comparison.exercises.map(item => ({ exerciseId: item.exerciseId, status: item.status,
+          originalPrescription: summarizePrescription(item.originalPrescription), ...(item.adjustedTarget ? { adjustedTarget: summarizePrescription(item.adjustedTarget) } : {}),
+          completedWorkingSets: item.actualWorkingSets, ...(item.targetWorkingSets === undefined ? {} : { targetWorkingSets: item.targetWorkingSets }) })) }];
+    });
+  void tracks;
+  return { scope: "Current revision; today's workout; next seven days (up to eight occurrences); latest four linked completed workouts. No future plan beyond this window.",
+    status: plan.startDate <= date && plan.endDate >= date ? "active" : "upcoming",
+    mesocycle: { id: plan.id, name: plan.name, objective: plan.objective, startDate: plan.startDate, endDate: plan.endDate, revisionId: revision.id, revisionNumber: revision.revisionNumber, currentWeekNumber: week },
+    ...(today ? { today } : {}), upcoming, recentComparisons,
+    limitations: ["Comparisons use explicitly linked sessions and completed set measurements only.", "No adherence or effectiveness score is calculated.", "Unknown or incompatible fields remain unknown; optional selections are not scored as missed."] };
+}
+
+export function formatMesocycleCoachEvidence(evidence?: MesocycleCoachEvidence): string[] {
+  if (!evidence) return [];
+  const lines = ["Mesocycle Planning Context", `Scope: ${evidence.scope}`, `Plan: ${evidence.mesocycle.name} (${evidence.status}) · ${evidence.mesocycle.startDate} to ${evidence.mesocycle.endDate} · Revision ${evidence.mesocycle.revisionNumber} (${evidence.mesocycle.revisionId})`, `Objective: ${evidence.mesocycle.objective ?? "unknown"}`, `Current week: ${evidence.mesocycle.currentWeekNumber ?? "outside plan date range"}`];
+  if (evidence.today) for (const workout of evidence.today.workouts) {
+    lines.push(`TODAY PLANNED (not completed evidence): ${workout.name}, week ${workout.weekNumber}, occurrence ${workout.occurrenceId}`);
+    for (const item of workout.exercises) lines.push(`  Exercise ${item.exerciseName ?? item.exerciseId} [${item.exerciseId}] · track ${item.trackId} · ${item.selection} · ${item.prescription}`);
+  }
+  if (evidence.upcoming.length) lines.push("UPCOMING PLANNED: " + evidence.upcoming.map(row => `${row.date} W${row.weekNumber} ${row.name}`).join("; "));
+  if (evidence.recentComparisons.length) {
+    lines.push("RECENT LINKED COMPLETED VS PLANNED:");
+    for (const comparison of evidence.recentComparisons) {
+      lines.push(`  ${comparison.date} W${comparison.weekNumber}: ${comparison.status}`);
+      for (const item of comparison.exercises) lines.push(`    ${item.exerciseId}: ${item.status}; working sets planned ${item.targetWorkingSets ?? "unknown"}, completed ${item.completedWorkingSets}; original ${item.originalPrescription}${item.adjustedTarget ? `; adjusted ${item.adjustedTarget}` : ""}`);
+    }
+  }
+  for (const limitation of evidence.limitations) lines.push(`Evidence limit: ${limitation}`);
+  return lines;
+}

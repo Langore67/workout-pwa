@@ -6,7 +6,7 @@ function fixture(): any {
   return {
     templates: [{ id: 'unscheduled', name: 'Independent', folderId: 'later', orderIndex: 0 }, { id: 'scheduled', name: 'Legacy', folderId: 'first' }, { id: 'archived', name: 'Hidden', archivedAt: 1 }, { id: 'empty', name: 'Empty', folderId: 'missing' }],
     folders: [{ id: 'later', name: 'Later', orderIndex: 2 }, { id: 'first', name: 'First', orderIndex: 0, archivedAt: 1 }],
-    exercises: [{ id: 'old', name: 'Old', normalizedName: 'old', mergedIntoExerciseId: 'canonical' }, { id: 'canonical', name: 'Example', normalizedName: 'example' }],
+    exercises: [{ id: 'old', name: 'Old', normalizedName: 'old', mergedIntoExerciseId: 'canonical', metricMode: 'reps' }, { id: 'canonical', name: 'Example', normalizedName: 'example', metricMode: 'reps' }],
     variants: [{ id: 'variant', exerciseId: 'old', name: 'Neutral grip' }],
     tracks: [{ id: 'track', exerciseId: 'old', variantId: 'variant', displayName: 'Example track', trackType: 'strength', trackingMode: 'weightedReps', warmupSetsDefault: 2, workingSetsDefault: 3, repMin: 5, repMax: 8, rirTargetMin: 0, restSecondsDefault: 180, weightJumpDefault: 0, schemeJson: '{"load":100}' }],
     items: [{ id: 'second', templateId: 'scheduled', trackId: 'track', orderIndex: 1, workingSetsOverride: 0, repMinOverride: 0, notes: 'Optional | "quoted"\nDo not infer 50 lb', groupId: 'g', groupType: 'superset', groupOrder: 0, inGroupOrder: 1, schemeOverrideJson: '{"rir":4}' }, { id: 'first', templateId: 'scheduled', trackId: 'missing', orderIndex: 0 }, { id: 'other', templateId: 'unscheduled', trackId: 'track', orderIndex: 0, workingSetsOverride: 5 }],
@@ -28,14 +28,17 @@ test('all active templates, folder/order/group/variant context, defaults and zer
   const item = scheduled.items[1];
   expect(item).toMatchObject({ trackId: 'track', sourceExerciseId: 'old', canonicalExerciseId: 'canonical', variant: { resolvedId: 'variant', name: 'Neutral grip' }, group: { id: 'g', type: 'superset', order: 0, withinGroupOrder: 1 } });
   expect(item.defaults).toMatchObject({ workingSets: 3, rirMin: 0, rirMax: null, restSeconds: 180, weightJump: 0 });
-  expect(item.overrides).toEqual({ warmupSets: null, workingSets: 0, repMin: 0, repMax: null });
-  expect(item.execution).toEqual({ warmupSets: 2, workingSets: 0, repMin: 0, repMax: 8 });
+  expect(item.overrides).toMatchObject({ warmupSets: null, workingSets: 0, repMin: 0, repMax: null, rirMin: null, restSeconds: null, startingLoad: null });
+  expect(item.execution).toMatchObject({ warmupSets: 2, workingSets: 0, repMin: 0, repMax: 8, restSeconds: 180 });
+  expect(item.resolvedPrescription.workingSets).toEqual({ status: 'value', value: 0, source: 'template_override' });
+  expect(item.resolvedPrescription.rirMin).toEqual({ status: 'value', value: 0, source: 'track_default' });
+  expect(item.resolvedPrescription.rirMax).toEqual({ status: 'unspecified', source: 'none' });
   expect(result.templates[1].items[0].execution?.workingSets).toBe(5);
   expect(item.opaqueScheme).toEqual({ track: '{"load":100}', template: '{"rir":4}' });
   const output = formatPlannedWorkoutTemplates(result).join('\n');
   const decoded = output.split('\n').filter(line => line.startsWith('Item ')).map(line => JSON.parse(line.slice(5)));
   expect(decoded[1].notes).toBe(source.items[0].notes);
-  expect(output).toContain('starts at 120 seconds');
+  expect(output).toContain('120-second behavior default');
   expect(output).toContain('not completed work');
   expect(JSON.stringify(source)).toBe(before);
   expect(buildPlannedWorkoutTemplates(JSON.parse(before))).toEqual(result);
@@ -49,16 +52,18 @@ test('missing IDs, cycles, duplicate names, variant conflicts and repeated track
   source.items.push({ id: 'repeat', templateId: 'scheduled', trackId: 'track', orderIndex: 2 }, { id: 'cycle-item', templateId: 'scheduled', trackId: 'other-track', orderIndex: 3 });
   const items = buildPlannedWorkoutTemplates(source).templates[0].items;
   expect(items[0]).toMatchObject({ trackId: 'missing', execution: null, canonicalExerciseId: null, issues: ['missing_track'] });
-  expect(items[1].issues).toEqual(expect.arrayContaining(['ambiguous_exercise_name_exact_id_retained', 'ambiguous_track_name_exact_id_retained', 'variant_exercise_mismatch', 'repeated_track_execution_not_occurrence_disambiguated']));
-  expect(items[1].execution).toBeNull();
+  expect(items[1].issues).toEqual(expect.arrayContaining(['ambiguous_exercise_name_exact_id_retained', 'ambiguous_track_name_exact_id_retained', 'variant_exercise_mismatch']));
+  expect(items[1].execution).toMatchObject({ workingSets: 0, repMin: 0 });
   expect(items[2].id).toBe('repeat');
+  expect(items[2].execution).toMatchObject({ workingSets: 3, repMin: 5 });
   expect(items[3].canonicalExerciseId).toBeNull();
   expect(items[3].issues).toContain('unresolved_or_cyclic_exercise_reference');
   source.tracks[0].variantId = 'absent';
   expect(buildPlannedWorkoutTemplates(source).templates[0].items[1].issues).toContain('unresolved_or_cyclic_variant_reference');
   source.items[0].restSecondsOverride = 15;
   const unsupported = buildPlannedWorkoutTemplates(source).templates[0].items[1];
-  expect(unsupported.unsupportedOverrides).toEqual({ restSecondsOverride: 15 });
+  expect(unsupported.unsupportedOverrides).toEqual({});
+  expect(unsupported.resolvedPrescription.restSeconds).toEqual({ status: 'value', value: 15, source: 'template_override' });
   expect(unsupported.defaults.restSeconds).toBe(180);
 });
 

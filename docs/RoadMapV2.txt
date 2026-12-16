@@ -286,10 +286,13 @@ See i7-current-acceptance-ledger.txt for acceptance and rollback compatibility.
 
 I.8.A.4 - Mesocycle Planning and Coach Export Integration (High Risk initiative)
 Recommended sequence: a) existing planned-template export; b) prescription execution
-and snapshots; c) versioned eight-week contract and read-only import preview;
-d) atomic import, duplicate prevention, revisions, undo and backup/restore;
-e) revision-aware planned-versus-completed evidence. Only I.8.A.4a is currently
-authorized for implementation. Later subslices require separate scope acceptance.
+and snapshots; c) versioned mesocycle interchange and read-only import preview;
+d) atomic plan persistence, revisions, lifecycle, schedule/Gym integration and
+backup/restore; e) factual planned-versus-completed evidence and Coach Export.
+These subslices form one integrated capability and may be delivered through one
+feature branch/PR with recoverable implementation checkpoints. I.8.A.4a is
+released; 4b and 4c-e are continuing on PR #365. Merge and production deployment
+still require explicit authorization.
 
 I.8.A.4a - Planned Workout Templates in Coach Export (High Risk, read-only)
 Implemented locally for review through the shared Metrics/State/Report/formatter.
@@ -312,3 +315,14 @@ physical discrepancy was not reproduced; its original cause remains unverified.
 The Templates UI has no supported template-override editor, so override-edit freshness
 remains untested and outside this slice. The original physical discrepancy remains
 unresolved and was accepted as a release limitation.
+I.8.A.4b - Structured Training Prescriptions and Frozen Session Targets (High Risk)
+  Implemented on the continuing PR #365 branch. Reuses existing Track/TemplateItem
+  fields and stores per-occurrence SessionItem snapshots and adjustments. Template
+  launch writes the session, snapshots, and pending sets atomically. Resumption uses
+  the frozen snapshot; legacy sessions are never backfilled. Backup/restore is covered.
+I.8.A.4c-e - Integrated Mesocycle Management (High Risk)
+  Implementation and integrated automated acceptance are complete on PR #365. Adds a versioned interchange
+  contract, read-only validation/preview, transactional plan/revision/schedule storage,
+  lifecycle and Gym execution links, factual comparisons, and scoped Coach Export
+  context. Preview acceptance passed in Chromium and iPhone WebKit emulation. Awaiting one integrated review; merge and production still require explicit authorization.
+  See i8a4c-e-integrated-mesocycle-management.md for consolidated decisions and evidence.

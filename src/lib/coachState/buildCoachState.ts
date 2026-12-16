@@ -194,6 +194,7 @@ export function buildCoachStateFromExportMetrics(metrics: CoachExportMetrics | n
     },
     programmingContext: source.programmingContext,
     plannedWorkoutTemplates: source.plannedWorkoutTemplates,
+    mesocyclePlanning: source.mesocyclePlanning,
     recentExerciseProgression: source.recentExerciseProgression ?? [],
     strengthGoalProgress: source.strengthGoalProgress ?? [],
     cardioProgression: source.cardioProgression,

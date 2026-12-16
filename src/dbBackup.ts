@@ -25,7 +25,7 @@ type BackupPayload = {
 };
 
 const BACKUP_APP_NAME = "WorkOut App";
-const BACKUP_VERSION = 2;
+const BACKUP_VERSION = 3;
 
 // Keep this aligned with your real Dexie DB name from db.ts
 const DB_NAME = "workout_mvp_db";
@@ -37,8 +37,13 @@ const PREFERRED_RESTORE_ORDER = [
   "exerciseVariants",
   "tracks",
   "templates",
+  "mesocycles",
+  "mesocycleRevisions",
+  "mesocycleWorkoutDefinitions",
   "templateItems",
   "sessions",
+  "mesocycleOccurrences",
+  "sessionItems",
   "sets",
   "walks",
   "trackPrs",
@@ -106,6 +111,18 @@ function validateBackupPayload(payload: any): asserts payload is BackupPayload {
   if (!hasAnyCoreTable) {
     throw new Error("Backup JSON does not contain expected core tables.");
   }
+  const planningTables = ["mesocycles", "mesocycleRevisions", "mesocycleWorkoutDefinitions", "mesocycleOccurrences"];
+  const hasPlanningData = planningTables.some(name => Object.prototype.hasOwnProperty.call(payload.tables, name));
+  if (hasPlanningData && planningTables.some(name => !Array.isArray(payload.tables[name]))) throw new Error("Backup contains an incomplete mesocycle table set.");
+  if (hasPlanningData) {
+    const plans = payload.tables.mesocycles as any[], revisions = payload.tables.mesocycleRevisions as any[];
+    const definitions = payload.tables.mesocycleWorkoutDefinitions as any[], occurrences = payload.tables.mesocycleOccurrences as any[];
+    const planIds = new Set(plans.map(row => row.id)), revisionIds = new Set(revisions.map(row => row.id)), definitionIds = new Set(definitions.map(row => row.id)), occurrenceIds = new Set(occurrences.map(row => row.id));
+    if (planIds.size !== plans.length || revisionIds.size !== revisions.length || definitionIds.size !== definitions.length || occurrenceIds.size !== occurrences.length) throw new Error("Backup contains duplicate mesocycle identities.");
+    if (plans.some(row => !revisionIds.has(row.currentRevisionId)) || revisions.some(row => !planIds.has(row.mesocycleId)) || definitions.some(row => !revisionIds.has(row.revisionId)) || occurrences.some(row => !planIds.has(row.mesocycleId) || !revisionIds.has(row.revisionId) || !definitionIds.has(row.workoutDefinitionId))) throw new Error("Backup contains broken mesocycle relationships.");
+    const occurrenceById = new Map(occurrences.map(row => [row.id, row]));
+    if ((payload.tables.sessions ?? []).some((row: any) => row.plannedOccurrenceId && (!occurrenceById.has(row.plannedOccurrenceId) || occurrenceById.get(row.plannedOccurrenceId)?.sessionId !== row.id))) throw new Error("Backup contains a session without its matching planned occurrence link.");
+  }
   // Validate before clearing any table. Old backups without these optional fields
   // remain untouched; malformed new metadata is rejected, never repaired.
   assertTrainingIntentRecords({
@@ -130,10 +147,9 @@ function buildRestoreOrder(payloadTableNames: string[]): string[] {
 
 export async function backupDbToDownload() {
   const tables: Record<string, any[]> = {};
-
-  for (const t of db.tables) {
-    tables[t.name] = await (t as any).toArray();
-  }
+  await db.transaction("r", db.tables, async () => {
+    for (const t of db.tables) tables[t.name] = await (t as any).toArray();
+  });
 
   const payload: BackupPayload = {
     meta: {

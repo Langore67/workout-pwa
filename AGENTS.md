@@ -68,6 +68,24 @@ material data-integrity consequences.
 
 ## Lean PR and deployment workflow
 
+## Capability-based delivery
+
+- A functional capability may span multiple roadmap slices. Slices are
+  implementation checkpoints and do not require separate PRs, release reviews,
+  or production deployments unless the user or material risk requires them.
+- Commit and push at logical, recoverable boundaries while continuing the
+  authorized capability. Do not stop for approval at each internal checkpoint.
+- Run focused regressions throughout development. Perform integrated automated
+  acceptance once the capability is complete, and reuse accepted verification for
+  behavior that did not change.
+- Reserve physical-device acceptance for behavior that browser automation cannot
+  adequately establish; prefer isolated Cloudflare Preview contexts.
+- Avoid duplicate reports, repeated tests, and redundant approval gates. Keep the
+  final review and explicit merge/production authorization intact.
+- For High Risk work, preserve historical data and privacy, validate migrations,
+  transaction rollback and backup compatibility, and document the minimum safe
+  rollback build where schemas or persisted contracts change.
+
 After implementation acceptance, within the user's authorized scope:
 
 1. Review the exact intended files for privacy, portability and whitespace.

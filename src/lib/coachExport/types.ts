@@ -276,6 +276,7 @@ export type CoachProgrammingContext = {
 
 export type CoachExportMetrics = {
   plannedWorkoutTemplates?: import('./plannedWorkoutTemplates').PlannedWorkoutTemplates;
+  mesocyclePlanning?: import('./mesocyclePlanning').MesocycleCoachEvidence;
   structuredTrainingEvidence?: import('./structuredTrainingEvidence').StructuredTrainingEvidence;
   trainingExposureEvidence?: import('../../domain/training/trainingExposureEvidence').TrainingExposureEvidence;
   generatedAt: number;

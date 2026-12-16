@@ -14,9 +14,10 @@ import { formatParsedSetPreview } from '../domain/import/legacyWorkoutImport';
 import { ActivityFormattingHelp } from '../components/ActivityFormattingHelp';
 import { readableActivityDuration, readableObservedTime } from '../lib/activityImportPresentation';
 import { canonicalCardioEvidence } from '../lib/cardio/cardioEvidence';
+import { mesocycleFormattingInstructions } from '../domain/mesocycle/contract';
 import './ImportActivityPage.css';
 
-const formatNames = { v2: 'V2 strength workout', v1: 'V1 workout / mixed session', legacy: 'Legacy workout', 'cardio-v1': 'Dedicated cardio (V1)' };
+const formatNames = { v2: 'V2 strength workout', v1: 'V1 workout / mixed session', legacy: 'Legacy workout', 'cardio-v1': 'Dedicated cardio (V1)', mesocycle: 'IronForge mesocycle plan' };
 type EstimateInput = { source: string; basis: string; enabled?: boolean };
 
 function CardioReview({ review }: { review: CardioImportReview }) {
@@ -86,6 +87,7 @@ export default function ImportActivityPage() {
   const catalog = useLiveQuery(async () => ({ exercises: await db.exercises.toArray(), tracks: await db.tracks.toArray() }), []);
   const [text, setText] = useState('');
   const [bindings, setBindings] = useState<V2Binding[]>([]);
+  const [mesocycleExerciseChoices, setMesocycleExerciseChoices] = useState<Record<string, string>>({});
   const [selected, setSelected] = useState<Record<string, string>>({});
   const [aliases, setAliases] = useState<Record<string, boolean>>({});
   const [namespace, setNamespace] = useState('');
@@ -114,6 +116,7 @@ export default function ImportActivityPage() {
   } as CardioEstimate));
   const options: ActivityImportOptions = {
     ...(v2Workout && bindings.length === v2Workout.exercises.length && bindings.every(b => b.exerciseId && b.trackId) ? { bindings } : {}),
+    mesocycleExerciseChoices,
     selectedExistingByName: Object.fromEntries(Object.entries(selected).filter(([, id]) => id)), rememberAliasByName: aliases,
     ...(detection.format === 'cardio-v1' ? { cardioEvidence: { ...(namespace ? { identityNamespace: namespace } : {}), ...(estimates.length ? { estimates } : {}) } } : {}),
   };
@@ -126,6 +129,7 @@ export default function ImportActivityPage() {
   function clear() {
     // Invalidate in-flight read-only preparation before clearing every input/decision.
     invalidate(); setPrepared(undefined); setBusy(undefined); setText(''); setBindings([]);
+    setMesocycleExerciseChoices({});
     setSelected({}); setAliases({}); setNamespace(''); setEstimateInputs({});
     setDuplicateIds([]); setSeparateExercises(false); setRefresh(0);
   }
@@ -164,6 +168,7 @@ export default function ImportActivityPage() {
     importing.current = true; setBusy('import'); setError('');
     try {
       const result = await commitActivityImport(active, { confirmed: true, preparationId: active.id, acknowledgedDuplicateSessionIds: duplicateIds, acceptPossibleExerciseDuplicates: separateExercises });
+      if (!('sessionId' in result)) { nav('/mesocycles'); return; }
       if (preview?.kind === 'v2' && 'prEvaluation' in result) {
         const session = await db.sessions.get(result.sessionId);
         if (!session?.endedAt) throw Error('Imported activity is unavailable. Check History before retrying.');
@@ -182,10 +187,15 @@ export default function ImportActivityPage() {
     <h2>Import Activity</h2>
     <p className="muted">Paste one confirmed completed workout or cardio activity. Review the detected format and recorded results before saving. Do not import work already logged in Gym.</p>
     <ActivityFormattingHelp />
+    <details aria-label="Mesocycle formatting assistance"><summary>Mesocycle plan formatting assistance</summary>
+      <p className="muted">Use a separate versioned planning document. This plan import creates a draft and never creates completed workouts or changes track defaults.</p>
+      <pre style={{ whiteSpace: 'pre-wrap' }}>{mesocycleFormattingInstructions}</pre>
+      <button type="button" className="btn" onClick={() => void navigator.clipboard?.writeText(mesocycleFormattingInstructions)}>Copy mesocycle instructions</button>
+    </details>
     <fieldset disabled={busy === 'import'}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}><span>Completed activity</span><button type="button" className="btn" onClick={clear}>Clear</button></div>
       <label><textarea aria-label="Completed activity" rows={5} value={text} onChange={e => {
-        invalidate(); setBindings([]); setSelected({}); setAliases({}); setNamespace(''); setEstimateInputs({}); setText(e.target.value);
+        invalidate(); setBindings([]); setMesocycleExerciseChoices({}); setSelected({}); setAliases({}); setNamespace(''); setEstimateInputs({}); setText(e.target.value);
       }} /></label>
       {text.trim() && <p role="status">Detected format: <strong>{detection.format ? formatNames[detection.format] : 'Unrecognized / ambiguous'}</strong>{busy === 'preview' ? ' · Preparing review…' : ''}</p>}
       {detection.format === 'cardio-v1' && <details><summary>Additional cardio source evidence</summary>
@@ -203,6 +213,26 @@ export default function ImportActivityPage() {
       {preview && <section aria-label="Activity preview">
         <h3>Read-only preview</h3><p className="muted">Nothing has been saved.</p>
         {preview.kind === 'cardio-v1' && <CardioReview review={preview.review} />}
+        {preview.kind === 'mesocycle' && <section aria-label="Mesocycle import preview">
+          <h3>{preview.document.mesocycle.name}</h3>
+          <p>{preview.document.mesocycle.startDate} – {preview.document.mesocycle.endDate} · {preview.document.weeks.length} weeks · Revision {preview.document.mesocycle.revision.number}</p>
+          <p><strong>Objective:</strong> {preview.document.mesocycle.objective || 'Not supplied'}</p>
+          <p>{preview.document.workoutDefinitions.length} workout definitions · {preview.document.scheduledOccurrences.length} scheduled workouts · {preview.document.workoutDefinitions.reduce((n, row) => n + row.exerciseOccurrences.length, 0)} exercise occurrences</p>
+          {preview.duplicate && <p role="alert">This content is already imported.</p>}{preview.conflict && <p role="alert">{preview.conflict}</p>}
+          {preview.issues.filter(issue => issue.code === 'ambiguous_exercise' && issue.candidates?.length).map(issue => <label key={issue.path}>Resolve {issue.message}<select aria-label={`Resolve exercise occurrence ${issue.path}`} value={mesocycleExerciseChoices[issue.path!] ?? ''} onChange={event => { invalidate(); setMesocycleExerciseChoices(current => ({ ...current, [issue.path!]: event.target.value })); }}><option value="">Choose canonical exercise</option>{issue.candidates!.map(candidate => <option key={candidate.id} value={candidate.id}>{candidate.name} · {candidate.id}</option>)}</select></label>)}
+          {preview.document.weeks.map(week => <article key={week.number} className="card">
+            <h4>Week {week.number}{week.type === 'recovery' ? ' · Recovery' : ''}</h4><p>{week.startDate} – {week.endDate}</p>
+            {preview.document.scheduledOccurrences.filter(row => row.weekNumber === week.number).sort((a,b) => a.date.localeCompare(b.date) || a.orderIndex-b.orderIndex).map(row => {
+              const def = preview.document.workoutDefinitions.find(item => item.id === row.workoutDefinitionId)!;
+              return <div key={row.id}><strong>{row.date} · {def.name}</strong><ol>{def.exerciseOccurrences.slice().sort((a,b) => a.orderIndex-b.orderIndex).map(item => {
+                const resolved = preview.resolvedPrescriptions.find(value => value?.scheduledOccurrenceId === row.id && value.exerciseOccurrenceId === item.id);
+                return <li key={item.id}>Exercise {item.exerciseId} · Track {item.trackId} · {item.selection ?? 'required'}{item.notes ? ` · ${item.notes}` : ''}{resolved && <div className="muted">Effective targets: {Object.entries(resolved.prescription).filter(([key]) => key !== 'issues').map(([key,value]) => { const row = value as any; return `${key}: ${row.status === 'value' ? `${typeof row.value === 'object' ? `${row.value.value} ${row.value.unit}` : row.value} (${row.source})` : row.status};` }).join(' · ')}</div>}</li>;
+              })}</ol></div>;
+            })}
+          </article>)}
+          {preview.document.mesocycle.programmingNotes?.map((note,index) => <p key={index}>{note}</p>)}
+          <p className="muted">Preview is read-only. Import creates a draft. Exercise identities and track defaults are not modified.</p>
+        </section>}
         {preview.kind === 'v2' && preview.bound && <V2WorkoutReview active={preview.bound} catalog={catalog} />}
         {(preview.kind === 'v1' || preview.kind === 'legacy') && <>
           <h4>{preview.parsed.programDay}</h4><p>{preview.parsed.date} · {preview.review.setCount} completed sets</p>
@@ -223,8 +253,8 @@ export default function ImportActivityPage() {
           {!!unresolved.length && <label className="check"><input type="checkbox" checked={separateExercises} onChange={e => { setConfirmed(false); setSeparateExercises(e.target.checked); }} />I reviewed possible exercise matches and want separate exercises for unresolved names.</label>}
         </>}
         {!!duplicates.length && <div><h4>Duplicate review</h4>{duplicates.map(d => <DuplicateActivityReview key={d.id} id={d.id} blocked={duplicates.some(row => row.blocked)} message={d.text} diagnostics={d.diagnostics} checked={duplicateIds.includes(d.id)} onChange={checked => { setConfirmed(false); setDuplicateIds(ids => checked ? [...ids, d.id] : ids.filter(id => id !== d.id)); }} />)}</div>}
-        {active?.canCommit && <><label className="check"><input type="checkbox" checked={confirmed} disabled={!decisionsComplete || !!busy} onChange={e => setConfirmed(e.target.checked)} />I confirm the detected format, bindings where required, and completed activity preview.</label>
-          <button className="btn primary" disabled={!confirmed || !decisionsComplete || !!busy} onClick={() => void commit()}>{busy === 'import' ? 'Importing…' : 'Import activity'}</button></>}
+        {active?.canCommit && <><label className="check"><input type="checkbox" checked={confirmed} disabled={!decisionsComplete || !!busy} onChange={e => setConfirmed(e.target.checked)} />{preview?.kind === 'mesocycle' ? 'I confirm the reviewed plan, calendar, exercise bindings and prescriptions.' : 'I confirm the detected format, bindings where required, and completed activity preview.'}</label>
+          <button className="btn primary" disabled={!confirmed || !decisionsComplete || !!busy} onClick={() => void commit()}>{busy === 'import' ? 'Importing…' : preview?.kind === 'mesocycle' ? 'Import draft mesocycle' : 'Import activity'}</button></>}
       </section>}
       {text.trim() && <button className="btn" disabled={!!busy} onClick={() => { invalidate(); setRefresh(value => value + 1); }}>Prepare again</button>}
     </fieldset>

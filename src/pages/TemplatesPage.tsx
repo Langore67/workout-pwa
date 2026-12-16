@@ -28,6 +28,7 @@ import { useLiveQuery } from "dexie-react-hooks";
 import { useNavigate } from "react-router-dom";
 import { db } from "../db";
 import type { Template, TemplateItem, Track, Exercise, Folder, TrackType, TrackingMode } from "../db";
+import { isPrescriptionMeasurementCompatible, resolveTrainingPrescription, validatePrescriptionValue, type PrescriptionNumberKey } from "../domain/trainingPrescription";
 import { uuid } from "../utils";
 import { Page, Section } from "../components/Page.tsx";
 import { ActionMenu, MenuIcons, MenuItem } from "../components/ActionMenu";
@@ -553,9 +554,6 @@ export default function TemplatesPage() {
 
   async function addExerciseToTemplate(templateId: string, trackId: string) {
     const now = Date.now();
-
-    const already = (templateItems ?? []).some((it) => it.templateId === templateId && it.trackId === trackId);
-    if (already) return;
 
     const existing = itemsByTemplate.get(templateId) ?? [];
     const maxOrder = existing.length ? Math.max(...existing.map((x) => x.orderIndex)) : 0;
@@ -1270,17 +1268,15 @@ export default function TemplatesPage() {
                               orderIndex: {it.orderIndex}
                             </div>
                           </div>
-
-                          <button
-                            className="btn danger small"
-                            onClick={async () => {
+                          <div className="row" style={{ gap: 6, flexWrap: "wrap", justifyContent: "flex-end" }}>
+                            {tr ? <button className="btn small" type="button" onClick={() => addExerciseToTemplate(editingTemplate.id, tr.id)}>Add another occurrence</button> : null}
+                            <button className="btn danger small" onClick={async () => {
                               const ok = window.confirm(`Remove "${tr?.displayName ?? "this exercise"}" from template?`);
                               if (!ok) return;
                               await removeExerciseFromTemplate(it.id);
-                            }}
-                          >
-                            Remove
-                          </button>
+                            }}>Remove</button>
+                          </div>
+                          {tr ? <TemplateItemPrescriptionEditor item={it} track={tr} exercise={exercises?.find(ex => ex.id === tr.exerciseId)} /> : null}
                         </div>
                       );
                     })}
@@ -1304,5 +1300,116 @@ export default function TemplatesPage() {
       ) : null}
     </Page>
   );
+}
+
+type PrescriptionOverrideProp = keyof Pick<TemplateItem,
+  | "warmupSetsOverride" | "workingSetsOverride" | "repMinOverride" | "repMaxOverride"
+  | "rirMinOverride" | "rirMaxOverride" | "restSecondsOverride" | "startingLoadOverride"
+  | "durationSecondsMinOverride" | "durationSecondsMaxOverride" | "distanceMinOverride" | "distanceMaxOverride"
+>;
+
+const PRESCRIPTION_FIELDS: Array<{ prop: PrescriptionOverrideProp; key: PrescriptionNumberKey; label: string; step: number }> = [
+  { prop: "warmupSetsOverride", key: "warmupSets", label: "Warm-up sets", step: 1 },
+  { prop: "workingSetsOverride", key: "workingSets", label: "Working sets", step: 1 },
+  { prop: "repMinOverride", key: "repMin", label: "Repetition minimum", step: 1 },
+  { prop: "repMaxOverride", key: "repMax", label: "Repetition maximum", step: 1 },
+  { prop: "rirMinOverride", key: "rirMin", label: "RIR minimum", step: 0.5 },
+  { prop: "rirMaxOverride", key: "rirMax", label: "RIR maximum", step: 0.5 },
+  { prop: "restSecondsOverride", key: "restSeconds", label: "Rest target (seconds)", step: 1 },
+  { prop: "startingLoadOverride", key: "startingLoad", label: "Starting-load target", step: 0.5 },
+  { prop: "durationSecondsMinOverride", key: "durationSecondsMin", label: "Duration minimum (seconds)", step: 1 },
+  { prop: "durationSecondsMaxOverride", key: "durationSecondsMax", label: "Duration maximum (seconds)", step: 1 },
+  { prop: "distanceMinOverride", key: "distanceMin", label: "Distance minimum", step: 0.1 },
+  { prop: "distanceMaxOverride", key: "distanceMax", label: "Distance maximum", step: 0.1 },
+];
+
+function TemplateItemPrescriptionEditor({ item, track, exercise }: { item: TemplateItem; track: Track; exercise?: Exercise }) {
+  const metricMode = exercise?.metricMode ?? (track.trackingMode === "timeSeconds" ? "time" : "reps");
+  const [draft, setDraft] = useState<Record<string, { state: "default" | "unknown" | "value"; value: string }>>({});
+  const [loadUnit, setLoadUnit] = useState<"default" | "unknown" | "lb" | "kg">("default");
+  const [distanceUnit, setDistanceUnit] = useState<"default" | "unknown" | "m" | "km" | "mi" | "steps">("default");
+  const [message, setMessage] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    const next: typeof draft = {};
+    for (const field of PRESCRIPTION_FIELDS) {
+      const value = item[field.prop] as number | null | undefined;
+      next[field.prop] = { state: value === undefined ? "default" : value === null ? "unknown" : "value", value: typeof value === "number" ? String(value) : "" };
+    }
+    setDraft(next);
+    const lu = item.startingLoadUnitOverride;
+    setLoadUnit(lu === undefined ? "default" : lu === null ? "unknown" : lu);
+    const du = item.distanceUnitOverride;
+    setDistanceUnit(du === undefined ? "default" : du === null ? "unknown" : du);
+    setMessage("");
+  }, [item]);
+
+  const visibleFields = PRESCRIPTION_FIELDS.filter(field => isPrescriptionMeasurementCompatible(track, metricMode, field.key));
+  const setField = (prop: string, patch: Partial<{ state: "default" | "unknown" | "value"; value: string }>) =>
+    setDraft(current => ({ ...current, [prop]: { ...(current[prop] ?? { state: "default", value: "" }), ...patch } }));
+
+  async function save() {
+    const changes: Record<string, number | null | undefined> = {};
+    for (const field of visibleFields) {
+      const value = draft[field.prop] ?? { state: "default" as const, value: "" };
+      if (value.state === "default") changes[field.prop] = undefined;
+      else if (value.state === "unknown") changes[field.prop] = null;
+      else {
+        const number = Number(value.value);
+        const error = validatePrescriptionValue(field.key, number, track, metricMode);
+        if (error) { setMessage(`${field.label}: ${error}`); return; }
+        changes[field.prop] = number;
+      }
+    }
+    const unitPatch: Record<string, string | null | undefined> = {
+      startingLoadUnitOverride: loadUnit === "default" ? undefined : loadUnit === "unknown" ? null : loadUnit,
+      distanceUnitOverride: distanceUnit === "default" ? undefined : distanceUnit === "unknown" ? null : distanceUnit,
+    };
+    const next = { ...item, ...changes, ...unitPatch } as TemplateItem;
+    const resolved = resolveTrainingPrescription(next, track, metricMode);
+    const ranges = [[resolved.repMin, resolved.repMax, "Repetition"], [resolved.rirMin, resolved.rirMax, "RIR"], [resolved.durationSecondsMin, resolved.durationSecondsMax, "Duration"], [resolved.distanceMin, resolved.distanceMax, "Distance"]] as const;
+    for (const [minimum, maximum, label] of ranges) {
+      if (minimum.status === "value" && maximum.status === "value" && minimum.value > maximum.value) { setMessage(`${label} minimum cannot exceed its maximum.`); return; }
+    }
+    if (draft.startingLoadOverride?.state === "value" && loadUnit === "unknown") { setMessage("Starting load requires an explicit lb or kg unit."); return; }
+    setBusy(true); setMessage("");
+    try {
+      await db.templateItems.update(item.id, { ...changes, ...unitPatch } as any);
+      setMessage("Prescription saved.");
+    } catch (error) { setMessage(error instanceof Error ? error.message : "Could not save prescription."); }
+    finally { setBusy(false); }
+  }
+
+  return <details style={{ flexBasis: "100%", marginTop: 8 }}>
+    <summary>Structured prescription</summary>
+    <p className="muted" style={{ margin: "8px 0" }}>Use track default, explicit unknown, or a template override. Zero remains an explicit target. Notes stay coaching context.</p>
+    <div style={{ display: "grid", gap: 6 }}>
+      {visibleFields.map(field => {
+        const current = draft[field.prop] ?? { state: "default" as const, value: "" };
+        return <div key={field.prop} className="row" style={{ gap: 6, alignItems: "center" }}>
+          <label style={{ flex: 1, minWidth: 140 }}>{field.label}</label>
+          <select aria-label={`${field.label} source`} className="input" value={current.state} disabled={busy} style={{ maxWidth: 145 }} onChange={event => setField(field.prop, { state: event.target.value as any })}>
+            <option value="default">Track default</option><option value="unknown">Unknown</option><option value="value">Override</option>
+          </select>
+          {current.state === "value" ? <input aria-label={field.label} className="input" type="number" min="0" step={field.step} value={current.value} disabled={busy} style={{ maxWidth: 112 }} onChange={event => setField(field.prop, { value: event.target.value })} /> : null}
+        </div>;
+      })}
+      {visibleFields.some(field => field.key === "startingLoad") ? <label className="row" style={{ gap: 8 }}>Starting-load unit
+        <select aria-label="Starting-load unit override" className="input" value={loadUnit} disabled={busy} onChange={event => setLoadUnit(event.target.value as typeof loadUnit)}>
+          <option value="default">Track unit</option><option value="unknown">Unknown</option><option value="lb">lb</option><option value="kg">kg</option>
+        </select>
+      </label> : null}
+      {visibleFields.some(field => field.key === "distanceMin") ? <label className="row" style={{ gap: 8 }}>Distance unit
+        <select aria-label="Distance unit override" className="input" value={distanceUnit} disabled={busy} onChange={event => setDistanceUnit(event.target.value as typeof distanceUnit)}>
+          <option value="default">Track unit</option><option value="unknown">Unknown</option><option value="m">m</option><option value="km">km</option><option value="mi">mi</option><option value="steps">steps</option>
+        </select>
+      </label> : null}
+      <div className="row" style={{ gap: 8 }}>
+        <button className="btn small primary" type="button" disabled={busy} onClick={() => void save()}>Save prescription</button>
+        {message ? <span role="status" className="muted">{message}</span> : null}
+      </div>
+    </div>
+  </details>;
 }
 
