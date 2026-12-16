@@ -85,10 +85,14 @@ export async function finalizeSession(
 
   // Load session items for exercise count
   const sessionItems = await db.sessionItems.where("sessionId").equals(sessionId).toArray();
+  const sessionSets = await db.sets.where("sessionId").equals(sessionId).toArray();
+  const completedRemovedOccurrences = new Set(sessionSets
+    .filter(set => !!set.completedAt && !!set.sessionItemId)
+    .map(set => set.sessionItemId!));
   const exerciseCount =
     sessionItems.length > 0
-      ? sessionItems.length
-      : (await db.sets.where("sessionId").equals(sessionId).toArray()).reduce((acc, s) => {
+      ? sessionItems.filter(item => !item.removedAt || completedRemovedOccurrences.has(item.id)).length
+      : sessionSets.reduce((acc, s) => {
           acc.add(s.trackId);
           return acc;
         }, new Set<string>()).size;

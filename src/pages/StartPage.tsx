@@ -42,6 +42,7 @@ import { useLiveQuery } from "dexie-react-hooks";
 import { useNavigate } from "react-router-dom";
 import { db, Template, TemplateItem, Track, Folder, Session } from "../db";
 import { uuid } from "../utils";
+import { createTemplateWorkout } from "../domain/startTemplateWorkout";
 import { Page, Section } from "../components/Page.tsx";
 import { ActionMenu, MenuIcons, MenuItem } from "../components/ActionMenu";
 import { BodyCard } from "../components/coachDashboard/BodyCard";
@@ -711,68 +712,14 @@ export default function StartPage() {
   }
 
   async function startFromTemplate(t: Template) {
-    const sessionId = uuid();
-    const now = Date.now();
-
-    await db.transaction("rw", db.sessions, db.templates, db.templateItems, db.tracks, db.sets, async () => {
-      await db.sessions.add({
-        id: sessionId,
-        templateId: t.id,
-        templateName: t.name,
-        startedAt: now,
-      } as any);
-
-      const items = await db.templateItems.where("templateId").equals(t.id).sortBy("orderIndex");
-      if (!items.length) return;
-
-      const trackIds = items.map((i) => i.trackId);
-      const trs = await db.tracks.where("id").anyOf(trackIds).toArray();
-      const tmap = new Map(trs.map((x) => [x.id, x] as const));
-
-      let tick = 0;
-      const setRows: any[] = [];
-
-      for (const it of items) {
-        const tr = tmap.get(it.trackId);
-        if (!tr) continue;
-
-        const warmups =
-          typeof (it as any).warmupSetsOverride === "number"
-            ? (it as any).warmupSetsOverride
-            : (tr as any).warmupSetsDefault ?? 0;
-
-        const workings =
-          typeof (it as any).workingSetsOverride === "number"
-            ? (it as any).workingSetsOverride
-            : (tr as any).workingSetsDefault ?? 0;
-
-        for (let i = 0; i < Math.max(0, warmups); i++) {
-          setRows.push({
-            id: uuid(),
-            sessionId,
-            trackId: tr.id,
-            setType: "warmup",
-            createdAt: now + tick++,
-          });
-        }
-
-        for (let i = 0; i < Math.max(0, workings); i++) {
-          setRows.push({
-            id: uuid(),
-            sessionId,
-            trackId: tr.id,
-            setType: "working",
-            createdAt: now + tick++,
-          });
-        }
-      }
-
-      if (setRows.length) await db.sets.bulkAdd(setRows as any);
-    });
-
-    dispatchCoachDashboardRefresh("workout:add");
-    closeModal();
-    navigate(`/gym/${sessionId}`);
+    try {
+      const { sessionId } = await createTemplateWorkout(t.id);
+      dispatchCoachDashboardRefresh("workout:add");
+      closeModal();
+      navigate(`/gym/${sessionId}`);
+    } catch (error) {
+      window.alert(error instanceof Error ? error.message : "Could not start this template workout.");
+    }
   }
 
   /* --------------------------------------------------------------------------

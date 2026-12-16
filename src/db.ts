@@ -202,6 +202,14 @@ export interface Track {
   restSecondsDefault: number;
   rirTargetMin?: number;
   rirTargetMax?: number;
+  /** Optional structured defaults added in I.8.A.4b; omitted legacy fields stay unknown. */
+  startingLoadDefault?: number | null;
+  startingLoadUnitDefault?: "lb" | "kg" | null;
+  durationSecondsMinDefault?: number | null;
+  durationSecondsMaxDefault?: number | null;
+  distanceMinDefault?: number | null;
+  distanceMaxDefault?: number | null;
+  distanceUnitDefault?: "m" | "km" | "mi" | "steps" | null;
   weightJumpDefault: number;
 
   schemeJson?: string;
@@ -236,10 +244,20 @@ export interface TemplateItem {
   trackId: UUID;
   notes?: string;
 
-  warmupSetsOverride?: number;
-  workingSetsOverride?: number;
-  repMinOverride?: number;
-  repMaxOverride?: number;
+  warmupSetsOverride?: number | null;
+  workingSetsOverride?: number | null;
+  repMinOverride?: number | null;
+  repMaxOverride?: number | null;
+  rirMinOverride?: number | null;
+  rirMaxOverride?: number | null;
+  restSecondsOverride?: number | null;
+  startingLoadOverride?: number | null;
+  startingLoadUnitOverride?: "lb" | "kg" | null;
+  durationSecondsMinOverride?: number | null;
+  durationSecondsMaxOverride?: number | null;
+  distanceMinOverride?: number | null;
+  distanceMaxOverride?: number | null;
+  distanceUnitOverride?: "m" | "km" | "mi" | "steps" | null;
 
   groupId?: UUID;
   groupType?: "superset";
@@ -277,6 +295,13 @@ export interface SessionItem {
   orderIndex: number;
   trackId: UUID;
   notes?: string;
+  /** Frozen start-time targets for this exact exercise occurrence. Absent on legacy sessions. */
+  prescriptionSnapshot?: import("./domain/trainingPrescription").SessionPrescriptionSnapshot;
+  /** Append-only session-local changes; they never rewrite the original snapshot or template. */
+  prescriptionAdjustments?: import("./domain/trainingPrescription").SessionPrescriptionAdjustment[];
+  templateItemId?: UUID;
+  removedAt?: number;
+  substitutedBySessionItemId?: UUID;
   createdAt: number;
 }
 
@@ -285,6 +310,8 @@ export interface SetEntry {
   id: UUID;
   sessionId: UUID;
   trackId: UUID;
+  /** Exact session exercise occurrence; absent on legacy records. */
+  sessionItemId?: UUID;
   createdAt: number;
   setType: SetType;
 

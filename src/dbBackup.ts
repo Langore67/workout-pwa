@@ -39,6 +39,7 @@ const PREFERRED_RESTORE_ORDER = [
   "templates",
   "templateItems",
   "sessions",
+  "sessionItems",
   "sets",
   "walks",
   "trackPrs",

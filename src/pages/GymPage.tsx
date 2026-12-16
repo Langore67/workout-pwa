@@ -51,6 +51,8 @@ import {
   findOrCreateReusableTrack as findOrCreateReusableTrackShared,
 } from "../lib/reusableTrackWorkflow";
 import { isNonStrengthTrackType, isStrengthTrackType } from "../domain/trackingMode";
+import { canonicalTrainingExerciseId } from "../domain/sets/persistedTrainingIntent";
+import { applySessionPrescriptionAdjustments, buildSessionPrescriptionSnapshot, isPrescriptionMeasurementCompatible, resolveTrainingPrescription, validatePrescriptionValue, type PrescriptionNumberKey, type SessionPrescriptionAdjustment } from "../domain/trainingPrescription";
 
 /* ============================================================================
    Breadcrumb 01 — Local widenings / UI-only types
@@ -532,6 +534,7 @@ async function addTrackToSession(args: {
   sessionId: string;
   existingSessionItems: any[];
   existingRenderTrackIds: string[];
+  replaceSessionItemId?: string;
   exerciseName: string;
   trackDisplayName: string;
   trackType: TrackType;
@@ -551,21 +554,37 @@ async function addTrackToSession(args: {
       trackingMode: args.trackingMode,
     });
 
-    if (args.existingRenderTrackIds.includes(trackId)) {
-      return { trackId, added: false };
-    }
-
     const maxOrder = args.existingSessionItems.length
       ? Math.max(...args.existingSessionItems.map((x: any) => x.orderIndex ?? 0))
       : 0;
-
+    const occurrenceId = uuid();
+    const track = await db.tracks.get(trackId);
+    if (!track) throw new Error("The selected track is unavailable.");
+    const exercises = await db.exercises.toArray();
+    const exercise = exercises.find(row => row.id === track.exerciseId);
+    let canonicalExerciseId: string;
+    try { canonicalExerciseId = canonicalTrainingExerciseId(track, exercises); }
+    catch { throw new Error("The selected exercise identity is unresolved."); }
+    const metricMode = exercise?.metricMode ?? (track.trackingMode === "timeSeconds" ? "time" : "reps");
+    const item = { id: occurrenceId, trackId, orderIndex: maxOrder + 1 };
+    const prescriptionSnapshot = buildSessionPrescriptionSnapshot({
+      item, track, exercise, mode: metricMode, occurrenceId, createdAt: Date.now(),
+      source: "manual_add", canonicalExerciseId, orderIndex: maxOrder + 1,
+    });
     await db.sessionItems.add({
-      id: uuid(),
+      id: occurrenceId,
       sessionId: args.sessionId,
       orderIndex: maxOrder + 1,
       trackId,
       createdAt: Date.now(),
+      prescriptionSnapshot,
+      prescriptionAdjustments: [],
     } as any);
+    if (args.replaceSessionItemId) {
+      const replaced = await db.sessionItems.get(args.replaceSessionItemId);
+      if (!replaced || replaced.sessionId !== args.sessionId || replaced.removedAt) throw new Error("The exercise occurrence selected for replacement is no longer active.");
+      await db.sessionItems.update(replaced.id, { removedAt: Date.now(), substitutedBySessionItemId: occurrenceId });
+    }
 
     return { trackId, added: true };
   });
@@ -579,12 +598,14 @@ function AddExerciseModal({
   sessionId,
   existingSessionItems,
   existingRenderTrackIds,
+  replaceSessionItemId,
   onClose,
 }: {
   open: boolean;
   sessionId: string;
   existingSessionItems: any[];
   existingRenderTrackIds: string[];
+  replaceSessionItemId?: string;
   onClose: () => void;
 }) {
   const [quickAddName, setQuickAddName] = useState("");
@@ -690,16 +711,12 @@ function AddExerciseModal({
         sessionId,
         existingSessionItems,
         existingRenderTrackIds,
+        replaceSessionItemId,
         exerciseName: exName,
         trackDisplayName: trName,
         trackType: variantType,
         trackingMode: variantMode,
       });
-
-      if (!res.added) {
-        window.alert("That exercise/variant is already in this session.");
-        return;
-      }
 
       onClose();
     } catch (err: any) {
@@ -940,13 +957,14 @@ export default function GymPage() {
      Breadcrumb 05.4 — Add Exercise modal state
      ------------------------------------------------------------------------ */
   const [showAddExercise, setShowAddExercise] = useState(false);
+  const [replaceSessionItemId, setReplaceSessionItemId] = useState<string | undefined>();
 
   /* ------------------------------------------------------------------------
      Breadcrumb 05.5 — Planned items memo
      ------------------------------------------------------------------------ */
   const plannedItems = useMemo(() => {
     const si = (sessionItems ?? []) as any[];
-    if (si.length) return si;
+    if (si.length) return si.filter(item => !item.removedAt);
     return (templateItems ?? []) as any[];
   }, [sessionItems, templateItems]);
 
@@ -956,30 +974,38 @@ export default function GymPage() {
   const setDrivenTrackIds = useMemo(() => {
     const s = (sets ?? []) as SetEntryX[];
     if (!s.length) return [] as string[];
+    const removedItemIds = new Set(((sessionItems ?? []) as any[]).filter(item => item.removedAt).map(item => String(item.id)));
 
     const firstSeen = new Map<string, number>();
     for (const se of s) {
+      if (se.sessionItemId && removedItemIds.has(se.sessionItemId)) continue;
       if (!firstSeen.has(se.trackId)) firstSeen.set(se.trackId, se.createdAt ?? 0);
     }
 
     return [...firstSeen.entries()]
       .sort((a, b) => a[1] - b[1])
       .map(([trackId]) => trackId);
-  }, [sets]);
+  }, [sets, sessionItems]);
 
   /* ------------------------------------------------------------------------
      Breadcrumb 05.7 — Merge planned order + set-driven extras
      ------------------------------------------------------------------------ */
-  const renderTrackIds = useMemo(() => {
-    const planIds = (plannedItems ?? []).map((p: any) => String(p.trackId));
-    const planSet = new Set(planIds);
+  const renderItems = useMemo(() => {
+    const rows = (plannedItems ?? []).slice() as any[];
+    const planSet = new Set(rows.map(item => String(item.trackId)));
+    for (const trackId of setDrivenTrackIds) if (!planSet.has(trackId)) rows.push({
+      id: `adhoc-${trackId}`, trackId, orderIndex: rows.length, createdAt: session?.startedAt ?? 0,
+    });
+    const occurrences = new Map<string, number>();
+    for (const item of rows) occurrences.set(String(item.trackId), (occurrences.get(String(item.trackId)) ?? 0) + 1);
+    const unlinkedSets = (sets ?? []) as SetEntryX[];
+    for (const [trackId, count] of occurrences) if (count > 1 && unlinkedSets.some(row => row.trackId === trackId && !row.sessionItemId)) {
+      rows.push({ id: `legacy-unassigned-${trackId}`, trackId, orderIndex: rows.length, legacyUnassigned: true });
+    }
+    return rows;
+  }, [plannedItems, setDrivenTrackIds, session?.startedAt, sets]);
 
-    const merged: string[] = [];
-    for (const id of planIds) merged.push(id);
-    for (const id of setDrivenTrackIds) if (!planSet.has(id)) merged.push(id);
-
-    return merged;
-  }, [plannedItems, setDrivenTrackIds]);
+  const renderTrackIds = useMemo(() => renderItems.map((item: any) => String(item.trackId)), [renderItems]);
 
   const trackIdsKey = useMemo(() => renderTrackIds.join("|"), [renderTrackIds]);
 
@@ -1097,42 +1123,57 @@ export default function GymPage() {
     return map;
   }, [sets]);
 
-  const plannedItemByTrackId = useMemo(() => {
-    const map = new Map<string, any>();
-    for (const it of (plannedItems ?? []) as any[]) map.set(String(it.trackId), it);
-    return map;
-  }, [plannedItems]);
-
-  const currentTrackId = useMemo(() => {
-    if (!renderTrackIds.length) return null;
-
-    for (const trackId of renderTrackIds) {
-      const workingSets = (setsByTrackId.get(String(trackId)) ?? []).filter(
-        (s) => ((((s.setType as SetKind) ?? "working") as SetKind) === "working")
-      );
-      if (!workingSets.length) return String(trackId);
-      if (workingSets.some((s) => !s.completedAt)) return String(trackId);
+  const setsBySessionItemId = useMemo(() => {
+    const map = new Map<string, SetEntryX[]>();
+    for (const set of (sets ?? []) as SetEntryX[]) if (set.sessionItemId) {
+      const rows = map.get(set.sessionItemId) ?? [];
+      rows.push(set); map.set(set.sessionItemId, rows);
     }
+    for (const rows of map.values()) rows.sort((a, b) => (a.createdAt ?? 0) - (b.createdAt ?? 0));
+    return map;
+  }, [sets]);
 
-    return String(renderTrackIds[renderTrackIds.length - 1] ?? "");
-  }, [renderTrackIds, setsByTrackId]);
+  const renderItemSets = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const item of renderItems as any[]) counts.set(String(item.trackId), (counts.get(String(item.trackId)) ?? 0) + 1);
+    const map = new Map<string, SetEntryX[]>();
+    for (const item of renderItems as any[]) {
+      const trackId = String(item.trackId);
+      const assigned = item.legacyUnassigned
+        ? (setsByTrackId.get(trackId) ?? []).filter(set => !set.sessionItemId)
+        : item.prescriptionSnapshot
+          ? setsBySessionItemId.get(String(item.id)) ?? []
+          : counts.get(trackId) === 1
+            ? (setsByTrackId.get(trackId) ?? []).filter(set => !set.sessionItemId || set.sessionItemId === item.id)
+            : [];
+      map.set(String(item.id), assigned);
+    }
+    return map;
+  }, [renderItems, setsBySessionItemId, setsByTrackId]);
+
+  const currentTrackItem = useMemo(() => {
+    const occurrences = renderItems as any[];
+    if (!occurrences.length) return null;
+    for (const item of occurrences) {
+      const workingSets = (renderItemSets.get(String(item.id)) ?? []).filter(s => ((((s.setType as SetKind) ?? "working") as SetKind) === "working"));
+      if (!workingSets.length || workingSets.some(s => !s.completedAt)) return item;
+    }
+    return occurrences[occurrences.length - 1];
+  }, [renderItems, renderItemSets]);
+
+  const currentTrackId = currentTrackItem ? String((currentTrackItem as any).trackId) : null;
 
   const currentTrack = useMemo(() => {
     if (!currentTrackId) return null;
     return trackById.get(currentTrackId) ?? null;
   }, [currentTrackId, trackById]);
 
-  const currentTrackItem = useMemo(() => {
-    if (!currentTrackId) return null;
-    return (
-      plannedItemByTrackId.get(currentTrackId) ??
-      ({
-        id: `adhoc-${currentTrackId}`,
-        trackId: currentTrackId,
-        orderIndex: 9999,
-      } as any)
-    );
-  }, [currentTrackId, plannedItemByTrackId]);
+  const currentSessionPrescription = useMemo(() => {
+    const item = currentTrackItem as any;
+    return item?.prescriptionSnapshot
+      ? applySessionPrescriptionAdjustments(item.prescriptionSnapshot, item.prescriptionAdjustments ?? [])
+      : null;
+  }, [currentTrackItem]);
 
   const [currentTrackRecentBest, setCurrentTrackRecentBest] =
     useState<Awaited<ReturnType<typeof getBestSessionLastNDays>> | null>(null);
@@ -1157,10 +1198,10 @@ export default function GymPage() {
           trackType: currentTrack.trackType,
           trackingMode: currentTrack.trackingMode,
           recentSets: [],
-          repMin: currentTrackItem?.repMinOverride ?? currentTrack.repMin,
-          repMax: currentTrackItem?.repMaxOverride ?? currentTrack.repMax,
+          repMin: currentSessionPrescription?.repMin.status === "value" ? currentSessionPrescription.repMin.value : currentSessionPrescription ? undefined : (currentTrackItem as any)?.repMinOverride ?? currentTrack.repMin,
+          repMax: currentSessionPrescription?.repMax.status === "value" ? currentSessionPrescription.repMax.value : currentSessionPrescription ? undefined : (currentTrackItem as any)?.repMaxOverride ?? currentTrack.repMax,
           weightJump: (currentTrack as any).weightJumpDefault,
-          rirTargetMin: currentTrack.rirTargetMin,
+          rirTargetMin: currentSessionPrescription?.rirMin.status === "value" ? currentSessionPrescription.rirMin.value : currentSessionPrescription ? undefined : currentTrack.rirTargetMin,
         });
 
         if (!alive) return;
@@ -1185,10 +1226,10 @@ export default function GymPage() {
                 },
               ]
             : [],
-        repMin: currentTrackItem?.repMinOverride ?? currentTrack.repMin,
-        repMax: currentTrackItem?.repMaxOverride ?? currentTrack.repMax,
+        repMin: currentSessionPrescription?.repMin.status === "value" ? currentSessionPrescription.repMin.value : currentSessionPrescription ? undefined : (currentTrackItem as any)?.repMinOverride ?? currentTrack.repMin,
+        repMax: currentSessionPrescription?.repMax.status === "value" ? currentSessionPrescription.repMax.value : currentSessionPrescription ? undefined : (currentTrackItem as any)?.repMaxOverride ?? currentTrack.repMax,
         weightJump: (currentTrack as any).weightJumpDefault,
-        rirTargetMin: currentTrack.rirTargetMin,
+        rirTargetMin: currentSessionPrescription?.rirMin.status === "value" ? currentSessionPrescription.rirMin.value : currentSessionPrescription ? undefined : currentTrack.rirTargetMin,
       });
 
       if (!alive) return;
@@ -1199,7 +1240,7 @@ export default function GymPage() {
     return () => {
       alive = false;
     };
-  }, [currentTrack, currentTrackItem?.repMinOverride, currentTrackItem?.repMaxOverride, currentTrackItem?.trainingIntent, sessionId]);
+  }, [currentTrack, currentTrackItem, currentSessionPrescription, sessionId]);
 
   /* ------------------------------------------------------------------------
      Breadcrumb 05.11 — Guards
@@ -1335,44 +1376,29 @@ export default function GymPage() {
       {/* --------------------------------------------------------------------
          Breadcrumb 05.14.b — Exercise cards
          -------------------------------------------------------------------- */}
-      {(() => {
-        const planArr = (plannedItems ?? []) as any[];
-
-        const planByTrackId = new Map<string, any>();
-        for (const it of planArr) planByTrackId.set(String(it.trackId), it);
-
-        return (renderTrackIds ?? []).map((trackId) => {
-          const tid = String(trackId);
-          const track = trackById.get(tid);
-          if (!track) return null;
-
-          const planned = planByTrackId.get(tid);
-
-          const item =
-            planned ??
-            ({
-              id: `adhoc-${tid}`,
-              trackId: tid,
-              orderIndex: 9999,
-              notes: undefined,
-            } as any);
-
-          return (
-            <div key={String(item.id ?? tid)} id={`track-${track.id}`}>
-              <ExerciseCard
-                sessionId={sessionId}
-                sessionLabel={session.templateName ?? "Ad-hoc"}
-                item={item as any}
-                track={track}
-                sets={(sets ?? []) as SetEntryX[]}
-                activePad={activePad}
-                onOpenPad={openGymPad}
-                onFlushActivePad={flushActivePadDraft}
-              />
-            </div>
-          );
-        });
-      })()}
+      {(renderItems as any[]).map((item) => {
+        const track = trackById.get(String(item.trackId));
+        if (!track) return null;
+        return <div key={String(item.id)} id={`track-occurrence-${item.id}`} data-track-id={track.id}>
+          <ExerciseCard
+            sessionId={sessionId}
+            sessionLabel={session.templateName ?? "Ad-hoc"}
+            item={item}
+            track={track}
+            sets={renderItemSets.get(String(item.id)) ?? []}
+            activePad={activePad}
+            onOpenPad={openGymPad}
+            onFlushActivePad={flushActivePadDraft}
+            onRemoveOccurrence={(sessionItems ?? []).some((row: any) => row.id === item.id) ? async () => {
+              if (!window.confirm("Remove this occurrence from the active workout? Its recorded sets will be retained.")) return;
+              await db.sessionItems.update(item.id, { removedAt: Date.now() });
+            } : undefined}
+            onReplaceOccurrence={(sessionItems ?? []).some((row: any) => row.id === item.id) ? () => {
+              setReplaceSessionItemId(item.id); setShowAddExercise(true);
+            } : undefined}
+          />
+        </div>;
+      })}
 
       {/* --------------------------------------------------------------------
          Breadcrumb 05.14.c — Finish card
@@ -1395,7 +1421,8 @@ export default function GymPage() {
         sessionId={sessionId}
         existingSessionItems={(sessionItems ?? []) as any[]}
         existingRenderTrackIds={renderTrackIds}
-        onClose={() => setShowAddExercise(false)}
+        replaceSessionItemId={replaceSessionItemId}
+        onClose={() => { setShowAddExercise(false); setReplaceSessionItemId(undefined); }}
       />
 
       {/* --------------------------------------------------------------------
@@ -1492,6 +1519,8 @@ function ExerciseCard({
   activePad,
   onOpenPad,
   onFlushActivePad,
+  onRemoveOccurrence,
+  onReplaceOccurrence,
 }: {
   sessionId: string;
   sessionLabel: string;
@@ -1501,17 +1530,15 @@ function ExerciseCard({
   activePad: ActiveGymPad | null;
   onOpenPad: (pad: Omit<ActiveGymPad, "buffer"> & { initialValue: string }) => void;
   onFlushActivePad: () => Promise<void>;
+  onRemoveOccurrence?: () => void | Promise<void>;
+  onReplaceOccurrence?: () => void;
 }) {
   const nav = useNavigate();
 
   /* ------------------------------------------------------------------------
      Breadcrumb 06.1 — Template overrides / targets
      ------------------------------------------------------------------------ */
-  const repMin = item?.repMinOverride ?? track.repMin;
-  const repMax = item?.repMaxOverride ?? track.repMax;
-
-  const warmupTarget = item?.warmupSetsOverride ?? track.warmupSetsDefault;
-  const workingTarget = item?.workingSetsOverride ?? track.workingSetsDefault;
+  // Effective targets are resolved after the exercise measurement mode loads.
 
   /* ------------------------------------------------------------------------
      Breadcrumb 06.2 — Timer state
@@ -1569,6 +1596,29 @@ function ExerciseCard({
   const loadedReps = useMemo(() => {
     return isLoadedRepsTrack(track, metricMode);
   }, [track, metricMode]);
+
+  const effectivePrescription = useMemo(() => item?.prescriptionSnapshot
+    ? applySessionPrescriptionAdjustments(item.prescriptionSnapshot, item.prescriptionAdjustments ?? [])
+    : resolveTrainingPrescription(item ?? {}, track, metricMode), [item, track, metricMode]);
+  const snapshotIsFrozen = !!item?.prescriptionSnapshot;
+  const prescriptionNumber = (key: keyof typeof effectivePrescription): number | undefined => {
+    const field = effectivePrescription[key] as any;
+    return field?.status === "value" && typeof field.value === "number" ? field.value : undefined;
+  };
+  const repMin = prescriptionNumber("repMin");
+  const repMax = prescriptionNumber("repMax");
+  const warmupTarget = prescriptionNumber("warmupSets");
+  const workingTarget = prescriptionNumber("workingSets");
+  const restTarget = prescriptionNumber("restSeconds");
+  const timerTarget = snapshotIsFrozen ? (restTarget ?? 120) : 120;
+  const sourceLabel = (key: keyof typeof effectivePrescription) => {
+    const field = effectivePrescription[key] as any;
+    if (field?.status === "value") return field.source === "template_override" ? "template override" : field.source === "session_adjustment" ? "session adjustment" : "track default";
+    if (field?.status === "unknown") return "explicitly unknown";
+    if (field?.status === "unsupported") return "unsupported for this measurement mode";
+    return "unspecified";
+  };
+  useEffect(() => { setRestSec(timerTarget); }, [item?.id, timerTarget]);
 
   /* ------------------------------------------------------------------------
      Breadcrumb 06.8 — Text cleaners
@@ -1790,7 +1840,7 @@ function ExerciseCard({
           repMin,
           repMax,
           weightJump: (track as any).weightJumpDefault,
-          rirTargetMin: track.rirTargetMin,
+          rirTargetMin: prescriptionNumber("rirMin"),
         });
         if (!alive) return;
         setRecentBest(null);
@@ -1820,7 +1870,7 @@ function ExerciseCard({
         repMin,
         repMax,
         weightJump: (track as any).weightJumpDefault,
-        rirTargetMin: track.rirTargetMin,
+        rirTargetMin: prescriptionNumber("rirMin"),
       });
 
       if (!alive) return;
@@ -1844,7 +1894,7 @@ function ExerciseCard({
     repMax,
     workingTarget,
     (track as any).weightJumpDefault,
-    track.rirTargetMin,
+    effectivePrescription,
     sessionId,
     item?.trainingIntent,
   ]);
@@ -1921,6 +1971,7 @@ function ExerciseCard({
       id,
       sessionId,
       trackId: track.id,
+      ...(item?.prescriptionSnapshot ? { sessionItemId: item.id } : {}),
       createdAt,
       setType: "working",
     };
@@ -2221,12 +2272,25 @@ function ExerciseCard({
 
             {isStrengthTrackType(track.trackType) && loadedReps && (
               <div className="muted">
-                Rep range: <b>{repMin}–{repMax}</b>{" "}
+                Rep range: <b>{repMin ?? "Unknown"}–{repMax ?? "Unknown"}</b>{" "}
                 <span className="badge" style={{ marginLeft: 8 }}>
-                  targets WU {warmupTarget} / WK {workingTarget}
+                  targets WU {warmupTarget ?? "unknown"} / WK {workingTarget ?? "unknown"}
                 </span>
               </div>
             )}
+
+            <details data-testid={`session-prescription:${item.id}`} style={{ marginTop: 8 }}>
+              <summary style={{ minHeight: 40, cursor: "pointer" }}>Session prescription and sources</summary>
+              <div className="muted" style={{ marginTop: 6 }}>
+                <div>Warm-up sets target: {warmupTarget ?? "unknown"} ({sourceLabel("warmupSets")}). Working sets target: {workingTarget ?? "unknown"} ({sourceLabel("workingSets")}). Pending sets follow the captured execution counts.</div>
+                <div>Repetition target: {repMin ?? "unknown"}–{repMax ?? "unknown"} ({sourceLabel("repMin")} / {sourceLabel("repMax")}). RIR target: {prescriptionNumber("rirMin") ?? "unknown"}–{prescriptionNumber("rirMax") ?? "unknown"} ({sourceLabel("rirMin")} / {sourceLabel("rirMax")}).</div>
+                <div>Rest target: {restTarget === undefined ? "unknown" : `${restTarget} seconds`} ({sourceLabel("restSeconds")}). Timer starts at {restSec} seconds ({restTarget === undefined ? "Gym behavior default" : sourceLabel("restSeconds")}).</div>
+                <div>Starting-load target: {effectivePrescription.startingLoad.status === "value" ? `${effectivePrescription.startingLoad.value.value} ${effectivePrescription.startingLoad.value.unit}` : effectivePrescription.startingLoad.status}; target only, never recorded automatically.</div>
+                <div>Duration target: {prescriptionNumber("durationSecondsMin") ?? "unknown"}–{prescriptionNumber("durationSecondsMax") ?? "unknown"} seconds. Distance target: {prescriptionNumber("distanceMin") ?? "unknown"}–{prescriptionNumber("distanceMax") ?? "unknown"} {effectivePrescription.distanceUnit.status === "value" ? effectivePrescription.distanceUnit.value : "unit unknown"}.</div>
+                {effectivePrescription.issues.map((issue: string) => <div key={issue}>Unsupported: {issue}</div>)}
+              </div>
+            </details>
+            {item?.prescriptionSnapshot ? <SessionPrescriptionAdjustmentEditor item={item} track={track} /> : null}
 
             {isNonStrengthTrackType(track.trackType) && (
               <div className="muted">
@@ -2255,6 +2319,11 @@ function ExerciseCard({
                 {suggestion}
               </div>
             )}
+
+            {onRemoveOccurrence || onReplaceOccurrence ? <div className="row" style={{ marginTop: 8, gap: 8 }}>
+              {onReplaceOccurrence ? <button className="btn small" type="button" onClick={onReplaceOccurrence}>Replace exercise</button> : null}
+              {onRemoveOccurrence ? <button className="btn small danger" type="button" onClick={() => void onRemoveOccurrence()}>Remove from session</button> : null}
+            </div> : null}
 
             <div style={{ marginTop: 10 }} className="row">
               <button className="btn small" type="button" onClick={() => setShowCues(true)} aria-expanded={showCues}>
@@ -2455,6 +2524,121 @@ function ExerciseCard({
 /* ============================================================================
    Breadcrumb 07 — SetRow
    ============================================================================ */
+function SessionPrescriptionAdjustmentEditor({ item, track }: { item: any; track: Track }) {
+  const snapshot = item.prescriptionSnapshot;
+  const metricMode = snapshot.modeContext.metricMode;
+  const contextTrack = { ...track, trackType: snapshot.modeContext.trackType, trackingMode: snapshot.modeContext.trackingMode };
+  const current = applySessionPrescriptionAdjustments(snapshot, item.prescriptionAdjustments ?? []);
+  const allFields: Array<{ key: PrescriptionNumberKey; label: string; step: number }> = [
+    { key: "warmupSets", label: "Warm-up sets", step: 1 }, { key: "workingSets", label: "Working sets", step: 1 },
+    { key: "repMin", label: "Repetition minimum", step: 1 }, { key: "repMax", label: "Repetition maximum", step: 1 },
+    { key: "rirMin", label: "RIR minimum", step: 0.5 }, { key: "rirMax", label: "RIR maximum", step: 0.5 },
+    { key: "restSeconds", label: "Rest seconds", step: 1 }, { key: "startingLoad", label: "Starting-load target", step: 0.5 },
+    { key: "durationSecondsMin", label: "Duration minimum (seconds)", step: 1 }, { key: "durationSecondsMax", label: "Duration maximum (seconds)", step: 1 },
+    { key: "distanceMin", label: "Distance minimum", step: 0.1 }, { key: "distanceMax", label: "Distance maximum", step: 0.1 },
+  ];
+  const fields = allFields.filter(field => isPrescriptionMeasurementCompatible(contextTrack, metricMode, field.key));
+  type EditState = { state: "original" | "unknown" | "value"; value: string };
+  const [draft, setDraft] = useState<Record<string, EditState>>({});
+  const [loadUnit, setLoadUnit] = useState<"original" | "lb" | "kg" | "unknown">("original");
+  const [distanceUnit, setDistanceUnit] = useState<"original" | "m" | "km" | "mi" | "steps" | "unknown">("original");
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+  const adjustmentsJson = JSON.stringify(item.prescriptionAdjustments ?? []);
+  useEffect(() => {
+    const next: Record<string, EditState> = {};
+    for (const field of fields) {
+      const value = (current as any)[field.key];
+      next[field.key] = { state: "original", value: value?.status === "value" ? String(value.value) : "" };
+    }
+    setDraft(next); setLoadUnit("original"); setDistanceUnit("original"); setMessage("");
+  // Hydrate editor only when this session occurrence's saved adjustments change.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [item.id, adjustmentsJson]);
+  const updateField = (key: string, patch: Partial<EditState>) => setDraft(old => ({ ...old, [key]: { ...(old[key] ?? { state: "original", value: "" }), ...patch } }));
+
+  async function save() {
+    const changed: any = {};
+    const resetFields: any[] = [];
+    const oldAdjustments = item.prescriptionAdjustments ?? [];
+    for (const field of fields) {
+      const state = draft[field.key] ?? { state: "original" as const, value: "" };
+      const hadPrior = oldAdjustments.some((row: SessionPrescriptionAdjustment) => Object.hasOwn(row.fields, field.key) || row.resetFields?.includes(field.key));
+      if (state.state === "original") { if (hadPrior) resetFields.push(field.key); continue; }
+      if (state.state === "unknown") { changed[field.key] = null; continue; }
+      const value = Number(state.value);
+      const invalid = validatePrescriptionValue(field.key, value, contextTrack, metricMode);
+      if (invalid) { setMessage(`${field.label}: ${invalid}`); return; }
+      changed[field.key] = value;
+    }
+    if (loadUnit !== "original") changed.startingLoadUnit = loadUnit === "unknown" ? null : loadUnit;
+    else if (oldAdjustments.some((row: SessionPrescriptionAdjustment) => Object.hasOwn(row.fields, "startingLoadUnit") || row.resetFields?.includes("startingLoadUnit"))) resetFields.push("startingLoadUnit");
+    else if (typeof changed.startingLoad === "number" && current.startingLoad.status === "value") changed.startingLoadUnit = current.startingLoad.value.unit;
+    if (distanceUnit !== "original") changed.distanceUnit = distanceUnit === "unknown" ? null : distanceUnit;
+    else if (oldAdjustments.some((row: SessionPrescriptionAdjustment) => Object.hasOwn(row.fields, "distanceUnit") || row.resetFields?.includes("distanceUnit"))) resetFields.push("distanceUnit");
+    if (Object.hasOwn(changed, "startingLoad") && changed.startingLoad !== null && changed.startingLoadUnit !== "lb" && changed.startingLoadUnit !== "kg" && current.startingLoad.status !== "value") {
+      setMessage("A starting-load adjustment needs an explicit lb or kg unit."); return;
+    }
+    const row: SessionPrescriptionAdjustment = { id: uuid(), createdAt: Date.now(), fields: changed, resetFields };
+    const simulated = applySessionPrescriptionAdjustments(snapshot, [...oldAdjustments, row]);
+    for (const [low, high, label] of [[simulated.repMin, simulated.repMax, "Repetition"], [simulated.rirMin, simulated.rirMax, "RIR"], [simulated.durationSecondsMin, simulated.durationSecondsMax, "Duration"], [simulated.distanceMin, simulated.distanceMax, "Distance"]] as const) {
+      if (low.status === "value" && high.status === "value" && low.value > high.value) { setMessage(`${label} minimum cannot exceed its maximum.`); return; }
+    }
+    if (!Object.keys(changed).length && !resetFields.length) { setMessage("Choose a target adjustment or reset an existing adjustment."); return; }
+    setBusy(true); setMessage("");
+    try {
+      await db.transaction("rw", db.sessionItems, db.sets, async () => {
+        const stored = await db.sessionItems.get(item.id);
+        if (!stored?.prescriptionSnapshot || stored.prescriptionSnapshot.createdAt !== snapshot.createdAt) throw new Error("The frozen prescription changed; reload this session before editing.");
+        await db.sessionItems.update(item.id, { prescriptionAdjustments: [...(stored.prescriptionAdjustments ?? []), row] });
+        for (const [kind, field] of [["warmup", simulated.warmupSets], ["working", simulated.workingSets]] as const) {
+          if (field.status !== "value" || !Number.isInteger(field.value) || field.value < 0) continue;
+          const target = field.value;
+          const occurrenceSets = await db.sets.where("sessionId").equals(stored.sessionId).and(set => (set as any).sessionItemId === item.id && set.setType === kind).sortBy("createdAt");
+          const completedCount = occurrenceSets.filter(set => !!set.completedAt).length;
+          const blankPending = occurrenceSets.filter(set => !set.completedAt && set.weight == null && set.reps == null && set.seconds == null && set.distance == null && set.rir == null);
+          const meaningfulPendingCount = occurrenceSets.filter(set => !set.completedAt && !blankPending.some(blank => blank.id === set.id)).length;
+          const pendingTarget = Math.max(0, target - completedCount - meaningfulPendingCount);
+          if (blankPending.length > pendingTarget) await db.sets.bulkDelete(blankPending.slice(pendingTarget).map(set => set.id));
+          else if (blankPending.length < pendingTarget) {
+            const extras = Array.from({ length: pendingTarget - blankPending.length }, (_, index) => ({
+              id: uuid(), sessionId: stored.sessionId, sessionItemId: item.id, trackId: stored.trackId, setType: kind,
+              createdAt: Date.now() + index,
+            }));
+            await db.sets.bulkAdd(extras as any);
+          }
+        }
+      });
+      setMessage("Session adjustment saved. The start-time prescription is unchanged.");
+    } catch (error) { setMessage(error instanceof Error ? error.message : "Could not save session adjustment."); }
+    finally { setBusy(false); }
+  }
+
+  return <details style={{ marginTop: 6 }} data-testid={`session-prescription-adjustment:${item.id}`}>
+    <summary style={{ minHeight: 40, cursor: "pointer" }}>Adjust this session's targets</summary>
+    <p className="muted">Changes apply to this exercise occurrence only. Recorded measurements and the frozen start-time prescription remain separate.</p>
+    <div style={{ display: "grid", gap: 6 }}>
+      {fields.map(field => {
+        const value = draft[field.key] ?? { state: "original" as const, value: "" };
+        return <div key={field.key} className="row" style={{ gap: 6, alignItems: "center" }}>
+          <label style={{ flex: 1 }}>{field.label}</label>
+          <select aria-label={`${field.label} adjustment`} className="input" value={value.state} disabled={busy} style={{ maxWidth: 140 }} onChange={event => updateField(field.key, { state: event.target.value as any })}>
+            <option value="original">Original target</option><option value="unknown">Unknown</option><option value="value">Adjust target</option>
+          </select>
+          {value.state === "value" ? <input aria-label={`${field.label} adjustment value`} className="input" type="number" min="0" step={field.step} value={value.value} disabled={busy} style={{ maxWidth: 110 }} onChange={event => updateField(field.key, { value: event.target.value })} /> : null}
+        </div>;
+      })}
+      {fields.some(field => field.key === "startingLoad") ? <label className="row">Starting-load unit
+        <select aria-label="Starting-load adjustment unit" className="input" value={loadUnit} disabled={busy} onChange={event => setLoadUnit(event.target.value as typeof loadUnit)}><option value="original">Original unit</option><option value="lb">lb</option><option value="kg">kg</option><option value="unknown">Unknown</option></select>
+      </label> : null}
+      {fields.some(field => field.key === "distanceMin") ? <label className="row">Distance unit
+        <select aria-label="Distance adjustment unit" className="input" value={distanceUnit} disabled={busy} onChange={event => setDistanceUnit(event.target.value as typeof distanceUnit)}><option value="original">Original unit</option><option value="m">m</option><option value="km">km</option><option value="mi">mi</option><option value="steps">steps</option><option value="unknown">Unknown</option></select>
+      </label> : null}
+      <div className="row" style={{ gap: 8 }}><button className="btn small primary" type="button" disabled={busy} onClick={() => void save()}>Save session targets</button>{message ? <span role="status" className="muted">{message}</span> : null}</div>
+    </div>
+  </details>;
+}
+
 function SetRow({
   rowDomId,
   se,

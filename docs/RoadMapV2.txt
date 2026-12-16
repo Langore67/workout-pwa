@@ -288,8 +288,8 @@ I.8.A.4 - Mesocycle Planning and Coach Export Integration (High Risk initiative)
 Recommended sequence: a) existing planned-template export; b) prescription execution
 and snapshots; c) versioned eight-week contract and read-only import preview;
 d) atomic import, duplicate prevention, revisions, undo and backup/restore;
-e) revision-aware planned-versus-completed evidence. Only I.8.A.4a is currently
-authorized for implementation. Later subslices require separate scope acceptance.
+e) revision-aware planned-versus-completed evidence. I.8.A.4a and 4b are separately
+accepted for implementation; later subslices require separate scope acceptance.
 
 I.8.A.4a - Planned Workout Templates in Coach Export (High Risk, read-only)
 Implemented locally for review through the shared Metrics/State/Report/formatter.
@@ -312,3 +312,13 @@ physical discrepancy was not reproduced; its original cause remains unverified.
 The Templates UI has no supported template-override editor, so override-edit freshness
 remains untested and outside this slice. The original physical discrepancy remains
 unresolved and was accepted as a release limitation.
+I.8.A.4b - Structured Training Prescriptions and Frozen Session Targets (High Risk)
+In implementation for review on feature/i8a4b-structured-prescriptions. Reuses the
+existing Dexie records without a table/index/schema migration: optional structured
+fields on Track/TemplateItem and per-occurrence SessionItem snapshots/adjustments.
+Template launch atomically writes the session, one occurrence snapshot per item, and
+pending sets linked by sessionItemId. Resumption uses the stored occurrence snapshot;
+legacy sessions remain unsnapshotted and are never backfilled. Backup/restore retains
+new fields while accepting old payloads. Template editing, Gym adjustments and Coach
+Export share a typed precedence/provenance resolver. No import, mesocycle or analytics
+work is included. See i8a4b-structured-prescriptions.md for architecture and evidence.
