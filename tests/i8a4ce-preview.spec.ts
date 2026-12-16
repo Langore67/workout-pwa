@@ -105,6 +105,8 @@ test("UI import, two consecutive cycles, explicit activation, frozen occurrence 
   await page.goto("/");
   await expect(page.getByTestId("today-mesocycle-workout")).toBeVisible();
   await expect(page.getByText("Synthetic Upper",{exact:true})).toBeVisible();
+  await expect(page.getByTestId("gym-coach-handoff")).toContainText("Mesocycle Planning Context");
+  await expect(page.getByTestId("gym-coach-handoff")).toContainText("TODAY PLANNED (not completed evidence)");
   await page.getByRole("button",{name:"Review and start",exact:true}).click();
   await page.getByRole("checkbox").nth(1).check();
   await page.getByRole("button",{name:"Start this planned workout",exact:true}).click();

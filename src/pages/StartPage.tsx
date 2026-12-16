@@ -391,6 +391,17 @@ export default function StartPage() {
     }
   }, []);
 
+  // Coach Export is a prepared snapshot, while the planned workout card is a
+  // live query. Refresh that shared snapshot when today's active occurrence is
+  // loaded or changes state so navigation/resumption cannot leave stale plan
+  // context in the Handoff.
+  const mesocycleExportKey = todayMesocycle
+    ? `${todayMesocycle.plan.id}:${todayMesocycle.plan.currentRevisionId}:${todayMesocycle.rows.map(row => `${row.occurrence.id}-${row.occurrence.status}`).join(",")}`
+    : "";
+  useEffect(() => {
+    if (mesocycleExportKey) void refreshCoachDashboard("background");
+  }, [mesocycleExportKey, refreshCoachDashboard]);
+
   useEffect(() => {
     mountedRef.current = true;
     if (initialRefreshRequestedRef.current) {
