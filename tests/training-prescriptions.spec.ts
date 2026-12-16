@@ -51,7 +51,7 @@ test("session adjustments are separate overlays and leave the frozen prescriptio
   const before = JSON.stringify(snapshot);
   const adjustments = [
     { id: "adjust-1", createdAt: 200, fields: { workingSets: 5, repMin: 0, restSeconds: null } },
-    { id: "adjust-2", createdAt: 300, fields: { workingSets: 2 }, resetFields: ["repMin"] as any[] },
+    { id: "adjust-2", createdAt: 200, fields: { workingSets: 2 }, resetFields: ["repMin"] as any[] },
   ];
   const effective = applySessionPrescriptionAdjustments(snapshot, adjustments);
   expect(effective.workingSets).toEqual({ status: "value", value: 2, source: "session_adjustment" });

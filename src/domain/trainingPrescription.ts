@@ -194,7 +194,9 @@ export function applySessionPrescriptionAdjustments(
   adjustments: readonly SessionPrescriptionAdjustment[]
 ): ResolvedTrainingPrescription {
   const effective: ResolvedTrainingPrescription = structuredClone(snapshot.prescription);
-  for (const adjustment of [...adjustments].sort((a, b) => a.createdAt - b.createdAt || a.id.localeCompare(b.id))) {
+  for (const adjustment of adjustments.map((row, index) => ({ row, index }))
+    .sort((a, b) => a.row.createdAt - b.row.createdAt || a.index - b.index)
+    .map(entry => entry.row)) {
     for (const rawKey of adjustment.resetFields ?? []) {
       const key = String(rawKey) as keyof PrescriptionAdjustmentValues;
       if (key === "startingLoad") effective.startingLoad = structuredClone(snapshot.prescription.startingLoad);
