@@ -92,6 +92,22 @@ progression automation, planned-versus-completed scoring, AI prescriptions, and
 historical backfill. The new session snapshot is distinct from the planned-template
 evidence in Coach Export; neither becomes completed training evidence.
 
-Automated verification and Cloudflare Preview evidence will be recorded after the
-focused regression suite and PR Preview are available. Physical iPhone acceptance
-remains reserved for interactions that browser automation cannot establish.
+## Verification checkpoint
+
+`npm run build` passes. Fourteen prescription-specific checks passed across
+Chromium and iPhone WebKit emulation, including the synthetic atomic rollback,
+template editor, repeated-occurrence, and backup/restore cases. The shared export
+suite's fixture was corrected to provide a measurement mode and to expect explicit
+zero overrides. Its final local rerun was interrupted by Vite dependency scanning
+errors (`Cannot read directory "../../..": Access is denied`) and failed server
+startup; Preview verification remains pending. The TypeScript check reports 206
+diagnostics against the repository's documented 205-diagnostic baseline. The new
+prescription domain modules have no reported diagnostics; the one-diagnostic delta
+has not yet been reconciled and is disclosed for review.
+
+The Cloudflare Preview for PR #365 is
+`https://035e8990.workout-pwa-968.pages.dev`, deployed from commit `cb80bff`.
+Chromium and iPhone WebKit Preview acceptance, including Start-to-Gym UI behavior,
+will be recorded after the latest reusable UI acceptance test is published and
+executed. Physical iPhone acceptance remains reserved for interactions that browser
+automation cannot establish.

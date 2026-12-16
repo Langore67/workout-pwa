@@ -187,3 +187,50 @@ test("the template editor exposes distinct target states, validates modes and pr
     return db.templateItems.where("templateId").equals(template.id).toArray().then((items: any[]) => new Set(items.map((item: any) => item.id)).size);
   })).toBe(2);
 });
+
+test("Start and Gym UI use a frozen prescription occurrence and persist session-only adjustments", async ({ page }) => {
+  await resetDexieDb(page);
+  await page.evaluate(async () => {
+    const db = (window as any).__db;
+    await db.exercises.add({ id: "ui-ex", name: "Synthetic UI Press", normalizedName: "synthetic ui press", metricMode: "reps", createdAt: 1 });
+    await db.tracks.add({ id: "ui-track", exerciseId: "ui-ex", trackType: "strength", displayName: "Synthetic UI Press", trackingMode: "weightedReps", warmupSetsDefault: 0, workingSetsDefault: 2, repMin: 5, repMax: 8, rirTargetMin: 1, restSecondsDefault: 60, weightJumpDefault: 0, createdAt: 1 });
+    await db.templates.add({ id: "ui-template", name: "Synthetic UI M1", createdAt: 1 });
+    await db.templateItems.add({ id: "ui-item", templateId: "ui-template", trackId: "ui-track", orderIndex: 0, workingSetsOverride: 3, repMinOverride: 6, createdAt: 1 });
+  });
+  await page.goto("/");
+  await page.getByTestId("start-template-ui-template").click();
+  await page.getByRole("button", { name: "Start Workout" }).click();
+  await expect(page).toHaveURL(/\/gym\//);
+  await expect(page.getByText("Gym Mode")).toBeVisible();
+  const started = await page.evaluate(async () => {
+    const db = (window as any).__db;
+    const sessionId = location.pathname.split("/").pop();
+    const item = await db.sessionItems.where("sessionId").equals(sessionId).first();
+    return { sessionId, itemId: item.id, snapshot: item.prescriptionSnapshot };
+  });
+  expect(started.snapshot.prescription).toMatchObject({ workingSets: { value: 3, source: "template_override" }, repMin: { value: 6, source: "template_override" } });
+  const adjustment = page.getByTestId(`session-prescription-adjustment:${started.itemId}`);
+  await adjustment.locator("summary").click();
+  await adjustment.getByLabel("Working sets adjustment").selectOption("value");
+  await adjustment.getByLabel("Working sets adjustment value").fill("1");
+  await adjustment.getByRole("button", { name: "Save session targets" }).click();
+  await expect(adjustment.getByRole("status")).toContainText("start-time prescription is unchanged");
+  await page.evaluate(async () => {
+    const db = (window as any).__db;
+    await db.templateItems.update("ui-item", { workingSetsOverride: 0, repMinOverride: 0 });
+    await db.tracks.update("ui-track", { workingSetsDefault: 9, repMin: 1 });
+  });
+  await page.reload();
+  await expect(page.getByText("Gym Mode")).toBeVisible();
+  const persisted = await page.evaluate(async (sessionId: string) => {
+    const db = (window as any).__db;
+    const item = await db.sessionItems.where("sessionId").equals(sessionId).first();
+    return { snapshot: item.prescriptionSnapshot, adjustments: item.prescriptionAdjustments, sets: await db.sets.where("sessionId").equals(sessionId).toArray() };
+  }, started.sessionId);
+  expect(persisted.snapshot).toEqual(started.snapshot);
+  expect(persisted.adjustments).toHaveLength(1);
+  expect(persisted.sets.filter((set: any) => set.setType === "working")).toHaveLength(1);
+  await page.getByTestId(`session-prescription:${started.itemId}`).locator("summary").click();
+  await expect(page.getByTestId(`session-prescription:${started.itemId}`)).toContainText("Working sets target: 1 (session adjustment)");
+  await expect(page.getByTestId(`session-prescription:${started.itemId}`)).toContainText("Repetition target: 6–8");
+});
