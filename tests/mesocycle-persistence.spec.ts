@@ -95,3 +95,84 @@ test("mesocycle revisions, occurrence snapshots, rollback, backup restore and ol
   expect(await page.evaluate(async () => (window as any).__db.mesocycles.count())).toBe(0);
   expect(await page.evaluate(async () => (window as any).__db.templates.get("template-a"))).toMatchObject({ name: "Existing template" });
 });
+
+test("distance mesocycles omit inherited repetition and RIR defaults and freeze steps with the load unit", async ({ page }) => {
+  await resetDexieDb(page);
+  const document = {
+    format: "ironforge.mesocycle", version: 1,
+    mesocycle: { sourceId: "synthetic-farmer-carry", name: "Farmer carry distance", objective: "Synthetic", startDate: "2032-01-05", endDate: "2032-01-11", revision: { sourceRevisionId: "farmer-r1", number: 1 } },
+    weeks: [{ number: 1, startDate: "2032-01-05", endDate: "2032-01-11" }],
+    workoutDefinitions: [{ id: "carry-day", name: "Farmer carry", selectionMode: "all", exerciseOccurrences: [
+      { id: "carry-item", exerciseId: "farmer", trackId: "farmer-track", orderIndex: 0, prescription: { warmupSets: 0, workingSets: 2, distanceMin: 100, distanceMax: 100, distanceUnit: "steps", startingLoad: 32, startingLoadUnit: "kg" } },
+    ] }],
+    scheduledOccurrences: [{ id: "carry-occurrence", workoutDefinitionId: "carry-day", weekNumber: 1, date: "2032-01-05", orderIndex: 0, prescriptionOverrides: { "carry-item": { workingSets: 2 } } }],
+  };
+  await page.evaluate(async () => {
+    const db = (window as any).__db;
+    await db.exercises.add({ id: "farmer", name: "Farmer Carry", normalizedName: "farmer carry", metricMode: "distance", createdAt: 1 });
+    await db.tracks.add({ id: "farmer-track", exerciseId: "farmer", trackType: "hypertrophy", displayName: "Farmer Carry", trackingMode: "weightedReps", warmupSetsDefault: 1, workingSetsDefault: 3, repMin: 6, repMax: 12, rirTargetMin: 1, rirTargetMax: 2, restSecondsDefault: 90, weightJumpDefault: 5, startingLoadDefault: 20, startingLoadUnitDefault: "lb", createdAt: 1 });
+  });
+  const imported = await page.evaluate(async (plan: any) => {
+    const persistence = await import("/src/domain/mesocycle/persistence.ts");
+    const contract = await import("/src/domain/mesocycle/contract.ts");
+    const preview = persistence.previewMesocyclePrescriptions(plan, await (window as any).__db.exercises.toArray(), await (window as any).__db.tracks.toArray());
+    const receipt = await persistence.commitMesocycleImport(plan, await contract.mesocycleFingerprint(plan));
+    return { preview: preview[0].prescription, receipt,
+      definition: await (window as any).__db.mesocycleWorkoutDefinitions.where("revisionId").equals(receipt.revisionId).first(),
+      occurrence: await (window as any).__db.mesocycleOccurrences.where("revisionId").equals(receipt.revisionId).first() };
+  }, document);
+  for (const prescription of [imported.preview, imported.definition.exerciseOccurrences[0].prescription, imported.occurrence.exercisePrescriptions[0].prescription]) {
+    expect(prescription.repMin.status).toBe("unspecified");
+    expect(prescription.repMax.status).toBe("unspecified");
+    expect(prescription.rirMin.status).toBe("unspecified");
+    expect(prescription.rirMax.status).toBe("unspecified");
+    expect(prescription.distanceMin).toMatchObject({ status: "value", value: 100 });
+    expect(prescription.distanceMax).toMatchObject({ status: "value", value: 100 });
+    expect(prescription.distanceUnit).toMatchObject({ status: "value", value: "steps" });
+    expect(prescription.startingLoad).toMatchObject({ status: "value", value: { value: 32, unit: "kg" } });
+  }
+  await page.evaluate(async (id: string) => (await import("/src/domain/mesocycle/persistence.ts")).activateMesocycle(id), imported.receipt.mesocycleId);
+  const started = await page.evaluate(async (id: string) => {
+    const db = (window as any).__db;
+    const occurrence = await db.mesocycleOccurrences.get(id);
+    const result = await (await import("/src/domain/mesocycle/startMesocycleWorkout.ts")).startMesocycleWorkout(id, ["carry-item"], { now: 500 });
+    return { result, occurrence, item: await db.sessionItems.where("sessionId").equals(result.sessionId).first(), sets: await db.sets.where("sessionId").equals(result.sessionId).toArray() };
+  }, imported.occurrence.id);
+  expect(started.item.prescriptionSnapshot.prescription).toEqual(started.occurrence.exercisePrescriptions[0].prescription);
+  expect(started.item.prescriptionSnapshot.prescription.distanceUnit).toMatchObject({ status: "value", value: "steps" });
+  expect(started.item.prescriptionSnapshot.prescription.startingLoad).toMatchObject({ status: "value", value: { value: 32, unit: "kg" } });
+  expect(started.sets).toHaveLength(2);
+  expect(started.sets.every((set: any) => !set.completedAt)).toBeTruthy();
+});
+
+test("distance mesocycles reject explicit incompatible repetition or RIR targets atomically", async ({ page }) => {
+  await resetDexieDb(page);
+  await page.evaluate(async () => {
+    const db = (window as any).__db;
+    await db.exercises.add({ id: "farmer", name: "Farmer Carry", normalizedName: "farmer carry", metricMode: "distance", createdAt: 1 });
+    await db.tracks.add({ id: "farmer-track", exerciseId: "farmer", trackType: "strength", displayName: "Farmer Carry", trackingMode: "weightedReps", warmupSetsDefault: 0, workingSetsDefault: 2, repMin: 6, repMax: 12, rirTargetMin: 1, rirTargetMax: 2, restSecondsDefault: 90, weightJumpDefault: 5, createdAt: 1 });
+  });
+  const rejected = await page.evaluate(async () => {
+    const db = (window as any).__db;
+    const { commitMesocycleImport } = await import("/src/domain/mesocycle/persistence.ts");
+    const { mesocycleFingerprint } = await import("/src/domain/mesocycle/contract.ts");
+    const results = [];
+    for (const [field, value] of [["repMin", 4], ["rirMin", 2]] as const) {
+      const sourceId = `synthetic-invalid-carry-${field}`;
+      const plan = { format: "ironforge.mesocycle", version: 1,
+        mesocycle: { sourceId, name: "Invalid carry", startDate: "2032-01-05", endDate: "2032-01-11", revision: { sourceRevisionId: `${sourceId}-r1`, number: 1 } },
+        weeks: [{ number: 1, startDate: "2032-01-05", endDate: "2032-01-11" }],
+        workoutDefinitions: [{ id: "carry-day", name: "Farmer carry", selectionMode: "all", exerciseOccurrences: [
+          { id: "carry-item", exerciseId: "farmer", trackId: "farmer-track", orderIndex: 0, prescription: { workingSets: 2, distanceMin: 100, distanceMax: 100, distanceUnit: "steps" } },
+        ] }], scheduledOccurrences: [{ id: "carry-occurrence", workoutDefinitionId: "carry-day", weekNumber: 1, date: "2032-01-05", orderIndex: 0,
+          prescriptionOverrides: { "carry-item": { [field]: value } } }] };
+      let message = "";
+      try { await commitMesocycleImport(plan as any, await mesocycleFingerprint(plan as any)); } catch (error) { message = String(error); }
+      results.push({ field, message, mesocycles: await db.mesocycles.count(), revisions: await db.mesocycleRevisions.count(), definitions: await db.mesocycleWorkoutDefinitions.count(), occurrences: await db.mesocycleOccurrences.count() });
+    }
+    return results;
+  });
+  expect(rejected[0].message).toContain("repetition targets");
+  expect(rejected[1].message).toContain("RIR targets");
+  for (const result of rejected) expect(result).toMatchObject({ mesocycles: 0, revisions: 0, definitions: 0, occurrences: 0 });
+});
