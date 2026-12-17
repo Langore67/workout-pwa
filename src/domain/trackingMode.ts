@@ -8,6 +8,7 @@ export const TRACK_INTENT_OPTIONS: Array<{
   defaultMode: TrackingMode;
 }> = [
   { value: "strength", label: "Strength", defaultMode: "weightedReps" },
+  { value: "hypertrophy", label: "Hypertrophy", defaultMode: "weightedReps" },
   { value: "technique", label: "Technique", defaultMode: "weightedReps" },
   { value: "mobility", label: "Mobility", defaultMode: "repsOnly" },
   { value: "corrective", label: "Corrective", defaultMode: "repsOnly" },

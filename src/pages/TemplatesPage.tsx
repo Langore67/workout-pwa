@@ -26,7 +26,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
 import { useNavigate } from "react-router-dom";
-import { db } from "../db";
+import { db, normalizeName } from "../db";
 import type { Template, TemplateItem, Track, Exercise, Folder, TrackType, TrackingMode } from "../db";
 import { isPrescriptionMeasurementCompatible, resolveTrainingPrescription, validatePrescriptionValue, type PrescriptionNumberKey } from "../domain/trainingPrescription";
 import { uuid } from "../utils";
@@ -159,18 +159,29 @@ export default function TemplatesPage() {
   );
   const [showAdvancedTrackOptions, setShowAdvancedTrackOptions] = useState(false);
 
+  const quickAddExercise = useMemo(() => {
+    const normalizedName = normalizeName(quickAddName);
+    if (!normalizedName) return undefined;
+    return (exercises ?? []).find((exercise) => exercise.normalizedName === normalizedName);
+  }, [exercises, quickAddName]);
+
   const [, setTrackSearch] = useState<string>("");
   const [, setSelectedTrackId] = useState<string>("");
 
   const allowedTrackingModes = useMemo(
-    () =>
-      TRACKING_MODE_OPTIONS_BY_INTENT[trackIntent] ?? [
+    () => {
+      const modes = TRACKING_MODE_OPTIONS_BY_INTENT[trackIntent] ?? [
         "weightedReps",
         "repsOnly",
         "timeSeconds",
         "checkbox",
-      ],
-    [trackIntent]
+      ];
+      if (trackIntent === "conditioning" && quickAddExercise?.metricMode === "distance") {
+        return ["weightedReps", ...modes];
+      }
+      return modes;
+    },
+    [trackIntent, quickAddExercise]
   );
 
   /* ------------------------------------------------------------------------ */
@@ -1154,7 +1165,10 @@ export default function TemplatesPage() {
                   <div style={{ marginTop: 10 }} className="row">
                     <button
                       className="btn primary"
-                      disabled={!quickAddName.trim()}
+                      disabled={
+                        !quickAddName.trim() ||
+                        (trackIntent === "conditioning" && trackingMode === "weightedReps" && quickAddExercise?.metricMode !== "distance")
+                      }
                       onClick={async () => {
                         await createAndAddTrackToTemplate({
                           templateId: editingTemplate.id,
@@ -1216,6 +1230,7 @@ export default function TemplatesPage() {
 
                                   <button
                                     className="btn small primary"
+                                    disabled={trackIntent === "conditioning" && trackingMode === "weightedReps" && ex.metricMode !== "distance"}
                                     onClick={async () => {
                                       const base = (ex.name ?? "").trim();
                                       await createAndAddTrackToTemplate({
