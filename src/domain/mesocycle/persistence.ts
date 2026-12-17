@@ -1,4 +1,4 @@
-import { db, type Mesocycle, type MesocycleOccurrence, type MesocycleRevision, type MesocycleWorkoutDefinition, type TemplateItem } from "../../db";
+import { db, type Exercise, type Mesocycle, type MesocycleOccurrence, type MesocycleRevision, type MesocycleWorkoutDefinition, type TemplateItem, type Track } from "../../db";
 import { resolveTrainingPrescription } from "../trainingPrescription";
 import { canonicalMesocycleExerciseId, mesocycleFingerprint, validateMesocycleBindings, type MesocyclePlanDocument, type RawMesocyclePrescription } from "./contract";
 import { uuid } from "../../utils";
@@ -17,6 +17,14 @@ const rawToItem = (raw: RawMesocyclePrescription | undefined): Partial<TemplateI
 function mesocycleProvenance<T extends import("../trainingPrescription").ResolvedTrainingPrescription>(prescription: T): T {
   for (const value of Object.values(prescription)) if (value && typeof value === "object" && "source" in value && value.source === "template_override") (value as any).source = "mesocycle";
   return prescription;
+}
+
+/** Distance plans (including step counts) do not inherit repetition or RIR defaults from a reused track. */
+function resolveMesocyclePrescription(item: Partial<TemplateItem>, track: Track, mode: Exercise["metricMode"]) {
+  if (mode !== "distance") return mesocycleProvenance(resolveTrainingPrescription(item, track, mode));
+  const distanceTrack: Track = { ...track, repMin: undefined as unknown as number, repMax: undefined as unknown as number,
+    rirTargetMin: undefined, rirTargetMax: undefined };
+  return mesocycleProvenance(resolveTrainingPrescription(item, distanceTrack, mode));
 }
 
 function validateRawPrescription(raw: RawMesocyclePrescription | undefined, path: string) {
@@ -49,7 +57,7 @@ function resolveItems(document: MesocyclePlanDocument, exercises: any[], tracks:
       issues.push(...validateRawPrescription(item.prescription, path).map(message => ({ severity: "error" as const, code: "prescription", path: item.id, message })));
       const track = trackById.get(item.trackId), exercise = exerciseById.get(item.exerciseId);
       if (!track || !exercise) continue;
-      const prescription = mesocycleProvenance(resolveTrainingPrescription(rawToItem(item.prescription), track, exercise.metricMode ?? (track.trackingMode === "timeSeconds" ? "time" : "reps")));
+      const prescription = resolveMesocyclePrescription(rawToItem(item.prescription), track, exercise.metricMode ?? (track.trackingMode === "timeSeconds" ? "time" : "reps"));
       for (const [field, value] of Object.entries(prescription)) if (value && typeof value === "object" && value.status === "unsupported") issues.push({ severity: "error", code: "measurement_mode", path: item.id, message: `${path}: ${field} is incompatible with track ${track.id}: ${value.reason}.` });
       exerciseOccurrences.push({ id: item.id, exerciseId: canonicalMesocycleExerciseId(item.exerciseId, exercises).canonicalId ?? item.exerciseId, trackId: item.trackId, orderIndex: item.orderIndex,
         ...(item.variantId ? { variantId: item.variantId } : {}), ...(item.group ? { group: item.group } : {}), ...(item.notes ? { notes: item.notes } : {}),
@@ -107,7 +115,7 @@ export async function commitMesocycleImport(document: MesocyclePlanDocument, rev
         const base = sourceDefinition.exerciseOccurrences.find(row => row.id === item.id)?.prescription ?? {};
         const track = tracks.find(row => row.id === item.trackId)!;
         const exercise = exercises.find(row => row.id === item.exerciseId)!;
-        const prescription = mesocycleProvenance(resolveTrainingPrescription(rawToItem({ ...base, ...raw }), track, exercise.metricMode ?? (track.trackingMode === "timeSeconds" ? "time" : "reps")));
+        const prescription = resolveMesocyclePrescription(rawToItem({ ...base, ...raw }), track, exercise.metricMode ?? (track.trackingMode === "timeSeconds" ? "time" : "reps"));
         for (const [field, value] of Object.entries(prescription)) if (value && typeof value === "object" && value.status === "unsupported") throw new Error(`Week ${source.weekNumber} override for ${item.id} has incompatible ${field}: ${value.reason}.`);
         return { sourceExerciseOccurrenceId: item.id, ...item, prescription };
       });
@@ -134,8 +142,8 @@ export function previewMesocyclePrescriptions(document: MesocyclePlanDocument, e
     return definition.exerciseOccurrences.map(item => {
       const track = trackById.get(item.trackId), exercise = exerciseById.get(item.exerciseId);
       if (!track || !exercise) return undefined;
-      const prescription = mesocycleProvenance(resolveTrainingPrescription(rawToItem({ ...item.prescription, ...occurrence.prescriptionOverrides?.[item.id] }), track,
-        exercise.metricMode ?? (track.trackingMode === "timeSeconds" ? "time" : "reps")));
+      const prescription = resolveMesocyclePrescription(rawToItem({ ...item.prescription, ...occurrence.prescriptionOverrides?.[item.id] }), track,
+        exercise.metricMode ?? (track.trackingMode === "timeSeconds" ? "time" : "reps"));
       return { scheduledOccurrenceId: occurrence.id, exerciseOccurrenceId: item.id, exerciseId: canonicalMesocycleExerciseId(item.exerciseId, exercises).canonicalId ?? item.exerciseId,
         trackId: item.trackId, prescription };
     }).filter(Boolean);
