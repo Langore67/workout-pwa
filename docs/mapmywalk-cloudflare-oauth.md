@@ -25,4 +25,12 @@ The Durable Object transaction consumes state once, serializes refresh, and stor
 6. Confirm the Production callback remains registered exactly as shown above.
 7. Run `node --test tests/mapmywalk-oauth.test.mjs` and a Preview-only smoke test.
 
+## Worker and Pages binding
+
+Deploy `wrangler.toml` with `wrangler deploy --env preview` and `wrangler deploy --env production` only after approval. In the Pages project settings, add a Service Binding named `MAPMYWALK_COORDINATOR` targeting the matching Worker environment. Configure the same binding name in each Pages environment; never point Preview at the Production Worker.
+
+The Durable Object implementation uses explicit `expiresAt` timestamps and validates them on every read. This avoids depending on optional expiration behavior in Durable Object storage. Expired state and refresh locks are deleted during access; expired token records are deleted before returning. Disconnect deletes the token record, and the serialized coordinator methods prevent a concurrent refresh from recreating it after deletion.
+
+Required Access setup: create an Access application for each environment, set the exact Pages hostname as the application domain, require Jeff's identity, and configure the issuer URL, audience/tag, and owner email values in that environment. The callback must receive the `CF_Authorization` cookie so server-side JWT validation can run.
+
 No database, cardio import, historical record, or production setting is changed by this slice.
