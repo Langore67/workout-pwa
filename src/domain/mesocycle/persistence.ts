@@ -19,12 +19,20 @@ function mesocycleProvenance<T extends import("../trainingPrescription").Resolve
   return prescription;
 }
 
-/** Distance plans (including step counts) do not inherit repetition or RIR defaults from a reused track. */
+/** Resolve only defaults compatible with the exercise's measurement mode and track. */
 function resolveMesocyclePrescription(item: Partial<TemplateItem>, track: Track, mode: Exercise["metricMode"]) {
-  if (mode !== "distance") return mesocycleProvenance(resolveTrainingPrescription(item, track, mode));
-  const distanceTrack: Track = { ...track, repMin: undefined as unknown as number, repMax: undefined as unknown as number,
-    rirTargetMin: undefined, rirTargetMax: undefined };
-  return mesocycleProvenance(resolveTrainingPrescription(item, distanceTrack, mode));
+  if (mode === "distance") {
+    const distanceTrack: Track = { ...track, repMin: undefined as unknown as number, repMax: undefined as unknown as number,
+      rirTargetMin: undefined, rirTargetMax: undefined };
+    return mesocycleProvenance(resolveTrainingPrescription(item, distanceTrack, mode));
+  }
+  if (mode === "reps" && track.trackingMode === "repsOnly") {
+    // Reps-only tracks cannot inherit RIR, but explicit mesocycle RIR targets
+    // still reach the resolver and are rejected by its compatibility check.
+    const repsOnlyTrack: Track = { ...track, rirTargetMin: undefined, rirTargetMax: undefined };
+    return mesocycleProvenance(resolveTrainingPrescription(item, repsOnlyTrack, mode));
+  }
+  return mesocycleProvenance(resolveTrainingPrescription(item, track, mode));
 }
 
 function validateRawPrescription(raw: RawMesocyclePrescription | undefined, path: string) {

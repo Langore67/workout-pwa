@@ -176,3 +176,64 @@ test("distance mesocycles reject explicit incompatible repetition or RIR targets
   expect(rejected[1].message).toContain("RIR targets");
   for (const result of rejected) expect(result).toMatchObject({ mesocycles: 0, revisions: 0, definitions: 0, occurrences: 0 });
 });
+
+function repsOnlyPlan(sourceId: string, prescription: Record<string, number> = {}) {
+  return { format: "ironforge.mesocycle", version: 1,
+    mesocycle: { sourceId, name: "Reps-only RIR compatibility", objective: "Synthetic", startDate: "2032-01-05", endDate: "2032-01-11", revision: { sourceRevisionId: `${sourceId}-r1`, number: 1 } },
+    weeks: [{ number: 1, startDate: "2032-01-05", endDate: "2032-01-11" }],
+    workoutDefinitions: [{ id: "reps-day", name: "Reps-only work", selectionMode: "all", exerciseOccurrences: [
+      { id: "reps-item", exerciseId: "reps-exercise", trackId: "reps-track", orderIndex: 0, prescription },
+    ] }],
+    scheduledOccurrences: [{ id: "reps-occurrence", workoutDefinitionId: "reps-day", weekNumber: 1, date: "2032-01-05", orderIndex: 0 }],
+  };
+}
+
+async function seedRepsOnlyTrack(page: Page) {
+  await page.evaluate(async () => {
+    const db = (window as any).__db;
+    await db.exercises.add({ id: "reps-exercise", name: "Reps-only Exercise", normalizedName: "reps-only exercise", metricMode: "reps", createdAt: 1 });
+    await db.tracks.add({ id: "reps-track", exerciseId: "reps-exercise", trackType: "hypertrophy", displayName: "Reps-only Exercise", trackingMode: "repsOnly",
+      warmupSetsDefault: 1, workingSetsDefault: 3, repMin: 10, repMax: 15, rirTargetMin: 1, rirTargetMax: 2, restSecondsDefault: 90, createdAt: 1 });
+  });
+}
+
+test("reps-only mesocycles ignore inherited RIR while preserving compatible track defaults", async ({ page }) => {
+  await resetDexieDb(page); await seedRepsOnlyTrack(page);
+  const document = repsOnlyPlan("synthetic-reps-only-inherited-rir");
+  const imported = await page.evaluate(async (plan: any) => {
+    const persistence = await import("/src/domain/mesocycle/persistence.ts");
+    const contract = await import("/src/domain/mesocycle/contract.ts");
+    const db = (window as any).__db;
+    const preview = persistence.previewMesocyclePrescriptions(plan, await db.exercises.toArray(), await db.tracks.toArray())[0].prescription;
+    const receipt = await persistence.commitMesocycleImport(plan, await contract.mesocycleFingerprint(plan));
+    return { preview, receipt,
+      definition: await db.mesocycleWorkoutDefinitions.where("revisionId").equals(receipt.revisionId).first(),
+      occurrence: await db.mesocycleOccurrences.where("revisionId").equals(receipt.revisionId).first() };
+  }, document);
+  expect(imported.receipt.status).toBe("draft");
+  for (const prescription of [imported.preview, imported.definition.exerciseOccurrences[0].prescription, imported.occurrence.exercisePrescriptions[0].prescription]) {
+    expect(prescription.rirMin.status).toBe("unspecified");
+    expect(prescription.rirMax.status).toBe("unspecified");
+    expect(prescription.warmupSets).toMatchObject({ status: "value", value: 1 });
+    expect(prescription.workingSets).toMatchObject({ status: "value", value: 3 });
+    expect(prescription.repMin).toMatchObject({ status: "value", value: 10 });
+    expect(prescription.repMax).toMatchObject({ status: "value", value: 15 });
+    expect(prescription.restSeconds).toMatchObject({ status: "value", value: 90 });
+  }
+});
+
+test("reps-only mesocycles reject explicit incompatible RIR targets atomically", async ({ page }) => {
+  await resetDexieDb(page); await seedRepsOnlyTrack(page);
+  const document = repsOnlyPlan("synthetic-reps-only-explicit-rir", { workingSets: 2, repMin: 10, repMax: 15, rirMin: 1, rirMax: 2 });
+  const result = await page.evaluate(async (plan: any) => {
+    const db = (window as any).__db;
+    const { commitMesocycleImport } = await import("/src/domain/mesocycle/persistence.ts");
+    const { mesocycleFingerprint } = await import("/src/domain/mesocycle/contract.ts");
+    let message = "";
+    try { await commitMesocycleImport(plan, await mesocycleFingerprint(plan)); } catch (error) { message = String(error); }
+    return { message, mesocycles: await db.mesocycles.count(), revisions: await db.mesocycleRevisions.count(),
+      definitions: await db.mesocycleWorkoutDefinitions.count(), occurrences: await db.mesocycleOccurrences.count() };
+  }, document);
+  expect(result.message).toContain("RIR targets");
+  expect(result).toMatchObject({ mesocycles: 0, revisions: 0, definitions: 0, occurrences: 0 });
+});
