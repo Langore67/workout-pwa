@@ -10,6 +10,7 @@ src/seed/backup.exercises.seed.with_cues.json
 test-results/
 playwright-report/
 coverage/
+.wrangler/
 *.last-run.json
 
 # Private, database-specific maintenance records and their one-off audits.

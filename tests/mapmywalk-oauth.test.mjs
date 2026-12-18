@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { MapMyWalkCoordinator } from '../functions/_lib/MapMyWalkCoordinator.js';
+import { MapMyWalkCoordinatorCore as MapMyWalkCoordinator } from '../functions/_lib/MapMyWalkCoordinator.js';
 import { start, status, callback } from '../functions/_lib/mapmywalkOAuth.js';
 class Storage { constructor(){this.m=new Map();this.q=Promise.resolve()} async get(k){return this.m.get(k)} async put(k,v){this.m.set(k,v)} async delete(k){this.m.delete(k)} async transaction(fn){const run=this.q.then(()=>fn(this));this.q=run.catch(()=>{});return run} }
 const env=()=>({MAPMYWALK_CLIENT_ID:'id',MAPMYWALK_CLIENT_SECRET:'secret',MAPMYWALK_TOKEN_ENCRYPTION_KEY:'key',MAPMYWALK_CALLBACK_URL:'https://workout-pwa-968.pages.dev/mapmyfitness/callback',MAPMYWALK_ACCESS_ISSUER:'https://access.example',MAPMYWALK_ACCESS_AUDIENCE:'aud'});

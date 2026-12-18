@@ -1,6 +1,9 @@
-import { MapMyWalkCoordinator } from '../functions/_lib/MapMyWalkCoordinator.js';
-
-export { MapMyWalkCoordinator };
+import { DurableObject } from 'cloudflare:workers';
+import { MapMyWalkCoordinatorCore } from '../functions/_lib/MapMyWalkCoordinator.js';
+export class MapMyWalkCoordinator extends DurableObject {
+  constructor(ctx, env) { super(ctx, env); this.core = new MapMyWalkCoordinatorCore(ctx); }
+  createState(...a){return this.core.createState(...a)} consumeState(...a){return this.core.consumeState(...a)} saveToken(...a){return this.core.saveToken(...a)} getToken(...a){return this.core.getToken(...a)} deleteToken(...a){return this.core.deleteToken(...a)} beginRefresh(...a){return this.core.beginRefresh(...a)} finishRefresh(...a){return this.core.finishRefresh(...a)}
+}
 
 export default {
   async fetch(request, env) {

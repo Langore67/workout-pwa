@@ -1,4 +1,4 @@
-export class MapMyWalkCoordinator {
+export class MapMyWalkCoordinatorCore {
   constructor(state){this.state=state}
   async createState(k,sessionHash,ttl){await this.state.storage.put(`state:${k}`,{sessionHash,expiresAt:Date.now()+ttl*1000})}
   async consumeState(k,sessionHash){return this.state.storage.transaction(async tx=>{const v=await tx.get(`state:${k}`);if(!v||v.sessionHash!==sessionHash||v.expiresAt<=Date.now()){await tx.delete(`state:${k}`);return null}await tx.delete(`state:${k}`);return v})}
