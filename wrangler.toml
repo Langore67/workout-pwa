@@ -1,0 +1,30 @@
+name = "ironforge-mapmywalk-coordinator"
+main = "worker/mapmywalkCoordinatorWorker.js"
+compatibility_date = "2026-12-18"
+
+[durable_objects]
+bindings = [{ name = "MAPMYWALK_COORDINATOR", class_name = "MapMyWalkCoordinator" }]
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["MapMyWalkCoordinator"]
+
+[env.preview]
+name = "ironforge-mapmywalk-coordinator-preview"
+
+[env.preview.durable_objects]
+bindings = [{ name = "MAPMYWALK_COORDINATOR", class_name = "MapMyWalkCoordinator" }]
+
+[[env.preview.migrations]]
+tag = "v1"
+new_sqlite_classes = ["MapMyWalkCoordinator"]
+
+[env.production]
+name = "ironforge-mapmywalk-coordinator-production"
+
+[env.production.durable_objects]
+bindings = [{ name = "MAPMYWALK_COORDINATOR", class_name = "MapMyWalkCoordinator" }]
+
+[[env.production.migrations]]
+tag = "v1"
+new_sqlite_classes = ["MapMyWalkCoordinator"]

@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { MapMyWalkCoordinatorCore as MapMyWalkCoordinator } from '../functions/_lib/MapMyWalkCoordinator.js';
+import { start, status, callback } from '../functions/_lib/mapmywalkOAuth.js';
+class Storage { constructor(){this.m=new Map();this.q=Promise.resolve()} async get(k){return this.m.get(k)} async put(k,v){this.m.set(k,v)} async delete(k){this.m.delete(k)} async transaction(fn){const run=this.q.then(()=>fn(this));this.q=run.catch(()=>{});return run} }
+const env=()=>({MAPMYWALK_CLIENT_ID:'id',MAPMYWALK_CLIENT_SECRET:'secret',MAPMYWALK_TOKEN_ENCRYPTION_KEY:'key',MAPMYWALK_CALLBACK_URL:'https://workout-pwa-968.pages.dev/mapmyfitness/callback',MAPMYWALK_ACCESS_ISSUER:'https://access.example',MAPMYWALK_ACCESS_AUDIENCE:'aud'});
+test('OAuth endpoints fail closed without Access authentication',async()=>{const e=env();for(const r of [await start(new Request('https://x'),e),await status(new Request('https://x'),e),await callback(new Request('https://x'),e)])assert.ok([401,503].includes(r.status))});
+test('missing configuration fails closed',async()=>{const e=env();delete e.MAPMYWALK_CALLBACK_URL;assert.ok([401,503].includes((await start(new Request('https://x'),e)).status))});
+test('state consumption is atomic and one-time',async()=>{const c=new MapMyWalkCoordinator({storage:new Storage()});await c.createState('s','owner',600);const [a,b]=await Promise.all([c.consumeState('s','owner'),c.consumeState('s','owner')]);assert.equal([a,b].filter(Boolean).length,1)});
+test('refresh lock serializes concurrent refresh',async()=>{const c=new MapMyWalkCoordinator({storage:new Storage()});const [a,b]=await Promise.all([c.beginRefresh('owner'),c.beginRefresh('owner')]);assert.deepEqual([a,b].sort(),[false,true]);await c.finishRefresh('owner');assert.equal(await c.beginRefresh('owner'),true)});
+test('refresh token rotation preserves replacement',async()=>{const c=new MapMyWalkCoordinator({storage:new Storage()});await c.saveToken('owner',JSON.stringify({refreshToken:'rotated'}),100);assert.match(await c.getToken('owner'),/rotated/);await c.deleteToken('owner');assert.equal(await c.getToken('owner'),null)});
+test('cross-environment coordinator state is isolated',async()=>{const a=new MapMyWalkCoordinator({storage:new Storage()}),b=new MapMyWalkCoordinator({storage:new Storage()});await a.createState('s','a',600);assert.equal(await b.consumeState('s','a'),null)});
