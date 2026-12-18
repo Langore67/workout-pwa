@@ -50,8 +50,7 @@ const PREFERRED_RESTORE_ORDER = [
   "fitnessTestResults",
 ] as const;
 
-function isoStamp() {
-  const d = new Date();
+export function buildFullBackupFilename(d = new Date()) {
   const pad = (n: number) => String(n).padStart(2, "0");
   return (
     d.getFullYear() +
@@ -62,7 +61,8 @@ function isoStamp() {
     "_" +
     pad(d.getHours()) +
     pad(d.getMinutes()) +
-    pad(d.getSeconds())
+    pad(d.getSeconds()) +
+    "_workoutapp.json"
   );
 }
 
@@ -162,7 +162,7 @@ export async function backupDbToDownload() {
     tables,
   };
 
-  const filename = `workoutapp_backup_${isoStamp()}.json`;
+  const filename = buildFullBackupFilename();
   downloadText(filename, JSON.stringify(payload, null, 2));
   await addAppLog({
       type: "export",
