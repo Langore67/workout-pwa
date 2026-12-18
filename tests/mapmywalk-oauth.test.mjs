@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { MapMyWalkCoordinatorCore as MapMyWalkCoordinator } from '../functions/_lib/MapMyWalkCoordinator.js';
-import { start, status, callback } from '../functions/_lib/mapmywalkOAuth.js';
+import { start, status, callback, resolveProviderUserId } from '../functions/_lib/mapmywalkOAuth.js';
 class Storage { constructor(){this.m=new Map();this.q=Promise.resolve()} async get(k){return this.m.get(k)} async put(k,v){this.m.set(k,v)} async delete(k){this.m.delete(k)} async transaction(fn){const run=this.q.then(()=>fn(this));this.q=run.catch(()=>{});return run} }
 const env=()=>({MAPMYWALK_CLIENT_ID:'id',MAPMYWALK_CLIENT_SECRET:'secret',MAPMYWALK_TOKEN_ENCRYPTION_KEY:'key',MAPMYWALK_CALLBACK_URL:'https://workout-pwa-968.pages.dev/mapmyfitness/callback',MAPMYWALK_ACCESS_ISSUER:'https://access.example',MAPMYWALK_ACCESS_AUDIENCE:'aud'});
 test('OAuth endpoints fail closed without Access authentication',async()=>{const e=env();for(const r of [await start(new Request('https://x'),e),await status(new Request('https://x'),e),await callback(new Request('https://x'),e)])assert.ok([401,503].includes(r.status))});
@@ -10,3 +10,5 @@ test('state consumption is atomic and one-time',async()=>{const c=new MapMyWalkC
 test('refresh lock serializes concurrent refresh',async()=>{const c=new MapMyWalkCoordinator({storage:new Storage()});const [a,b]=await Promise.all([c.beginRefresh('owner'),c.beginRefresh('owner')]);assert.deepEqual([a,b].sort(),[false,true]);await c.finishRefresh('owner');assert.equal(await c.beginRefresh('owner'),true)});
 test('refresh token rotation preserves replacement',async()=>{const c=new MapMyWalkCoordinator({storage:new Storage()});await c.saveToken('owner',JSON.stringify({refreshToken:'rotated'}),100);assert.match(await c.getToken('owner'),/rotated/);await c.deleteToken('owner');assert.equal(await c.getToken('owner'),null)});
 test('cross-environment coordinator state is isolated',async()=>{const a=new MapMyWalkCoordinator({storage:new Storage()}),b=new MapMyWalkCoordinator({storage:new Storage()});await a.createState('s','a',600);assert.equal(await b.consumeState('s','a'),null)});
+test('provider user id is resolved server-side',async()=>{const calls=[];const id=await resolveProviderUserId({MAPMYWALK_CLIENT_ID:'id'},'synthetic',async(url,opts)=>{calls.push({url,opts});return new Response(JSON.stringify({_links:{self:[{id:'user-123'}]}}),{status:200})});assert.equal(id,'user-123');assert.match(calls[0].url,/user\/self/);assert.equal(calls[0].opts.headers.authorization,'Bearer synthetic')});
+test('provider failures expose only status and bounded code',async()=>{const e={MAPMYWALK_CLIENT_ID:'id'};await assert.rejects(()=>resolveProviderUserId(e,'synthetic',async()=>new Response('{}',{status:403})),/provider_user_lookup_failed/)});
