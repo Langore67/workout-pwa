@@ -184,8 +184,39 @@ export default function ImportActivityPage() {
   ))) ?? [];
 
   async function refreshMapMyWalkStatus() {
-    const response = await fetch('/api/mapmywalk/oauth/status', { credentials: 'include' });
-    setMapmywalkStatus(response.ok && (await response.json()).connected ? 'connected' : 'disconnected');
+    setMapmywalkBusy(true); setMapmywalkResult('');
+    try {
+      const response = await fetch('/api/mapmywalk/oauth/status', { credentials: 'include', cache: 'no-store' });
+      if (response.status === 401 || response.status === 403) {
+        setMapmywalkStatus('disconnected');
+        setMapmywalkResult('MapMyWalk authorization is required. Connect or reconnect to check the account.');
+        return;
+      }
+      const contentType = response.headers.get('content-type') ?? '';
+      if (contentType.includes('text/html')) {
+        setMapmywalkResult('Received an unexpected HTML page instead of connection status. Refresh IronForge and try again.');
+        return;
+      }
+      if (!response.ok) {
+        setMapmywalkResult(`Connection check failed (HTTP ${response.status}). Try again.`);
+        return;
+      }
+      let body: { connected?: unknown; error?: unknown };
+      try { body = await response.json(); }
+      catch {
+        setMapmywalkResult('Received an unexpected response instead of connection status. Refresh IronForge and try again.');
+        return;
+      }
+      if (body.error === 'unauthorized') {
+        setMapmywalkStatus('disconnected');
+        setMapmywalkResult('MapMyWalk authorization is required. Connect or reconnect to check the account.');
+        return;
+      }
+      setMapmywalkStatus(body.connected === true ? 'connected' : 'disconnected');
+      setMapmywalkResult(body.connected === true ? 'MapMyWalk is connected.' : 'MapMyWalk is not connected.');
+    } catch {
+      setMapmywalkResult('Could not reach IronForge. Check your network connection and try again.');
+    } finally { setMapmywalkBusy(false); }
   }
   async function syncMapMyWalk() {
     setMapmywalkBusy(true); setMapmywalkResult('');
@@ -196,7 +227,7 @@ export default function ImportActivityPage() {
       const pages = [];
       let lastOffset = Number(query.get('offset') ?? 0);
       for (let pageNumber = 0; pageNumber < 20; pageNumber++) {
-        const response = await fetch(`/api/mapmywalk/activities?${query}`, { credentials: 'include' });
+        const response = await fetch(`/api/mapmywalk/activities?${query}`, { credentials: 'include', cache: 'no-store' });
         if (response.status === 401) { setMapmywalkStatus('disconnected'); throw Error('Connect MapMyWalk before syncing.'); }
         if (!response.ok) throw Error('MapMyWalk sync failed.');
         const page = await response.json(); pages.push(page);

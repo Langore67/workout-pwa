@@ -27,7 +27,23 @@ export default defineConfig({
         ]
       },
       workbox: {
-        navigateFallback: '/index.html'
+        navigateFallback: '/index.html',
+        navigateFallbackDenylist: [
+          /^\/api(?:\/|$)/,
+          /^\/mapmyfitness\/callback(?:\/|$)/,
+        ],
+        runtimeCaching: [
+          {
+            urlPattern: /^https?:\/\/[^/]+\/(?:api(?:\/|$)|mapmyfitness\/callback(?:\/|$))/,
+            handler: 'NetworkOnly',
+            method: 'GET',
+          },
+          {
+            urlPattern: /^https?:\/\/[^/]+\/(?:api(?:\/|$)|mapmyfitness\/callback(?:\/|$))/,
+            handler: 'NetworkOnly',
+            method: 'POST',
+          },
+        ]
       }
     })
   ],
