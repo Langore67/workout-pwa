@@ -7,7 +7,7 @@ import { prepareActivityImport, commitActivityImport, type PreparedActivityImpor
 import { parseIfWorkoutV2, type V2Binding, type importIfWorkoutV2ForIsolatedTest } from '../domain/import/ifWorkoutV2';
 import { V2_ISOLATED_IMPORT_ENABLED } from '../domain/import/isolatedStructuredTrainingCapability';
 import type { CardioEstimate } from '../lib/cardio/canonicalCardioActivity';
-import type { CardioImportReview } from '../lib/cardio/cardioImport';
+import { commitCardioImport, type CardioImportReview } from '../lib/cardio/cardioImport';
 import { deliverCompletionResult } from '../domain/coaching/completionPresentation';
 import { V2BindingControls, V2WorkoutReview } from '../components/import/V2ImportReview';
 import { formatParsedSetPreview } from '../domain/import/legacyWorkoutImport';
@@ -15,6 +15,7 @@ import { ActivityFormattingHelp } from '../components/ActivityFormattingHelp';
 import { readableActivityDuration, readableObservedTime } from '../lib/activityImportPresentation';
 import { canonicalCardioEvidence } from '../lib/cardio/cardioEvidence';
 import { mesocycleFormattingInstructions } from '../domain/mesocycle/contract';
+import { mapMyWalkPage, type MapMyWalkPreview } from '../domain/import/mapmywalkAdapter';
 import './ImportActivityPage.css';
 
 const formatNames = { v2: 'V2 strength workout', v1: 'V1 workout / mixed session', legacy: 'Legacy workout', 'cardio-v1': 'Dedicated cardio (V1)', mesocycle: 'IronForge mesocycle plan' };
@@ -98,6 +99,11 @@ export default function ImportActivityPage() {
   const [separateExercises, setSeparateExercises] = useState(false);
   const [busy, setBusy] = useState<'preview' | 'import'>();
   const [error, setError] = useState('');
+  const [mapmywalkStatus, setMapmywalkStatus] = useState<'unknown' | 'connected' | 'disconnected'>('unknown');
+  const [mapmywalkBusy, setMapmywalkBusy] = useState(false);
+  const [mapmywalkItems, setMapmywalkItems] = useState<Array<MapMyWalkPreview & { review?: CardioImportReview; selected: boolean }>>([]);
+  const [mapmywalkDates, setMapmywalkDates] = useState(() => { const end = new Date(); const start = new Date(end.getTime() - 13 * 86400000); return { start: start.toISOString().slice(0, 10), end: end.toISOString().slice(0, 10) }; });
+  const [mapmywalkResult, setMapmywalkResult] = useState('');
   const [refresh, setRefresh] = useState(0);
   const sequence = useRef(0), importing = useRef(false);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -163,6 +169,48 @@ export default function ImportActivityPage() {
     (duplicates.length && ['external_identity', 'identity_conflict', 'deleted_identity', 'ambiguous_external_identity'].includes(d.code))
   ))) ?? [];
 
+  async function refreshMapMyWalkStatus() {
+    const response = await fetch('/api/mapmywalk/status', { credentials: 'include' });
+    setMapmywalkStatus(response.ok && (await response.json()).connected ? 'connected' : 'disconnected');
+  }
+  async function syncMapMyWalk() {
+    setMapmywalkBusy(true); setMapmywalkResult('');
+    try {
+      const query = new URLSearchParams({ limit: '50' });
+      if (mapmywalkDates.start) query.set('start_datetime', `${mapmywalkDates.start}T00:00:00Z`);
+      if (mapmywalkDates.end) query.set('end_datetime', `${mapmywalkDates.end}T23:59:59Z`);
+      const pages = [];
+      for (let pageNumber = 0; pageNumber < 20; pageNumber++) {
+        const response = await fetch(`/api/mapmywalk/activities?${query}`, { credentials: 'include' });
+        if (response.status === 401) { setMapmywalkStatus('disconnected'); throw Error('Connect MapMyWalk before syncing.'); }
+        if (!response.ok) throw Error('MapMyWalk sync failed.');
+        const page = await response.json(); pages.push(page);
+        const next = page?._links?.next?.[0]?.href;
+        if (!next) break;
+        const nextUrl = new URL(next); const offset = nextUrl.searchParams.get('offset');
+        if (!offset) break;
+        query.set('offset', offset);
+      }
+      const items = [...new Map(pages.flatMap(page => mapMyWalkPage(page)).map(item => [item.candidate.identity?.providerWorkoutId ?? `${item.candidate.activityDate}:${item.candidate.title}`, item])).values()];
+      const reviewed = await Promise.all(items.map(async item => ({ ...item, review: await prepareCardioImport(item.candidate), selected: false })));
+      setMapmywalkItems(reviewed); setMapmywalkResult(`Found ${reviewed.length} activities in the selected range. Possible and confirmed duplicates are excluded from selection.`);
+      setMapmywalkStatus('connected');
+    } catch (e) { setMapmywalkResult((e as Error).message); } finally { setMapmywalkBusy(false); }
+  }
+  async function importMapMyWalk() {
+    setMapmywalkBusy(true); setMapmywalkResult('');
+    try {
+      const selectedItems = mapmywalkItems.filter(item => item.selected && item.review?.canCommit);
+      let imported = 0, skipped = mapmywalkItems.filter(item => !item.review?.canCommit).length;
+      for (const item of selectedItems) {
+        await commitCardioImport(item.review!, { confirmed: true, reviewId: item.review!.reviewId, revision: item.review!.revision, acknowledgedDuplicateSessionIds: [] });
+        imported++;
+      }
+      setMapmywalkResult(`Imported ${imported} activities. ${skipped} duplicate or invalid activities remain excluded.`);
+      if (imported) setMapmywalkItems(rows => rows.map(row => ({ ...row, selected: false })));
+    } catch (e) { setMapmywalkResult((e as Error).message); } finally { setMapmywalkBusy(false); }
+  }
+
   async function commit() {
     if (!active?.canCommit || !confirmed || !decisionsComplete || busy || importing.current || prepared?.key !== latestKey.current) return;
     importing.current = true; setBusy('import'); setError('');
@@ -186,6 +234,20 @@ export default function ImportActivityPage() {
   return <div className="card activity-import" data-testid="import-activity">
     <h2>Import Activity</h2>
     <p className="muted">Paste one confirmed completed workout or cardio activity. Review the detected format and recorded results before saving. Do not import work already logged in Gym.</p>
+    <section aria-label="MapMyWalk import" className="card">
+      <h3>MapMyWalk</h3>
+      <p role="status">Connection: {mapmywalkStatus === 'unknown' ? 'Not checked' : mapmywalkStatus}</p>
+      <button type="button" className="btn" onClick={() => void (mapmywalkStatus === 'connected' ? refreshMapMyWalkStatus() : window.location.assign('/api/mapmywalk/oauth/start'))}>{mapmywalkStatus === 'connected' ? 'Reconnect / check connection' : 'Connect MapMyWalk'}</button>
+      <button type="button" className="btn" disabled={mapmywalkBusy} onClick={() => void refreshMapMyWalkStatus()}>Check connection</button>
+      <label>Start date (default: last 14 days)<input type="date" value={mapmywalkDates.start} onChange={e => setMapmywalkDates(v => ({ ...v, start: e.target.value }))} /></label>
+      <label>End date (including today)<input type="date" value={mapmywalkDates.end} onChange={e => setMapmywalkDates(v => ({ ...v, end: e.target.value }))} /></label>
+      <button type="button" className="btn primary" disabled={mapmywalkBusy} onClick={() => void syncMapMyWalk()}>Sync MapMyWalk</button>
+      {mapmywalkResult && <p role="status">{mapmywalkResult}</p>}
+      {mapmywalkItems.length > 0 && <><h4>Activity review</h4><ol>{mapmywalkItems.map((item, index) => {
+        const blocked = !item.review?.canCommit;
+        return <li key={`${item.candidate.identity?.providerWorkoutId ?? index}`}><label className="check"><input type="checkbox" disabled={blocked || mapmywalkBusy} checked={item.selected} onChange={e => setMapmywalkItems(rows => rows.map((row, i) => i === index ? { ...row, selected: e.target.checked } : row))} />{item.candidate.title} · {item.candidate.activityDate} {blocked ? '· duplicate or needs review' : ''}</label>{blocked && <p className="muted">{item.review?.diagnostics.map(d => d.message).join(' ')}</p>}</li>;
+      })}</ol><button type="button" className="btn primary" disabled={mapmywalkBusy || !mapmywalkItems.some(item => item.selected)} onClick={() => void importMapMyWalk()}>Import selected</button></>}
+    </section>
     <ActivityFormattingHelp />
     <details aria-label="Mesocycle formatting assistance"><summary>Mesocycle plan formatting assistance</summary>
       <p className="muted">Use a separate versioned planning document. This plan import creates a draft and never creates completed workouts or changes track defaults.</p>
