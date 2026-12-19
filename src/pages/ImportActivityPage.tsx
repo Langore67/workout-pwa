@@ -187,7 +187,7 @@ export default function ImportActivityPage() {
     setMapmywalkBusy(true); setMapmywalkResult('');
     try {
       const response = await fetch('/api/mapmywalk/oauth/status', { credentials: 'include', cache: 'no-store' });
-      if (response.status === 401 || response.status === 403) {
+      if (response.status === 401 || response.status === 403 || response.redirected) {
         setMapmywalkStatus('disconnected');
         setMapmywalkResult('MapMyWalk authorization is required. Connect or reconnect to check the account.');
         return;

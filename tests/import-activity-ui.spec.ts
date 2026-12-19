@@ -256,6 +256,22 @@ test('MapMyWalk connection check reports an expired or unauthorized session', as
   await expect(page.getByText('Connection: disconnected', { exact: true })).toBeVisible();
 });
 
+test('MapMyWalk connection check treats an authorization redirect as disconnected', async ({ page }) => {
+  await page.evaluate(() => {
+    const originalFetch = window.fetch.bind(window);
+    window.fetch = async (input, init) => {
+      if (String(input).includes('/api/mapmywalk/oauth/status')) {
+        const response = new Response('<!doctype html><title>Sign in</title>', { headers: { 'content-type': 'text/html' } });
+        Object.defineProperty(response, 'redirected', { value: true });
+        return response;
+      }
+      return originalFetch(input, init);
+    };
+  });
+  await page.getByRole('button', { name: 'Check connection', exact: true }).click();
+  await expect(page.getByText('MapMyWalk authorization is required. Connect or reconnect to check the account.', { exact: true })).toBeVisible();
+});
+
 test('MapMyWalk connection check displays a successful connection result', async ({ page }) => {
   await page.route('**/api/mapmywalk/oauth/status', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ connected: true }) }));
   await page.getByRole('button', { name: 'Check connection', exact: true }).click();
