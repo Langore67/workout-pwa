@@ -7,7 +7,7 @@ import { prepareActivityImport, commitActivityImport, type PreparedActivityImpor
 import { parseIfWorkoutV2, type V2Binding, type importIfWorkoutV2ForIsolatedTest } from '../domain/import/ifWorkoutV2';
 import { V2_ISOLATED_IMPORT_ENABLED } from '../domain/import/isolatedStructuredTrainingCapability';
 import type { CardioEstimate } from '../lib/cardio/canonicalCardioActivity';
-import { commitCardioImport, type CardioImportReview } from '../lib/cardio/cardioImport';
+import { commitCardioImport, prepareCardioImport, type CardioImportReview } from '../lib/cardio/cardioImport';
 import { deliverCompletionResult } from '../domain/coaching/completionPresentation';
 import { V2BindingControls, V2WorkoutReview } from '../components/import/V2ImportReview';
 import { formatParsedSetPreview } from '../domain/import/legacyWorkoutImport';
@@ -20,6 +20,20 @@ import './ImportActivityPage.css';
 
 const formatNames = { v2: 'V2 strength workout', v1: 'V1 workout / mixed session', legacy: 'Legacy workout', 'cardio-v1': 'Dedicated cardio (V1)', mesocycle: 'IronForge mesocycle plan' };
 type EstimateInput = { source: string; basis: string; enabled?: boolean };
+
+export function mapMyWalkNextOffset(next: string, currentOrigin: string, currentOffset = -1): number | undefined {
+  try {
+    const url = new URL(next, currentOrigin);
+    const raw = url.searchParams.get('offset');
+    if (raw === null || !/^\d+$/.test(raw)) return undefined;
+    const offset = Number(raw);
+    return Number.isSafeInteger(offset) && offset > currentOffset ? offset : undefined;
+  } catch { return undefined; }
+}
+
+export function withinMapMyWalkDateRange(date: string, start: string, end: string): boolean {
+  return /^\d{4}-\d{2}-\d{2}$/.test(date) && (!start || date >= start) && (!end || date <= end);
+}
 
 function CardioReview({ review }: { review: CardioImportReview }) {
   const candidate = review.candidate;
@@ -180,6 +194,7 @@ export default function ImportActivityPage() {
       if (mapmywalkDates.start) query.set('start_datetime', `${mapmywalkDates.start}T00:00:00Z`);
       if (mapmywalkDates.end) query.set('end_datetime', `${mapmywalkDates.end}T23:59:59Z`);
       const pages = [];
+      let lastOffset = Number(query.get('offset') ?? 0);
       for (let pageNumber = 0; pageNumber < 20; pageNumber++) {
         const response = await fetch(`/api/mapmywalk/activities?${query}`, { credentials: 'include' });
         if (response.status === 401) { setMapmywalkStatus('disconnected'); throw Error('Connect MapMyWalk before syncing.'); }
@@ -187,11 +202,14 @@ export default function ImportActivityPage() {
         const page = await response.json(); pages.push(page);
         const next = page?._links?.next?.[0]?.href;
         if (!next) break;
-        const nextUrl = new URL(next); const offset = nextUrl.searchParams.get('offset');
-        if (!offset) break;
-        query.set('offset', offset);
+        const offset = mapMyWalkNextOffset(next, window.location.origin, lastOffset);
+        if (offset === undefined) break;
+        lastOffset = offset;
+        query.set('offset', String(offset));
       }
-      const items = [...new Map(pages.flatMap(page => mapMyWalkPage(page)).map(item => [item.candidate.identity?.providerWorkoutId ?? `${item.candidate.activityDate}:${item.candidate.title}`, item])).values()];
+      const items = [...new Map(pages.flatMap(page => mapMyWalkPage(page))
+        .filter(item => withinMapMyWalkDateRange(item.candidate.activityDate, mapmywalkDates.start, mapmywalkDates.end))
+        .map(item => [item.candidate.identity?.providerWorkoutId ?? `${item.candidate.activityDate}:${item.candidate.title}`, item])).values()];
       const reviewed = await Promise.all(items.map(async item => ({ ...item, review: await prepareCardioImport(item.candidate), selected: false })));
       setMapmywalkItems(reviewed); setMapmywalkResult(`Found ${reviewed.length} activities in the selected range. Possible and confirmed duplicates are excluded from selection.`);
       setMapmywalkStatus('connected');
