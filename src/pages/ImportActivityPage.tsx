@@ -170,7 +170,7 @@ export default function ImportActivityPage() {
   ))) ?? [];
 
   async function refreshMapMyWalkStatus() {
-    const response = await fetch('/api/mapmywalk/status', { credentials: 'include' });
+    const response = await fetch('/api/mapmywalk/oauth/status', { credentials: 'include' });
     setMapmywalkStatus(response.ok && (await response.json()).connected ? 'connected' : 'disconnected');
   }
   async function syncMapMyWalk() {
