@@ -249,6 +249,32 @@ test('Clear resets evidence, duplicate decisions, confirmations, bindings and pe
   expect(await page.evaluate(async () => (await import('/src/db.ts')).db.sessions.toArray())).toEqual(before);
 });
 
+test('MapMyWalk connection check reports an expired or unauthorized session', async ({ page }) => {
+  await page.route('**/api/mapmywalk/oauth/status', route => route.fulfill({ status: 401, contentType: 'application/json', body: JSON.stringify({ error: 'unauthorized' }) }));
+  await page.getByRole('button', { name: 'Check connection', exact: true }).click();
+  await expect(page.getByText('MapMyWalk authorization is required. Connect or reconnect to check the account.', { exact: true })).toBeVisible();
+  await expect(page.getByText('Connection: disconnected', { exact: true })).toBeVisible();
+});
+
+test('MapMyWalk connection check displays a successful connection result', async ({ page }) => {
+  await page.route('**/api/mapmywalk/oauth/status', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ connected: true }) }));
+  await page.getByRole('button', { name: 'Check connection', exact: true }).click();
+  await expect(page.getByText('MapMyWalk is connected.', { exact: true })).toBeVisible();
+  await expect(page.getByText('Connection: connected', { exact: true })).toBeVisible();
+});
+
+test('MapMyWalk connection check explains an HTML navigation-fallback response', async ({ page }) => {
+  await page.route('**/api/mapmywalk/oauth/status', route => route.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><title>IronForge</title>' }));
+  await page.getByRole('button', { name: 'Check connection', exact: true }).click();
+  await expect(page.getByText('Received an unexpected HTML page instead of connection status. Refresh IronForge and try again.', { exact: true })).toBeVisible();
+});
+
+test('MapMyWalk connection check explains network failures', async ({ page }) => {
+  await page.route('**/api/mapmywalk/oauth/status', route => route.abort('failed'));
+  await page.getByRole('button', { name: 'Check connection', exact: true }).click();
+  await expect(page.getByText('Could not reach IronForge. Check your network connection and try again.', { exact: true })).toBeVisible();
+});
+
 test('History display ordering is deterministic for unknown or incomparable clocks and preserves historical ordering', async ({ page }) => {
   const result = await page.evaluate(async () => {
     const { compareHistoryActivities, readableActivityDuration } = await import('/src/lib/activityImportPresentation.ts');
