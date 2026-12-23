@@ -1,4 +1,4 @@
-import { db, type Session } from '../../db';
+import { db, type Session, type SetEntry, type Track } from '../../db';
 import { uuid } from '../../utils';
 import { validateCanonicalCardioActivity } from './validateCanonicalCardioActivity';
 import type { CanonicalCardioActivity, CardioValidationDiagnostic } from './canonicalCardioActivity';
@@ -69,10 +69,19 @@ function conflicts(candidate: CanonicalCardioActivity, session: Session): string
   return result;
 }
 
-function findDuplicates(candidate: CanonicalCardioActivity, sessions: Session[]): CardioDuplicateFinding[] {
+function legacyConditioningDistance(sessionId: string, sets: SetEntry[], tracksById: Map<string, Track>) {
+  const evidence = sets.filter(set => set.sessionId === sessionId && !set.deletedAt &&
+    tracksById.get(set.trackId)?.trackType === 'conditioning' && typeof set.distance === 'number' &&
+    Number.isFinite(set.distance) && set.distance > 0 && set.distanceUnit !== 'steps');
+  const meters = evidence.reduce((sum, set) => sum + set.distance! * (set.distanceUnit === 'm' || !set.distanceUnit ? 1 : 1000), 0);
+  return { meters: meters > 0 ? meters : undefined, evidence };
+}
+
+function findDuplicates(candidate: CanonicalCardioActivity, sessions: Session[], sets: SetEntry[], tracks: Track[]): CardioDuplicateFinding[] {
   const findings: CardioDuplicateFinding[] = [];
   const identity = candidate.identity;
   const provider = identity && canonicalCardioProvider(identity.provider);
+  const tracksById = new Map(tracks.map(track => [track.id, track]));
   for (const session of sessions) {
     const evidence = canonicalCardioEvidence(session);
     const oldIdentity = evidence?.identity ?? (session.cardioMetrics?.provider ? {
@@ -93,7 +102,9 @@ function findDuplicates(candidate: CanonicalCardioActivity, sessions: Session[])
     } else if (evidence || session.activityType || session.cardioMetrics) {
       const sameDate = candidate.activityDate === (evidence?.activityDate ?? dateKey(session.startedAt));
       const compatibleType = !candidate.activityType || !session.activityType || candidate.activityType === session.activityType;
-      const distance = cardioDistanceMeters(candidate.measurements), oldDistance = cardioDistanceMeters(session.cardioMetrics);
+      const distance = cardioDistanceMeters(candidate.measurements);
+      const legacySetEvidence = legacyConditioningDistance(session.id, sets, tracksById);
+      const oldDistance = cardioDistanceMeters(session.cardioMetrics) ?? legacySetEvidence.meters;
       const duration = candidate.measurements?.activeDurationSeconds ?? candidate.measurements?.durationSeconds ?? candidate.measurements?.elapsedDurationSeconds;
       const oldDuration = session.cardioMetrics?.activeDurationSeconds ?? session.cardioMetrics?.durationSeconds ?? session.cardioMetrics?.elapsedDurationSeconds;
       const similarDistance = distance !== undefined && oldDistance !== undefined && Math.abs(distance - oldDistance) <= Math.max(5, distance * 0.01);
@@ -102,16 +113,22 @@ function findDuplicates(candidate: CanonicalCardioActivity, sessions: Session[])
       // Historical timestamps cannot be proven observed. New anchors are NEVER evidence.
       const oldStart = evidence ? observedCardioTime(evidence, 'start') : undefined;
       const similarStart = start !== undefined && oldStart !== undefined && Math.abs(start - oldStart) <= 10 * 60_000;
-      if (sameDate && compatibleType && ((similarDistance && similarDuration) || (similarStart && (similarDistance || similarDuration)))) {
-        kind = 'heuristic'; reasons.push('Compatible activity date/type and similar recorded measurements; this may be a separate legitimate activity.');
+      const mapMyWalkDistanceMatch = provider === 'mapmywalk' && similarDistance;
+      if (sameDate && compatibleType && (mapMyWalkDistanceMatch || (similarDistance && similarDuration) || (similarStart && (similarDistance || similarDuration)))) {
+        kind = 'heuristic'; reasons.push(mapMyWalkDistanceMatch
+          ? 'MapMyWalk activity has a compatible date/type and matching distance with a legacy activity; duration differences do not rule out a duplicate.'
+          : 'Compatible activity date/type and similar recorded measurements; this may be a separate legitimate activity.');
       }
+      if (kind) findings.push({ sessionId: session.id, kind, reasons, conflictingFields, deleted: !!session.deletedAt,
+        recordRevision: stable({ session, conditioningDistanceEvidence: legacySetEvidence.evidence }) });
+      continue;
     }
     if (kind) findings.push({ sessionId: session.id, kind, reasons, conflictingFields, deleted: !!session.deletedAt, recordRevision: stable(session) });
   }
   return findings.sort((a, b) => a.sessionId.localeCompare(b.sessionId));
 }
 
-function reviewData(input: unknown, sessions: Session[]): Omit<CardioImportReview, 'reviewId' | 'revision'> {
+function reviewData(input: unknown, sessions: Session[], sets: SetEntry[] = [], tracks: Track[] = []): Omit<CardioImportReview, 'reviewId' | 'revision'> {
   const validation = validateCanonicalCardioActivity(input);
   if (!validation.ok) return { diagnostics: validation.diagnostics, duplicates: [], canCommit: false };
   const candidate = validation.candidate;
@@ -147,7 +164,7 @@ function reviewData(input: unknown, sessions: Session[]): Omit<CardioImportRevie
     cardioEvidence: evidence,
     ...(candidate.observations?.length ? { notes: candidate.observations.map(row => row.text).join('\n\n') } : {}),
   };
-  const duplicates = findDuplicates(candidate, sessions);
+  const duplicates = findDuplicates(candidate, sessions, sets, tracks);
   const deterministic = duplicates.filter(row => ['external_identity', 'identity_conflict', 'deleted_identity'].includes(row.kind));
   if (deterministic.length) diagnostics.push({ severity: 'error', path: 'identity', code: deterministic.length > 1 ? 'ambiguous_external_identity' : deterministic[0].kind,
     message: deterministic.length > 1 ? 'Multiple records match this external identity. Review them before importing.' : 'External identity already exists or requires deleted-record review. No overwrite or duplicate insertion is permitted.' });
@@ -156,7 +173,8 @@ function reviewData(input: unknown, sessions: Session[]): Omit<CardioImportRevie
 
 /** Read-only preparation. Can be used by text, API or manual canonical adapters. */
 export async function prepareCardioImport(input: unknown): Promise<CardioImportReview> {
-  const data = reviewData(input, await db.sessions.toArray());
+  const [sessions, sets, tracks] = await Promise.all([db.sessions.toArray(), db.sets.toArray(), db.tracks.toArray()]);
+  const data = reviewData(input, sessions, sets, tracks);
   const review = { ...data, reviewId: uuid(), revision: stable(data) };
   prepared.set(review, stable(review));
   return review;
@@ -175,8 +193,9 @@ export async function commitCardioImport(review: CardioImportReview, confirmatio
   const revision = review.revision;
   // Consume before awaiting the transaction, preventing concurrent reuse of one confirmation.
   prepared.delete(review);
-  const result = await db.transaction('rw', db.sessions, async () => {
-    const current = reviewData(candidate, await db.sessions.toArray());
+  const result = await db.transaction('rw', db.sessions, db.sets, db.tracks, async () => {
+    const [sessions, sets, tracks] = await Promise.all([db.sessions.toArray(), db.sets.toArray(), db.tracks.toArray()]);
+    const current = reviewData(candidate, sessions, sets, tracks);
     if (stable(current) !== revision) throw new CardioImportError('stale_database', 'Relevant activity evidence or storage conditions changed. Prepare and review again.');
     if (!current.canCommit || !current.sessionPlan) throw new CardioImportError('blocked_review', 'Import is blocked by current validation or duplicate findings.');
     const sessionId = uuid();

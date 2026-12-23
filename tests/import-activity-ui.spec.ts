@@ -2,6 +2,7 @@ import { test, expect, type Page } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
 import { reviewOutputDirectory } from './helpers/reviewOutputDirectory';
+const mapMyWalkFixture = JSON.parse(fs.readFileSync(new URL('./fixtures/mapmywalk-v71-page.json', import.meta.url), 'utf8'));
 const output = reviewOutputDirectory('IRONFORGE_ACTIVITY_SCREENSHOTS', 'ironforge-activity-ui');
 const header = 'IF Workout\nFormat Version: 1\nSession: SYNTHETIC shared import\nDate: 2026-12-06\n';
 const v1 = header + 'Synthetic Press\nwork 95x8 @2';
@@ -289,6 +290,26 @@ test('MapMyWalk connection check explains network failures', async ({ page }) =>
   await page.route('**/api/mapmywalk/oauth/status', route => route.abort('failed'));
   await page.getByRole('button', { name: 'Check connection', exact: true }).click();
   await expect(page.getByText('Could not reach IronForge. Check your network connection and try again.', { exact: true })).toBeVisible();
+});
+
+test('MapMyWalk blocks selection when any legacy duplicate findings exist', async ({ page }) => {
+  const providerPage = structuredClone(mapMyWalkFixture);
+  providerPage._embedded.workouts[0].start_datetime = '2026-11-12T13:30:00Z';
+  providerPage._embedded.workouts[0].aggregates.distance_total = 3910;
+  await page.route('**/api/mapmywalk/activities*', route => route.fulfill({ json: providerPage }));
+  await page.evaluate(async () => {
+    const { db } = await import('/src/db.ts');
+    for (const [index, durationSeconds] of [4800, 5500].entries()) await db.sessions.add({
+      id: `synthetic-legacy-duplicate-${index}`, templateName: 'Legacy Walk', activityType: 'walk',
+      startedAt: new Date('2026-11-12T08:00:00').getTime(), cardioMetrics: { distance: 3.91, distanceUnit: 'km', durationSeconds },
+    } as any);
+  });
+  await page.getByLabel('Start date (default: last 14 days)').fill('2026-11-12');
+  await page.getByLabel('End date (including today)').fill('2026-11-12');
+  await page.getByRole('button', { name: 'Sync MapMyWalk', exact: true }).click();
+  const checkbox = page.getByRole('checkbox').first();
+  await expect(checkbox).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Import selected', exact: true })).toBeDisabled();
 });
 
 test('History display ordering is deterministic for unknown or incomparable clocks and preserves historical ordering', async ({ page }) => {

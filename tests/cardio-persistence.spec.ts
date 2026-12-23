@@ -1,7 +1,9 @@
 import { test, expect } from '@playwright/test';
 import JSZip from 'jszip';
 import { build } from 'esbuild';
+import fs from 'node:fs';
 import type { CanonicalCardioActivity } from '../src/lib/cardio/canonicalCardioActivity';
+const mapMyWalkFixture = JSON.parse(fs.readFileSync(new URL('./fixtures/mapmywalk-v71-page.json', import.meta.url), 'utf8'));
 
 const full: CanonicalCardioActivity = { candidateVersion: '1.0', title: 'Synthetic independent walk', activityDate: '2026-12-06',
   activityType: 'walk', cardioIntent: 'fitness', cardioFormat: 'continuous',
@@ -164,6 +166,91 @@ test('explicit external identity prevents duplicates across text and API sources
     return { findings: review.duplicates, canCommit: review.canCommit, error, unchanged: before === await f.snapshot() };
   });
   expect(result.findings[0].kind).toBe('external_identity'); expect(result.canCommit).toBe(false); expect(result.unchanged).toBe(true);
+});
+
+test('MapMyWalk v7.1 import preserves mapped aggregates and repeated import writes no additional session', async ({ page }) => {
+  const result = await page.evaluate(async providerPage => {
+    const f = (window as any).__cardio;
+    const { mapMyWalkPage } = await import('/src/domain/import/mapmywalkAdapter.ts');
+    const candidate = mapMyWalkPage(providerPage as any)[0].candidate;
+    const before = await f.db.sessions.count();
+    const firstReview = await f.prepareCardioImport(candidate);
+    const first = await f.commitCardioImport(firstReview, f.confirmation(firstReview));
+    const saved = await f.db.sessions.get(first.sessionId);
+    const beforeRepeat = await f.db.sessions.toArray();
+    const repeated = await f.prepareCardioImport(candidate);
+    const refused = await f.rejected(() => f.commitCardioImport(repeated, f.confirmation(repeated)));
+    return { candidate, saved, refused, firstReview, before, after: await f.db.sessions.count(), unchanged: JSON.stringify(beforeRepeat) === JSON.stringify(await f.db.sessions.toArray()) };
+  }, mapMyWalkFixture);
+  expect(result.before).toBe(0); expect(result.after).toBe(1); expect(result.refused).toBe('blocked_review'); expect(result.unchanged).toBe(true);
+  expect(result.saved.cardioMetrics).toMatchObject({
+    distance: 2.93937025536, distanceUnit: 'km', activeDurationSeconds: 2044, elapsedDurationSeconds: 2054,
+    energyKcal: 958136 / 4184, steps: 3808, avgHrBpm: 112, maxHrBpm: 136,
+    provider: 'mapmywalk', providerWorkoutId: 'synthetic-workout-v71-001',
+  });
+  expect(result.saved.cardioEvidence.identity.namespace).toBe('mapmywalk-user:synthetic-user-v71-001');
+});
+
+test('MapMyWalk flags same-date legacy distance matches even when durations differ, including conditioning sets', async ({ page }) => {
+  const result = await page.evaluate(async () => {
+    const f = (window as any).__cardio;
+    const { mapMyWalkWorkout } = await import('/src/domain/import/mapmywalkAdapter.ts');
+    const legacy = [
+      { date: '2026-11-12', km: 3.91, duration: 6400 },
+      { date: '2026-11-11', km: 6.13, duration: 7300 },
+      { date: '2026-11-10', km: 5.43, duration: 8100 },
+      { date: '2026-11-05', km: 6.57, duration: 9200 },
+    ];
+    const ids: string[] = [];
+    for (const [index, item] of legacy.entries()) {
+      const id = `synthetic-legacy-cardio-${index}`; ids.push(id);
+      await f.db.sessions.add({ id, templateName: 'Legacy Walk', activityType: 'walk', startedAt: new Date(`${item.date}T12:00:00`).getTime(),
+        cardioMetrics: { distance: item.km, distanceUnit: 'km', durationSeconds: item.duration } });
+    }
+    await f.db.sessions.add({ id: 'synthetic-legacy-conditioning-walk', templateName: 'Legacy Walk', activityType: 'walk',
+      startedAt: new Date('2026-11-01T12:00:00').getTime(), endedAt: new Date('2026-11-01T13:00:00').getTime() });
+    await f.db.tracks.add({ id: 'synthetic-legacy-conditioning-track', exerciseId: 'synthetic-walk-exercise', displayName: 'Walking', trackType: 'conditioning', createdAt: 1 });
+    await f.db.sets.add({ id: 'synthetic-legacy-conditioning-set', sessionId: 'synthetic-legacy-conditioning-walk', trackId: 'synthetic-legacy-conditioning-track',
+      createdAt: 1, setType: 'working', distance: 6200, distanceUnit: 'm' });
+    const inputs = [
+      ...legacy.map((item, index) => ({ date: item.date, km: item.km, id: `synthetic-provider-${index}` })),
+      { date: '2026-11-01', km: 6.2, id: 'synthetic-provider-conditioning' },
+    ];
+    const findings = [];
+    for (const input of inputs) {
+      const mapped = mapMyWalkWorkout({ name: 'Synthetic Walk', start_datetime: `${input.date}T12:10:00Z`,
+        _links: { self: [{ id: input.id }], user: [{ id: 'synthetic-user' }] },
+        aggregates: { distance_total: input.km * 1000, active_time_total: 2044, elapsed_time_total: 2054 } })!;
+      const review = await f.prepareCardioImport(mapped.candidate);
+      findings.push({ date: input.date, ids: review.duplicates.map((row: any) => row.sessionId), kinds: review.duplicates.map((row: any) => row.kind) });
+    }
+    return { findings, sessions: await f.db.sessions.count() };
+  });
+  expect(result.sessions).toBe(5);
+  expect(result.findings).toEqual([
+    { date: '2026-11-12', ids: ['synthetic-legacy-cardio-0'], kinds: ['heuristic'] },
+    { date: '2026-11-11', ids: ['synthetic-legacy-cardio-1'], kinds: ['heuristic'] },
+    { date: '2026-11-10', ids: ['synthetic-legacy-cardio-2'], kinds: ['heuristic'] },
+    { date: '2026-11-05', ids: ['synthetic-legacy-cardio-3'], kinds: ['heuristic'] },
+    { date: '2026-11-01', ids: ['synthetic-legacy-conditioning-walk'], kinds: ['heuristic'] },
+  ]);
+});
+
+test('MapMyWalk commit rechecks legacy conditioning-set distance inside the transaction', async ({ page }) => {
+  const result = await page.evaluate(async () => {
+    const f = (window as any).__cardio;
+    const { mapMyWalkWorkout } = await import('/src/domain/import/mapmywalkAdapter.ts');
+    await f.db.sessions.add({ id: 'synthetic-set-walk', templateName: 'Legacy Walk', activityType: 'walk', startedAt: new Date('2026-11-01T12:00:00').getTime() });
+    await f.db.tracks.add({ id: 'synthetic-set-track', exerciseId: 'synthetic-set-exercise', displayName: 'Walking', trackType: 'conditioning', createdAt: 1 });
+    await f.db.sets.add({ id: 'synthetic-set-distance', sessionId: 'synthetic-set-walk', trackId: 'synthetic-set-track', createdAt: 1, setType: 'working', distance: 100, distanceUnit: 'm' });
+    const mapped = mapMyWalkWorkout({ name: 'Synthetic Walk', start_datetime: '2026-11-01T12:10:00Z', _links: { self: [{ id: 'synthetic-stale-provider' }] },
+      aggregates: { distance_total: 6200, active_time_total: 2044 } })!;
+    const review = await f.prepareCardioImport(mapped.candidate);
+    await f.db.sets.update('synthetic-set-distance', { distance: 6200 });
+    const refused = await f.rejected(() => f.commitCardioImport(review, f.confirmation(review)));
+    return { refused, sessions: await f.db.sessions.count() };
+  });
+  expect(result).toEqual({ refused: 'stale_database', sessions: 1 });
 });
 
 test('matching identity with conflicting measurements reports the fields and never overwrites', async ({ page }) => {
