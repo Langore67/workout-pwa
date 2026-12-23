@@ -1,0 +1,33 @@
+{
+  "_embedded": {
+    "workouts": [
+      {
+        "name": "Synthetic Walk",
+        "source": "MapMyFitness synthetic fixture",
+        "start_datetime": "2026-12-12T13:30:00Z",
+        "start_locale_timezone": "America/New_York",
+        "created_datetime": "2026-12-12T14:05:00Z",
+        "updated_datetime": "2026-12-12T14:06:00Z",
+        "aggregates": {
+          "distance_total": 2939.37025536,
+          "active_time_total": 2044,
+          "elapsed_time_total": 2054,
+          "metabolic_energy_total": 958136,
+          "steps_total": 3808,
+          "heartrate_avg": 112,
+          "heartrate_max": 136
+        },
+        "_links": {
+          "self": [{ "id": "synthetic-workout-v71-001", "href": "/v7.1/workout/synthetic-workout-v71-001/" }],
+          "user": [{ "id": "synthetic-user-v71-001", "href": "/v7.1/user/synthetic-user-v71-001/" }],
+          "activity_type": [{ "id": "synthetic-walk-type", "href": "/v7.1/activity_type/synthetic-walk-type/" }]
+        }
+      }
+    ],
+    "page": [{ "href": "/v7.1/workout/?user=synthetic-user-v71-001&limit=1&offset=1" }]
+  },
+  "_links": {
+    "next": [{ "href": "/v7.1/workout/?user=synthetic-user-v71-001&limit=1&offset=1" }]
+  },
+  "total_count": 2
+}

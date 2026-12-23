@@ -249,8 +249,8 @@ export default function ImportActivityPage() {
   async function importMapMyWalk() {
     setMapmywalkBusy(true); setMapmywalkResult('');
     try {
-      const selectedItems = mapmywalkItems.filter(item => item.selected && item.review?.canCommit);
-      let imported = 0, skipped = mapmywalkItems.filter(item => !item.review?.canCommit).length;
+      const selectedItems = mapmywalkItems.filter(item => item.selected && item.review?.canCommit && item.review.duplicates.length === 0);
+      let imported = 0, skipped = mapmywalkItems.filter(item => !item.review?.canCommit || (item.review?.duplicates.length ?? 0) > 0).length;
       for (const item of selectedItems) {
         await commitCardioImport(item.review!, { confirmed: true, reviewId: item.review!.reviewId, revision: item.review!.revision, acknowledgedDuplicateSessionIds: [] });
         imported++;
@@ -293,7 +293,7 @@ export default function ImportActivityPage() {
       <button type="button" className="btn primary" disabled={mapmywalkBusy} onClick={() => void syncMapMyWalk()}>Sync MapMyWalk</button>
       {mapmywalkResult && <p role="status">{mapmywalkResult}</p>}
       {mapmywalkItems.length > 0 && <><h4>Activity review</h4><ol>{mapmywalkItems.map((item, index) => {
-        const blocked = !item.review?.canCommit;
+        const blocked = !item.review?.canCommit || (item.review?.duplicates.length ?? 0) > 0;
         return <li key={`${item.candidate.identity?.providerWorkoutId ?? index}`}><label className="check"><input type="checkbox" disabled={blocked || mapmywalkBusy} checked={item.selected} onChange={e => setMapmywalkItems(rows => rows.map((row, i) => i === index ? { ...row, selected: e.target.checked } : row))} />{item.candidate.title} · {item.candidate.activityDate} {blocked ? '· duplicate or needs review' : ''}</label>{blocked && <p className="muted">{item.review?.diagnostics.map(d => d.message).join(' ')}</p>}</li>;
       })}</ol><button type="button" className="btn primary" disabled={mapmywalkBusy || !mapmywalkItems.some(item => item.selected)} onClick={() => void importMapMyWalk()}>Import selected</button></>}
     </section>
