@@ -283,6 +283,16 @@ export default function SessionDetailPage() {
     async () => (sessionId ? await db.sessions.get(sessionId) : undefined),
     [sessionId]
   );
+  const plannedAssociation = useLiveQuery(async () => {
+    if (!session?.plannedOccurrenceId) return undefined;
+    const occurrence = await db.mesocycleOccurrences.get(session.plannedOccurrenceId);
+    if (!occurrence) return undefined;
+    const [plan, revision, definition] = await Promise.all([
+      db.mesocycles.get(occurrence.mesocycleId), db.mesocycleRevisions.get(occurrence.revisionId),
+      db.mesocycleWorkoutDefinitions.get(occurrence.workoutDefinitionId),
+    ]);
+    return { occurrence, plan, revision, definition };
+  }, [session?.plannedOccurrenceId]);
 
   useEffect(() => {
     setNotesExpanded(false);
@@ -662,6 +672,7 @@ export default function SessionDetailPage() {
             <div className="muted" style={{ marginTop: 4 }} data-testid="session-date">
               {dateLine}
             </div>
+            {plannedAssociation && <p data-testid="session-planned-association">Mesocycle: {plannedAssociation.plan?.name ?? "unknown plan"} · Week {plannedAssociation.occurrence.weekNumber} · {plannedAssociation.definition?.name ?? "planned workout"} · revision {plannedAssociation.revision?.revisionNumber ?? "unknown"}. {session.plannedAssociationMode === "selected_after_completion" ? "Selected after completion for retrospective comparison; no prescription was frozen before execution." : "Planned prescription was frozen when the workout started."}</p>}
 
             {/* Stats row */}
             <div

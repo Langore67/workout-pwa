@@ -12,6 +12,7 @@ import { parseCardioIntent } from '../../lib/cardio/cardioIntent';
 import { parseCardioFormat } from '../../lib/cardio/cardioFormat';
 import { validateMesocycleDocument, validateMesocycleBindings, resolveMesocycleExerciseReferences, mesocycleFingerprint, type MesocyclePlanDocument, type MesocycleIssue } from '../mesocycle/contract';
 import { previewMesocyclePrescriptions } from '../mesocycle/persistence';
+import { associateImportedWorkoutWithOccurrence } from '../mesocycle/associateImportedWorkout';
 
 export type ActivityImportOptions = {
   bindings?: V2Binding[];
@@ -19,6 +20,7 @@ export type ActivityImportOptions = {
   selectedExistingByName?: Record<string, string>;
   rememberAliasByName?: Record<string, boolean>;
   mesocycleExerciseChoices?: Record<string, string>;
+  selectedMesocycleOccurrenceId?: string;
 };
 export type ActivityPreview =
   | { kind: 'mesocycle'; document: MesocyclePlanDocument; issues: MesocycleIssue[]; duplicate: boolean; conflict?: string; fingerprint: string; resolvedPrescriptions: ReturnType<typeof previewMesocyclePrescriptions> }
@@ -69,7 +71,6 @@ export async function parseActivityImport(text: string, options: ActivityImportO
   }
   return { detection };
 }
-
 export async function prepareActivityImport(text: string, options: ActivityImportOptions = {}): Promise<PreparedActivityImport> {
   const safeOptions = structuredClone(options);
   const prepared: PreparedActivityImport = { id: uuid(), detection: detectActivityFormat(text), diagnostics: [], canCommit: false, confirmationRequirements: ['Confirm the detected activity format and completed results.'] };
@@ -79,6 +80,10 @@ export async function prepareActivityImport(text: string, options: ActivityImpor
     // Snapshot before reads: concurrent mutations make this review stale, not writable.
     if (prepared.detection.format === 'v1' || prepared.detection.format === 'legacy') revision = await databaseRevision();
     const parsed = await parseActivityImport(text, safeOptions);
+    if (safeOptions.selectedMesocycleOccurrenceId) {
+      if (prepared.detection.format !== 'v2') throw new Error('Only a completed V2 strength workout can be linked to a planned occurrence.');
+      await assertOccurrenceAvailable(safeOptions.selectedMesocycleOccurrenceId);
+    }
     if (prepared.detection.format === 'mesocycle') {
       const issues = parsed.mesocycleIssues ?? [];
       if (parsed.mesocycle) {
@@ -136,7 +141,6 @@ export async function prepareActivityImport(text: string, options: ActivityImpor
   tickets.set(prepared, { snapshot: JSON.stringify(prepared), options: safeOptions, databaseRevision: revision });
   return prepared;
 }
-
 export async function commitActivityImport(prepared: PreparedActivityImport, confirmation: ActivityImportConfirmation) {
   const ticket = tickets.get(prepared);
   if (!ticket || ticket.snapshot !== JSON.stringify(prepared) || confirmation?.confirmed !== true || confirmation.preparationId !== prepared.id || !prepared.canCommit || !prepared.preview) throw Error('Confirm an unchanged, valid preparation before importing.');
@@ -152,7 +156,17 @@ export async function commitActivityImport(prepared: PreparedActivityImport, con
   });
   if (preview.kind === 'v2') {
     if (!V2_ISOLATED_IMPORT_ENABLED) throw Error('V2 workout import is unavailable.');
-    return importIfWorkoutV2ForIsolatedTest(prepared.detection.parserText, ticket.options.bindings!, { isolatedTest: true });
+    const occurrenceId = ticket.options.selectedMesocycleOccurrenceId;
+    if (!occurrenceId) return importIfWorkoutV2ForIsolatedTest(prepared.detection.parserText, ticket.options.bindings!, { isolatedTest: true });
+    // Import and retrospective association share one IndexedDB transaction.
+    // A stale occurrence or duplicate conflict rolls back the entire V2 write.
+    return db.transaction('rw', [db.exercises, db.tracks, db.sessions, db.sessionItems, db.sets, db.trackPrs,
+      db.mesocycles, db.mesocycleRevisions, db.mesocycleWorkoutDefinitions, db.mesocycleOccurrences], async () => {
+      await assertOccurrenceAvailable(occurrenceId);
+      const result = await importIfWorkoutV2ForIsolatedTest(prepared.detection.parserText, ticket.options.bindings!, { isolatedTest: true });
+      await associateImportedWorkoutWithOccurrence(result.sessionId, occurrenceId);
+      return result;
+    });
   }
   if (ticket.databaseRevision !== await databaseRevision()) throw Error('Database changed since preparation. Prepare and confirm again.');
   const duplicates = preview.review.duplicateSessionId ? [preview.review.duplicateSessionId] : [];
@@ -168,4 +182,16 @@ export async function commitActivityImport(prepared: PreparedActivityImport, con
   });
   if (!result) throw Error(status || 'Legacy import did not complete.');
   return { sessionId: result.sessionIds[0] };
+}
+
+async function assertOccurrenceAvailable(occurrenceId: string) {
+  const occurrence = await db.mesocycleOccurrences.get(occurrenceId);
+  if (!occurrence || occurrence.sessionId || !['scheduled', 'retired'].includes(occurrence.status)) {
+    throw new Error('The selected planned occurrence is already started, completed, skipped, or unavailable.');
+  }
+  const plan = await db.mesocycles.get(occurrence.mesocycleId);
+  if (!plan || plan.status === 'draft') throw new Error('A draft mesocycle occurrence cannot be associated with completed workout history.');
+  if (await db.sessions.where('plannedOccurrenceId').equals(occurrenceId).first()) {
+    throw new Error('A workout is already linked to that planned occurrence.');
+  }
 }

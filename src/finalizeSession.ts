@@ -46,6 +46,7 @@ export async function finalizeGymSessionWrites(
 
   if (sess.plannedOccurrenceId) {
     const endedAt = Date.now();
+    const notes = (opts?.notes ?? sess.notes ?? "").trim() || undefined;
     await db.transaction("rw", [db.sessions, db.mesocycleOccurrences], async () => {
       await db.sessions.update(sessionId, { notes, endedAt });
       await db.mesocycleOccurrences.update(sess.plannedOccurrenceId!, { status: "completed" });

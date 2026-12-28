@@ -39,6 +39,7 @@ test("mesocycle revisions, occurrence snapshots, rollback, backup restore and ol
     return { session: await db.sessions.get(id), items: await db.sessionItems.where("sessionId").equals(id).sortBy("orderIndex"), sets: await db.sets.where("sessionId").equals(id).toArray() };
   }, launch.sessionId);
   expect(saved.session.plannedOccurrenceId).toBe(occurrenceId);
+  expect(saved.session.plannedAssociationMode).toBe("frozen_at_start");
   expect(saved.items.map((row: any) => row.plannedExerciseOccurrenceId)).toEqual(["press-a", "press-b"]);
   expect(saved.items.map((row: any) => row.prescriptionSnapshot.prescription.workingSets)).toMatchObject([
     { status: "value", value: 0, source: "mesocycle" }, { status: "value", value: 4, source: "mesocycle" },

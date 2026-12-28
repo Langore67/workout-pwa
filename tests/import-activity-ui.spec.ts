@@ -10,6 +10,7 @@ const cardio = header + 'Activity Type: Walk\nIntent: Recovery\nDistance: 1.25 m
 const confirm = (page: Page) => page.getByRole('checkbox', { name: /^I confirm the detected format/ });
 const importButton = (page: Page) => page.getByRole('button', { name: 'Import activity', exact: true });
 async function paste(page: Page, text: string) {
+  await expect(page.getByRole('heading', { name: 'Import Activity', exact: true })).toBeVisible();
   await page.getByRole('textbox', { name: 'Completed activity', exact: true }).fill(text);
   await expect(page.getByRole('region', { name: 'Activity preview' })).toBeVisible();
 }
@@ -41,7 +42,7 @@ for (const [name, text, detected] of [
   ['metadata-only cardio', header + 'Activity Type: Walk', 'Dedicated cardio (V1)'],
 ] as const) test(`shared paste imports ${name} and exposes the saved activity in History`, async ({ page }) => {
   await paste(page, text);
-  await expect(page.getByRole('status')).toContainText(detected);
+  await expect(page.locator('p[role="status"]').filter({ hasText: 'Detected format:' })).toContainText(detected);
   await expect(importButton(page)).toBeDisabled();
   if (name.includes('cardio')) await expect(page.getByRole('combobox')).toHaveCount(0);
   await expect(confirm(page)).toBeEnabled(); await confirm(page).check(); await importButton(page).click(); await saved(page);
@@ -51,7 +52,7 @@ for (const [name, text, detected] of [
 
 test('V2 bindings, structured intent and confirmation use the shared interface', async ({ page }) => {
   await paste(page, v1.replace('Version: 1', 'Version: 2').replace('work 95x8 @2', 'Objective: Technique\nwork 95x8 @2') + '\nSeated Cable Row\nwork 50x10');
-  await expect(page.getByRole('status')).toContainText('V2 strength workout');
+  await expect(page.locator('p[role="status"]').filter({ hasText: 'Detected format:' })).toContainText('V2 strength workout');
   for (const [index, id] of [[1, 'press'], [2, 'row']] as const) {
     await page.getByRole('combobox', { name: `Exercise for occurrence ${index}`, exact: true }).selectOption(id);
     await page.getByRole('combobox', { name: `Track for occurrence ${index}`, exact: true }).selectOption(id);
@@ -72,7 +73,7 @@ test('invalid input keeps the exact paste and never falls back or writes', async
   const text = v1.replace('Version: 1', 'Version: 2').replace('work 95x8 @2', 'work malformed');
   await page.getByRole('textbox', { name: 'Completed activity', exact: true }).fill(text);
   await expect(page.getByRole('alert')).toContainText('Cannot import');
-  await expect(page.getByRole('status')).toContainText('V2 strength workout');
+  await expect(page.locator('p[role="status"]').filter({ hasText: 'Detected format:' })).toContainText('V2 strength workout');
   await expect(page.getByRole('textbox', { name: 'Completed activity', exact: true })).toHaveValue(text);
   await expect(importButton(page)).toHaveCount(0);
   expect(await page.evaluate(async () => (await import('/src/db.ts')).db.sessions.count())).toBe(0);
@@ -172,8 +173,12 @@ test('same-day same-name walks retain identity and sort by observed local starts
     await paste(page, cardio.replace('Recovery', intent) + `\nStart: ${time}`);
     const duplicate = page.getByRole('checkbox', { name: /^I reviewed possible duplicate/ });
     if (Object.keys(ids).length) {
-      const review = page.getByRole('article', { name: 'Existing activity duplicate review' }).first();
-      for (const detail of ['SYNTHETIC shared import', '2026-12-06', '3:00:00 PM', 'walk', 'recovery', '1.25 mi', '20:00']) await expect(review).toContainText(detail);
+      const review = page.getByRole('article', { name: 'Existing activity duplicate review' });
+      const reviewText = (await review.allTextContents()).join(' ');
+      const expectedExisting = time === '07:00'
+        ? ['SYNTHETIC shared import', '2026-12-06', '3:00:00 PM', 'walk', 'recovery', '1.25 mi', '20:00']
+        : ['SYNTHETIC shared import', '2026-12-06', '3:00:00 PM', 'walk', 'recovery', '7:00:00 AM', 'walk', 'fitness', '1.25 mi', '20:00'];
+      for (const detail of expectedExisting) expect(reviewText).toContain(detail);
       await expect(confirm(page)).toBeDisabled();
       for (const checkbox of await duplicate.all()) await checkbox.check();
     }
@@ -220,7 +225,7 @@ test('Clear resets evidence, duplicate decisions, confirmations, bindings and pe
     await page.getByRole('button', { name: 'Clear', exact: true }).click();
     await expect(input).toHaveValue('');
     await expect(page.getByRole('region', { name: 'Activity preview' })).toHaveCount(0);
-    await expect(page.getByRole('status')).toHaveCount(0); await expect(page.getByRole('alert')).toHaveCount(0);
+    await expect(page.locator('p[role="status"]').filter({ hasText: 'Detected format:' })).toHaveCount(0); await expect(page.getByRole('alert')).toHaveCount(0);
     await expect(page.getByRole('checkbox')).toHaveCount(0); await expect(page.getByRole('combobox')).toHaveCount(0);
     await expect(page.getByText('Additional cardio source evidence', { exact: true })).toHaveCount(0);
     await expect(importButton(page)).toHaveCount(0);
@@ -246,7 +251,7 @@ test('Clear resets evidence, duplicate decisions, confirmations, bindings and pe
   await expect(importButton(page)).toHaveCount(0); await clearAndVerify();
   // Clear while preparation is pending, then switch formats; late work cannot repopulate it.
   await input.fill(cardio); await clearAndVerify(); await input.fill(v1);
-  await expect(page.getByRole('status')).toContainText('V1 workout'); await expect(confirm(page)).toBeEnabled();
+  await expect(page.locator('p[role="status"]').filter({ hasText: 'Detected format:' })).toContainText('V1 workout'); await expect(confirm(page)).toBeEnabled();
   expect(await page.evaluate(async () => (await import('/src/db.ts')).db.sessions.toArray())).toEqual(before);
 });
 

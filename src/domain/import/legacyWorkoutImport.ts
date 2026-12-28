@@ -333,6 +333,7 @@ function buildExistingSessionDuplicateFingerprint(
     .filter((name): name is string => !!name);
   const sessionSets = sets.filter((set) => set.sessionId === session.id);
   return {
+    pending: !session.endedAt && !session.deletedAt,
     startMinute: minutesFromEpoch(session.startedAt),
     endMinute: minutesFromEpoch(session.endedAt),
     exerciseKeys: new Set(trackNames.map((name) => normalizeName(name))),
@@ -356,6 +357,10 @@ function isLikelyDuplicateSession(
   const endSimilar = similarMinutes(parsed.endMinute, existing.endMinute);
   const timeComparable = startComparable || endComparable;
   const timeSimilar = !timeComparable || startSimilar || endSimilar;
+
+  // A same-day in-progress Gym workout is a likely duplicate before it has sets;
+  // keep the existing explicit duplicate-review workflow in control.
+  if (existing.pending && exerciseOverlap >= 0.8 && timeSimilar) return true;
 
   if (!parsed.setCount || !existing.setCount) {
     return exerciseOverlap >= 0.8 && timeSimilar;

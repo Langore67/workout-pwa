@@ -8,7 +8,7 @@ export interface MesocycleCoachEvidence {
   mesocycle: { id: string; name: string; objective?: string; startDate: string; endDate: string; revisionId: string; revisionNumber: number; currentWeekNumber?: number };
   today?: { date: string; workouts: Array<{ occurrenceId: string; name: string; weekNumber: number; exercises: Array<{ exerciseId: string; exerciseName?: string; trackId: string; selection: string; prescription: string }> }> };
   upcoming: Array<{ date: string; name: string; weekNumber: number }>;
-  recentComparisons: Array<{ date: string; weekNumber: number; status: string; exercises: Array<{ exerciseId: string; status: string; originalPrescription: string; adjustedTarget?: string; completedWorkingSets: number; targetWorkingSets?: number }> }>;
+  recentComparisons: Array<{ date: string; weekNumber: number; revisionNumber: number; comparisonBasis: "frozen_before_execution" | "selected_after_completion" | "unknown"; status: string; exercises: Array<{ exerciseId: string; status: string; originalPrescription: string; adjustedTarget?: string; completedWorkingSets: number; targetWorkingSets?: number }> }>;
   limitations: string[];
 }
 
@@ -25,8 +25,10 @@ export function buildMesocycleCoachEvidence(input: {
   if (!plan) return undefined;
   const revision = input.revisions.find(row => row.id === plan.currentRevisionId);
   if (!revision) return undefined;
-  const planOccurrences = input.occurrences.filter(row => row.mesocycleId === plan.id && row.revisionId === revision.id);
-  const definitions = new Map(input.definitions.filter(row => row.revisionId === revision.id).map(row => [row.id, row]));
+  const allPlanOccurrences = input.occurrences.filter(row => row.mesocycleId === plan.id);
+  const planOccurrences = allPlanOccurrences.filter(row => row.revisionId === revision.id);
+  const planRevisionIds = new Set(input.revisions.filter(row => row.mesocycleId === plan.id).map(row => row.id));
+  const definitions = new Map(input.definitions.filter(row => planRevisionIds.has(row.revisionId)).map(row => [row.id, row]));
   const tracks = new Map(input.tracks.map(row => [row.id, row])), exercises = new Map(input.exercises.map(row => [row.id, row]));
   const week = plan.weeks.find(row => row.startDate <= date && row.endDate >= date)?.number;
   const todayRows = planOccurrences.filter(row => row.date === date && row.status !== "retired").sort((a,b) => a.orderIndex-b.orderIndex);
@@ -42,12 +44,13 @@ export function buildMesocycleCoachEvidence(input: {
     const definition = definitions.get(row.workoutDefinitionId); return definition ? [{ date: row.date, name: definition.name, weekNumber: row.weekNumber }] : [];
   });
   const sessionById = new Map(input.sessions.map(row => [row.id, row]));
-  const recentComparisons = planOccurrences.filter(row => row.sessionId && sessionById.get(row.sessionId)?.endedAt)
+  const recentComparisons = allPlanOccurrences.filter(row => row.sessionId && sessionById.get(row.sessionId)?.endedAt)
     .sort((a,b) => (sessionById.get(b.sessionId!)?.endedAt ?? 0) - (sessionById.get(a.sessionId!)?.endedAt ?? 0)).slice(0,4).flatMap(row => {
       const definition = definitions.get(row.workoutDefinitionId), session = sessionById.get(row.sessionId!); if (!definition || !session) return [];
+      const comparisonRevision = input.revisions.find(item => item.id === row.revisionId);
       const comparison = compareMesocycleOccurrence({ occurrence: row, definition, session,
         sessionItems: input.sessionItems.filter(item => item.sessionId === session.id), sets: input.sets.filter(set => set.sessionId === session.id) });
-      return [{ date: localDate(session.endedAt!), weekNumber: row.weekNumber, status: comparison.workoutStatus,
+      return [{ date: localDate(session.endedAt!), weekNumber: row.weekNumber, revisionNumber: comparisonRevision?.revisionNumber ?? 0, comparisonBasis: comparison.comparisonBasis, status: comparison.workoutStatus,
         exercises: comparison.exercises.map(item => ({ exerciseId: item.exerciseId, status: item.status,
           originalPrescription: summarizePrescription(item.originalPrescription), ...(item.adjustedTarget ? { adjustedTarget: summarizePrescription(item.adjustedTarget) } : {}),
           completedWorkingSets: item.actualWorkingSets, ...(item.targetWorkingSets === undefined ? {} : { targetWorkingSets: item.targetWorkingSets }) })) }];
@@ -71,7 +74,7 @@ export function formatMesocycleCoachEvidence(evidence?: MesocycleCoachEvidence):
   if (evidence.recentComparisons.length) {
     lines.push("RECENT LINKED COMPLETED VS PLANNED:");
     for (const comparison of evidence.recentComparisons) {
-      lines.push(`  ${comparison.date} W${comparison.weekNumber}: ${comparison.status}`);
+      lines.push(`  ${comparison.date} W${comparison.weekNumber} Rev${comparison.revisionNumber}: ${comparison.status}; basis ${comparison.comparisonBasis === "selected_after_completion" ? "plan revision explicitly selected after completion (not frozen before execution)" : comparison.comparisonBasis === "frozen_before_execution" ? "prescription frozen before execution" : "unknown"}`);
       for (const item of comparison.exercises) lines.push(`    ${item.exerciseId}: ${item.status}; working sets planned ${item.targetWorkingSets ?? "unknown"}, completed ${item.completedWorkingSets}; original ${item.originalPrescription}${item.adjustedTarget ? `; adjusted ${item.adjustedTarget}` : ""}`);
     }
   }

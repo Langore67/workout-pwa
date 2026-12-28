@@ -77,7 +77,7 @@ export default function MesocyclesPage() {
                       Exercise {item.exerciseId} · track {item.trackId} · {item.selection}{item.notes ? ` · ${item.notes}` : ""}
                     </li>)}</ol>
                     {comparisons.has(row.id) && <details><summary>Planned versus completed evidence</summary>
-                      <p>Workout status: {comparisons.get(row.id)!.workoutStatus}. This is a factual comparison, not an adherence score.</p>
+                      <p>Workout status: {comparisons.get(row.id)!.workoutStatus}. Comparison basis: {comparisons.get(row.id)!.comparisonBasis === "selected_after_completion" ? "plan revision explicitly selected after completion; prescription was not frozen before execution" : comparisons.get(row.id)!.comparisonBasis === "frozen_before_execution" ? "prescription frozen before execution" : "unknown"}. This is a factual comparison, not an adherence score.</p>
                       {comparisons.get(row.id)!.exercises.map(exercise => <div key={exercise.plannedExerciseOccurrenceId}>
                         <h5>{exercise.exerciseId} · {exercise.status} · working sets {exercise.actualWorkingSets}/{exercise.targetWorkingSets ?? "unknown"}</h5>
                         <p>Original prescription: {summarizePrescription(exercise.originalPrescription)}</p>
@@ -97,6 +97,16 @@ export default function MesocyclesPage() {
                 })}
               </section>;
             })}
+            {selectedOccurrences.some(row => row.revisionId !== plan.currentRevisionId && row.sessionId && comparisons.has(row.id)) && <section aria-label="Prior revision comparisons">
+              <h3>Completed workouts from prior revisions</h3>
+              {selectedOccurrences.filter(row => row.revisionId !== plan.currentRevisionId && row.sessionId && comparisons.has(row.id)).sort((a,b) => a.date.localeCompare(b.date)).map(row => {
+                const definition = definitions?.find(item => item.id === row.workoutDefinitionId), revision = revisionById.get(row.revisionId), comparison = comparisons.get(row.id)!;
+                return <details key={row.id}><summary>{row.date} · {definition?.name ?? "Workout"} · revision {revision?.revisionNumber ?? "unknown"}</summary>
+                  <p>Workout status: {comparison.workoutStatus}. Comparison basis: {comparison.comparisonBasis === "selected_after_completion" ? "plan revision explicitly selected after completion; prescription was not frozen before execution" : comparison.comparisonBasis === "frozen_before_execution" ? "prescription frozen before execution" : "unknown"}.</p>
+                  {comparison.exercises.map(exercise => <p key={exercise.plannedExerciseOccurrenceId}>{exercise.exerciseId}: {exercise.status}; original {summarizePrescription(exercise.originalPrescription)}{exercise.adjustedTarget ? `; adjusted ${summarizePrescription(exercise.adjustedTarget)}` : ""}; completed working sets {exercise.actualWorkingSets}/{exercise.targetWorkingSets ?? "unknown"}. {exercise.actual.map(set => `${set.weight ?? "load unknown"} lb · ${set.reps ?? "repetitions unknown"} reps${set.rir === undefined ? "" : ` @${set.rir} RIR`}`).join("; ")}</p>)}
+                </details>;
+              })}
+            </section>}
             <details><summary>Revision history</summary>{(revisions ?? []).filter(row => row.mesocycleId === plan.id).sort((a,b) => b.revisionNumber-a.revisionNumber).map(row => <p key={row.id}>Revision {row.revisionNumber} · {row.sourceRevisionId} · imported {new Date(row.importedAt).toLocaleString()}{row.id === plan.currentRevisionId ? " · current" : ""}</p>)}</details>
           </>}
         </article>)}

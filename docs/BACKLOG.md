@@ -32,8 +32,10 @@ verified for this inventory.
 
 ### IF-B001 — M1/M2 operational readiness
 
-- **Intent:** Owner request. **Priority:** P1. **Status:** Audit required; successful
-  program population is not established by repository evidence.
+- **Intent:** Owner request. **Priority:** P1. **Status:** Partial; completed V2
+  workout association to an explicitly selected mesocycle occurrence is implemented
+  and locally tested. Approved M1/M2 population and full operational acceptance remain
+  pending.
 - **Objective:** Safely prepare and import the approved future-dated M1/M2 plans while
   retaining drafts, optional work, trials, alternating carries, and exit-review needs.
 - **Dependencies:** Approved private plan and mapping manifests; production catalog
@@ -42,12 +44,19 @@ verified for this inventory.
   occurrence/prescription; retain optional and trial state, alternating carry
   schedules, notes, and exit-review criteria; prove future drafts do not activate or
   change today's schedule; prove a repeated import is rejected; preserve all existing
-  production history and analytical evidence.
+  production history and analytical evidence. A completed V2 return may be associated
+  only to an explicitly selected exact occurrence/revision after completion; this
+  retrospective association must remain distinct from frozen-at-start prescriptions.
+  The V2 import and association must commit atomically; duplicate or active Gym
+  conflicts must be rejected; ambiguous exercise/track matches must remain
+  incomparable.
 - **Evidence / related work:** [I.8.A.4c–e report](i8a4c-e-integrated-mesocycle-management.md);
   PRs [#365](https://github.com/Langore67/workout-pwa/pull/365),
   [#366](https://github.com/Langore67/workout-pwa/pull/366),
-  [#370](https://github.com/Langore67/workout-pwa/pull/370). Actual personal plan and
-  production state are outside this repository review.
+  [#370](https://github.com/Langore67/workout-pwa/pull/370); local Chromium and iPhone
+  WebKit evidence in `tests/mesocycle-association.spec.ts` and
+  `tests/mesocycle-persistence.spec.ts`. The actual approved plan import and
+  production state are outside this implementation slice.
 
 ### IF-B002 — Exercise Trial Register
 
@@ -160,9 +169,10 @@ verified for this inventory.
 
 ### IF-B008 — Exercise History analytics and comparability
 
-- **Intent:** Owner request. **Priority:** P2. **Status:** Audit required; exercise
-  history and progression views exist, but the complete requested analytics contract
-  was not found.
+- **Intent:** Owner request. **Priority:** P2. **Status:** Partial; occurrence-level
+  planned-versus-completed comparison and explicit retrospective/frozen basis are
+  implemented and locally tested. Full Exercise History analytics and consumer parity
+  remain to be audited.
 - **Objective:** Help a user compare an exercise's history only when identity,
   measurement, intent, execution cohort, and time basis are compatible.
 - **Dependencies:** IF-B005 canonical eligibility; IF-B010 identity/taxonomy policy;
@@ -170,8 +180,13 @@ verified for this inventory.
 - **Acceptance criteria:** Show the canonical exercise and relevant track/cohort;
   state why records are or are not comparable; never infer equivalence from similar
   names; keep raw history visible; verify no change to PRs or aggregate calculations.
+  Mesocycle occurrence comparisons must identify whether the prescription was frozen
+  before execution or selected after completion, retain actual recorded values, and
+  report ambiguous matches as unknown/incomparable.
 - **Evidence / related work:** Exercise Log/progression consumers; PRs #297–298 and
-  `technique-comparable-strength.txt`. Scope and remaining gaps require audit.
+  `technique-comparable-strength.txt`; local browser evidence in
+  `tests/mesocycle-association.spec.ts`. Broader Exercise History scope and remaining
+  gaps require audit.
 
 ### IF-B009 — Set termination and failure semantics
 
