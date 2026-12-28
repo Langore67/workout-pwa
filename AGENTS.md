@@ -128,3 +128,14 @@ After implementation acceptance, within the user's authorized scope:
   Explicitly gate tests that depend on private fixtures or local audits.
 - Report results and verification limits accurately. Skipped, interrupted, failed
   or unrun checks must not be described as passes.
+
+## Backlog governance
+
+- Read `docs/BACKLOG.md` when beginning an initiative and reference applicable IDs
+  in PR descriptions.
+- Before closing a development slice, capture newly identified defects, enhancement
+  requests, and deferred work in the backlog.
+- Never silently delete or recycle backlog entries. Do not mark work Released solely
+  because a PR merged; record deployment and acceptance evidence separately.
+- Do not independently reprioritize owner-approved work.
+- Record unexecuted tests as unexecuted, never passed.
