@@ -53,7 +53,8 @@ verified for this inventory.
 - **Evidence / related work:** [I.8.A.4c–e report](i8a4c-e-integrated-mesocycle-management.md);
   PRs [#365](https://github.com/Langore67/workout-pwa/pull/365),
   [#366](https://github.com/Langore67/workout-pwa/pull/366),
-  [#370](https://github.com/Langore67/workout-pwa/pull/370); local Chromium and iPhone
+  [#370](https://github.com/Langore67/workout-pwa/pull/370),
+  [#379](https://github.com/Langore67/workout-pwa/pull/379) (open); local Chromium and iPhone
   WebKit evidence in `tests/mesocycle-association.spec.ts` and
   `tests/mesocycle-persistence.spec.ts`. The actual approved plan import and
   production state are outside this implementation slice.
@@ -185,7 +186,7 @@ verified for this inventory.
   report ambiguous matches as unknown/incomparable.
 - **Evidence / related work:** Exercise Log/progression consumers; PRs #297–298 and
   `technique-comparable-strength.txt`; local browser evidence in
-  `tests/mesocycle-association.spec.ts`. Broader Exercise History scope and remaining
+  `tests/mesocycle-association.spec.ts`; [#379](https://github.com/Langore67/workout-pwa/pull/379) (open). Broader Exercise History scope and remaining
   gaps require audit.
 
 ### IF-B009 — Set termination and failure semantics
