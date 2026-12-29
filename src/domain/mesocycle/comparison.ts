@@ -19,7 +19,7 @@ export interface PlannedPerformanceComparison {
 export function compareMesocycleOccurrence(args: {
   occurrence: MesocycleOccurrence; definition: MesocycleWorkoutDefinition; session?: Session;
   sessionItems?: SessionItem[]; sets?: SetEntry[];
-}): { mesocycleId: string; revisionId: string; weekNumber: number; date: string; workoutStatus: "not_yet_performed" | "completed" | "partially_completed"; exercises: PlannedPerformanceComparison[]; unplannedOccurrences: string[] } {
+}): { mesocycleId: string; revisionId: string; weekNumber: number; date: string; workoutStatus: "not_yet_performed" | "completed" | "partially_completed"; comparisonBasis: "frozen_before_execution" | "selected_after_completion" | "unknown"; exercises: PlannedPerformanceComparison[]; unplannedOccurrences: string[] } {
   const { occurrence, definition, session } = args, items = args.sessionItems ?? [], sets = args.sets ?? [];
   const planned = occurrence.exercisePrescriptions ?? definition.exerciseOccurrences.map(item => ({ sourceExerciseOccurrenceId: item.id, ...item }));
   const ended = !!session?.endedAt;
@@ -27,7 +27,10 @@ export function compareMesocycleOccurrence(args: {
     const linked = items.find(row => row.plannedExerciseOccurrenceId === item.sourceExerciseOccurrenceId);
     const substitution = items.find(row => row.substitutesPlannedExerciseOccurrenceId === item.sourceExerciseOccurrenceId);
     const execution = linked ?? substitution;
-    const actual = execution ? sets.filter(set => set.sessionItemId === execution.id && !!set.completedAt && !set.deletedAt) : [];
+    const legacyImportMatch = execution && session?.plannedAssociationMode === "selected_after_completion"
+      && items.filter(row => row.trackId === execution.trackId).length === 1;
+    const actual = execution ? sets.filter(set => (set.sessionItemId === execution.id
+      || legacyImportMatch && !set.sessionItemId && set.trackId === execution.trackId) && !!set.completedAt && !set.deletedAt) : [];
     const actualWorking = actual.filter(set => set.setType === "working");
     const plannedCount = item.prescription.workingSets.status === "value" ? item.prescription.workingSets.value : undefined;
     const adjusted = execution?.prescriptionSnapshot ? applySessionPrescriptionAdjustments(execution.prescriptionSnapshot, execution.prescriptionAdjustments ?? []) : undefined;
@@ -35,6 +38,7 @@ export function compareMesocycleOccurrence(args: {
     let status: MesocyclePerformanceStatus;
     if (!ended) status = "not_yet_performed";
     else if (substitution) status = "substituted";
+    else if (!linked && session?.unresolvedPlannedExerciseOccurrenceIds?.includes(item.sourceExerciseOccurrenceId)) status = "unknown_or_incomparable";
     else if (!linked && ["optional", "alternating", "trial"].includes(item.selection)) status = "optional_not_selected";
     else if (!linked) status = "omitted";
     else if (skipped && !actualWorking.length) status = "explicitly_skipped";
@@ -76,5 +80,8 @@ export function compareMesocycleOccurrence(args: {
   const allRequiredDone = exercises.every(row => row.status === "completed" || row.status === "optional_not_selected");
   const workoutStatus = !ended ? "not_yet_performed" : allRequiredDone ? "completed" : "partially_completed";
   void assignedItems;
-  return { mesocycleId: occurrence.mesocycleId, revisionId: occurrence.revisionId, weekNumber: occurrence.weekNumber, date: occurrence.date, workoutStatus, exercises, unplannedOccurrences };
+  const comparisonBasis = session?.plannedAssociationMode === "selected_after_completion" ? "selected_after_completion"
+    : session?.plannedAssociationMode === "frozen_at_start" || items.some(item => item.prescriptionSnapshot?.mesocycleRevisionId === occurrence.revisionId) ? "frozen_before_execution"
+    : "unknown";
+  return { mesocycleId: occurrence.mesocycleId, revisionId: occurrence.revisionId, weekNumber: occurrence.weekNumber, date: occurrence.date, workoutStatus, comparisonBasis, exercises, unplannedOccurrences };
 }

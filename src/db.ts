@@ -276,6 +276,10 @@ export interface Session {
   /** Exact planned occurrence/revision, when explicitly started from a mesocycle. */
   plannedOccurrenceId?: UUID;
   mesocycleRevisionId?: UUID;
+  /** Whether the selected comparison revision was frozen at workout start or linked afterward. */
+  plannedAssociationMode?: "frozen_at_start" | "selected_after_completion";
+  /** Planned exercise occurrences that could not be matched uniquely during retrospective linking. */
+  unresolvedPlannedExerciseOccurrenceIds?: string[];
   activityType?: CardioActivityType;
   conditioningIntent?: CardioIntent;
   cardioFormat?: CardioFormat;

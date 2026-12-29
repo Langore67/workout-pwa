@@ -64,7 +64,7 @@ export async function startMesocycleWorkout(occurrenceId: string, selectedExerci
         for (let i = 0; i < Math.max(0, count); i++) pendingSets.push({ id: makeId(), sessionId, sessionItemId: occurrenceSessionItemId, trackId: track.id, setType, createdAt: now + tick++ });
     }
     const session: Session = { id: sessionId, templateId: template?.id, templateName: definition.name, startedAt: now,
-      plannedOccurrenceId: occurrence.id, mesocycleRevisionId: occurrence.revisionId };
+      plannedOccurrenceId: occurrence.id, mesocycleRevisionId: occurrence.revisionId, plannedAssociationMode: "frozen_at_start" };
     await db.sessions.add(session);
     await db.sessionItems.bulkAdd(sessionItems);
     if (pendingSets.length) await db.sets.bulkAdd(pendingSets);
