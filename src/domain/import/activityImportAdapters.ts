@@ -10,8 +10,8 @@ import { parseStructuredCardioMetrics } from '../../lib/cardio/cardioMetrics';
 import { parseCardioActivityType } from '../../lib/cardio/cardioActivityType';
 import { parseCardioIntent } from '../../lib/cardio/cardioIntent';
 import { parseCardioFormat } from '../../lib/cardio/cardioFormat';
-import { validateMesocycleDocument, validateMesocycleBindings, resolveMesocycleExerciseReferences, mesocycleFingerprint, type MesocyclePlanDocument, type MesocycleIssue } from '../mesocycle/contract';
-import { previewMesocyclePrescriptions } from '../mesocycle/persistence';
+import { validateMesocycleDocument, resolveMesocycleExerciseReferences, mesocycleFingerprint, type MesocyclePlanDocument, type MesocycleIssue } from '../mesocycle/contract';
+import { validateMesocycleImport } from '../mesocycle/persistence';
 import { associateImportedWorkoutWithOccurrence } from '../mesocycle/associateImportedWorkout';
 
 export type ActivityImportOptions = {
@@ -23,7 +23,7 @@ export type ActivityImportOptions = {
   selectedMesocycleOccurrenceId?: string;
 };
 export type ActivityPreview =
-  | { kind: 'mesocycle'; document: MesocyclePlanDocument; issues: MesocycleIssue[]; duplicate: boolean; conflict?: string; fingerprint: string; resolvedPrescriptions: ReturnType<typeof previewMesocyclePrescriptions> }
+  | { kind: 'mesocycle'; document: MesocyclePlanDocument; issues: MesocycleIssue[]; duplicate: boolean; conflict?: string; fingerprint: string; resolvedPrescriptions: ReturnType<typeof validateMesocycleImport>['prescriptions'] }
   | { kind: 'cardio-v1'; review: CardioImportReview }
   | { kind: 'v2'; parsed: ReturnType<typeof parseIfWorkoutV2>; bound?: Awaited<ReturnType<typeof previewIfWorkoutV2>> }
   | { kind: 'v1' | 'legacy'; parsed: ParsedWorkout; review: PreviewSummary };
@@ -90,7 +90,8 @@ export async function prepareActivityImport(text: string, options: ActivityImpor
         const [exercises, tracks] = await Promise.all([db.exercises.toArray(), db.tracks.toArray()]);
         const references = resolveMesocycleExerciseReferences(parsed.mesocycle, { exercises, tracks }, safeOptions.mesocycleExerciseChoices);
         const document = references.document;
-        issues.push(...references.issues, ...validateMesocycleBindings(document, { exercises, tracks }));
+        const prescriptionValidation = validateMesocycleImport(document, exercises, tracks);
+        issues.push(...references.issues, ...prescriptionValidation.issues);
         const fingerprint = await mesocycleFingerprint(document);
         const existing = await db.mesocycles.where('sourceId').equals(document.mesocycle.sourceId).first();
         const [sameContent, sourceRevisions] = await Promise.all([db.mesocycleRevisions.where('contentFingerprint').equals(fingerprint).first(), existing ? db.mesocycleRevisions.where('mesocycleId').equals(existing.id).toArray() : []]);
@@ -98,8 +99,7 @@ export async function prepareActivityImport(text: string, options: ActivityImpor
         const sourceConflict = sourceRevisions.some(row => row.sourceRevisionId === document.mesocycle.revision.sourceRevisionId);
         const stale = sourceRevisions.length > 0 && document.mesocycle.revision.number <= Math.max(...sourceRevisions.map(row => row.revisionNumber));
         const conflict = sourceConflict ? 'This source revision ID is already used with different content.' : stale ? 'This source revision number is stale; import a higher revision.' : undefined;
-        const resolvedPrescriptions = previewMesocyclePrescriptions(document, exercises, tracks);
-        prepared.preview = { kind: 'mesocycle', document, issues, duplicate, ...(conflict ? { conflict } : {}), fingerprint, resolvedPrescriptions };
+        prepared.preview = { kind: 'mesocycle', document, issues, duplicate, ...(conflict ? { conflict } : {}), fingerprint, resolvedPrescriptions: prescriptionValidation.prescriptions };
         prepared.diagnostics.push(...issues);
         prepared.canCommit = !duplicate && !conflict && !issues.some(issue => issue.severity === 'error');
         if (duplicate) prepared.diagnostics.push({ severity: 'error', code: 'duplicate_mesocycle', message: 'This exact source revision and content were already imported.' });

@@ -34,8 +34,13 @@ verified for this inventory.
 
 - **Intent:** Owner request. **Priority:** P1. **Status:** Partial; completed V2
   workout association to an explicitly selected mesocycle occurrence is implemented
-  and locally tested. Approved M1/M2 population and full operational acceptance remain
-  pending.
+  and locally tested. Shared preview/commit prescription validation, assisted negative
+  starting-load handling, and scheduled-override validation are implemented on the
+  current feature branch. Independent QA passed 34/34 focused Chromium and iPhone
+  WebKit cases; a final 18/18 mesocycle rerun also passed. PR review and deployment
+  acceptance remain pending. The production build currently fails because the main
+  bundle exceeds the existing Workbox 2 MiB precache limit; no PWA configuration was
+  changed. Approved M1/M2 population and full operational acceptance remain pending.
 - **Objective:** Safely prepare and import the approved future-dated M1/M2 plans while
   retaining drafts, optional work, trials, alternating carries, and exit-review needs.
 - **Dependencies:** Approved private plan and mapping manifests; production catalog
@@ -57,7 +62,10 @@ verified for this inventory.
   [#379](https://github.com/Langore67/workout-pwa/pull/379) (open); local Chromium and iPhone
   WebKit evidence in `tests/mesocycle-association.spec.ts` and
   `tests/mesocycle-persistence.spec.ts`. The actual approved plan import and
-  production state are outside this implementation slice.
+  production state are outside this implementation slice. Current prescription fix
+  evidence: `tests/mesocycle-import-validation.spec.ts` and the existing
+  `tests/mesocycle-persistence.spec.ts` suite; no production data was accessed or
+  changed.
 
 ### IF-B002 — Exercise Trial Register
 

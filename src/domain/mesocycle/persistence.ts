@@ -1,7 +1,11 @@
 import { db, type Exercise, type Mesocycle, type MesocycleOccurrence, type MesocycleRevision, type MesocycleWorkoutDefinition, type TemplateItem, type Track } from "../../db";
-import { resolveTrainingPrescription } from "../trainingPrescription";
+import { isPrescriptionMeasurementCompatible, resolveTrainingPrescription } from "../trainingPrescription";
 import { canonicalMesocycleExerciseId, mesocycleFingerprint, validateMesocycleBindings, type MesocyclePlanDocument, type RawMesocyclePrescription } from "./contract";
 import { uuid } from "../../utils";
+
+function isExplicitlyAssistedBodyweightExerciseName(name: string) {
+  return /\bassisted\s+(?:(?:pull|chin)[ -]?up|dip)\b/i.test(String(name ?? "").trim());
+}
 
 const localIsoDate = (date: Date) => `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`;
 
@@ -19,23 +23,26 @@ function mesocycleProvenance<T extends import("../trainingPrescription").Resolve
   return prescription;
 }
 
-/** Resolve only defaults compatible with the exercise's measurement mode and track. */
-function resolveMesocyclePrescription(item: Partial<TemplateItem>, track: Track, mode: Exercise["metricMode"]) {
-  if (mode === "distance") {
-    const distanceTrack: Track = { ...track, repMin: undefined as unknown as number, repMax: undefined as unknown as number,
-      rirTargetMin: undefined, rirTargetMax: undefined };
-    return mesocycleProvenance(resolveTrainingPrescription(item, distanceTrack, mode));
+/** Ignore only incompatible inherited catalog defaults; explicit targets still reach the shared resolver. */
+function trackWithCompatibleDefaults(track: Track, mode: Exercise["metricMode"]): Track {
+  const compatible = { ...track };
+  const defaults: Array<[keyof Track, Parameters<typeof isPrescriptionMeasurementCompatible>[2]]> = [
+    ["repMin", "repMin"], ["repMax", "repMax"], ["rirTargetMin", "rirMin"], ["rirTargetMax", "rirMax"],
+    ["startingLoadDefault", "startingLoad"], ["durationSecondsMinDefault", "durationSecondsMin"],
+    ["durationSecondsMaxDefault", "durationSecondsMax"], ["distanceMinDefault", "distanceMin"], ["distanceMaxDefault", "distanceMax"],
+  ];
+  for (const [defaultKey, prescriptionKey] of defaults) {
+    if (!isPrescriptionMeasurementCompatible(track, mode, prescriptionKey)) (compatible as any)[defaultKey] = undefined;
   }
-  if (mode === "reps" && track.trackingMode === "repsOnly") {
-    // Reps-only tracks cannot inherit RIR, but explicit mesocycle RIR targets
-    // still reach the resolver and are rejected by its compatibility check.
-    const repsOnlyTrack: Track = { ...track, rirTargetMin: undefined, rirTargetMax: undefined };
-    return mesocycleProvenance(resolveTrainingPrescription(item, repsOnlyTrack, mode));
-  }
-  return mesocycleProvenance(resolveTrainingPrescription(item, track, mode));
+  return compatible;
 }
 
-function validateRawPrescription(raw: RawMesocyclePrescription | undefined, path: string) {
+/** Resolve defaults consistently for preview and commit while preserving explicit incompatible targets. */
+function resolveMesocyclePrescription(item: Partial<TemplateItem>, track: Track, mode: Exercise["metricMode"]) {
+  return mesocycleProvenance(resolveTrainingPrescription(item, trackWithCompatibleDefaults(track, mode), mode));
+}
+
+function validateRawPrescription(raw: RawMesocyclePrescription | undefined, path: string, allowNegativeStartingLoad = false) {
   const issues: string[] = [];
   if (!raw) return issues;
   for (const [key, value] of Object.entries(raw)) {
@@ -43,7 +50,11 @@ function validateRawPrescription(raw: RawMesocyclePrescription | undefined, path
     if (key.endsWith("Unit")) {
       const allowed = key === "startingLoadUnit" ? ["lb", "kg"] : ["m", "km", "mi", "steps"];
       if (value !== null && !allowed.includes(String(value))) issues.push(`${path}: ${key} has an unsupported unit.`);
-    } else if (value !== null && (typeof value !== "number" || !Number.isFinite(value) || value < 0)) issues.push(`${path}: ${key} must be a nonnegative finite number or null.`);
+    } else if (value !== null && (typeof value !== "number" || !Number.isFinite(value) || value < 0 && !(key === "startingLoad" && allowNegativeStartingLoad))) {
+      issues.push(key === "startingLoad" && typeof value === "number" && value < 0
+        ? `${path}: negative starting load is allowed only for a compatible assisted bodyweight strength exercise.`
+        : `${path}: ${key} must be a finite nonnegative number or null.`);
+    }
     if (["warmupSets", "workingSets", "repMin", "repMax", "restSeconds", "durationSecondsMin", "durationSecondsMax"].includes(key) && typeof value === "number" && !Number.isInteger(value)) issues.push(`${path}: ${key} must be a whole number.`);
   }
   if (typeof raw.repMin === "number" && typeof raw.repMax === "number" && raw.repMin > raw.repMax) issues.push(`${path}: repMin exceeds repMax.`);
@@ -53,7 +64,14 @@ function validateRawPrescription(raw: RawMesocyclePrescription | undefined, path
   return issues;
 }
 
-function resolveItems(document: MesocyclePlanDocument, exercises: any[], tracks: any[]) {
+type MesocycleImportResolution = {
+  issues: ReturnType<typeof validateMesocycleBindings>;
+  definitions: MesocycleWorkoutDefinition[];
+  scheduled: Array<{ sourceOccurrenceId: string; exercisePrescriptions: MesocycleOccurrence["exercisePrescriptions"] }>;
+  prescriptions: Array<{ scheduledOccurrenceId: string; exerciseOccurrenceId: string; exerciseId: string; trackId: string; prescription: ReturnType<typeof resolveMesocyclePrescription> }>;
+};
+
+function resolveItems(document: MesocyclePlanDocument, exercises: any[], tracks: any[]): MesocycleImportResolution {
   const issues = validateMesocycleBindings(document, { exercises, tracks });
   const exerciseById = new Map(exercises.map(row => [row.id, row]));
   const trackById = new Map(tracks.map(row => [row.id, row]));
@@ -61,19 +79,51 @@ function resolveItems(document: MesocyclePlanDocument, exercises: any[], tracks:
   for (const def of document.workoutDefinitions) {
     const exerciseOccurrences: MesocycleWorkoutDefinition["exerciseOccurrences"] = [];
     for (const [index, item] of def.exerciseOccurrences.entries()) {
-      const path = `workout ${def.id} exercise ${item.id}`;
-      issues.push(...validateRawPrescription(item.prescription, path).map(message => ({ severity: "error" as const, code: "prescription", path: item.id, message })));
       const track = trackById.get(item.trackId), exercise = exerciseById.get(item.exerciseId);
       if (!track || !exercise) continue;
+      const context = `Workout “${def.name}”, exercise “${exercise.name}”, track “${track.displayName}”`;
+      const assistedStrength = track.trackType === "strength" && track.trackingMode === "weightedReps"
+        && (exercise.metricMode ?? "reps") === "reps" && isExplicitlyAssistedBodyweightExerciseName(exercise.name);
+      issues.push(...validateRawPrescription(item.prescription, context, assistedStrength).map(message => ({ severity: "error" as const, code: "prescription", path: item.id, message })));
       const prescription = resolveMesocyclePrescription(rawToItem(item.prescription), track, exercise.metricMode ?? (track.trackingMode === "timeSeconds" ? "time" : "reps"));
-      for (const [field, value] of Object.entries(prescription)) if (value && typeof value === "object" && value.status === "unsupported") issues.push({ severity: "error", code: "measurement_mode", path: item.id, message: `${path}: ${field} is incompatible with track ${track.id}: ${value.reason}.` });
+      for (const problem of prescription.issues) issues.push({ severity: "error", code: "measurement_mode", path: item.id, message: `${context}: ${problem}.` });
       exerciseOccurrences.push({ id: item.id, exerciseId: canonicalMesocycleExerciseId(item.exerciseId, exercises).canonicalId ?? item.exerciseId, trackId: item.trackId, orderIndex: item.orderIndex,
         ...(item.variantId ? { variantId: item.variantId } : {}), ...(item.group ? { group: item.group } : {}), ...(item.notes ? { notes: item.notes } : {}),
         selection: item.selection ?? "required", ...(item.alternateGroupId ? { alternateGroupId: item.alternateGroupId } : {}), prescription });
     }
     definitions.push({ id: uuid(), revisionId: "", sourceId: def.id, name: def.name, ...(def.templateId ? { templateId: def.templateId } : {}), selectionMode: def.selectionMode, exerciseOccurrences });
   }
-  return { issues, definitions };
+  const definitionBySource = new Map(definitions.map(row => [row.sourceId, row]));
+  const sourceDefinitionById = new Map(document.workoutDefinitions.map(row => [row.id, row]));
+  const scheduled: MesocycleImportResolution["scheduled"] = [];
+  const prescriptions: MesocycleImportResolution["prescriptions"] = [];
+  for (const occurrence of document.scheduledOccurrences) {
+    const definition = definitionBySource.get(occurrence.workoutDefinitionId);
+    const sourceDefinition = sourceDefinitionById.get(occurrence.workoutDefinitionId);
+    if (!definition || !sourceDefinition) continue;
+    const exercisePrescriptions: NonNullable<MesocycleOccurrence["exercisePrescriptions"]> = [];
+    for (const item of definition.exerciseOccurrences) {
+      const sourceItem = sourceDefinition.exerciseOccurrences.find(row => row.id === item.id);
+      if (!sourceItem) continue;
+      const override = occurrence.prescriptionOverrides?.[item.id];
+      let prescription = item.prescription;
+      if (override) {
+        const track = trackById.get(item.trackId), exercise = exerciseById.get(item.exerciseId);
+        if (!track || !exercise) continue;
+        const context = `Workout “${definition.name}” on ${occurrence.date}, exercise “${exercise.name}”, track “${track.displayName}”`;
+        const assistedStrength = track.trackType === "strength" && track.trackingMode === "weightedReps"
+          && (exercise.metricMode ?? "reps") === "reps" && isExplicitlyAssistedBodyweightExerciseName(exercise.name);
+        const merged = { ...sourceItem.prescription, ...override };
+        issues.push(...validateRawPrescription(merged, `${context} scheduled override`, assistedStrength).map(message => ({ severity: "error" as const, code: "prescription_override", path: item.id, message })));
+        prescription = resolveMesocyclePrescription(rawToItem(merged), track, exercise.metricMode ?? (track.trackingMode === "timeSeconds" ? "time" : "reps"));
+        for (const problem of prescription.issues) issues.push({ severity: "error", code: "measurement_mode", path: item.id, message: `${context} scheduled override: ${problem}.` });
+      }
+      exercisePrescriptions.push({ sourceExerciseOccurrenceId: item.id, ...item, prescription });
+      prescriptions.push({ scheduledOccurrenceId: occurrence.id, exerciseOccurrenceId: item.id, exerciseId: item.exerciseId, trackId: item.trackId, prescription });
+    }
+    scheduled.push({ sourceOccurrenceId: occurrence.id, exercisePrescriptions });
+  }
+  return { issues, definitions, scheduled, prescriptions };
 }
 
 /** Commit a reviewed import with fresh catalog/revision checks and atomic rows. */
@@ -111,22 +161,10 @@ export async function commitMesocycleImport(document: MesocyclePlanDocument, rev
     const revision: MesocycleRevision = { id: revisionId, mesocycleId: plan.id, revisionNumber, sourceRevisionId: document.mesocycle.revision.sourceRevisionId,
       contentFingerprint: fingerprint, importedAt: now, sourceCreatedAt: document.mesocycle.revision.createdAt, formatVersion: 1 };
     const definitions = resolved.definitions.map(row => ({ ...row, revisionId }));
-    const definitionBySource = new Map(definitions.map(row => [row.sourceId, row]));
+    const scheduledBySourceId = new Map(resolved.scheduled.map(row => [row.sourceOccurrenceId, row.exercisePrescriptions]));
     const occurrences: MesocycleOccurrence[] = document.scheduledOccurrences.map(source => {
-      const definition = definitionBySource.get(source.workoutDefinitionId)!;
-      const sourceDefinition = document.workoutDefinitions.find(row => row.id === source.workoutDefinitionId)!;
-      const exercisePrescriptions = definition.exerciseOccurrences.map(item => {
-        const raw = source.prescriptionOverrides?.[item.id];
-        if (!raw) return { sourceExerciseOccurrenceId: item.id, ...item };
-        const invalid = validateRawPrescription(raw, `week ${source.weekNumber} override ${item.id}`);
-        if (invalid.length) throw new Error(invalid.join("\n"));
-        const base = sourceDefinition.exerciseOccurrences.find(row => row.id === item.id)?.prescription ?? {};
-        const track = tracks.find(row => row.id === item.trackId)!;
-        const exercise = exercises.find(row => row.id === item.exerciseId)!;
-        const prescription = resolveMesocyclePrescription(rawToItem({ ...base, ...raw }), track, exercise.metricMode ?? (track.trackingMode === "timeSeconds" ? "time" : "reps"));
-        for (const [field, value] of Object.entries(prescription)) if (value && typeof value === "object" && value.status === "unsupported") throw new Error(`Week ${source.weekNumber} override for ${item.id} has incompatible ${field}: ${value.reason}.`);
-        return { sourceExerciseOccurrenceId: item.id, ...item, prescription };
-      });
+      const exercisePrescriptions = scheduledBySourceId.get(source.id) ?? [];
+      const definition = definitions.find(row => row.sourceId === source.workoutDefinitionId)!;
       return { id: uuid(), mesocycleId: plan!.id, revisionId, workoutDefinitionId: definition.id, sourceOccurrenceId: source.id,
         weekNumber: source.weekNumber, date: source.date, orderIndex: source.orderIndex, status: "scheduled", exercisePrescriptions, createdAt: now };
     });
@@ -143,19 +181,14 @@ export async function commitMesocycleImport(document: MesocyclePlanDocument, rev
 }
 
 export function previewMesocyclePrescriptions(document: MesocyclePlanDocument, exercises: any[], tracks: any[]) {
-  const exerciseById = new Map(exercises.map(row => [row.id, row])), trackById = new Map(tracks.map(row => [row.id, row]));
-  return document.scheduledOccurrences.flatMap(occurrence => {
-    const definition = document.workoutDefinitions.find(row => row.id === occurrence.workoutDefinitionId);
-    if (!definition) return [];
-    return definition.exerciseOccurrences.map(item => {
-      const track = trackById.get(item.trackId), exercise = exerciseById.get(item.exerciseId);
-      if (!track || !exercise) return undefined;
-      const prescription = resolveMesocyclePrescription(rawToItem({ ...item.prescription, ...occurrence.prescriptionOverrides?.[item.id] }), track,
-        exercise.metricMode ?? (track.trackingMode === "timeSeconds" ? "time" : "reps"));
-      return { scheduledOccurrenceId: occurrence.id, exerciseOccurrenceId: item.id, exerciseId: canonicalMesocycleExerciseId(item.exerciseId, exercises).canonicalId ?? item.exerciseId,
-        trackId: item.trackId, prescription };
-    }).filter(Boolean);
-  });
+  return resolveItems(document, exercises, tracks).prescriptions.map(row => ({ ...row,
+    exerciseId: canonicalMesocycleExerciseId(row.exerciseId, exercises).canonicalId ?? row.exerciseId,
+  }));
+}
+
+export function validateMesocycleImport(document: MesocyclePlanDocument, exercises: any[], tracks: any[]) {
+  const resolution = resolveItems(document, exercises, tracks);
+  return { issues: resolution.issues, prescriptions: resolution.prescriptions };
 }
 
 export async function activateMesocycle(mesocycleId: string) {
