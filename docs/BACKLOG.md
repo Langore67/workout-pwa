@@ -7,7 +7,7 @@ verified for this inventory.
 
 ## Reading this backlog
 
-- IDs `IF-B001` through `IF-B037` are immutable. Do not recycle an ID when scope or
+- IDs `IF-B001` through `IF-B038` are immutable. Do not recycle an ID when scope or
   status changes. Split work under a new linked ID; retain the original as the parent.
 - Priorities are proposed independently of status: P0 critical defect/data-integrity
   risk; P1 high-value near-term work; P2 planned enhancement; P3 future opportunity.
@@ -15,7 +15,7 @@ verified for this inventory.
 - Status describes evidence, not priority. `Audit required` means implementation or
   acceptance cannot be established from tracked evidence; it is not a claim of
   absence. `Deferred` retains the stated priority.
-- All 37 entries were supplied by the product owner for this inventory. `Owner
+- All 38 entries were supplied by the product owner for this inventory. `Owner
   request` means retain and assess the item, not authorization to implement it.
   Entries explicitly marked `Owner proposal` are exploration/proposal work and need
   a scope decision before feature implementation.
@@ -650,6 +650,25 @@ verified for this inventory.
 - **Evidence / related PR:** [PR #369](https://github.com/Langore67/workout-pwa/pull/369)
   is open and its Cloudflare Pages check is green. A successful check is not physical
   acceptance or Production release.
+
+### IF-B038 — PWA bundle optimization and code splitting
+
+- **Intent:** Owner request. **Priority:** High (proposed). **Status:** Backlog.
+- **Objective:** Reduce the main JavaScript bundle size and improve application
+  loading, update efficiency, and scalability.
+- **Dependencies:** Existing offline-first PWA and service-worker behavior; bundle
+  composition analysis.
+- **Acceptance criteria:** Analyze bundle composition and largest dependencies;
+  implement targeted route and dependency code splitting; preserve full offline
+  functionality; validate Chromium, iPhone WebKit, and installed PWA; establish a
+  bundle-size budget and automated CI checks; document before/after bundle sizes and
+  performance; reassess the temporary 3 MiB Workbox limit.
+- **Interim mitigation:** The temporary 3 MiB Workbox precache limit is an interim
+  mitigation, not completion of IF-B038.
+- **Evidence / related work:** This PR raises the Workbox precache ceiling to 3 MiB
+  so the current main bundle remains precached. PR #380's mesocycle-formatting work
+  exposed the existing threshold. Bundle analysis and code splitting remain backlog
+  work; no optimization completion is claimed.
 
 ## Consolidation map from the earlier provisional assessment
 
