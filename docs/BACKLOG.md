@@ -152,7 +152,12 @@ no Production or physical-device state was independently verified in this update
   [comparable-strength report](technique-comparable-strength.txt); PRs #342–345 and
   #357; `src/pages/ProfilePage.tsx` stores/renders `primaryGoal`, while downstream
   metrics are built in `src/lib/coachExport/buildCoachExportMetrics.ts`. RoadMapV2's
-  broad “replace v1” wording is stale and must be narrowed by audit.
+  broad “replace v1” wording is stale and must be narrowed by audit. Slice 1B numeric
+  invariance compared identical synthetic Strength Index and V2 anchor outputs on
+  `origin/main` and its feature commit; details are in
+  `docs/ifb042-slice1b-objective-aware-analytics.md`. The two Gym reference-display
+  failures in `tests/strength-cross-consumer.spec.ts:210` reproduce on both commits
+  and remain baseline failures under this item; the related Gym rules test is skipped.
 
 ### IF-B006 — Phase Quality audit
 
