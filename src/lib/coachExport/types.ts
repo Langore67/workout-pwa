@@ -18,6 +18,7 @@ import type {
   ComparableStrengthAssessment,
   StrengthComparabilityEvidence,
 } from "../../strength/strengthComparabilityEvidence";
+import type { ResolvedAnalyticalCoachingContext } from "../../profile/coachingContext";
 
 export type CoachExportMetric = {
   latest: number | null;
@@ -40,6 +41,7 @@ export type CoachExportBodyTrendInputs = {
   weight7d: CoachExportBodyTrendMetric;
   weight14d: CoachExportBodyTrendMetric;
   bodyFatPct: CoachExportBodyTrendMetric;
+  visceralFat?: CoachExportBodyTrendMetric;
   leanMass: CoachExportBodyTrendMetric;
   fatMass: CoachExportBodyTrendMetric;
   bodyWaterPct?: CoachExportBodyTrendMetric | null;
@@ -280,6 +282,8 @@ export type CoachExportMetrics = {
   structuredTrainingEvidence?: import('./structuredTrainingEvidence').StructuredTrainingEvidence;
   trainingExposureEvidence?: import('../../domain/training/trainingExposureEvidence').TrainingExposureEvidence;
   generatedAt: number;
+  coachingContext?: ResolvedAnalyticalCoachingContext;
+  bodyEvidenceFreshness?: { weight: boolean; waist: boolean; bodyFatPct: boolean; visceralFat?: boolean; leanMass: boolean };
   currentPhase: CurrentPhase;
   bodyComp: {
     weight: CoachExportMetric;

@@ -12,9 +12,11 @@
 
 import React, { useMemo } from "react";
 import {
-  evaluatePhaseQuality,
+  evaluateObjectiveAwarePhaseQuality,
+  phaseModeForCoachingContext,
   type PhaseMode,
 } from "../../body/phaseQualityModel";
+import type { ResolvedAnalyticalCoachingContext } from "../../profile/coachingContext";
 
 export type PhaseQualityCardProps = {
   mode: PhaseMode;
@@ -23,6 +25,8 @@ export type PhaseQualityCardProps = {
   correctedLeanDelta?: number;
   correctedBodyFatDelta?: number;
   sampleCount?: number;
+  coachingContext?: ResolvedAnalyticalCoachingContext;
+  evidenceFreshness?: { weightFresh: boolean; waistFresh: boolean };
 };
 
 function toneColor(tone: "good" | "watch" | "bad" | "neutral") {
@@ -151,24 +155,27 @@ function StatusChip({
 }
 
 export default function PhaseQualityCard({
-  mode,
   weightDelta,
   waistDelta,
   correctedLeanDelta,
   correctedBodyFatDelta,
   sampleCount = 10,
+  coachingContext,
+  evidenceFreshness = { weightFresh: false, waistFresh: false },
 }: PhaseQualityCardProps) {
+  const resolvedMode = coachingContext ? phaseModeForCoachingContext(coachingContext) : undefined;
   const derived = useMemo(
     () =>
-      evaluatePhaseQuality(mode, {
+      evaluateObjectiveAwarePhaseQuality(coachingContext, {
         weightDelta,
         waistDelta,
         correctedLeanDelta,
         correctedBodyFatDelta,
         sampleCount,
-      }),
+      }, evidenceFreshness),
     [
-      mode,
+      coachingContext,
+      evidenceFreshness,
       weightDelta,
       waistDelta,
       correctedLeanDelta,
@@ -181,7 +188,7 @@ export default function PhaseQualityCard({
 
   return (
     <div className="card" style={{ padding: 14, marginBottom: 12 }}>
-      {mode === "cut" || mode === "bulk" ? (
+      {resolvedMode === "cut" || resolvedMode === "bulk" ? (
         <div
           style={{
             display: "grid",

@@ -5,6 +5,7 @@ import { pickTime, pickWaistIn, pickWeightLb } from "./bodySignalModel";
 import type { StrengthTrendRow } from "../strength/Strength";
 import type { CoachExportBodyTrendMetric } from "../lib/coachExport/types";
 import type { ComparableStrengthAssessment, ComparableStrengthState } from "../strength/strengthComparabilityEvidence";
+import type { ResolvedAnalyticalCoachingContext } from "../profile/coachingContext";
 
 export type PhaseMode = "cut" | "maintain" | "bulk";
 type Trend = "up" | "down" | "flat";
@@ -57,6 +58,43 @@ export type PhaseQualityResult = {
   confidence: "High" | "Moderate" | "Low";
   drivers: string[];
 };
+
+export function phaseModeForCoachingContext(context: ResolvedAnalyticalCoachingContext): PhaseMode | undefined {
+  if (context.bodyCompositionInterpretation === "fat_loss") return "cut";
+  if (context.bodyCompositionInterpretation === "maintenance") return "maintain";
+  if (context.bodyCompositionInterpretation === "muscle_acquisition") return "bulk";
+  return undefined;
+}
+
+function insufficientContextResult(reason: string): PhaseQualityResult {
+  return {
+    title: "BODY COMPOSITION QUALITY",
+    quadrant: "unresolved",
+    quadrantLabel: "Insufficient context",
+    quadrantNote: reason,
+    finalStatus: "Insufficient Context",
+    cells: [],
+    metricCards: [],
+    tone: "neutral",
+    confidence: "Low",
+    drivers: [reason, "No body-composition phase was inferred."],
+  };
+}
+
+/** Resolves strategy first, then delegates to the established phase calculation. */
+export function evaluateObjectiveAwarePhaseQuality(
+  context: ResolvedAnalyticalCoachingContext | undefined,
+  inputs: PhaseQualityInputs,
+  evidence: { weightFresh: boolean; waistFresh: boolean }
+): PhaseQualityResult {
+  if (!context) return insufficientContextResult("Canonical coaching context is loading or unavailable.");
+  const mode = phaseModeForCoachingContext(context);
+  if (!mode) return insufficientContextResult(context.bodyCompositionInterpretationReason ?? "Canonical body-composition strategy is unavailable.");
+  if (!evidence.weightFresh || !evidence.waistFresh || !isFiniteNum(inputs.weightDelta) || !isFiniteNum(inputs.waistDelta)) {
+    return insufficientContextResult("Current weight and waist trend evidence is missing or stale for the configured body-composition strategy.");
+  }
+  return evaluatePhaseQuality(mode, inputs);
+}
 
 function isFiniteNum(v: unknown): v is number {
   return typeof v === "number" && Number.isFinite(v);

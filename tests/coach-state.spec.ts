@@ -6,6 +6,7 @@ import { buildCoachExplanation, buildCoachWhatChanged, getBenchmarkFreshness } f
 import { buildGoalProgress } from "../src/lib/coachExport/goalEngine";
 import type { CoachExportMetrics } from "../src/lib/coachExport/types";
 import type { Exercise, Session, SetEntry, Track } from "../src/db";
+import { emptyCanonicalGoalConfiguration } from "../src/profile/coachingContext";
 
 function ms(year: number, month: number, day: number, hour: number, minute: number) {
   return new Date(year, month - 1, day, hour, minute, 0, 0).getTime();
@@ -155,6 +156,18 @@ function buildMetrics(): CoachExportMetrics {
       targetWaistIn: 35,
       targetVisceralFatEstimate: 7,
     } as any,
+    context: (() => {
+      const configuration = emptyCanonicalGoalConfiguration();
+      configuration.bodyCompositionStrategy = { lifecycle: "active", value: "Fat Loss" };
+      configuration.individualGoals = {
+        targetWeightLb: { lifecycle: "active", value: 180 },
+        targetBodyFatPct: { lifecycle: "active", value: 15 },
+        targetWaistIn: { lifecycle: "active", value: 35 },
+        targetVisceralFatEstimate: { lifecycle: "active", value: 7 },
+      };
+      return { configuration, configurationSource: "canonical" as const, legacyEvidence: { sources: [], individualGoals: {} }, activeMesocycleObjective: { lifecycle: "unconfigured" as const }, missingEvidence: [], bodyCompositionInterpretation: "fat_loss" as const };
+    })(),
+    evidenceFreshness: { weight: true, waist: true, bodyFatPct: true, leanMass: true },
     bodyComp,
   });
   const cardioSummary = buildCardioSummary();
@@ -348,7 +361,25 @@ test("coach state strength section maps trend, signal, and anchors", async () =>
 });
 
 test("coach state learnings and goals map from export metrics", async () => {
-  const state = buildCoachStateFromExportMetrics(buildMetrics());
+  const metrics = buildMetrics();
+  const configuration = emptyCanonicalGoalConfiguration();
+  configuration.bodyCompositionStrategy = { lifecycle: "active", value: "Fat Loss" };
+  configuration.individualGoals.targetWeightLb = { lifecycle: "active", value: 180 };
+  metrics.coachingContext = {
+    configuration,
+    configurationSource: "canonical",
+    legacyEvidence: { sources: [], individualGoals: {} },
+    activeMesocycleObjective: { lifecycle: "unconfigured" },
+    missingEvidence: [],
+    bodyCompositionInterpretation: "fat_loss",
+  };
+  metrics.bodyEvidenceFreshness = { weight: true, waist: true, bodyFatPct: true, visceralFat: true, leanMass: true };
+  metrics.goalProgress = buildGoalProgress({
+    context: metrics.coachingContext,
+    evidenceFreshness: metrics.bodyEvidenceFreshness,
+    bodyComp: metrics.bodyComp,
+  });
+  const state = buildCoachStateFromExportMetrics(metrics);
 
   expect(state.goals.trajectoryStatus).toBe("On Track");
   expect(state.goals.targets?.[0].label).toBe("Weight");

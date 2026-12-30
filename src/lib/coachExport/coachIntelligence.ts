@@ -1,13 +1,13 @@
 import type { CoachExportMetrics } from "./types";
 
 export type CoachIntelligence = {
-  fatLossStatus: "On Track" | "Watch" | "Off Track";
-  musclePreservationStatus: "Strong" | "Acceptable" | "Watch" | "Poor";
+  fatLossStatus: "On Track" | "Watch" | "Off Track" | "Not Applicable" | "Insufficient Data";
+  musclePreservationStatus: "Strong" | "Acceptable" | "Watch" | "Poor" | "Insufficient Data";
   trainingStatus: "Progressing" | "Stable" | "Mixed" | "Regressing";
   performanceTrendStatus: "Improving" | "Stable" | "Mixed" | "Regressing" | "Insufficient Data";
   movementQualityStatus: "Improving" | "Stable" | "Watch" | "Mixed" | "Insufficient Data";
   recoveryStatus: "Good" | "Watch" | "Poor";
-  overallStatus: "On Track" | "Watch" | "Intervene";
+  overallStatus: "On Track" | "Watch" | "Intervene" | "Insufficient Data";
   confidence: "High" | "Moderate" | "Low";
   summary?: string;
   biggestWin?: string | null;
@@ -54,6 +54,8 @@ function strengthTrend(metrics: CoachExportMetrics): "improving" | "stable" | "s
 }
 
 function aggressiveCut(metrics: CoachExportMetrics): boolean {
+  if (metrics.coachingContext?.bodyCompositionInterpretation !== "fat_loss") return false;
+  if (metrics.bodyEvidenceFreshness?.weight !== true) return false;
   const delta = metrics.bodyComp.weight.delta14d;
   const latest = metrics.bodyComp.weight.latest;
   if (!finite(delta)) return false;
@@ -67,46 +69,35 @@ function classifyFatLoss(metrics: CoachExportMetrics): {
   positives: string[];
   watchItems: string[];
 } {
-  const weight = direction(metrics.bodyComp.weight.delta14d, 0.5);
-  const waist = direction(metrics.bodyComp.waist.delta14d, 0.25);
-  const bf = direction(metrics.bodyComp.bodyFatPct.delta14d, 0.3);
-  const visceral = direction(metrics.bodyComp.visceralFat?.delta14d, 0);
-  const whtr = direction(metrics.bodyComp.waistToHeight?.delta14d, 0.001);
+  const strategy = metrics.coachingContext?.bodyCompositionInterpretation;
+  if (strategy !== "fat_loss") {
+    const status = strategy === "maintenance" || strategy === "muscle_acquisition" ? "Not Applicable" : "Insufficient Data";
+    const explanation = strategy === "unknown"
+      ? metrics.coachingContext?.bodyCompositionInterpretationReason ?? "Body-composition strategy is unresolved; no fat-loss intent was inferred."
+      : "Fat-loss progress is not evaluated under the configured body-composition strategy.";
+    return { status, explanation, positives: [], watchItems: [] };
+  }
+  const fresh = metrics.bodyEvidenceFreshness;
+  const weight = fresh?.weight !== true ? "unknown" : direction(metrics.bodyComp.weight.delta14d, 0.5);
+  const waist = fresh?.waist !== true ? "unknown" : direction(metrics.bodyComp.waist.delta14d, 0.25);
+  const bf = fresh?.bodyFatPct !== true ? "unknown" : direction(metrics.bodyComp.bodyFatPct.delta14d, 0.3);
   const positives: string[] = [];
   const watchItems: string[] = [];
+
+  if (weight === "unknown" && waist === "unknown" && bf === "unknown") {
+    return { status: "Insufficient Data", explanation: "No fresh body-composition trend evidence is available for the active fat-loss strategy.", positives, watchItems: ["Current body-composition trends are missing or stale."] };
+  }
 
   if (weight === "down") positives.push("Body weight is decreasing");
   if (waist === "down") positives.push("Waist is decreasing");
   if (bf === "down") positives.push("Body-fat trend is improving");
-  if (visceral === "down") positives.push("Visceral fat estimate is improving");
-  if (finite(metrics.bodyComp.waistToHeight?.latest)) {
-    const latest = metrics.bodyComp.waistToHeight.latest;
-    if (latest < 0.5) positives.push("Waist-to-height ratio is below the healthy threshold");
-    else if (latest < 0.52 && whtr === "down") {
-      positives.push("Waist-to-height ratio is near the healthy threshold and improving");
-    } else if (whtr === "down") {
-      positives.push("Waist-to-height ratio is improving");
-    }
-  }
-
   if (weight === "up") watchItems.push("Body weight is rising");
   if (waist === "up") watchItems.push("Waist is increasing");
   if (bf === "up") watchItems.push("Body-fat trend is worsening");
-  if (visceral === "up") watchItems.push("Visceral fat estimate is worsening");
-  if (
-    finite(metrics.bodyComp.waistToHeight?.latest) &&
-    metrics.bodyComp.waistToHeight.latest >= 0.52 &&
-    whtr !== "down"
-  ) {
-    watchItems.push("Waist-to-height ratio remains elevated");
-  }
-
   if (weight === "down" && waist === "down") {
     return {
       status: "On Track",
-      explanation: visceral === "down"
-        ? "Weight, waist, and visceral-fat estimate are moving in the intended direction."
-        : "Weight and waist are moving in the intended direction.",
+      explanation: "Weight and waist are moving in the intended direction.",
       positives,
       watchItems,
     };
@@ -121,12 +112,7 @@ function classifyFatLoss(metrics: CoachExportMetrics): {
     };
   }
 
-  return {
-    status: "Off Track",
-    explanation: "Fat-loss evidence is not yet showing clearly in weight, waist, or body-fat trend.",
-    positives,
-    watchItems,
-  };
+  return { status: "Off Track", explanation: "Fresh body-composition evidence is not yet showing the intended fat-loss trend.", positives, watchItems };
 }
 
 function trainingEvidenceText(metrics: CoachExportMetrics) {
@@ -379,17 +365,21 @@ export function buildCoachIntelligence(metrics: CoachExportMetrics): CoachIntell
   const trainingStatus = legacyTrainingStatus(performance, movement);
   const recovery = classifyRecovery(metrics);
   const bodyConfidence = metrics.bodyConfidence;
-  const muscleStatus = metrics.leanPreservation?.status ?? "Watch";
+  const muscleStatus = metrics.leanPreservation?.status ?? "Insufficient Data";
   const bodyConfidenceInputs = [
-    metrics.bodyComp.weight.delta14d,
-    metrics.bodyComp.waist.delta14d,
-    metrics.bodyComp.leanMass.delta14d,
+    metrics.bodyEvidenceFreshness?.weight ? metrics.bodyComp.weight.delta14d : null,
+    metrics.bodyEvidenceFreshness?.waist ? metrics.bodyComp.waist.delta14d : null,
+    metrics.bodyEvidenceFreshness?.leanMass ? metrics.bodyComp.leanMass.delta14d : null,
   ].filter(finite).length;
   const comparableConclusionSupported = ["improving", "maintained", "declining"].includes(metrics.comparableStrengthAssessment?.state ?? "");
 
-  let overallStatus: CoachIntelligence["overallStatus"] = "Watch";
+  let overallStatus: CoachIntelligence["overallStatus"] =
+    fatLoss.status === "Insufficient Data" || fatLoss.status === "Not Applicable" ? "Insufficient Data" : "Watch";
   if (fatLoss.status === "On Track" && (muscleStatus === "Strong" || muscleStatus === "Acceptable") && trainingStatus !== "Regressing") {
     overallStatus = aggressiveCut(metrics) || recovery.status === "Watch" ? "Watch" : "On Track";
+  }
+  if (fatLoss.status === "Not Applicable" && (muscleStatus === "Strong" || muscleStatus === "Acceptable") && trainingStatus !== "Regressing") {
+    overallStatus = recovery.status === "Watch" ? "Watch" : "On Track";
   }
   if (fatLoss.status === "Off Track" || muscleStatus === "Poor" || trainingStatus === "Regressing" || recovery.status === "Poor") {
     overallStatus = "Intervene";
@@ -409,11 +399,13 @@ export function buildCoachIntelligence(metrics: CoachExportMetrics): CoachIntell
       ? "Lean-mass and performance evidence support strong muscle preservation."
       : muscleStatus === "Acceptable"
         ? "Lean-mass estimate is not perfect, but performance and waist evidence support acceptable preservation."
-        : muscleStatus === "Poor"
+      : muscleStatus === "Poor"
           ? bodyConfidence?.leanMass === "low"
             ? "Lean-mass confidence is limited, so the muscle-preservation warning is cautious rather than definitive."
             : "Lean-mass estimate and comparable performance evidence both indicate elevated muscle-preservation risk."
-          : "Muscle-preservation evidence needs monitoring before increasing cut pressure.";
+          : muscleStatus === "Insufficient Data"
+            ? "Comparable strength and fresh lean-mass evidence are insufficient to assess muscle preservation."
+            : "Muscle-preservation evidence needs monitoring before increasing training pressure.";
 
   const positives = unique([
     ...fatLoss.positives,
@@ -458,7 +450,7 @@ export function buildCoachIntelligence(metrics: CoachExportMetrics): CoachIntell
     watchItems,
     recommendations: recommendationSet(metrics, movement),
     narrative: [
-      `Fat Loss: ${fatLoss.explanation}`,
+      `${fatLoss.status === "Not Applicable" ? "Body Composition" : fatLoss.status === "Insufficient Data" ? "Body Composition" : "Fat Loss"}: ${fatLoss.explanation}`,
       `Muscle Preservation: ${muscleExplanation}`,
       `Performance Trend: ${performance.explanation}`,
       `Movement Quality: ${movement.explanation}`,

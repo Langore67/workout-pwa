@@ -132,6 +132,7 @@ import {
   type CurrentPhase,
 } from "../config/appConfig";
 import { getProfileGoals } from "../profile/profileGoals";
+import { resolveAnalyticalCoachingContext } from "../profile/coachingContext";
 
 const MODERN_BODY_COMPOSITION_SERIES_STROKE = "var(--accent)";
 
@@ -509,6 +510,7 @@ export default function BodyCompositionPage() {
   const navigate = useNavigate();
   const [mode, setMode] = useState<Mode>(() => loadLegacyMode());
   const [phaseLoaded, setPhaseLoaded] = useState(false);
+  const coachingContext = useLiveQuery(() => resolveAnalyticalCoachingContext(), []);
   const [strengthTrend, setStrengthTrend] = useState<StrengthTrendRow[]>([]);
   const [weightRange, setWeightRange] = useState<ChartTimeRange>(DEFAULT_CHART_TIME_RANGE);
   const [waistRange, setWaistRange] = useState<ChartTimeRange>(DEFAULT_CHART_TIME_RANGE);
@@ -730,6 +732,17 @@ export default function BodyCompositionPage() {
       strengthLabel: phaseQualityStrength.strengthLabel,
     };
   }, [chartRows, phaseQualityStrength, hydrationConfidence]);
+  const phaseQualityFreshness = useMemo(() => {
+    const cutoff = Date.now() - 14 * 24 * 60 * 60 * 1000;
+    const recentRows = (chartRows ?? []).filter((row) => {
+      const at = sharedPickTime(row);
+      return at >= cutoff && at <= Date.now();
+    });
+    return {
+      weightFresh: recentRows.some((row) => sharedPickWeightLb(row) != null),
+      waistFresh: recentRows.some((row) => sharedPickWaistIn(row) != null),
+    };
+  }, [chartRows]);
 
   /* ==========================================================================
      Breadcrumb 3B — Chart config map
@@ -1572,6 +1585,8 @@ export default function BodyCompositionPage() {
 
         <PhaseQualityCard
           mode={mode}
+          coachingContext={coachingContext}
+          evidenceFreshness={phaseQualityFreshness}
           weightDelta={phaseQualityInputs.weightDelta}
           waistDelta={phaseQualityInputs.waistDelta}
           correctedLeanDelta={phaseQualityInputs.correctedLeanDelta}

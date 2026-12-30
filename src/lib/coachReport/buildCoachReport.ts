@@ -474,7 +474,7 @@ function buildCoachSummaryReportSection(metrics: CoachExportMetrics): CoachRepor
   const biggestWin = intelligence.biggestWin?.trim();
   const biggestRisk = intelligence.biggestRisk?.trim();
   const fatLossNarrative =
-    intelligence.narrative.find((item) => item.startsWith("Fat Loss:")) ?? "Fat Loss: Evidence is incomplete.";
+    intelligence.narrative.find((item) => item.startsWith("Fat Loss:") || item.startsWith("Body Composition:")) ?? "Body Composition: Evidence is incomplete.";
   const muscleNarrative =
     intelligence.narrative.find((item) => item.startsWith("Muscle Preservation:")) ??
     "Muscle Preservation: Evidence is incomplete.";
@@ -495,7 +495,7 @@ function buildCoachSummaryReportSection(metrics: CoachExportMetrics): CoachRepor
       ...(summary ? [{ heading: "Summary", items: [summary] }] : []),
       ...(biggestWin ? [{ heading: "Biggest Win", items: [biggestWin] }] : []),
       ...(biggestRisk ? [{ heading: "Biggest Risk", items: [biggestRisk] }] : []),
-      { heading: "Fat Loss", items: [intelligence.fatLossStatus, fatLossNarrative.replace(/^Fat Loss:\s*/, "")] },
+      { heading: "Body Composition Strategy", items: [intelligence.fatLossStatus, fatLossNarrative.replace(/^(?:Fat Loss|Body Composition):\s*/, "")] },
       {
         heading: "Muscle Preservation",
         items: [intelligence.musclePreservationStatus, muscleNarrative.replace(/^Muscle Preservation:\s*/, "")],

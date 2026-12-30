@@ -33,7 +33,7 @@ import { pickTime } from "../../body/bodySignalModel";
 import { computeSignalConfidence } from "../../body/signalConfidence";
 import {
   buildPhaseQualityInputsFromBodyRows,
-  evaluatePhaseQuality,
+  evaluateObjectiveAwarePhaseQuality,
 } from "../../body/phaseQualityModel";
 import { buildBodyConfidence } from "../../body/bodyConfidenceEngine";
 import { buildRollingBodyMetric } from "../../body/bodyTrendAverages";
@@ -68,7 +68,7 @@ import type {
   CoachExportTrainingSignals,
 } from "./types";
 import { getCurrentPhase } from "../../config/appConfig";
-import { getProfileGoals } from "../../profile/profileGoals";
+import { resolveAnalyticalCoachingContext } from "../../profile/coachingContext";
 import { getStrengthGoals } from "../../domain/goals/strengthGoals";
 import { buildStrengthGoalProgressContexts } from "../../domain/goals/strengthGoalProgress";
 import {
@@ -432,7 +432,7 @@ export function buildTrainingSignalsFromRecentSessions(args: {
 export async function buildCoachExportMetrics(): Promise<CoachExportMetrics> {
   const generatedAt = Date.now();
   const currentPhase = await getCurrentPhase({ persistDefaultIfMissing: false });
-  const profileGoals = await getProfileGoals();
+  const coachingContext = await resolveAnalyticalCoachingContext(generatedAt);
   const heightIn = await readProfileHeightIn();
   const bodyRows = sortedBodyRows(((await db.bodyMetrics.toArray()) ?? []) as BodyMetricEntry[]);
 
@@ -476,6 +476,7 @@ export async function buildCoachExportMetrics(): Promise<CoachExportMetrics> {
   const weightTrend7d = buildRollingBodyMetric(bodyRows, getWeightLb, 7);
   const weightTrend14d = buildRollingBodyMetric(bodyRows, getWeightLb, 14);
   const bodyFatTrend14d = buildRollingBodyMetric(bodyRows, getBodyFatPctRaw, 14);
+  const visceralFatTrend14d = buildRollingBodyMetric(bodyRows, getVisceralFatEstimate, 14);
   const leanMassTrend14d = buildRollingBodyMetric(bodyRows, getLeanMassLb, 14);
   const fatMassTrend14d = buildRollingBodyMetric(bodyRows, getFatMassLb, 14);
   const bodyWaterTrend14d = buildRollingBodyMetric(
@@ -490,6 +491,7 @@ export async function buildCoachExportMetrics(): Promise<CoachExportMetrics> {
     weight7d: weightTrend7d,
     weight14d: weightTrend14d,
     bodyFatPct: bodyFatTrend14d,
+    visceralFat: visceralFatTrend14d,
     leanMass: leanMassTrend14d,
     fatMass: fatMassTrend14d,
     bodyWaterPct: bodyWaterTrend14d,
@@ -500,6 +502,14 @@ export async function buildCoachExportMetrics(): Promise<CoachExportMetrics> {
       sampleCount: waistSampleCount,
       latestAt: latestWaistRow ? pickTime(latestWaistRow as any) : null,
     },
+  };
+  const metricIsFresh = (latestAt: number | null | undefined) => Number.isFinite(latestAt) && Number(latestAt) <= generatedAt && generatedAt - Number(latestAt) <= 14 * DAY_MS;
+  const bodyEvidenceFreshness = {
+    weight: metricIsFresh(bodyTrendInputs.weight14d.latestAt),
+    waist: metricIsFresh(bodyTrendInputs.waist.latestAt),
+    bodyFatPct: metricIsFresh(bodyTrendInputs.bodyFatPct.latestAt),
+    visceralFat: metricIsFresh(bodyTrendInputs.visceralFat?.latestAt),
+    leanMass: metricIsFresh(bodyTrendInputs.leanMass.latestAt),
   };
 
   const coachBodyComp = {
@@ -603,7 +613,10 @@ export async function buildCoachExportMetrics(): Promise<CoachExportMetrics> {
   );
   phaseQualityInputs.comparableStrength = comparableStrengthAssessment;
   const phaseQuality =
-    (phaseQualityInputs.sampleCount ?? 0) > 0 ? evaluatePhaseQuality(currentPhase, phaseQualityInputs) : null;
+    (phaseQualityInputs.sampleCount ?? 0) > 0 ? evaluateObjectiveAwarePhaseQuality(coachingContext, phaseQualityInputs, {
+      weightFresh: bodyEvidenceFreshness.weight,
+      waistFresh: bodyEvidenceFreshness.waist,
+    }) : null;
   const recentExerciseProgression = buildRecentExerciseProgressionPacket({
     sessionItems,
     sessions: sessions ?? [],
@@ -655,6 +668,8 @@ export async function buildCoachExportMetrics(): Promise<CoachExportMetrics> {
     bodyConfidence,
     strengthSignal,
     comparableStrength: comparableStrengthAssessment,
+    coachingContext,
+    evidenceFreshness: bodyEvidenceFreshness,
     fatigueSignals: trainingSignalBundle.trainingSignals.fatigueReadiness,
     recentPerformanceSignals: [
       ...trainingSignalBundle.trainingSignals.movementQuality,
@@ -709,7 +724,9 @@ export async function buildCoachExportMetrics(): Promise<CoachExportMetrics> {
     hydrationNote: hydration.note,
   });
   const goalProgress = buildGoalProgress({
-    goals: profileGoals,
+    goals: {},
+    context: coachingContext,
+    evidenceFreshness: bodyEvidenceFreshness,
     bodyComp: coachBodyComp,
   });
 
@@ -719,6 +736,8 @@ export async function buildCoachExportMetrics(): Promise<CoachExportMetrics> {
     trainingExposureEvidence,
     ...(structuredTrainingEvidence ? { structuredTrainingEvidence } : {}),
     generatedAt,
+    coachingContext,
+    bodyEvidenceFreshness,
     currentPhase,
     bodyComp,
     bodyTrendInputs,

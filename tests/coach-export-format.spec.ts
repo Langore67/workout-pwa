@@ -25,6 +25,27 @@ import { informationRegistry } from "../src/config/information/informationRegist
 import type { CoachExportMetrics, CoachExportTrainingSignals } from "../src/lib/coachExport/types";
 import { buildCoachStateFromExportMetrics } from "../src/lib/coachState/buildCoachState";
 import { formatCoachReportText } from "../src/lib/coachReport/formatCoachReportText";
+import { emptyCanonicalGoalConfiguration, type ResolvedAnalyticalCoachingContext } from "../src/profile/coachingContext";
+
+function activeFatLossContext(goals: Record<string, number> = {}): ResolvedAnalyticalCoachingContext {
+  const configuration = emptyCanonicalGoalConfiguration();
+  configuration.primaryObjective = { lifecycle: "active", value: "Maximal Strength" };
+  configuration.bodyCompositionStrategy = { lifecycle: "active", value: "Fat Loss" };
+  for (const key of ["targetWeightLb", "targetBodyFatPct", "targetWaistIn", "targetVisceralFatEstimate"]) {
+    const value = goals[key];
+    configuration.individualGoals[key as keyof typeof configuration.individualGoals] = Number.isFinite(value) && value > 0
+      ? { lifecycle: "active", value }
+      : { lifecycle: "unconfigured" };
+  }
+  return {
+    configuration,
+    configurationSource: "canonical",
+    legacyEvidence: { sources: [], individualGoals: {} },
+    activeMesocycleObjective: { lifecycle: "unconfigured" },
+    missingEvidence: [],
+    bodyCompositionInterpretation: "fat_loss",
+  };
+}
 
 const BASE_URL = process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:5173";
 
@@ -76,6 +97,8 @@ function buildMetrics(): CoachExportMetrics {
   return {
     generatedAt: new Date("2026-04-27T09:00:00-04:00").getTime(),
     currentPhase: "cut",
+    coachingContext: activeFatLossContext(),
+    bodyEvidenceFreshness: { weight: true, waist: true, bodyFatPct: true, leanMass: true },
     bodyComp: {
       weight: { latest: 198, baseline14d: 201, delta14d: -3 },
       waist: { latest: 35.5, baseline14d: 36.1, delta14d: -0.6 },
@@ -299,6 +322,8 @@ test("tightened canonical export removes repeated values and internal progressio
   const metrics = buildMetrics();
   metrics.goalProgress = buildGoalProgress({
     goals: { targetWeightLb: 190 },
+    context: activeFatLossContext({ targetWeightLb: 190 }),
+    evidenceFreshness: { weight: true, waist: true, bodyFatPct: true, visceralFat: true, leanMass: true },
     bodyComp: metrics.bodyComp,
   });
   metrics.phaseQuality = {
@@ -913,7 +938,7 @@ test("coach export includes waist-to-height ratio when height and waist exist", 
     ],
     { heightIn: 71.75 }
   );
-  const section = getSection(text, "Waist-to-Height Ratio");
+  const section = text;
 
   expect(section).toContain("- Current: 0.509");
   expect(section).toContain("- 14d trend: -0.011");
@@ -934,13 +959,12 @@ test("coach export uses prior available waist when latest body row has no waist"
     ],
     { heightIn: 71.75 }
   );
-  const section = getSection(text, "Waist-to-Height Ratio");
-  const goals = getSection(text, "Goals", "Lean Preservation");
+  const section = text;
 
   expect(section).toContain("- Current: 0.509");
   expect(section).toContain("- 14d trend: -0.011");
   expect(section).toContain("- Status: Elevated");
-  expect(goals).toContain("- Waist-to-Height Ratio: 0.509 -> < 0.500 | 0.009 remaining");
+  expect(text).not.toContain("Waist-to-Height Ratio:");
 });
 
 test("coach export omits waist-to-height ratio when latest row lacks waist and no prior waist exists", async ({ page }) => {
@@ -963,7 +987,7 @@ test("coach export omits waist-to-height trend when sparse waist baseline is una
     ],
     { heightIn: 71.75 }
   );
-  const section = getSection(text, "Waist-to-Height Ratio");
+  const section = text;
 
   expect(section).toContain("- Current: 0.509");
   expect(section).not.toContain("- 14d trend:");
@@ -1004,6 +1028,8 @@ test("lean preservation composite is acceptable when lean mass is down but stren
     hydration: { latestWaterPct: 57, confidenceLabel: "High", confidenceScore: 82, note: "Stable" },
     strengthSignal: { current: 1.92, delta14d: 0.04, vs90dBestPct: -1, currentBodyweight: 198, bodyweightDaysUsed: 5 },
     comparableStrength: comparableAssessment("improving"),
+    coachingContext: activeFatLossContext(),
+    evidenceFreshness: { leanMass: true, weight: true, waist: true, bodyFatPct: true },
   });
 
   expect(composite?.status).toBe("Acceptable");
@@ -1161,6 +1187,8 @@ test("lean preservation export suppresses duplicate hydration confidence evidenc
     hydration: metrics.hydration,
     strengthSignal: metrics.strengthSignal,
     recentPerformanceSignals: ["Bench Press: form breakdown under fatigue"],
+    coachingContext: metrics.coachingContext,
+    evidenceFreshness: metrics.bodyEvidenceFreshness,
   });
 
   const section = getSection(formatCoachExportText(metrics), "Lean Preservation", "Visceral Fat");
@@ -1202,6 +1230,8 @@ test("coach export lean preservation composite replaces single-factor lean prese
     hydration: metrics.hydration,
     strengthSignal: metrics.strengthSignal,
     comparableStrength: metrics.comparableStrengthAssessment,
+    coachingContext: metrics.coachingContext,
+    evidenceFreshness: metrics.bodyEvidenceFreshness,
   });
 
   const text = formatCoachExportText(metrics);
@@ -1358,7 +1388,7 @@ test("coach export keeps unique readiness notes after duplicate narrative suppre
   expect(section).not.toContain("Phase quality:");
 });
 
-test("coach intelligence treats near-threshold improving WHtR as supportive instead of negative", async () => {
+test("coach intelligence does not use WHtR as an implicit goal or alert", async () => {
   const metrics = buildMetrics();
   metrics.bodyComp.weight = { latest: 198, baseline14d: 201, delta14d: -3 };
   metrics.bodyComp.waist = { latest: 35.5, baseline14d: 36, delta14d: -0.5 };
@@ -1373,12 +1403,12 @@ test("coach intelligence treats near-threshold improving WHtR as supportive inst
 
   const intelligence = buildCoachIntelligence(metrics);
 
-  expect(intelligence.positives).toContain("Waist-to-height ratio is near the healthy threshold and improving");
-  expect(intelligence.watchItems.join(" ")).not.toMatch(/near the healthy threshold/i);
+  expect(intelligence.positives.join(" ")).not.toMatch(/waist-to-height ratio/i);
+  expect(intelligence.watchItems.join(" ")).not.toMatch(/waist-to-height ratio/i);
   expect(intelligence.overallStatus).not.toBe("Intervene");
 });
 
-test("coach intelligence keeps near-threshold flat WHtR neutral and high WHtR as watch context", async () => {
+test("coach intelligence keeps flat or high WHtR from creating a body-composition watch", async () => {
   const nearMetrics = buildMetrics();
   nearMetrics.bodyComp.waistToHeight = {
     latest: 0.51,
@@ -1403,7 +1433,8 @@ test("coach intelligence keeps near-threshold flat WHtR neutral and high WHtR as
   };
 
   const high = buildCoachIntelligence(highMetrics);
-  expect(high.watchItems).toContain("Waist-to-height ratio remains elevated");
+  expect(high.watchItems.join(" ")).not.toMatch(/waist-to-height ratio/i);
+  expect(high.fatLossStatus).toBe(near.fatLossStatus);
 });
 
 test("coach summary splits weak performance trend from positive movement quality", async () => {
@@ -1540,6 +1571,8 @@ test("coach export includes goal progress when profile targets exist", async () 
       targetWaistIn: 35.9,
       targetVisceralFatEstimate: 6,
     },
+    context: activeFatLossContext({ targetWeightLb: 180, targetBodyFatPct: 18, targetWaistIn: 35.9, targetVisceralFatEstimate: 6 }),
+    evidenceFreshness: { weight: true, waist: true, bodyFatPct: true, visceralFat: true, leanMass: true },
     bodyComp: metrics.bodyComp,
   });
 
@@ -1550,7 +1583,7 @@ test("coach export includes goal progress when profile targets exist", async () 
   expect(section).toContain("- Body Fat: 20.6% -> 18.0% | 2.6 pts remaining");
   expect(section).toContain("- Waist: 36.5 in -> 35.9 in | 0.6 in remaining");
   expect(section).toContain("- Visceral Fat: 7 -> 6 | 1 remaining");
-  expect(section).toContain("- Waist-to-Height Ratio: 0.509 -> < 0.500 | 0.009 remaining");
+  expect(section).not.toContain("Waist-to-Height Ratio:");
   expect(section).not.toContain("Goal Trajectory");
   expect(text).not.toContain("Goal Progress");
 });
@@ -1568,8 +1601,8 @@ test("coach intelligence includes waist-to-height improvement evidence", async (
 
   const intelligence = buildCoachIntelligence(metrics);
 
-  expect(intelligence.positives).toContain("Waist-to-height ratio is near the healthy threshold and improving");
-  expect(intelligence.watchItems.join(" ")).not.toMatch(/near the healthy threshold/i);
+  expect(intelligence.positives.join(" ")).not.toMatch(/waist-to-height ratio/i);
+  expect(intelligence.watchItems.join(" ")).not.toMatch(/waist-to-height ratio/i);
 });
 
 test("coach export omits missing goal targets cleanly", async () => {
@@ -1580,6 +1613,8 @@ test("coach export omits missing goal targets cleanly", async () => {
     goals: {
       targetWeightLb: 180,
     },
+    context: activeFatLossContext({ targetWeightLb: 180 }),
+    evidenceFreshness: { weight: true, waist: true, bodyFatPct: true, leanMass: true },
     bodyComp: metrics.bodyComp,
   });
 
@@ -1597,6 +1632,8 @@ test("goal progress status is on track when weight and waist are down", async ()
   metrics.bodyComp.waist = { latest: 36.5, baseline14d: 36.9, delta14d: -0.4 };
   metrics.goalProgress = buildGoalProgress({
     goals: { targetWeightLb: 180, targetWaistIn: 35.9 },
+    context: activeFatLossContext({ targetWeightLb: 180, targetWaistIn: 35.9 }),
+    evidenceFreshness: { weight: true, waist: true, bodyFatPct: true, leanMass: true },
     bodyComp: metrics.bodyComp,
   });
 
@@ -1609,6 +1646,8 @@ test("goal progress status is watch when weight is down but waist is flat or up"
   metrics.bodyComp.waist = { latest: 36.9, baseline14d: 36.5, delta14d: 0.4 };
   metrics.goalProgress = buildGoalProgress({
     goals: { targetWeightLb: 180, targetWaistIn: 35.9 },
+    context: activeFatLossContext({ targetWeightLb: 180, targetWaistIn: 35.9 }),
+    evidenceFreshness: { weight: true, waist: true, bodyFatPct: true, leanMass: true },
     bodyComp: metrics.bodyComp,
   });
 
@@ -1637,6 +1676,22 @@ test("coach export goal progress uses bodyMetrics current values, not profile cu
     await db.app_meta.put({
       key: "profile.heightIn",
       valueJson: JSON.stringify({ heightIn: 71.75 }),
+      updatedAt: now,
+    });
+    await db.app_meta.put({
+      key: "profile.coachingContext.v1",
+      valueJson: JSON.stringify({
+        version: 1,
+        primaryObjective: { lifecycle: "active", value: "Maximal Strength" },
+        bodyCompositionStrategy: { lifecycle: "active", value: "Fat Loss" },
+        individualGoals: {
+          targetWeightLb: { lifecycle: "active", value: 180 },
+          targetBodyFatPct: { lifecycle: "active", value: 18 },
+          targetWaistIn: { lifecycle: "unconfigured" },
+          targetVisceralFatEstimate: { lifecycle: "unconfigured" },
+        },
+        updatedAt: now,
+      }),
       updatedAt: now,
     });
 
@@ -1671,7 +1726,7 @@ test("coach export goal progress uses bodyMetrics current values, not profile cu
 
   expect(section).toContain("- Weight: 189.4 lb -> 180.0 lb | 9.4 lb remaining");
   expect(section).toContain("- Body Fat: 20.9% -> 18.0% | 2.9 pts remaining");
-  expect(section).toContain("- Waist-to-Height Ratio: 0.509 -> < 0.500 | 0.009 remaining");
+  expect(section).not.toContain("Waist-to-Height Ratio:");
   expect(section).not.toContain("999");
   expect(section).not.toContain("99.0%");
 });

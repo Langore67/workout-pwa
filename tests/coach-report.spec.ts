@@ -418,7 +418,7 @@ test("coach report includes structured export-only sections", async () => {
   expect(report.waistToHeight?.title).toBe("Waist-to-Height Ratio");
   expect(report.summary?.title).toBe("Coach Summary");
   expect(report.summary?.blocks?.map((block) => block.heading)).toEqual(
-    expect.arrayContaining(["Summary", "Biggest Win", "Biggest Risk", "Fat Loss", "Muscle Preservation", "Training", "Recommendations"])
+    expect.arrayContaining(["Summary", "Biggest Win", "Biggest Risk", "Body Composition Strategy", "Muscle Preservation", "Training", "Recommendations"])
   );
   expect(report.hydration?.title).toBe("Hydration");
   expect(report.trainingSignals?.title).toBe("Training Signals (Recent Sessions)");
