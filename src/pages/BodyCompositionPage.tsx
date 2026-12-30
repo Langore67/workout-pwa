@@ -91,7 +91,6 @@ import SectionHeaderRow from "../components/layout/SectionHeaderRow";
 import ProgressPageHeader from "../components/layout/ProgressPageHeader";
 import {
   averagePreviousValues as sharedAveragePreviousValues,
-  computePhaseSignal as sharedComputePhaseSignal,
   pickTime as sharedPickTime,
   pickWeightLb as sharedPickWeightLb,
   pickWaistIn as sharedPickWaistIn,
@@ -120,23 +119,14 @@ import {
 } from "../body/bodyCompositionPeerReferences";
 import {
   buildPhaseQualityInputsFromBodyRows,
-  computeStrengthDeltaFromStrengthTrend,
 } from "../body/phaseQualityModel";
 import {
-  computeStrengthTrend,
-  type StrengthTrendRow,
-} from "../strength/Strength";
-import {
-  getCurrentPhase,
-  setCurrentPhase,
-  type CurrentPhase,
 } from "../config/appConfig";
-import { getProfileGoals } from "../profile/profileGoals";
-import { resolveAnalyticalCoachingContext } from "../profile/coachingContext";
+import { resolveAnalyticalCoachingContext, type BodyCompositionInterpretation } from "../profile/coachingContext";
 
 const MODERN_BODY_COMPOSITION_SERIES_STROKE = "var(--accent)";
 
-type Mode = CurrentPhase;
+type Mode = "cut" | "maintain" | "bulk";
 type WeekMonthChartTimeRange = Extract<ChartTimeRange, "W" | "M">;
 
 type BodyMetricRow = {
@@ -165,7 +155,6 @@ type BodyMetricRow = {
   mineralMassLb?: number;
 };
 
-const MODE_KEY = "workout_pwa_bodycomp_mode_v1";
 const HEIGHT_META_KEY = "profile.heightIn";
 const BODY_COMP_INFO_KEYS = {
   goalTargets: "goal_targets",
@@ -261,30 +250,6 @@ function formatDeltaText(text: string) {
 
 
 
-function getChangeColor(
-  pct: number | undefined,
-  direction: "lower-is-better" | "higher-is-better"
-) {
-  if (pct == null || !Number.isFinite(pct) || pct === 0) {
-    return "var(--muted)";
-  }
-
-  const isGood = direction === "lower-is-better" ? pct < 0 : pct > 0;
-  return isGood ? "var(--accent)" : "var(--danger)";
-}
-
-
-
-
-
-function loadLegacyMode(): Mode {
-  try {
-    const raw = String(localStorage.getItem(MODE_KEY) ?? "");
-    if (raw === "cut" || raw === "maintain" || raw === "bulk") return raw;
-  } catch {}
-  return "cut";
-}
-
 function buildBodyCompositionRangeChartData(
   rows: readonly BodyMetricRow[],
   range: ChartTimeRange,
@@ -337,14 +302,8 @@ export function buildBodyCompositionFluidRatioRangeChartData(rows: readonly Body
   return buildBodyCompositionRangeChartData(rows, range, (row) => getFluidRatio(row as any));
 }
 
-function saveMode(mode: Mode) {
-  try {
-    localStorage.setItem(MODE_KEY, mode);
-  } catch {}
-}
-
-function modeSummary(mode: Mode) {
-  if (mode === "cut") {
+function modeSummary(strategy: BodyCompositionInterpretation | undefined, reason?: string) {
+  if (strategy === "fat_loss") {
     return {
       primary: "Fat Loss Focus",
       secondary: "Watch waist and weight together.",
@@ -352,7 +311,7 @@ function modeSummary(mode: Mode) {
     };
   }
 
-  if (mode === "bulk") {
+  if (strategy === "muscle_acquisition") {
     return {
       primary: "Lean Gain Focus",
       secondary: "Look for controlled weight gain and stable waist.",
@@ -360,11 +319,12 @@ function modeSummary(mode: Mode) {
     };
   }
 
-  return {
+  if (strategy === "maintenance") return {
     primary: "Maintenance Focus",
-    secondary: "Look for stable weight with minimal waist drift.",
-    confidence: "Small changes can still indicate recomp.",
+    secondary: "Body measurements are descriptive; no unapproved directional target is inferred.",
+    confidence: "Small changes require context and repeated evidence.",
   };
+  return { primary: "Strategy Unresolved", secondary: reason ?? "Configure a body-composition strategy to interpret these trends.", confidence: "Measurements remain descriptive until context is available." };
 }
 
 /* ============================================================================
@@ -508,10 +468,8 @@ function TargetRow({
 
 export default function BodyCompositionPage() {
   const navigate = useNavigate();
-  const [mode, setMode] = useState<Mode>(() => loadLegacyMode());
-  const [phaseLoaded, setPhaseLoaded] = useState(false);
   const coachingContext = useLiveQuery(() => resolveAnalyticalCoachingContext(), []);
-  const [strengthTrend, setStrengthTrend] = useState<StrengthTrendRow[]>([]);
+  const mode: Mode | undefined = coachingContext?.bodyCompositionInterpretation === "fat_loss" ? "cut" : coachingContext?.bodyCompositionInterpretation === "muscle_acquisition" ? "bulk" : coachingContext?.bodyCompositionInterpretation === "maintenance" ? "maintain" : undefined;
   const [weightRange, setWeightRange] = useState<ChartTimeRange>(DEFAULT_CHART_TIME_RANGE);
   const [waistRange, setWaistRange] = useState<ChartTimeRange>(DEFAULT_CHART_TIME_RANGE);
   const [bodyFatRange, setBodyFatRange] = useState<ChartTimeRange>(DEFAULT_CHART_TIME_RANGE);
@@ -534,51 +492,10 @@ export default function BodyCompositionPage() {
     }
   }, []);
 
-  React.useEffect(() => {
-    let alive = true;
-
-    (async () => {
-      const sharedPhase = await getCurrentPhase({ fallbackPhase: loadLegacyMode() });
-      if (!alive) return;
-      setMode(sharedPhase);
-      setPhaseLoaded(true);
-    })();
-
-    return () => {
-      alive = false;
-    };
-  }, []);
-
-  React.useEffect(() => {
-    if (!phaseLoaded) return;
-    saveMode(mode);
-    void setCurrentPhase(mode);
-  }, [mode, phaseLoaded]);
-
-  React.useEffect(() => {
-    let alive = true;
-
-    (async () => {
-      try {
-        const trend = await computeStrengthTrend(12, 28);
-        if (!alive) return;
-        setStrengthTrend(Array.isArray(trend) ? trend : []);
-      } catch {
-        if (!alive) return;
-        setStrengthTrend([]);
-      }
-    })();
-
-    return () => {
-      alive = false;
-    };
-  }, []);
-
   /* ==========================================================================
      Breadcrumb 3A — Derived data
      ========================================================================== */
 
-  const profileGoals = useLiveQuery(async () => getProfileGoals(), []);
   const heightIn = useLiveQuery(async () => {
     try {
       const row = await db.app_meta.get(HEIGHT_META_KEY);
@@ -600,7 +517,16 @@ export default function BodyCompositionPage() {
   const latestSnapshot = useMemo(() => {
     const source = rows ?? [];
     const latest = source[0];
-    const goals = profileGoals ?? {};
+    const configuredGoals = coachingContext?.configuration.individualGoals;
+    const activeTarget = (key: "targetWeightLb" | "targetBodyFatPct" | "targetWaistIn") => {
+      const goal = configuredGoals?.[key];
+      return goal?.lifecycle === "active" && typeof goal.value === "number" ? goal.value : undefined;
+    };
+    const goals = {
+      targetWeightLb: activeTarget("targetWeightLb"),
+      targetBodyFatPct: activeTarget("targetBodyFatPct"),
+      targetWaistIn: activeTarget("targetWaistIn"),
+    };
 
     const weight = latest ? sharedPickWeightLb(latest) : undefined;
     const waist = latest ? sharedPickWaistIn(latest) : undefined;
@@ -691,7 +617,7 @@ export default function BodyCompositionPage() {
       confidenceLabel,
       fluidNote,
     };
-  }, [rows, profileGoals, heightIn]);
+  }, [rows, coachingContext, heightIn]);
   
   /* ============================================================================
      Breadcrumb 3A-HC — Hydration confidence model
@@ -701,17 +627,7 @@ export default function BodyCompositionPage() {
   }, [rows]);
   
 
-  const summary = modeSummary(mode);
-
-  const phaseSignal = useMemo(
-    () => sharedComputePhaseSignal(chartRows.slice(-10), mode),
-    [chartRows, mode]
-  );
-
-  const phaseQualityStrength = useMemo(
-    () => computeStrengthDeltaFromStrengthTrend(strengthTrend, mode),
-    [strengthTrend, mode]
-  );
+  const summary = modeSummary(coachingContext?.bodyCompositionInterpretation, coachingContext?.bodyCompositionInterpretationReason);
 
   /* ============================================================================
      Breadcrumb 3C — Phase Quality Inputs (derived deltas)
@@ -729,9 +645,8 @@ export default function BodyCompositionPage() {
         10,
         hydrationDistortionLikely
       ),
-      strengthLabel: phaseQualityStrength.strengthLabel,
     };
-  }, [chartRows, phaseQualityStrength, hydrationConfidence]);
+  }, [chartRows, hydrationConfidence]);
   const phaseQualityFreshness = useMemo(() => {
     const cutoff = Date.now() - 14 * 24 * 60 * 60 * 1000;
     const recentRows = (chartRows ?? []).filter((row) => {
@@ -1136,48 +1051,18 @@ export default function BodyCompositionPage() {
     <Section>
 	<ProgressPageHeader
 	  breadcrumb="← Progress / Body Composition"
-		  description="Review body fat, lean mass, hydration, and phase-aware body trends."
+		  description="Review body fat, lean mass, hydration, and body-composition trends in the configured strategy context."
 	  actionLabel="Open Body Metrics →"
 	  onBreadcrumbClick={() => navigate("/progress")}
 	  onActionClick={() => navigate("/body")}
 	/>
     </Section>
 
-      {/* =====================================================================
-          Breadcrumb 4D — Phase toggle
-         ================================================================== */}
-           <Section>
-        <div style={{ marginBottom: 12, padding: "0 2px" }}>
-          <div
-            style={{
-              fontWeight: 900,
-              fontSize: 18,
-              marginBottom: 10,
-            }}
-          >
-            Phase
-          </div>
-
-          <div className="row" style={{ gap: 8, flexWrap: "wrap" }}>
-            <button
-              className={`btn small ${mode === "cut" ? "primary" : ""}`}
-              onClick={() => setMode("cut")}
-            >
-              Cut
-            </button>
-            <button
-              className={`btn small ${mode === "maintain" ? "primary" : ""}`}
-              onClick={() => setMode("maintain")}
-            >
-              Maintain
-            </button>
-            <button
-              className={`btn small ${mode === "bulk" ? "primary" : ""}`}
-              onClick={() => setMode("bulk")}
-            >
-              Bulk
-            </button>
-          </div>
+      <Section>
+        <div className="card" style={{ padding: 12, marginBottom: 12 }}>
+          <div className="muted" style={{ fontSize: 12, fontWeight: 800, marginBottom: 6 }}>CONFIGURED BODY-COMPOSITION STRATEGY</div>
+          <div style={{ fontWeight: 900, fontSize: 18 }}>{coachingContext?.configuration.bodyCompositionStrategy.value ?? "Unconfigured"}</div>
+          <div className="muted" style={{ lineHeight: 1.4, marginTop: 6 }}>{summary.secondary}</div>
         </div>
       </Section>
 
@@ -1191,6 +1076,14 @@ export default function BodyCompositionPage() {
 	         infoPageKey="bodyComposition"
 	         infoKey={BODY_COMP_INFO_KEYS.goalTargets}
           />
+
+          <div className="muted" style={{ margin: "8px 2px 12px", lineHeight: 1.4 }}>
+            Only active canonical goals are current targets. {Object.entries(coachingContext?.configuration.individualGoals ?? {}).map(([key, goal]) => {
+              const label = key === "targetWeightLb" ? "Weight" : key === "targetBodyFatPct" ? "Body fat" : key === "targetWaistIn" ? "Waist" : "Visceral fat";
+              const unit = key === "targetWeightLb" ? " lb" : key === "targetBodyFatPct" ? "%" : key === "targetWaistIn" ? " in" : "";
+              return `${label}: ${goal.lifecycle}${typeof goal.value === "number" ? ` (${goal.value}${unit})` : ""}`;
+            }).join(" · ") || "Goal lifecycle unavailable while configuration loads."}
+          </div>
 
                     <div className="card" style={{ padding: "0 14px" }}>
 	              <div
@@ -1318,14 +1211,14 @@ export default function BodyCompositionPage() {
               label="Weight"
               value={formatLbs(latestSnapshot.weight)}
               changeText={formatChange(latestSnapshot.weightChange)}
-              changeColor={getChangeColor(latestSnapshot.weightChange, "lower-is-better")}
+                changeColor="var(--muted)"
             />
 
             <SnapshotRow
               label="Waist"
               value={formatInches(latestSnapshot.waist)}
               changeText={formatChange(latestSnapshot.waistChange)}
-              changeColor={getChangeColor(latestSnapshot.waistChange, "lower-is-better")}
+                changeColor="var(--muted)"
             />
 
             <SnapshotRow
@@ -1348,14 +1241,14 @@ export default function BodyCompositionPage() {
               label="Corrected Body Fat %"
               value={formatBodyFatPct(latestSnapshot.correctedBodyFatPct)}
               changeText={formatChange(latestSnapshot.correctedBfChange)}
-              changeColor={getChangeColor(latestSnapshot.correctedBfChange, "lower-is-better")}
+                changeColor="var(--muted)"
             />
 
             <SnapshotRow
               label="Corrected Lean Mass"
               value={formatLbs(latestSnapshot.correctedLeanMass)}
               changeText={formatChange(latestSnapshot.correctedLeanChange)}
-              changeColor={getChangeColor(latestSnapshot.correctedLeanChange, "higher-is-better")}
+                changeColor="var(--muted)"
               showDivider={false}
             />
           </div>
@@ -1502,7 +1395,7 @@ export default function BodyCompositionPage() {
       <Section>
         <div style={{ fontWeight: 900, fontSize: 18, marginBottom: 6 }}>Coaching Signals</div>
         <div className="muted" style={{ marginBottom: 12 }}>
-          Interpret the current phase before reading the deeper trend charts.
+          Interpret these measurements using the configured body-composition strategy before reading the deeper trend charts.
         </div>
 
         <div className="grid two" style={{ marginBottom: 12 }}>
@@ -1550,15 +1443,6 @@ export default function BodyCompositionPage() {
             </div>
           </div>
 
-          <div className="card">
-            <div className="muted" style={{ fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
-              {phaseSignal.label.toUpperCase()}
-            </div>
-            <div style={{ fontWeight: 900, fontSize: 18 }}>{phaseSignal.status}</div>
-            <div className="muted" style={{ lineHeight: 1.4, marginTop: 6 }}>
-              {phaseSignal.note}
-            </div>
-          </div>
         </div>
       </Section>
 
@@ -1574,17 +1458,11 @@ export default function BodyCompositionPage() {
           />
         </div>
         <div className="muted" style={{ marginBottom: 6 }}>
-          How well your current phase - cut, maintain, or bulk - appears to be going.
+          Shared phase-quality assessment using canonical strategy and the available body, hydration, and comparable-strength evidence.
         </div>
 
-        {phaseQualityInputs.strengthLabel ? (
-          <div className="muted" style={{ marginBottom: 12, fontSize: 12 }}>
-            Strength: {phaseQualityInputs.strengthLabel}
-          </div>
-        ) : null}
-
         <PhaseQualityCard
-          mode={mode}
+          mode={mode ?? "maintain"}
           coachingContext={coachingContext}
           evidenceFreshness={phaseQualityFreshness}
           weightDelta={phaseQualityInputs.weightDelta}

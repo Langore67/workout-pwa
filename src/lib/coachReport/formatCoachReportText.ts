@@ -616,12 +616,20 @@ export function formatStrengthGoalProgressForCoach(contexts?: StrengthGoalProgre
 
 function renderGoals(report: CoachReport) {
   const bodyTargets = report.goals?.targets ?? [];
+  const lifecycleStates = report.goals?.lifecycleStates ?? [];
   const strengthGoals = report.programmingContext?.strengthGoalProgress ?? [];
   const aerobicGoal = report.aerobicBaseGoalProgress ?? report.programmingContext?.aerobicBaseGoalProgress;
-  if (!bodyTargets.length && !strengthGoals.length && !aerobicGoal) return [] as string[];
+  if (!bodyTargets.length && !strengthGoals.length && !aerobicGoal && !lifecycleStates.length) return [] as string[];
 
   const lines = ["Goals"];
   if (bodyTargets.length) lines.push(...bodyTargets.map((line) => line.text));
+  if (lifecycleStates.length) {
+    lines.push("- Individual body-composition goal lifecycle:");
+    for (const goal of lifecycleStates) {
+      const value = typeof goal.value === "number" ? ` (${compactNumber(goal.value)}${goal.key === "targetWeightLb" ? " lb" : goal.key === "targetBodyFatPct" ? "%" : goal.key === "targetWaistIn" ? " in" : ""})` : "";
+      lines.push(`  - ${goal.label}: ${goal.lifecycle}${value}${goal.lifecycle === "active" ? `; assessment ${goal.assessment.replaceAll("_", " ")}` : "; historical/inactive, not an active target"}`);
+    }
+  }
   if (strengthGoals.length) {
     lines.push("", "Strength", ...formatStrengthGoalProgressForCoach(strengthGoals).slice(2));
   }
@@ -735,6 +743,17 @@ export function formatCoachReportText(
     `- Confidence: ${report.snapshot.confidence}`,
     `- Why: ${report.snapshot.why}`,
     ...(!currentFocusIsRestatedBySchedule(report) ? [`- Current focus: ${report.snapshot.today}`] : []),
+    ...(report.coachingContext ? [
+      `- Coaching configuration source: ${report.coachingContext.configurationSource}`,
+      `- Primary training objective: ${report.coachingContext.configuration.primaryObjective.lifecycle}${report.coachingContext.configuration.primaryObjective.value ? ` — ${report.coachingContext.configuration.primaryObjective.value}` : ""}`,
+      `- Active mesocycle objective: ${report.coachingContext.activeMesocycleObjective.lifecycle}${report.coachingContext.activeMesocycleObjective.value ? ` — ${report.coachingContext.activeMesocycleObjective.value}` : report.coachingContext.activeMesocycleObjective.ambiguousCandidates ? " — ambiguous" : ""}`,
+      `- Body-composition strategy: ${report.coachingContext.configuration.bodyCompositionStrategy.lifecycle}${report.coachingContext.configuration.bodyCompositionStrategy.value ? ` — ${report.coachingContext.configuration.bodyCompositionStrategy.value}` : ""}${report.coachingContext.bodyCompositionInterpretation === "unknown" ? " (interpretation unresolved)" : ""}`,
+      ...(() => {
+        const context = report.coachingContext!;
+        const limitations = [...context.missingEvidence, context.bodyCompositionInterpretationReason].filter((item): item is string => Boolean(item));
+        return limitations.length ? [`- Context limitations: ${[...new Set(limitations)].join("; ")}`] : [];
+      })(),
+    ] : []),
     "",
     ...renderExplanation(report.snapshot.explanation, bodyConfidenceSummarized, performance),
     ...evidenceCompleteness,

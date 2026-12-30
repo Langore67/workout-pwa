@@ -1621,9 +1621,8 @@ test("coach export omits missing goal targets cleanly", async () => {
   const section = getSection(formatCoachExportText(metrics), "Goals", "Performance");
 
   expect(section).toContain("- Weight: 188.6 lb -> 180.0 lb | 8.6 lb remaining");
-  expect(section).not.toContain("Body Fat:");
-  expect(section).not.toContain("Waist:");
-  expect(section).not.toContain("Visceral Fat:");
+  expect(section).toContain("Body Fat: unconfigured");
+  expect(section).toContain("Waist: unconfigured");
 });
 
 test("goal progress status is on track when weight and waist are down", async () => {
