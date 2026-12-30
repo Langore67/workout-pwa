@@ -36,5 +36,6 @@ export default defineConfig({
   projects: [
     { name: "chromium", use: { ...devices["Desktop Chrome"] } },
     { name: "iphone", use: { ...devices["iPhone 14"] } },
+    { name: "iphone-webkit-templates", testMatch: "tests/templates-mobile-layout.spec.ts", use: { ...devices["iPhone 14"], browserName: "webkit" } },
   ],
 });

@@ -991,6 +991,35 @@ textarea:focus-visible{
   box-shadow: none;
   border-radius: 12px;
 }
+
+/* Keep template names readable while preserving the desktop inline controls. */
+.template-management-row > :first-child{ min-width:0; }
+.template-management-row .template-folder-select select{ max-width:220px; }
+@media (max-width: 640px){
+  .template-management-row{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    align-items:start !important;
+    gap:8px 10px !important;
+  }
+  .template-management-row > :first-child{ grid-column:1; min-width:0; }
+  .template-management-row > .template-folder-select{
+    grid-column:1 / -1;
+    grid-row:2;
+    width:100%;
+  }
+  .template-management-row > .template-folder-select select{
+    width:100% !important;
+    max-width:none !important;
+    min-width:0 !important;
+  }
+  .template-management-row > :last-child{
+    grid-column:2;
+    grid-row:1;
+    justify-self:end;
+    align-self:start;
+  }
+}
 /* ======================================================================
    BUILD_ID: 2026-02-21-GYM-UI-01
    Gym vNext (styles only)

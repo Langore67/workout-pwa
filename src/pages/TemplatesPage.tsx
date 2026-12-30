@@ -524,7 +524,7 @@ export default function TemplatesPage() {
     const visibleFolders = ((folders ?? []) as Folder[]).filter((f: any) => !f.archivedAt);
 
     return (
-      <div style={{ flex: "0 0 auto", minWidth: 0, position: "relative", zIndex: 1 }}>
+      <div className="template-folder-select" style={{ flex: "0 0 auto", minWidth: 0, position: "relative", zIndex: 1 }}>
         <select
           value={currentFolderId ?? ""}
           onChange={(e) => moveTemplateToFolder(template, e.target.value || undefined)}
@@ -794,7 +794,7 @@ export default function TemplatesPage() {
 
                 return (
                   <div key={r.t.id} className="card" style={{ padding: 12 }}>
-                    <div className="row" style={{ alignItems: "center", gap: 12 }}>
+                    <div className="row template-management-row" style={{ alignItems: "center", gap: 12 }}>
                       <div style={{ flex: 1, minWidth: 0 }}>
                         {isRenaming ? (
                           <div className="row" style={{ gap: 8, alignItems: "center" }}>
@@ -827,7 +827,8 @@ export default function TemplatesPage() {
                             <div
                               style={{
                                 fontWeight: 900,
-                                wordBreak: "break-word",
+                                wordBreak: "normal",
+                                overflowWrap: "break-word",
                                 opacity: isArchived ? 0.65 : 1,
                                 cursor: "pointer",
                                 flex: 1,
