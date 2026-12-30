@@ -1,14 +1,15 @@
 # IronForge Canonical Backlog (Proposed)
 
 **Review state:** Draft for Jeff's review. This is not an approved delivery plan.
-**Evidence baseline:** `origin/main` at `5988358` (2026-12-30); open PRs #368 and
-#369 are noted separately. The owner-reported Production M1 draft import is recorded
-under IF-B001; no Production or physical-device state was independently verified in
-this documentation update.
+**Evidence baseline:** verified local `main` and `origin/main` at `9eb925d`
+(2026-12-30). PRs #368, #369, and #383 are merged; their integration and available
+automated/Pages checks are recorded below, without inferring Production UAT or
+physical-device acceptance. The Production M1 draft import remains owner-reported;
+no Production or physical-device state was independently verified in this update.
 
 ## Reading this backlog
 
-- IDs `IF-B001` through `IF-B041` are immutable. Do not recycle an ID when scope or
+- IDs `IF-B001` through `IF-B044` are immutable. Do not recycle an ID when scope or
   status changes. Split work under a new linked ID; retain the original as the parent.
 - Priorities are proposed independently of status: P0 critical defect/data-integrity
   risk; P1 high-value near-term work; P2 planned enhancement; P3 future opportunity.
@@ -16,7 +17,7 @@ this documentation update.
 - Status describes evidence, not priority. `Audit required` means implementation or
   acceptance cannot be established from tracked evidence; it is not a claim of
   absence. `Deferred` retains the stated priority.
-- All 41 entries were supplied by the product owner for this inventory. `Owner
+- All 44 entries were supplied by the product owner for this inventory. `Owner
   request` means retain and assess the item, not authorization to implement it.
   Entries explicitly marked `Owner proposal` are exploration/proposal work and need
   a scope decision before feature implementation.
@@ -43,7 +44,9 @@ this documentation update.
   WebKit cases; a final 18/18 mesocycle rerun also passed. A compacted interchange
   instruction string is included; the temporary PWA precache allowance is tracked
   under IF-B038. M2 population and full operational acceptance
-  remain pending.
+  remain pending. Start prioritizes an active mesocycle occurrence over the legacy
+  weekly schedule, while Coach Export separately resolves weekly-schedule context;
+  shared daily schedule and occurrence lifecycle behavior remains open with IF-B021.
 - **Objective:** Safely prepare and import the approved future-dated M1/M2 plans while
   retaining drafts, optional work, trials, alternating carries, and exit-review needs.
 - **Dependencies:** Approved private plan and mapping manifests; production catalog
@@ -57,7 +60,8 @@ this documentation update.
   retrospective association must remain distinct from frozen-at-start prescriptions.
   The V2 import and association must commit atomically; duplicate or active Gym
   conflicts must be rejected; ambiguous exercise/track matches must remain
-  incomparable.
+  incomparable. Start, Gym Coach Handoff, and other daily consumers must use one
+  canonical schedule resolver and agree on occurrence precedence and lifecycle.
 - **Evidence / related work:** [I.8.A.4c–e report](i8a4c-e-integrated-mesocycle-management.md);
   PRs [#365](https://github.com/Langore67/workout-pwa/pull/365),
   [#366](https://github.com/Langore67/workout-pwa/pull/366),
@@ -68,7 +72,9 @@ this documentation update.
   `tests/mesocycle-import-validation.spec.ts` and the existing
   `tests/mesocycle-persistence.spec.ts` suite. Per owner report, the approved M1 was
   imported successfully as a Production draft; activation and full operational
-  acceptance remain pending.
+  acceptance remain pending. Source references: `src/pages/StartPage.tsx`,
+  `src/lib/coachExport/buildCoachExportMetrics.ts`, and
+  `src/domain/schedule/weeklyTrainingSchedule.ts`.
 
 ### IF-B002 — Exercise Trial Register
 
@@ -131,6 +137,10 @@ this documentation update.
   consumer parity and the intended confidence policy need reconciliation.
 - **Objective:** Make strength trend and confidence understandable and consistent
   across Strength, Performance, MPS, progression, Coach Export, and related consumers.
+- **Audit finding:** Profile `primaryGoal` is stored and displayed in Profile but has
+  no downstream analytics consumer in current source. Audit goal-objective wiring and
+  phase-independent fat-loss assumptions separately; preserve the existing Strength
+  Signal calculations.
 - **Dependencies:** Canonical training eligibility/cohort rules and a documented
   boundary between aggregate signal and like-for-like exercise comparisons.
 - **Acceptance criteria:** Inventory every consumer and its source; define confidence
@@ -140,24 +150,34 @@ this documentation update.
 - **Evidence / related work:** `computeStrengthSignalV2`, `anchorResolver`,
   `signalConfidence`, [strength signal report](technique-strength-signal.txt),
   [comparable-strength report](technique-comparable-strength.txt); PRs #342–345 and
-  #357. RoadMapV2's broad “replace v1” wording is stale and must be narrowed by audit.
+  #357; `src/pages/ProfilePage.tsx` stores/renders `primaryGoal`, while downstream
+  metrics are built in `src/lib/coachExport/buildCoachExportMetrics.ts`. RoadMapV2's
+  broad “replace v1” wording is stale and must be narrowed by audit.
 
 ### IF-B006 — Phase Quality audit
 
-- **Intent:** Owner request. **Priority:** P2. **Status:** Audit required; a Phase
+- **Intent:** Owner request. **Priority:** P1. **Status:** Audit required; a Phase
   Quality model is present, but no complete owner-approved audit/acceptance ledger was
   identified.
-- **Objective:** Confirm phase-quality interpretation is evidence-grounded, consistent,
-  and clearly separated from strength and body-composition measurements.
+- **Objective:** Confirm Phase Quality and Coach Intelligence are phase-aware,
+  evidence-grounded, consistent, and clearly separated from strength and
+  body-composition measurements. Audit missing-lean evidence semantics and remove
+  unconditional fat-loss interpretations where the configured phase/objective does
+  not support them.
 - **Dependencies:** Current phase-quality model and canonical inputs; IF-B005 for any
   shared strength-confidence interpretation.
-- **Acceptance criteria:** Inventory every displayed and exported phase-quality
-  input, rule, confidence and limitation; compare all consumers; test sparse,
+- **Acceptance criteria:** Inventory every displayed and exported phase-quality and
+  coaching input, rule, confidence and limitation; independently resolve primary
+  training objective, mesocycle objective, and body-composition strategy; compare all
+  consumers; test sparse,
   conflicting and phase-transition evidence; document unchanged behavior and obtain
   owner review before changing analytical semantics.
 - **Evidence / related work:** `src/body/phaseQualityModel.ts`,
-  `src/body/signalConfidence.ts`, `src/pages/MpsPage.tsx`, and `RoadMapV2.txt` Layer 3.
-  Code presence does not close the requested audit.
+  `src/body/signalConfidence.ts`, `src/pages/MpsPage.tsx`,
+  `src/lib/coachExport/coachIntelligence.ts` (`aggressiveCut` and
+  `classifyFatLoss`), and `RoadMapV2.txt` Layer 3. The existing Phase Quality model
+  does use current phase; phase-independent Coach Intelligence assumptions require
+  objective-level acceptance fixtures. Preserve Strength Signal math.
 
 ### IF-B007 — Personal Record audit, structured awards, Q.2 policy, and activation safeguards
 
@@ -172,7 +192,8 @@ this documentation update.
 - **Acceptance criteria:** Audit historical provenance and numerical correctness
   without mutation; document supported metrics and cohort limitations; wire supported
   awards into Gym/V2 transactions with retry/rollback/recompute tests; block unsupported
-  or ambiguous records; prove backups and restores preserve all PRs; retain the
+  or ambiguous records; preserve metric-specific eligibility, comparable cohorts,
+  benchmark identity, and freshness; prove backups and restores preserve all PRs; retain the
   production activation gate until separately accepted.
 - **Evidence / related work:** [PR safeguards](technique-personal-record-safeguards.txt)
   §§21–23; [operational integration](technique-operational-pr-integration.txt);
@@ -194,11 +215,14 @@ this documentation update.
   names; keep raw history visible; verify no change to PRs or aggregate calculations.
   Mesocycle occurrence comparisons must identify whether the prescription was frozen
   before execution or selected after completion, retain actual recorded values, and
-  report ambiguous matches as unknown/incomparable.
+  report ambiguous matches as unknown/incomparable. Preserve metric-specific PR
+  eligibility, comparable cohorts, benchmark identity, and freshness; the reported
+  Smith benchmark identity mismatch remains a hypothesis until reproduced against
+  canonical records.
 - **Evidence / related work:** Exercise Log/progression consumers; PRs #297–298 and
   `technique-comparable-strength.txt`; local browser evidence in
-  `tests/mesocycle-association.spec.ts`; [#379](https://github.com/Langore67/workout-pwa/pull/379) (open). Broader Exercise History scope and remaining
-  gaps require audit.
+  `tests/mesocycle-association.spec.ts`; [#379](https://github.com/Langore67/workout-pwa/pull/379)
+  (merged). Broader Exercise History scope and remaining gaps require audit.
 
 ### IF-B009 — Set termination and failure semantics
 
@@ -228,8 +252,9 @@ this documentation update.
   approved movement and laterality taxonomy.
 - **Acceptance criteria:** Audit missing/invalid/conflicting classifications and
   unresolved aliases; require explicit source/target confirmation; dry-run and verify
-  all affected tracks, sessions, sets, and PRs before commit; provide rollback-safe
-  evidence; do not auto-merge names or backfill history.
+  all affected tracks, sessions, sets, and PRs before commit; provide rollback-safe,
+  deterministic taxonomy diagnostics; do not auto-merge names, automatically
+  reclassify historical records, or backfill history.
 - **Evidence / related work:** Movement taxonomy and maintenance PRs #305–307 and
   #346–348; `training-taxonomy-e1.txt`, `training-taxonomy-g1.txt`, and
   `carry-pallof-taxonomy-review-2026-12-04.txt`. This consolidates the former
@@ -260,7 +285,7 @@ this documentation update.
 - **Acceptance criteria:** Agree on a concise functional matrix; test create/resume,
   edits, pending/completed set handling, interruption, finalization, reload, and
   history; verify workout/PR/analytical evidence; cover Chromium and iPhone WebKit and
-  reserve physical acceptance for device-only behavior.
+  complete physical Gym acceptance for device-only behavior.
 - **Evidence / related work:** Existing Gym/session tests, `testing-contract.md`, and
   `i7-current-acceptance-ledger.txt`. Prior focused regression runs do not equal this
   requested consolidated audit.
@@ -277,7 +302,8 @@ this documentation update.
 - **Acceptance criteria:** Match exact canonical IDs first; match compatible tracks
   and only approved aliases; allow remembered user-confirmed bindings with an explicit
   review/reset path; add search and alphabetical sorting; require user choice for
-  ambiguous/unmatched cases; preserve V2 validation, stale-review protection, and
+  ambiguous/unmatched cases; show reviewed suggestions only and never silently
+  resolve ambiguity; preserve V2 validation, stale-review protection, and
   historical import behavior.
 - **Evidence / related work:** I.8.A.3 import workflow and PR #363; `i7e31-physical-iphone-acceptance.txt`
   records manual binding friction; `RoadMapV2.txt` lines 275–283 defers sorting/search.
@@ -308,7 +334,8 @@ this documentation update.
   and sensitive-data exclusions; coordinate with import flows, including IF-B001 and
   IF-B016.
 - **Acceptance criteria:** Cover prepare/review/commit/cancel/failure for supported
-  imports with consistent progress and result states; log safe operation metadata and
+  imports and sync with consistent progress, partial-success, and final result states;
+  represent the operation lifecycle consistently; log safe operation metadata and
   diagnostics without credentials, tokens, private notes, or route data; test duplicate,
   cancellation, retry, and failure paths; preserve existing import behavior; provide
   a rolling view of the last 24 hours of operational logs using existing `appLogs`,
@@ -321,7 +348,8 @@ this documentation update.
 
 - **Intent:** Owner request. **Priority:** P1. **Status:** **Deferred by product
   direction**; code is merged, but requested backup-backed, measurement, and iPhone
-  acceptance remains incomplete. Keep the Dec 8 test record intact.
+  acceptance remains incomplete, including physical iPhone OAuth/connectivity
+  acceptance. Keep the Dec 8 test record intact.
 - **Objective:** Finish confidence in MapMyWalk measurement preservation, duplicate
   protection, and iPhone connectivity without starting unapproved historical imports.
 - **Dependencies:** The preserved Dec 8 test record; isolated copy of the specified
@@ -338,8 +366,9 @@ this documentation update.
 
 ### IF-B017 — Independent QA framework
 
-- **Intent:** Owner proposal. **Priority:** P1. **Status:** Proposed; define the
-  independent-QA role and boundary before building tooling.
+- **Intent:** Owner proposal. **Priority:** P1. **Status:** Proposed; independent QA
+  has been practiced on selected changes, but the repeatable framework and release
+  gates remain undefined.
 - **Objective:** Add a repeatable independent review layer for high-risk changes,
   separate from implementation-authored tests.
 - **Dependencies:** Risk-based pathway definitions, test-data/privacy rules, and a
@@ -347,7 +376,9 @@ this documentation update.
 - **Acceptance criteria:** Define reviewer independence and evidence format; require
   data-integrity, rollback, and compatibility checks for applicable High Risk work;
   keep synthetic/private evidence isolated; show that the framework detects a seeded
-  defect without duplicating ordinary tests or blocking lightweight work unnecessarily.
+  defect without duplicating ordinary tests or blocking lightweight work unnecessarily;
+  distinguish implementation-authored tests, independent review, CI, deployment,
+  production smoke, and physical acceptance evidence.
 - **Evidence / related work:** [Risk-based governance PR #361](https://github.com/Langore67/workout-pwa/pull/361)
   and `testing-contract.md` establish current pathway/testing practices. No separate
   independent-QA framework was identified.
@@ -405,10 +436,15 @@ this documentation update.
 - **Acceptance criteria:** Separate planned, completed, skipped, optional-not-selected,
   and unplanned work; support date/week navigation; preserve future drafts and current
   schedule; never infer completion from a plan; reconcile calendar with Gym, History,
-  and Coach Handoff.
+  and Coach Handoff. Use one canonical daily schedule resolver so Start's active
+  mesocycle precedence and Gym Coach Handoff's weekly-schedule context agree on the
+  selected occurrence and its lifecycle.
 - **Evidence / related work:** PR #365 and
-  [mesocycle report](i8a4c-e-integrated-mesocycle-management.md). Current schedule
-  manager is not proof of a general calendar feature.
+  [mesocycle report](i8a4c-e-integrated-mesocycle-management.md);
+  `src/pages/StartPage.tsx` resolves active occurrences before its legacy weekly
+  schedule, while `src/lib/coachExport/buildCoachExportMetrics.ts` separately reads
+  `getWeeklyTrainingSchedule()` and builds weekly context. Current schedule manager
+  is not proof of a general calendar feature.
 
 ### IF-B022 — Aerobic Base Assessment
 
@@ -421,7 +457,9 @@ this documentation update.
   period/window definitions.
 - **Acceptance criteria:** Define qualifying activities and minimum evidence; compare
   only compatible type/format/measurement conditions; show missingness and confidence;
-  test with synthetic cases and verify no embedded conditioning is double-counted.
+  test with synthetic cases and verify no embedded conditioning is double-counted;
+  absence of qualifying walking evidence must remain “insufficient evidence,” not a
+  conclusion that the person is physically inactive.
 - **Evidence / related work:** PR #310 (“Add aerobic base cardio evidence and goal
   progress”), #301 (structured cardio metrics), and cardio comparison docs. Audit
   whether this request extends the existing evidence or names the same capability.
@@ -491,7 +529,9 @@ this documentation update.
   user authorization for every write.
 - **Acceptance criteria:** Require dry-run hash and fresh-state checks; show exact
   before/after inventory; execute atomically with rollback; verify postconditions;
-  preserve unrelated rows and logs; never silently backfill, delete, or rewrite history.
+  preserve unrelated rows and logs; provide deterministic taxonomy diagnostics and
+  guarded review/repair where applicable; never automatically reclassify historical
+  evidence or silently backfill, delete, or rewrite history.
 - **Evidence / related work:** PR #306 (read-only maintenance dry run), #307
   (transactional execution), #308 (typed exercise repair), and `executeMaintenanceScript.ts`.
   Existing services are a foundation, not proof of a generalized UI/workflow.
@@ -505,7 +545,8 @@ this documentation update.
   recommendation-vs-write boundary.
 - **Acceptance criteria:** Report exact canonical IDs and missing/invalid fields;
   distinguish unresolved identity from missing classification; provide candidate
-  mappings with rationale and confidence; require explicit review before any write;
+  mappings with rationale and confidence; make diagnostics deterministic; require
+  explicit review before any write or historical reclassification;
   prove reports do not change catalog/history.
 - **Evidence / related work:** PR #304 (align movement coverage with Training Exposure),
   taxonomy PRs #346–348, and movement taxonomy review docs.
@@ -532,10 +573,12 @@ this documentation update.
   measurements and body-composition coaching exist, but the requested integration
   scope is unclear.
 - **Objective:** Use relevant body-part measurements as contextual evidence for
-  coaching without creating unsupported causal claims.
+  coaching without confusing actual body-part observations with body-composition
+  metrics or creating unsupported causal claims.
 - **Dependencies:** Defined body-part measurement quality/rounds, phase-quality and
   confidence policies, and IF-B005 consumer boundaries.
-- **Acceptance criteria:** State which measurements are used and why; preserve source,
+- **Acceptance criteria:** State which measurements are used and why; distinguish
+  actual body-part observations from derived body-composition metrics; preserve source,
   date, units, and confidence; distinguish observation from interpretation; show
   sparse/conflicting evidence; verify existing body-composition outputs and historical
   measurements remain unchanged.
@@ -545,18 +588,20 @@ this documentation update.
 
 ### IF-B031 — Coach Export housekeeping
 
-- **Intent:** Owner request. **Priority:** P3. **Status:** Audit required; do not treat
+- **Intent:** Owner request. **Priority:** P1. **Status:** Audit required; do not treat
   this broad label as authorization for another export redesign.
 - **Objective:** Identify and remove confirmed maintenance defects or redundant
   presentation while keeping the canonical evidence and on-demand generation model.
-- **Dependencies:** A concrete defect inventory; IF-B033/IF-B034 decisions stay separate.
+- **Dependencies:** IF-B043 for read-only evidence reconciliation; a concrete defect
+  inventory; IF-B033/IF-B034 decisions stay separate.
 - **Acceptance criteria:** Each change has a reproducible defect and explicit output
   invariant; preserve provenance, limitations, privacy, and source evidence; verify
   Start/Handoff and Progress parity; no silent truncation or automatic background
   regeneration.
 - **Evidence / related work:** Coach Export/Handoff PRs #321–363 and the export format
-  reference. Native handoff acceptance and all-history scope are tracked separately
-  under IF-B033 and IF-B034.
+  reference; linked evidence-reconciliation scope is tracked under IF-B043. Native
+  handoff acceptance and all-history scope are tracked separately under IF-B033 and
+  IF-B034.
 
 ### IF-B032 — Data-driven dashboard trend indicators
 
@@ -615,19 +660,24 @@ this documentation update.
   and reimporting a complete higher revision.
 - **Dependencies:** Existing versioned import/revision, occurrence lifecycle, frozen
   session snapshots, backup/restore, and schedule overlap protections.
-- **Acceptance criteria:** If approved, edit as a higher immutable revision; preserve
-  started/completed occurrences and their frozen targets; allow only explicitly
-  validated cross-week moves; prevent overlap and duplicate starts; verify rollback,
+- **Acceptance criteria:** Clarify past-date moves, cross-week moves, weekly schedule
+  overrides, and revision lifecycle; if approved, edit as a higher immutable revision;
+  preserve started/completed occurrences and their frozen targets; prevent overlap
+  and duplicate starts; verify rollback,
   backup restore, Coach Export, optional work, alternating carries, trials, and exit
   review. Do not rewrite history.
 - **Evidence / related work:** [mesocycle implementation report](i8a4c-e-integrated-mesocycle-management.md)
-  records no field-by-field editor and same-week-only rescheduling; PRs #365, #366,
-  and #370. This consolidates the prior provisional mesocycle follow-up.
+  records no field-by-field editor. Current UI labels the date control “Reschedule
+  within week” in `src/pages/MesocyclesPage.tsx`, while
+  `src/domain/mesocycle/persistence.ts` accepts any date within a numbered plan week;
+  past-date and cross-week policy need clarification. Related PRs #365, #366, and
+  #370. This consolidates the prior provisional mesocycle follow-up.
 
 ### IF-B036 — Date-first backup filename convention
 
-- **Intent:** Owner request. **Priority:** P2. **Status:** Implemented in open PR #368;
-  not merged/released at this evidence snapshot.
+- **Intent:** Owner request. **Priority:** P2. **Status:** Implemented in merged PR #368;
+  merge and Cloudflare Pages check are verified; Production UAT is not independently
+  confirmed.
 - **Objective:** Apply the date-first local-time name consistently to full database
   backup exports.
 - **Dependencies:** Existing backup export entry points; compatibility with old names.
@@ -635,13 +685,14 @@ this documentation update.
   `YYYY-MM-DD_HHmmss_workoutapp.json` in local time; confirm contents/schema/restore
   behavior unchanged and older filenames remain importable.
 - **Evidence / related PR:** [PR #368](https://github.com/Langore67/workout-pwa/pull/368)
-  is open and its Cloudflare Pages check is green. A successful check is not a merge
-  or Production acceptance.
+  merged into current `main`; its Cloudflare Pages check succeeded. Production UAT is
+  not inferred from merge or CI.
 
 ### IF-B037 — Manage Templates mobile layout
 
-- **Intent:** Owner request. **Priority:** P2. **Status:** Implemented in open PR #369;
-  not merged/released at this evidence snapshot.
+- **Intent:** Owner request. **Priority:** P2. **Status:** Implemented in merged PR #369;
+  merge and Cloudflare Pages check are verified; physical iPhone acceptance is not
+  independently confirmed.
 - **Objective:** Give template names useful width on iPhone while preserving folder,
   rename, and action-menu access and the desktop layout.
 - **Dependencies:** Existing template functionality and responsive CSS; iPhone WebKit
@@ -651,8 +702,8 @@ this documentation update.
   reachable; desktop layout and all template names/actions are unchanged; test in
   iPhone WebKit and review physical behavior if required by the release pathway.
 - **Evidence / related PR:** [PR #369](https://github.com/Langore67/workout-pwa/pull/369)
-  is open and its Cloudflare Pages check is green. A successful check is not physical
-  acceptance or Production release.
+  merged into current `main`; its Cloudflare Pages check succeeded. Physical iPhone
+  acceptance is not inferred from merge or CI.
 
 ### IF-B038 — PWA bundle optimization and code splitting
 
@@ -668,7 +719,7 @@ this documentation update.
   performance; reassess the temporary 3 MiB Workbox limit.
 - **Interim mitigation:** The temporary 3 MiB Workbox precache limit is an interim
   mitigation, not completion of IF-B038.
-- **Evidence / related work:** [PR #381](https://github.com/Langore67/workout-pwa/pull/381)
+- **Evidence / related work:** Merged [PR #381](https://github.com/Langore67/workout-pwa/pull/381)
   raises the Workbox precache ceiling to 3 MiB so the current main bundle remains
   precached. PR #380's mesocycle-formatting work
   exposed the existing threshold. Bundle analysis and code splitting remain backlog
@@ -690,7 +741,7 @@ this documentation update.
     names; move UUIDs into expandable diagnostics; collapse weeks and workouts by
     default; present prescriptions compactly; distinguish required, optional,
     alternating, and trial exercises; highlight recovery weeks and prescription
-    overrides.
+    overrides; link completed workouts to their existing History records.
   - **Import experience:** Provide a compact validation summary; consolidate
     duplicate validation messages; make import confirmation controls easy to locate.
   - **Acceptance:** Validate desktop Chromium and physical iPhone usability; preserve
@@ -703,7 +754,8 @@ this documentation update.
 ### IF-B040 — Legacy V1 Session Notes heading tolerance
 
 - **Intent:** Owner request. **Priority:** P1 (proposed). **Status:** Implemented;
-  local automated acceptance passed; Preview and physical acceptance pending.
+  local automated acceptance passed; PR #383 is merged and production UAT remains
+  unverified.
 - **Objective:** Accept valid legacy V1 workouts whose standalone Session Notes
   heading omits the colon, without changing parsed results or existing import safety.
 - **Dependencies:** Existing V1 format detection, legacy parser, import review, and
@@ -717,22 +769,120 @@ this documentation update.
 - **Evidence / related work:** `tests/activity-import-adapters.spec.ts` passed 88/88
   cases across Chromium and iPhone WebKit; `tests/import-activity-ui.spec.ts` passed
   49/52 in the full run, and the three timeout cases passed on isolated retry with a
-  60-second timeout. `npm run build` passed. Related PR: #383.
+  60-second timeout. `npm run build` passed. [PR #383](https://github.com/Langore67/workout-pwa/pull/383)
+  is merged and its Cloudflare Pages check succeeded; this does not establish
+  Production UAT or physical iPhone acceptance.
 
 ### IF-B041 — Hume Body Pod Bluetooth Integration
 
-- **Intent:** Owner request. **Priority:** P2 (proposed). **Status:** Backlog.
+- **Intent:** Owner request. **Priority:** P2 (proposed). **Status:** Backlog; feasibility
+  research only, with no device integration authorized.
 - **Objective:** Assess whether Hume Body Pod measurements can be read safely and
   imported into IronForge without disturbing existing body-composition records or the
   manual workflow.
 - **Dependencies:** Protocol/SDK feasibility and documented device/platform access.
-- **Acceptance criteria:** Assess protocol and SDK feasibility and platform
-  compatibility; define supported measurement mapping and source provenance; design
-  duplicate prevention; require read-only device access; validate with physical-device
-  acceptance; preserve all historical body-composition records and the existing manual
-  import workflow. No implementation is authorized by this backlog item.
+- **Acceptance criteria:** Research protocol and SDK feasibility, device access, and
+  iPhone/platform compatibility; define supported measurement mapping and source
+  provenance; design duplicate prevention; require read-only device access; validate
+  with physical-device acceptance; preserve all historical body-composition records
+  and the existing manual import workflow. No implementation is authorized by this
+  backlog item.
 - **Evidence / related work:** Owner request; protocol and SDK feasibility remain to
   be established. This item is documentation only in the current PR.
+
+### IF-B042 — Goal lifecycle and objective-aware coaching architecture
+
+- **Intent:** Owner request. **Priority:** P1. **Status:** Audit required; `primaryGoal`
+  is stored/displayed but no downstream analytics consumer was found, and current
+  Coach Intelligence includes phase-independent fat-loss assumptions. Semantics and
+  consumer parity are not yet accepted.
+- **Objective:** Resolve goals and coaching context without reviving retired targets
+  or treating one body-composition strategy as the user's universal training objective.
+- **Linked IDs:** IF-B005, IF-B006, IF-B030, IF-B032.
+- **Dependencies:** Shared canonical goal/objective contract; downstream Dashboard,
+  Coach Export, and Gym Coach Handoff consumers; explicit migration/read behavior for
+  legacy targets without rewriting historical evidence.
+- **Acceptance criteria:** Represent active, achieved, retired, and unconfigured goal
+  states explicitly; prevent legacy target resurrection; independently resolve primary
+  training objective, mesocycle objective, and body-composition strategy; eliminate
+  unconditional fat-loss interpretation; make Dashboard, Coach Export, and Gym Coach
+  Handoff consistent; preserve existing Strength Signal calculations and verify
+  missing/retired-goal behavior with reviewed fixtures.
+- **Evidence / related work:** `src/pages/ProfilePage.tsx` stores/renders `primaryGoal`;
+  `src/profile/profileGoals.ts` and `src/lib/coachExport/goalEngine.ts` define adjacent
+  goal behavior; `src/lib/coachExport/coachIntelligence.ts` contains
+  `aggressiveCut`/`classifyFatLoss`; `src/body/phaseQualityModel.ts` consumes phase;
+  downstream export construction is in `src/lib/coachExport/buildCoachExportMetrics.ts`.
+  Preserve the shared Strength Signal engine in `src/strength/v2/computeStrengthSignalV2.ts`
+  and its anchor configuration. These are source findings, not acceptance of a new
+  goal policy.
+
+### IF-B043 — Training evidence reconciliation and provenance
+
+- **Intent:** Owner request. **Priority:** P1. **Status:** Backlog; a read-only,
+  per-set reconciliation view across all requested layers was not identified. The
+  24-working-set/19-structured-row scenario is a synthetic regression fixture only;
+  it does not establish that five actual sets were lost.
+- **Objective:** Make inclusion, exclusion, and timestamp provenance traceable from
+  persisted workout evidence through analytics and the final coaching export.
+- **Linked IDs:** IF-B003, IF-B004, IF-B031, IF-B034.
+- **Dependencies:** Canonical persisted set/session identity, structured-intent and
+  Training Exposure rules, analytical eligibility, and on-demand Coach Export.
+- **Acceptance criteria:** Provide read-only per-set inclusion/exclusion reasons across
+  persisted sets, Training Exposure, structured evidence, analytical eligibility, and
+  final export; include a synthetic fixture with 24 working sets and 19 structured
+  rows without asserting any real five-set loss; distinguish observed, inherited,
+  synthetic, and unknown timestamps; never fabricate historical intent; leave source
+  records and analytical calculations unchanged unless a separately reviewed defect is
+  proven.
+- **Evidence / related work:** `src/db.ts` persisted set contract and legacy defaults;
+  `src/domain/training/trainingExposureContext.ts` inclusion and timing rules;
+  `src/lib/coachExport/structuredTrainingEvidence.ts` structured projection;
+  `src/lib/coachExport/buildCoachExportMetrics.ts` final projection; and
+  `src/domain/coaching/recentSessionNotes.ts` timestamp/context handling. Existing
+  focused tests include `tests/training-exposure-persisted.spec.ts`,
+  `tests/structured-comparable-strength.spec.ts`, and
+  `tests/structured-coach-handoff.spec.ts`; none currently provides the requested
+  complete per-set reconciliation fixture.
+
+### IF-B044 — Associate existing completed workouts with mesocycle occurrences
+
+- **Intent:** Owner request. **Priority:** P1. **Status:** Backlog; an explicit
+  association service exists for completed V2 imports, but a reviewed association
+  workflow from existing History records without reimport was not identified.
+- **Objective:** Let a user explicitly link an already-recorded completed workout to
+  the correct mesocycle occurrence while preserving its original evidence and revision.
+- **Linked IDs:** IF-B001, IF-B008, IF-B021, IF-B035.
+- **Dependencies:** Shared daily schedule/occurrence lifecycle resolution (IF-B001 and
+  IF-B021); canonical exercise/track comparison rules (IF-B008); revision and frozen
+  prescription protections (IF-B035).
+- **Acceptance criteria:** Start association from History and require explicit review;
+  do not reimport or create a duplicate workout; preserve recorded sets, measurements,
+  and revision identity; prevent duplicate occurrence occupancy; handle date/activity
+  mismatches, zero matches, and ambiguous matches without guessing; do not create
+  retroactive frozen prescriptions; retain the distinction between retrospective
+  association and frozen-at-start prescription evidence.
+- **Evidence / related work:** `src/domain/mesocycle/associateImportedWorkout.ts` and
+  `tests/mesocycle-association.spec.ts` cover explicit association for completed V2
+  imports. No History-origin association UI was identified. December 28 and 29 are
+  owner-reported UAT cases and have not been independently verified here.
+
+## Recommended dependency-ordered development sequence
+
+1. **IF-B042** — Goal lifecycle and canonical coaching context.
+2. **IF-B006** — Phase-aware Coach Intelligence and Lean Preservation, dependent on
+   the goal/objective contract; retain Strength Signal math.
+3. **IF-B043** — Read-only training evidence reconciliation and provenance.
+4. **IF-B001 / IF-B021** — Shared daily schedule resolver and occurrence lifecycle.
+5. **IF-B044** — Explicit association of existing completed sessions, after schedule
+   and occurrence resolution are consistent.
+6. **IF-B039 / IF-B013** — Mesocycle review UX and reviewed exercise/track binding
+   ergonomics.
+7. **IF-B015** — Operational progress, partial-success reporting, lifecycle logs, and
+   rolling 24-hour `appLogs` view.
+8. **IF-B035 / IF-B002** — Revisions/rescheduling, calendar, and trial lifecycle.
+9. Remaining analytics and platform capabilities, ordered by evidence, dependencies,
+   and owner priority.
 
 ## Consolidation map from the earlier provisional assessment
 
@@ -746,8 +896,8 @@ this documentation update.
 | Comprehensive historical export / multipart option | IF-B034 | Multipart remains a possible design option, not an independent backlog item. |
 | Mesocycle inline edits and cross-week moves | IF-B035 | Consolidated as one revision/scheduling enhancement. |
 | Catalog identity/taxonomy governance | IF-B010 / IF-B027 | Catalog-specific governance and generalized repair framework remain separate but dependent. |
-| Date-first backup filename | IF-B036 | Linked to open PR #368. |
-| Manage Templates mobile layout | IF-B037 | Linked to open PR #369. |
+| Date-first backup filename | IF-B036 | Implemented in merged PR #368; Production UAT remains unverified. |
+| Manage Templates mobile layout | IF-B037 | Implemented in merged PR #369; physical iPhone acceptance remains unverified. |
 
 ## Recommended backlog maintenance workflow
 
