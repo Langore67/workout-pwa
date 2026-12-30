@@ -347,7 +347,9 @@ export default function ImportActivityPage() {
               const def = preview.document.workoutDefinitions.find(item => item.id === row.workoutDefinitionId)!;
               return <div key={row.id}><strong>{row.date} · {def.name}</strong><ol>{def.exerciseOccurrences.slice().sort((a,b) => a.orderIndex-b.orderIndex).map(item => {
                 const resolved = preview.resolvedPrescriptions.find(value => value?.scheduledOccurrenceId === row.id && value.exerciseOccurrenceId === item.id);
-                return <li key={item.id}>Exercise {item.exerciseId} · Track {item.trackId} · {item.selection ?? 'required'}{item.notes ? ` · ${item.notes}` : ''}{resolved && <div className="muted">Effective targets: {Object.entries(resolved.prescription).filter(([key]) => key !== 'issues').map(([key,value]) => { const row = value as any; return `${key}: ${row.status === 'value' ? `${typeof row.value === 'object' ? `${row.value.value} ${row.value.unit}` : row.value} (${row.source})` : row.status};` }).join(' · ')}</div>}</li>;
+                const exerciseName = catalog?.exercises.find(exercise => exercise.id === item.exerciseId)?.name ?? item.exerciseName ?? 'Unresolved exercise';
+                const trackName = catalog?.tracks.find(track => track.id === item.trackId)?.displayName ?? 'Unresolved track';
+                return <li key={item.id}>{exerciseName} · {trackName} · {item.selection ?? 'required'}{item.notes ? ` · ${item.notes}` : ''}{resolved && <div className="muted">Effective targets: {Object.entries(resolved.prescription).filter(([key]) => key !== 'issues').map(([key,value]) => { const row = value as any; return `${key}: ${row.status === 'value' ? `${typeof row.value === 'object' ? `${row.value.value} ${row.value.unit}` : row.value} (${row.source})` : row.status};` }).join(' · ')}</div>}</li>;
               })}</ol></div>;
             })}
           </article>)}
