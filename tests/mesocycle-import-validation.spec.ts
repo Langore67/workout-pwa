@@ -106,6 +106,14 @@ test("scheduled overrides use preview validation and actionable names", async ({
   expect(await page.evaluate(async () => ({ plans: await (window as any).__db.mesocycles.count(), revisions: await (window as any).__db.mesocycleRevisions.count() }))).toEqual(before);
 });
 
+test("interchange instructions specify notes arrays without changing the versioned contract", async ({ page }) => {
+  await resetDexieDb(page);
+  const instructions = await page.evaluate(async () => (await import("/src/domain/mesocycle/contract.ts")).mesocycleFormattingInstructions);
+  expect(instructions).toContain("programmingNotes?:string[]");
+  expect(instructions).toContain("notes?:string[]");
+  expect(instructions).toContain("alternateGroupId?,notes?:string,prescription?");
+});
+
 test("duplicate blocking and injected rollback preserve the existing revision and schedule", async ({ page }) => {
   await seed(page, "Stable Press", "reps", "weightedReps");
   const first = plan("revision-preservation", { workingSets: 3, repMin: 6, repMax: 10 });

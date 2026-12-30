@@ -37,10 +37,10 @@ verified for this inventory.
   and locally tested. Shared preview/commit prescription validation, assisted negative
   starting-load handling, and scheduled-override validation are implemented on the
   current feature branch. Independent QA passed 34/34 focused Chromium and iPhone
-  WebKit cases; a final 18/18 mesocycle rerun also passed. PR review and deployment
-  acceptance remain pending. The production build currently fails because the main
-  bundle exceeds the existing Workbox 2 MiB precache limit; no PWA configuration was
-  changed. Approved M1/M2 population and full operational acceptance remain pending.
+  WebKit cases; a final 18/18 mesocycle rerun also passed. A compacted interchange
+  instruction string keeps the production bundle below the Workbox precache limit
+  without changing PWA configuration. PR review and deployment acceptance remain
+  pending. Approved M1/M2 population and full operational acceptance remain pending.
 - **Objective:** Safely prepare and import the approved future-dated M1/M2 plans while
   retaining drafts, optional work, trials, alternating carries, and exit-review needs.
 - **Dependencies:** Approved private plan and mapping manifests; production catalog
