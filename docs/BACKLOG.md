@@ -1,13 +1,14 @@
 # IronForge Canonical Backlog (Proposed)
 
 **Review state:** Draft for Jeff's review. This is not an approved delivery plan.
-**Evidence baseline:** `origin/main` at `69757ec` (2026-12-28); open PRs #368 and
-#369 are noted separately. No Production or physical-device state was independently
-verified for this inventory.
+**Evidence baseline:** `origin/main` at `df346cb` (2026-12-30); open PRs #368 and
+#369 are noted separately. The owner-reported Production M1 draft import is recorded
+under IF-B001; no Production or physical-device state was independently verified in
+this documentation update.
 
 ## Reading this backlog
 
-- IDs `IF-B001` through `IF-B038` are immutable. Do not recycle an ID when scope or
+- IDs `IF-B001` through `IF-B039` are immutable. Do not recycle an ID when scope or
   status changes. Split work under a new linked ID; retain the original as the parent.
 - Priorities are proposed independently of status: P0 critical defect/data-integrity
   risk; P1 high-value near-term work; P2 planned enhancement; P3 future opportunity.
@@ -15,7 +16,7 @@ verified for this inventory.
 - Status describes evidence, not priority. `Audit required` means implementation or
   acceptance cannot be established from tracked evidence; it is not a claim of
   absence. `Deferred` retains the stated priority.
-- All 38 entries were supplied by the product owner for this inventory. `Owner
+- All 39 entries were supplied by the product owner for this inventory. `Owner
   request` means retain and assess the item, not authorization to implement it.
   Entries explicitly marked `Owner proposal` are exploration/proposal work and need
   a scope decision before feature implementation.
@@ -32,15 +33,17 @@ verified for this inventory.
 
 ### IF-B001 — M1/M2 operational readiness
 
-- **Intent:** Owner request. **Priority:** P1. **Status:** Partial; completed V2
-  workout association to an explicitly selected mesocycle occurrence is implemented
-  and locally tested. Shared preview/commit prescription validation, assisted negative
-  starting-load handling, and scheduled-override validation are implemented on the
-  current feature branch. Independent QA passed 34/34 focused Chromium and iPhone
+- **Intent:** Owner request. **Priority:** P1. **Status:** Partial; the approved M1
+  draft was successfully imported in Production per the owner's report. Activation
+  and full operational acceptance remain pending. Completed V2 workout association
+  to an explicitly selected mesocycle occurrence is implemented and locally tested.
+  Shared preview/commit prescription validation, assisted negative starting-load
+  handling, and scheduled-override validation were implemented in merged PR #380.
+  Independent QA passed 34/34 focused Chromium and iPhone
   WebKit cases; a final 18/18 mesocycle rerun also passed. A compacted interchange
-  instruction string keeps the production bundle below the Workbox precache limit
-  without changing PWA configuration. PR review and deployment acceptance remain
-  pending. Approved M1/M2 population and full operational acceptance remain pending.
+  instruction string is included; the temporary PWA precache allowance is tracked
+  under IF-B038. M2 population and full operational acceptance
+  remain pending.
 - **Objective:** Safely prepare and import the approved future-dated M1/M2 plans while
   retaining drafts, optional work, trials, alternating carries, and exit-review needs.
 - **Dependencies:** Approved private plan and mapping manifests; production catalog
@@ -59,13 +62,13 @@ verified for this inventory.
   PRs [#365](https://github.com/Langore67/workout-pwa/pull/365),
   [#366](https://github.com/Langore67/workout-pwa/pull/366),
   [#370](https://github.com/Langore67/workout-pwa/pull/370),
-  [#379](https://github.com/Langore67/workout-pwa/pull/379) (open); local Chromium and iPhone
+  [#379](https://github.com/Langore67/workout-pwa/pull/379) (merged); [#380](https://github.com/Langore67/workout-pwa/pull/380) (merged); local Chromium and iPhone
   WebKit evidence in `tests/mesocycle-association.spec.ts` and
-  `tests/mesocycle-persistence.spec.ts`. The actual approved plan import and
-  production state are outside this implementation slice. Current prescription fix
-  evidence: `tests/mesocycle-import-validation.spec.ts` and the existing
-  `tests/mesocycle-persistence.spec.ts` suite; no production data was accessed or
-  changed.
+  `tests/mesocycle-persistence.spec.ts`. Current prescription fix evidence:
+  `tests/mesocycle-import-validation.spec.ts` and the existing
+  `tests/mesocycle-persistence.spec.ts` suite. Per owner report, the approved M1 was
+  imported successfully as a Production draft; activation and full operational
+  acceptance remain pending.
 
 ### IF-B002 — Exercise Trial Register
 
@@ -665,10 +668,37 @@ verified for this inventory.
   performance; reassess the temporary 3 MiB Workbox limit.
 - **Interim mitigation:** The temporary 3 MiB Workbox precache limit is an interim
   mitigation, not completion of IF-B038.
-- **Evidence / related work:** This PR raises the Workbox precache ceiling to 3 MiB
-  so the current main bundle remains precached. PR #380's mesocycle-formatting work
+- **Evidence / related work:** [PR #381](https://github.com/Langore67/workout-pwa/pull/381)
+  raises the Workbox precache ceiling to 3 MiB so the current main bundle remains
+  precached. PR #380's mesocycle-formatting work
   exposed the existing threshold. Bundle analysis and code splitting remain backlog
   work; no optimization completion is claimed.
+
+### IF-B039 — Mesocycle review and navigation UX
+
+- **Intent:** Owner request from Production M1 acceptance testing. **Priority:** P1
+  (proposed). **Status:** Backlog.
+- **Objective:** Make mesocycle planning, review, and import confirmation easier to
+  navigate and read while preserving existing plans and workout evidence.
+- **Dependencies:** IF-B001; existing template, mesocycle, schedule, and import
+  workflows.
+- **Acceptance criteria:**
+  - **Navigation:** Move primary Mesocycles navigation under Templates, not More;
+    organize Templates, Mesocycles, and Weekly Schedule as related training-planning
+    functions; preserve existing direct URLs.
+  - **Review and readability:** Display human-readable canonical exercise and track
+    names; move UUIDs into expandable diagnostics; collapse weeks and workouts by
+    default; present prescriptions compactly; distinguish required, optional,
+    alternating, and trial exercises; highlight recovery weeks and prescription
+    overrides.
+  - **Import experience:** Provide a compact validation summary; consolidate
+    duplicate validation messages; make import confirmation controls easy to locate.
+  - **Acceptance:** Validate desktop Chromium and physical iPhone usability; preserve
+    existing plans, revisions, bindings, and history; make no schema or persistence
+    changes.
+- **Evidence / related work:** Owner-reported Production M1 draft import and review
+  feedback; dependency IF-B001. No UI changes are included in this documentation-only
+  update.
 
 ## Consolidation map from the earlier provisional assessment
 
