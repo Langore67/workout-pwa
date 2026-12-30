@@ -1,10 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
 import { resetDexieDb } from "./helpers/dbSeed";
 
-const BASE_URL = process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:5173";
-
 async function openWaveOne(page: Page) {
-  await page.goto(new URL("/", BASE_URL).toString(), { waitUntil: "domcontentloaded" });
+  await page.goto("/", { waitUntil: "domcontentloaded" });
   await resetDexieDb(page);
   await page.evaluate(async () => {
     const db = (window as any).__db;
@@ -41,7 +39,9 @@ async function openWaveOne(page: Page) {
       updatedAt: now,
     });
   });
-  await page.goto(new URL("/body-composition", BASE_URL).toString(), { waitUntil: "domcontentloaded" });
+  await page.goto("/body-composition", { waitUntil: "domcontentloaded" });
+  // Confirm the seeded rows are reflected in the UI before visual assertions.
+  await page.getByTestId("Weight Trend:svg").waitFor({ state: "attached" });
 }
 
 async function selectMiddlePoint(page: Page, id: string) {
@@ -67,6 +67,8 @@ async function expectSharedGreenModernSeries(page: Page, id: string) {
 test.beforeEach(async ({ page }) => openWaveOne(page));
 
 test("modern Body Composition charts share the green series, marker, and area treatment", async ({ page }) => {
+  await expect(page.getByText("Strategy Unresolved", { exact: true })).toBeVisible();
+  await expect(page.getByText(/Measurements remain descriptive until context is available\./)).toBeVisible();
   for (const id of ["Weight Trend", "Waist Trend", "Body Fat % Trend", "Corrected Body Fat % Trend"]) {
     await expectSharedGreenModernSeries(page, id);
   }
@@ -83,6 +85,24 @@ test("retired weight target stays out of chart goal lines and details", async ({
   await expect(card.getByTestId(`${id}:selected-detail-delta`)).toHaveText(/(Up|Down) \d+(?:\.\d)? lb from |No change from /);
   await expect(card.getByTestId(`${id}:selected-detail-goal`)).toHaveCount(0);
   await expect(card.getByTestId(`${id}:peer-reference`)).toHaveCount(0);
+
+  await page.evaluate(async () => {
+    const db = (window as any).__db;
+    const row = await db.app_meta.get("profile.coachingContext.v1");
+    const context = JSON.parse(row.valueJson);
+    context.bodyCompositionStrategy = { lifecycle: "active", value: "Fat Loss" };
+    context.individualGoals.targetWeightLb = { lifecycle: "active", value: 167 };
+    context.individualGoals.targetWaistIn = { lifecycle: "active", value: 34 };
+    context.individualGoals.targetBodyFatPct = { lifecycle: "active", value: 15 };
+    await db.app_meta.put({ ...row, valueJson: JSON.stringify(context), updatedAt: Date.now() });
+  });
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await page.getByTestId("Weight Trend:svg").waitFor({ state: "attached" });
+  await expect(page.getByText("Fat Loss Focus", { exact: true })).toBeVisible();
+  for (const [activeId, target] of [["Weight Trend", "Goal 167 lb"], ["Waist Trend", "Goal 34 in"], ["Body Fat % Trend", "Goal 15%"]] as const) {
+    const activeCard = page.getByTestId(`${activeId}:card`);
+    await expect(activeCard.getByTestId(`${activeId}:reference-line`)).toContainText(target);
+  }
 });
 
 test("retired waist target stays out of chart goal lines", async ({ page }) => {
