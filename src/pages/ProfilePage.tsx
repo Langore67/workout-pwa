@@ -23,6 +23,7 @@ import { Page, Section } from "../components/Page.tsx";
 import { StrengthGoalsCard } from "../components/profile/StrengthGoalsCard";
 import { AerobicBaseGoalCard } from "../components/profile/AerobicBaseGoalCard";
 import { WeeklyTrainingScheduleCard } from "../components/profile/WeeklyTrainingScheduleCard";
+import { CanonicalCoachingContextCard } from "../components/profile/CanonicalCoachingContextCard";
 import { db, type Exercise, type Template } from "../db";
 import {
   MAX_STRENGTH_GOALS,
@@ -36,6 +37,7 @@ import {
   type WeeklyTrainingSchedule,
 } from "../domain/schedule/weeklyTrainingSchedule";
 import { getProfileGoals, setProfileGoals } from "../profile/profileGoals";
+import { getCanonicalGoalConfiguration } from "../profile/coachingContext";
 import { buildCardioWalkSummary } from "../lib/cardio/buildCardioWalkSummary";
 import { buildAerobicBaseContext, type AerobicBaseContext } from "../lib/cardio/aerobicBaseContext";
 import {
@@ -290,13 +292,20 @@ export default function ProfilePage() {
     let cancelled = false;
 
     (async () => {
-      const goals = await getProfileGoals();
+      const [goals, canonical] = await Promise.all([getProfileGoals(), getCanonicalGoalConfiguration()]);
       if (cancelled) return;
+
+      const profileGoalValue = (key: keyof typeof canonical.configuration.individualGoals, legacyValue: number | undefined, currentValue: string) => {
+        const configured = canonical.configuration.individualGoals[key];
+        if (canonical.source === "canonical" && (configured.lifecycle === "retired" || configured.lifecycle === "achieved")) return "";
+        if (canonical.source === "canonical" && configured.lifecycle === "active") return toInputValue(typeof configured.value === "number" ? configured.value : undefined);
+        return toInputValue(legacyValue) || currentValue;
+      };
 
       setProfile((p) => ({
         ...p,
-        targetWeightLb: toInputValue(goals.targetWeightLb) || p.targetWeightLb,
-        targetBodyFatPct: toInputValue(goals.targetBodyFatPct) || p.targetBodyFatPct,
+        targetWeightLb: profileGoalValue("targetWeightLb", goals.targetWeightLb, p.targetWeightLb),
+        targetBodyFatPct: profileGoalValue("targetBodyFatPct", goals.targetBodyFatPct, p.targetBodyFatPct),
         targetWaistIn: toInputValue(goals.targetWaistIn),
         targetVisceralFatEstimate: toInputValue(goals.targetVisceralFatEstimate),
       }));
@@ -450,6 +459,10 @@ export default function ProfilePage() {
       </Section>
 
       <Section>
+        <CanonicalCoachingContextCard />
+      </Section>
+
+      <Section>
         <div className="card" style={{ padding: 14, marginBottom: 12 }}>
           <div
             style={{
@@ -480,7 +493,7 @@ export default function ProfilePage() {
               </div>
 
               <div className="muted" style={{ fontSize: 13, marginBottom: 6 }}>
-                Primary Goal
+                Legacy Profile Goal (not canonical coaching context)
               </div>
               <div style={{ fontWeight: 800, fontSize: 18 }}>
                 {profile.primaryGoal || "—"}
@@ -539,7 +552,7 @@ export default function ProfilePage() {
                 }
               />
               <ReadRow
-                label="Primary Goal"
+                label="Legacy Profile Goal"
                 value={
                   <TextInput
                     value={profile.primaryGoal}
@@ -555,6 +568,9 @@ export default function ProfilePage() {
       <Section>
         <div className="card" style={{ padding: 14, marginBottom: 12 }}>
           <CardTitle>BODY TARGETS</CardTitle>
+          <div className="muted" style={{ fontSize: 12, lineHeight: 1.4, marginBottom: 10 }}>
+            Legacy Profile fields are retained for existing consumers. Lifecycle and current goal status are managed in Canonical Coaching Context above.
+          </div>
 
           {!isEditing ? (
             <>

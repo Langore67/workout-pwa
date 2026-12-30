@@ -1,4 +1,5 @@
 import { db } from "../db";
+import { getCanonicalGoalConfiguration } from "./coachingContext";
 
 export type ProfileGoalsV1 = {
   targetWeightLb?: number;
@@ -60,6 +61,36 @@ export function readLegacyProfileGoalsFromLocalStorage(
 }
 
 export async function getProfileGoals(): Promise<ProfileGoalsV1> {
+  // A canonical achieved/retired lifecycle is an explicit suppression marker.
+  // Keep the legacy adapter for untouched goals during Slice 1A, but never let
+  // older app_meta/localStorage values reactivate a terminal goal.
+  try {
+    const canonical = await getCanonicalGoalConfiguration();
+    if (canonical.source === "invalid") return {};
+    if (canonical.source === "canonical") {
+      const individual = canonical.configuration.individualGoals;
+      const legacy = await db.app_meta.get(PROFILE_GOALS_META_KEY);
+      let legacyStored: ProfileGoalsV1 = {};
+      try { legacyStored = normalizeProfileGoals(legacy?.valueJson ? JSON.parse(legacy.valueJson) : {}); } catch { /* ignored */ }
+      const local = readLegacyProfileGoalsFromLocalStorage();
+      const value = (key: keyof ProfileGoalsV1) => {
+        const configured = individual[key];
+        if (configured.lifecycle === "active") return typeof configured.value === "number" ? configured.value : undefined;
+        if (configured.lifecycle === "retired" || configured.lifecycle === "achieved") return undefined;
+        return legacyStored[key] ?? local[key];
+      };
+      return {
+        ...(value("targetWeightLb") != null ? { targetWeightLb: value("targetWeightLb") } : {}),
+        ...(value("targetBodyFatPct") != null ? { targetBodyFatPct: value("targetBodyFatPct") } : {}),
+        ...(value("targetWaistIn") != null ? { targetWaistIn: value("targetWaistIn") } : {}),
+        ...(value("targetVisceralFatEstimate") != null ? { targetVisceralFatEstimate: value("targetVisceralFatEstimate") } : {}),
+      };
+    }
+  } catch {
+    // If canonical storage cannot be read, fail closed rather than reviving legacy values.
+    return {};
+  }
+
   try {
     const row = await db.app_meta.get(PROFILE_GOALS_META_KEY);
     const parsed = row?.valueJson ? JSON.parse(row.valueJson) : undefined;

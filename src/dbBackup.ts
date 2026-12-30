@@ -7,9 +7,14 @@
 // - restores in explicit order
 // - uses bulkPut for safer idempotent restore
 
-import { db } from "./db";
+import { db, type AppMeta } from "./db";
 import { addAppLog } from "./appLog";
 import { assertTrainingIntentRecords } from './domain/sets/persistedTrainingIntent';
+import {
+  COACHING_CONTEXT_META_KEY,
+  emptyCanonicalGoalConfiguration,
+  normalizeCanonicalGoalConfiguration,
+} from "./profile/coachingContext";
 
 type BackupMeta = {
   app: string;
@@ -187,6 +192,46 @@ export async function restoreDbFromJsonText(jsonText: string) {
   }
 
   validateBackupPayload(payload);
+
+  // A restore of an older backup must not erase a lifecycle tombstone created
+  // after that backup. Preserve only achieved/retired goal markers from the
+  // currently installed canonical record; all other data follows the backup.
+  const currentContextRow = await db.app_meta.get(COACHING_CONTEXT_META_KEY);
+  let currentContext: ReturnType<typeof normalizeCanonicalGoalConfiguration>;
+  try { currentContext = currentContextRow?.valueJson ? normalizeCanonicalGoalConfiguration(JSON.parse(currentContextRow.valueJson)) : undefined; }
+  catch { currentContext = undefined; }
+  if (currentContext) {
+    const tableRows = Array.isArray(payload.tables.app_meta) ? payload.tables.app_meta as AppMeta[] : [];
+    let restoredContext: ReturnType<typeof normalizeCanonicalGoalConfiguration>;
+    const restoredRow = tableRows.find(row => row.key === COACHING_CONTEXT_META_KEY);
+    try { restoredContext = restoredRow?.valueJson ? normalizeCanonicalGoalConfiguration(JSON.parse(restoredRow.valueJson)) : undefined; }
+    catch { restoredContext = undefined; }
+    const merged = restoredContext ?? emptyCanonicalGoalConfiguration();
+    const preserveTerminal = (current: { lifecycle: string; value?: string | number }, restored: { lifecycle: string; value?: string | number }) => {
+      if (current.lifecycle !== "retired" && current.lifecycle !== "achieved") return restored;
+      return { lifecycle: current.lifecycle, ...(current.value === undefined ? {} : { value: current.value }) };
+    };
+    const hasCurrentTerminalLifecycle = [currentContext.primaryObjective, currentContext.bodyCompositionStrategy, ...Object.values(currentContext.individualGoals)].some(goal => goal.lifecycle === "retired" || goal.lifecycle === "achieved");
+    if (hasCurrentTerminalLifecycle) {
+      const configuration = {
+        ...merged,
+        primaryObjective: preserveTerminal(currentContext.primaryObjective, merged.primaryObjective),
+        bodyCompositionStrategy: preserveTerminal(currentContext.bodyCompositionStrategy, merged.bodyCompositionStrategy),
+        individualGoals: {
+          targetWeightLb: preserveTerminal(currentContext.individualGoals.targetWeightLb, merged.individualGoals.targetWeightLb),
+          targetBodyFatPct: preserveTerminal(currentContext.individualGoals.targetBodyFatPct, merged.individualGoals.targetBodyFatPct),
+          targetWaistIn: preserveTerminal(currentContext.individualGoals.targetWaistIn, merged.individualGoals.targetWaistIn),
+          targetVisceralFatEstimate: preserveTerminal(currentContext.individualGoals.targetVisceralFatEstimate, merged.individualGoals.targetVisceralFatEstimate),
+        },
+        updatedAt: Date.now(),
+      };
+      const preserved = { key: COACHING_CONTEXT_META_KEY, valueJson: JSON.stringify(configuration), updatedAt: configuration.updatedAt };
+      const index = tableRows.findIndex(row => row.key === COACHING_CONTEXT_META_KEY);
+      if (index >= 0) tableRows[index] = preserved;
+      else tableRows.push(preserved);
+      payload.tables.app_meta = tableRows;
+    }
+  }
 
   const payloadTableNames = Object.keys(payload.tables);
   const restoreOrder = buildRestoreOrder(payloadTableNames);
