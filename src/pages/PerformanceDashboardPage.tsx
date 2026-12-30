@@ -93,10 +93,8 @@ import {
   type Track,
 } from "../db";
 import {
-  dashboardPhaseToPhase,
   getCurrentPhase,
   phaseToDashboardPhase,
-  setCurrentPhase,
 } from "../config/appConfig";
 
 /* ============================================================================
@@ -109,12 +107,13 @@ type WaistResolution = Extract<ChartTimeRange, "W" | "M">;
 type VolumeResolution = Extract<ChartTimeRange, "W" | "M">;
 type StrengthResolution = Extract<ChartTimeRange, "W" | "M">;
 export type TrendDirection = "improving" | "stable" | "declining" | "watch";
+type ChartViewDirection = TrendDirection | "context-only";
 
 type ChartViewModel = {
   id: "strength" | "bodyWeight" | "waist" | "volume";
   title: string;
   subtitle: string;
-  direction: TrendDirection;
+  direction: ChartViewDirection;
   momentumMessage?: string;
   analysisRows: Array<{
     label: string;
@@ -151,7 +150,7 @@ type InsightViewModel = {
 type DashboardViewModel = {
   activePhase: DashboardPhase;
   flagshipTitle: string;
-  flagshipScore: number;
+  flagshipScore: number | null;
   flagshipBadge: string;
   heroSummary: string;
   flagshipBody: string;
@@ -338,257 +337,48 @@ function analyzeMetricTrend(points: ChartDatum[]): MetricTrendSummary {
   };
 }
 
-function getWeightTrendDirection(
-  phase: DashboardPhase,
-  trend: MetricTrendSummary
-): TrendDirection {
-  if (trend.points < 2) return "stable";
-
-  if (phase === "CUT") {
-    if (trend.changeAbs <= -0.75) return "improving";
-    if (trend.changeAbs <= 0.75) return "stable";
-    return "watch";
-  }
-
-  if (phase === "MAINTAIN") {
-    if (Math.abs(trend.changeAbs) <= 0.75) return "improving";
-    if (Math.abs(trend.changeAbs) <= 1.5) return "stable";
-    return "watch";
-  }
-
-  if (trend.changeAbs >= 0.5 && trend.changeAbs <= 3) return "improving";
-  if (trend.changeAbs >= 0 && trend.changeAbs <= 4) return "stable";
-  return "watch";
-}
-
-function getWaistTrendDirection(
-  phase: DashboardPhase,
-  trend: MetricTrendSummary
-): TrendDirection {
-  if (trend.points < 2) return "stable";
-
-  if (phase === "CUT") {
-    if (trend.changeAbs <= -0.2) return "improving";
-    if (trend.changeAbs <= 0.2) return "stable";
-    return "declining";
-  }
-
-  if (phase === "MAINTAIN") {
-    if (Math.abs(trend.changeAbs) <= 0.2) return "improving";
-    if (Math.abs(trend.changeAbs) <= 0.4) return "stable";
-    return "watch";
-  }
-
-  if (trend.changeAbs <= 0.2) return "improving";
-  if (trend.changeAbs <= 0.5) return "stable";
-  return "declining";
-}
-
 function buildPrimaryCoachingSignal(args: {
-  phase: DashboardPhase;
   strengthSignal: StrengthSignalResult;
   bodySnapshot: DashboardBodySnapshot;
-  weightTrend: MetricTrendSummary;
-  waistTrend: MetricTrendSummary;
   sharedCutQuality?: PhaseQualityResult | null;
 }) {
-  const { phase, strengthSignal, bodySnapshot, weightTrend, waistTrend, sharedCutQuality } = args;
+  const { strengthSignal, bodySnapshot, sharedCutQuality } = args;
+  const strengthEfficiency = bodySnapshot.weightValue && bodySnapshot.weightValue > 0
+    ? round2((strengthSignal.score / bodySnapshot.weightValue) * 100)
+    : undefined;
+  const strengthEfficiencyLabel = strengthEfficiency != null ? `${strengthEfficiency.toFixed(2)}` : "â€”";
 
-  if (sharedCutQuality) {
-    const status = sharedCutQuality.finalStatus;
-    const score = status === "High-Quality Cut" ? 85
-      : status === "Acceptable Cut" ? 72
-        : status === "Aggressive Cut / Muscle-Risk Cut" ? 45
-          : 58;
-
-    const strengthEfficiency =
-      bodySnapshot.weightValue && bodySnapshot.weightValue > 0
-        ? round2((strengthSignal.score / bodySnapshot.weightValue) * 100)
-        : undefined;
-
+  if (!sharedCutQuality || sharedCutQuality.finalStatus === "Insufficient Context") {
+    const unresolvedReason = sharedCutQuality?.quadrantNote ?? "Canonical body-composition strategy or current measurement evidence is unavailable.";
     return {
       title: "Body Composition Quality",
-      score,
-      badge: status,
-      summary: "Quality is using the canonical body-composition strategy and shared phase-quality evidence.",
-      body: `${sharedCutQuality.finalStatus}. ${sharedCutQuality.quadrantNote} Confidence is ${sharedCutQuality.confidence.toLowerCase()}.`,
-      confidence: sharedCutQuality.confidence,
-      bullets: sharedCutQuality.drivers.slice(0, 3),
-      strengthEfficiencyLabel:
-        strengthEfficiency != null ? `${strengthEfficiency.toFixed(2)}` : "—",
+      score: null,
+      badge: "Insufficient Context",
+      summary: "No body-composition classification is available without applicable canonical strategy and current evidence.",
+      body: unresolvedReason,
+      confidence: "Low",
+      bullets: [unresolvedReason],
+      strengthEfficiencyLabel,
     };
   }
 
-  const strengthComponent = clamp((strengthSignal.score / 10) * 45, 0, 45);
-
-  let weightComponent = 12;
-  let waistComponent = 18;
-
-  if (phase === "CUT") {
-    weightComponent =
-      weightTrend.points < 2
-        ? 12
-        : weightTrend.changeAbs <= -1.5
-          ? 20
-          : weightTrend.changeAbs <= -0.5
-            ? 18
-            : weightTrend.changeAbs <= 0
-              ? 14
-              : weightTrend.changeAbs <= 1
-                ? 8
-                : 4;
-
-    waistComponent =
-      waistTrend.points < 2
-        ? 18
-        : waistTrend.changeAbs <= -0.3
-          ? 35
-          : waistTrend.changeAbs <= -0.1
-            ? 30
-            : waistTrend.changeAbs <= 0.15
-              ? 22
-              : 10;
-  } else if (phase === "MAINTAIN") {
-    weightComponent =
-      weightTrend.points < 2
-        ? 12
-        : Math.abs(weightTrend.changeAbs) <= 0.75
-          ? 20
-          : Math.abs(weightTrend.changeAbs) <= 1.5
-            ? 16
-            : Math.abs(weightTrend.changeAbs) <= 3
-              ? 12
-              : 8;
-
-    waistComponent =
-      waistTrend.points < 2
-        ? 18
-        : Math.abs(waistTrend.changeAbs) <= 0.2
-          ? 35
-          : Math.abs(waistTrend.changeAbs) <= 0.4
-            ? 24
-            : 12;
-  } else {
-    weightComponent =
-      weightTrend.points < 2
-        ? 12
-        : weightTrend.changeAbs >= 0.5 && weightTrend.changeAbs <= 3
-          ? 20
-          : weightTrend.changeAbs >= 0 && weightTrend.changeAbs <= 4
-            ? 15
-            : 8;
-
-    waistComponent =
-      waistTrend.points < 2
-        ? 18
-        : waistTrend.changeAbs <= 0.2
-          ? 35
-          : waistTrend.changeAbs <= 0.5
-            ? 24
-            : 12;
-  }
-
-  const rawScore = strengthComponent + weightComponent + waistComponent;
-  const score = round2(clamp(rawScore, 0, 100));
-
-    const confidence = dataReadinessConfidenceFromFlags({
-      hasWeight: weightTrend.points >= 2,
-      hasWaist: waistTrend.points >= 2,
-      hasStrength: strengthSignal.exerciseSignals.length >= 3,
-    });
-
-  const badge =
-    score >= 80 ? "Strong" : score >= 65 ? "Good" : score >= 50 ? "Mixed" : "Watch";
-
-  const title =
-    phase === "CUT"
-      ? "Cut Quality"
-      : phase === "MAINTAIN"
-        ? "Stability"
-        : "Growth Quality";
-
-  const summary =
-    phase === "CUT"
-      ? "CUT mode evaluates whether fat loss is occurring while strength is preserved and waist stays controlled."
-      : phase === "MAINTAIN"
-        ? "MAINTAIN mode evaluates whether performance and body composition are staying stable."
-        : "BULK mode evaluates whether strength and body weight are rising without waist drifting too fast.";
-
-  const weightText =
-    weightTrend.points >= 2
-      ? `${weightTrend.changeAbs > 0 ? "+" : ""}${formatOneDecimal(weightTrend.changeAbs)} lb`
-      : "trend history is still building";
-
-  const waistText =
-    waistTrend.points >= 2
-      ? `${waistTrend.changeAbs > 0 ? "+" : ""}${formatOneDecimal(waistTrend.changeAbs)} in`
-      : "trend history is still building";
-
-  const body = `Strength Signal is ${strengthSignal.trend}. Body weight is ${weightText} over time, and waist ${
-    waistTrend.points >= 2 ? `is ${waistText}` : waistText
-  }. Confidence is ${confidence.toLowerCase()}.`;
-
-  const strengthBullet =
-    strengthSignal.structuredContext ? `Aggregate Strength Signal ${strengthSignal.trend}; comparable capability requires direct exercise evidence` : strengthSignal.trend === "improving"
-      ? "Strength improving"
-      : strengthSignal.trend === "stable"
-        ? "Strength stable"
-        : strengthSignal.trend === "declining"
-          ? "Strength declining"
-          : "Strength needs watching";
-
-  const weightBullet =
-    weightTrend.points < 2
-      ? "Body-weight trend history is still building"
-      : phase === "CUT"
-        ? weightTrend.changeAbs <= -0.5
-          ? "Weight gradually decreasing"
-          : weightTrend.changeAbs <= 0.5
-            ? "Weight broadly stable"
-            : "Weight rising during cut"
-        : phase === "MAINTAIN"
-          ? Math.abs(weightTrend.changeAbs) <= 1
-            ? "Body weight staying controlled"
-            : "Body weight drifting"
-          : weightTrend.changeAbs >= 0.5
-            ? "Body weight increasing"
-            : "Body weight not yet rising";
-
-  const waistBullet =
-    waistTrend.points < 2
-      ? "Waist trend history is still building"
-      : phase === "CUT"
-        ? waistTrend.changeAbs <= -0.1
-          ? "Waist trending down"
-          : waistTrend.changeAbs <= 0.15
-            ? "Waist broadly stable"
-            : "Waist rising"
-        : phase === "MAINTAIN"
-          ? Math.abs(waistTrend.changeAbs) <= 0.2
-            ? "Waist staying controlled"
-            : "Waist drifting"
-          : waistTrend.changeAbs <= 0.2
-            ? "Waist staying controlled"
-            : "Waist rising during bulk";
-
-  const strengthEfficiency =
-    bodySnapshot.weightValue && bodySnapshot.weightValue > 0
-      ? round2((strengthSignal.score / bodySnapshot.weightValue) * 100)
-      : undefined;
+  const status = sharedCutQuality.finalStatus;
+  const score = status === "High-Quality Cut" ? 85
+    : status === "Acceptable Cut" ? 72
+      : status === "Aggressive Cut / Muscle-Risk Cut" ? 45
+        : 58;
 
   return {
-    title,
+    title: "Body Composition Quality",
     score,
-    badge,
-    summary,
-    body,
-    confidence,
-    bullets: [strengthBullet, waistBullet, weightBullet],
-    strengthEfficiencyLabel:
-      strengthEfficiency != null ? `${strengthEfficiency.toFixed(2)}` : "—",
+    badge: status,
+    summary: "Quality is using the canonical body-composition strategy and shared phase-quality evidence.",
+    body: `${status}. ${sharedCutQuality.quadrantNote} Confidence is ${sharedCutQuality.confidence.toLowerCase()}.`,
+    confidence: sharedCutQuality.confidence,
+    bullets: sharedCutQuality.drivers.slice(0, 3),
+    strengthEfficiencyLabel,
   };
 }
-
 function buildCurrentBodySnapshot(bodyMetrics: BodyMetricEntry[]): DashboardBodySnapshot {
   const sorted = bodyMetrics
     .slice()
@@ -1002,12 +792,7 @@ function buildStrengthSignalFromShared(
     includedExercises: patternContributors[signal.movement],
   }));
 
-  const summary =
-    phase === "CUT"
-      ? "Strength Signal is following the shared normalized strength trend while cutting."
-      : phase === "MAINTAIN"
-        ? "Strength Signal is using the shared normalized trend to track performance stability."
-        : "Strength Signal is using the shared normalized trend to track productive growth quality.";
+  const summary = "Strength Signal is following the shared normalized strength trend. Aggregate direction does not establish comparable capability change.";
 
   return {
     ...(source?.sets.some(set => set.trainingIntent !== undefined) || source?.sessionItems.some(item => item.trainingIntent !== undefined) ? { structuredContext: true } : {}),
@@ -1045,11 +830,8 @@ function buildDashboardViewModel(
   const volumeTrend = analyzeMetricTrend(volumeTrendData);
 
   const primarySignal = buildPrimaryCoachingSignal({
-    phase,
     strengthSignal,
     bodySnapshot,
-    weightTrend,
-    waistTrend,
     sharedCutQuality,
   });
 
@@ -1115,73 +897,48 @@ function buildDashboardViewModel(
         id: "bodyWeight",
         title: "Body Weight",
         subtitle: "Recent trend over time",
-        direction: getWeightTrendDirection(phase, weightTrend),
+        direction: "context-only",
         momentumMessage: buildTimelineInsight(weightTrend, 0.4, 1),
         analysisRows: [
           { label: "Current Weight", value: bodySnapshot.weightLabel },
           { label: "As Of", value: bodySnapshot.asOfLabel },
           {
-            label: "Goal Fit",
-            value:
-              phase === "BULK"
-                ? "Gain / controlled"
-                : phase === "MAINTAIN"
-                  ? "Stable"
-                  : "Loss / favorable",
+            label: "Observed Change",
+            value: weightTrend.points < 2 ? "Insufficient trend evidence" : `${weightTrend.changeAbs > 0 ? "+" : ""}${weightTrend.changeAbs.toFixed(1)} lb`,
           },
         ],
-        interpretation:
-          phase === "CUT"
-            ? "Body weight should trend down gradually during a cut, but must be interpreted alongside waist and strength."
-            : phase === "MAINTAIN"
-              ? "Stable body weight fits maintain mode best."
-              : "In bulk mode, body weight can rise, but rate of gain should stay controlled.",
+        interpretation: "Direction is descriptive; coaching interpretation follows the configured body-composition strategy and shared Phase Quality assessment.",
       },
 
       waist: {
         id: "waist",
         title: "Waist Trend",
         subtitle: "Recent trend over time",
-        direction: getWaistTrendDirection(phase, waistTrend),
+        direction: "context-only",
         momentumMessage: buildTimelineInsight(waistTrend, 0.1, 0.3),
         analysisRows: [
           { label: "Current Waist", value: bodySnapshot.waistLabel },
           { label: "As Of", value: bodySnapshot.asOfLabel },
           {
-            label: "Goal Fit",
-            value:
-              phase === "BULK"
-                ? "Keep controlled"
-                : phase === "MAINTAIN"
-                  ? "Hold steady"
-                  : "Decline favored",
+            label: "Observed Change",
+            value: waistTrend.points < 2 ? "Insufficient trend evidence" : `${waistTrend.changeAbs > 0 ? "+" : ""}${waistTrend.changeAbs.toFixed(1)} in`,
           },
         ],
-        interpretation:
-          phase === "CUT"
-            ? "Waist trend is one of the best confirmation layers for favorable fat loss."
-            : phase === "MAINTAIN"
-              ? "Stable waist supports maintain mode."
-              : "During a bulk, waist can rise slightly, but should stay controlled.",
+        interpretation: "Direction is descriptive; this trend is not a standalone goal or assessment.",
       },
 
       volume: {
         id: "volume",
         title: "Training Load",
         subtitle: "Recent training load over time",
-        direction: phase === "BULK" ? "improving" : "stable",
+        direction: "context-only",
         momentumMessage: buildTimelineInsight(volumeTrend, 1500, 5000),
         analysisRows: [
           { label: "Source", value: "Completed working sets" },
           { label: "Unit", value: "Weight × reps" },
-          { label: "Spike Risk", value: phase === "BULK" ? "Moderate" : "Low" },
+          { label: "Spike Risk", value: "Not classified here" },
         ],
-        interpretation:
-          phase === "CUT"
-            ? "Training load should stay high enough to preserve performance without causing recovery debt."
-            : phase === "MAINTAIN"
-              ? "Controlled, repeatable volume supports stable performance."
-              : "Volume can climb during a bulk, but large spikes still need watching.",
+        interpretation: "Training load is descriptive evidence; assess it alongside the shared coaching context and recovery evidence.",
       },
     },
     insights: [
@@ -1192,17 +949,12 @@ function buildDashboardViewModel(
         confidence: primarySignal.confidence,
         body: primarySignal.body,
         evidence: primarySignal.bullets,
-        action:
-          phase === "CUT"
-            ? "Stay focused on fat loss quality while protecting strength."
-            : phase === "MAINTAIN"
-              ? "Keep performance stable while holding body composition steady."
-              : "Push growth while keeping waist drift controlled.",
+        action: "Use the shared body-composition assessment and its configured strategy; independent strength evidence remains visible.",
       },
       {
         id: "insight-load",
         title: "Training Load",
-        status: phase === "BULK" ? "Build" : "Controlled",
+        status: "Context only",
         confidence: "Moderate",
         body: "Weekly load is a context layer for how hard the block is pushing.",
         evidence: ["Volume trend", "No sharp spikes"],
@@ -1308,11 +1060,6 @@ export default function PerformanceDashboardPage() {
   }, []);
 
   useEffect(() => {
-    if (!phaseLoaded) return;
-    void setCurrentPhase(dashboardPhaseToPhase(activePhase));
-  }, [activePhase, phaseLoaded]);
-
-  useEffect(() => {
     let cancelled = false;
 
     async function load() {
@@ -1344,8 +1091,6 @@ export default function PerformanceDashboardPage() {
       if (!phaseLoaded) return;
 
       try {
-        await setCurrentPhase(dashboardPhaseToPhase(activePhase));
-
         let evidence: StrengthSignalCalculationEvidence | undefined;
         const [result, trend, strengthV2Result] = await Promise.all([
           computeStrengthIndex(28, { onEvidence: value => { evidence = value; } }),

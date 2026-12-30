@@ -134,13 +134,16 @@ no Production or physical-device state was independently verified in this update
 
 - **Intent:** Owner request. **Priority:** P2. **Status:** Partial; V2 signal, anchor
   resolution, confidence fields, and comparable-strength context exist, but complete
-  consumer parity and the intended confidence policy need reconciliation.
+  consumer parity and the intended confidence policy need reconciliation. Slice 1C
+  reuses Slice 1B numerical invariance evidence; two Gym reference-display failures
+  remain confirmed baseline failures, not Slice 1C regressions.
 - **Objective:** Make strength trend and confidence understandable and consistent
   across Strength, Performance, MPS, progression, Coach Export, and related consumers.
 - **Audit finding:** Profile `primaryGoal` is stored and displayed in Profile but has
-  no downstream analytics consumer in current source. Audit goal-objective wiring and
-  phase-independent fat-loss assumptions separately; preserve the existing Strength
-  Signal calculations.
+  no downstream analytics consumer in current source. Slice 1C carries canonical
+  context/lifecycle into Coach Export and Gym Coach Handoff and removes legacy body-
+  direction classifications from Performance and Body Composition presentation;
+  preserve the existing Strength Signal calculations.
 - **Dependencies:** Canonical training eligibility/cohort rules and a documented
   boundary between aggregate signal and like-for-like exercise comparisons.
 - **Acceptance criteria:** Inventory every consumer and its source; define confidence
@@ -163,13 +166,15 @@ no Production or physical-device state was independently verified in this update
 
 - **Intent:** Owner request. **Priority:** P1. **Status:** Partial implementation;
   Slice 1B routes Coach Export Phase Quality through canonical body-composition
-  strategy and adds explicit insufficient-context handling. Cross-consumer and
-  physical acceptance remain pending.
+  strategy and adds explicit insufficient-context handling. Slice 1C routes MPS
+  legacy bad-cut presentation through canonical preservation results without changing
+  MPS calculations. Cross-consumer, Preview, and physical acceptance remain pending.
 - **Objective:** Confirm Phase Quality and Coach Intelligence are phase-aware,
   evidence-grounded, consistent, and clearly separated from strength and
   body-composition measurements. Audit missing-lean evidence semantics and remove
   unconditional fat-loss interpretations where the configured phase/objective does
-  not support them.
+  not support them. Slice 1C records affected consumer parity and remaining exceptions
+  in the linked acceptance document.
 - **Dependencies:** Current phase-quality model and canonical inputs; IF-B005 for any
   shared strength-confidence interpretation.
 - **Acceptance criteria:** Inventory every displayed and exported phase-quality and
@@ -802,8 +807,10 @@ no Production or physical-device state was independently verified in this update
 - **Intent:** Owner request. **Priority:** P1. **Status:** Partial implementation;
   Slice 1A adds versioned canonical configuration, explicit goal lifecycle, independent
   context resolution, and Profile editing. Slice 1B migrates Coach Export analytical
-  engines to the shared context; regression, cross-consumer and physical acceptance
-  remain outstanding. No release or production acceptance is claimed.
+  engines; Slice 1C extends context/lifecycle presentation into Coach Export and Gym
+  Coach Handoff and removes identified legacy consumer interpretations. Integrated QA,
+  Preview and physical acceptance remain outstanding. No release or production
+  acceptance is claimed.
 - **Objective:** Resolve goals and coaching context without reviving retired targets
   or treating one body-composition strategy as the user's universal training objective.
 - **Linked IDs:** IF-B005, IF-B006, IF-B030, IF-B032.

@@ -24,6 +24,22 @@ async function openWaveOne(page: Page) {
       valueJson: JSON.stringify({ targetWeightLb: 167, targetWaistIn: 34, targetBodyFatPct: 15 }),
       updatedAt: now,
     });
+    await db.app_meta.put({
+      key: "profile.coachingContext.v1",
+      valueJson: JSON.stringify({
+        version: 1,
+        primaryObjective: { lifecycle: "unconfigured" },
+        bodyCompositionStrategy: { lifecycle: "unconfigured" },
+        individualGoals: {
+          targetWeightLb: { lifecycle: "retired", value: 167 },
+          targetBodyFatPct: { lifecycle: "retired", value: 15 },
+          targetWaistIn: { lifecycle: "retired", value: 34 },
+          targetVisceralFatEstimate: { lifecycle: "unconfigured" },
+        },
+        updatedAt: now,
+      }),
+      updatedAt: now,
+    });
   });
   await page.goto(new URL("/body-composition", BASE_URL).toString(), { waitUntil: "domcontentloaded" });
 }
@@ -56,38 +72,38 @@ test("modern Body Composition charts share the green series, marker, and area tr
   }
 });
 
-test("Weight uses the modern family with pound-specific goal and detail wording", async ({ page }) => {
+test("retired weight target stays out of chart goal lines and details", async ({ page }) => {
   const id = "Weight Trend";
   const card = await selectMiddlePoint(page, id);
   await expect(card.getByTestId(`${id}:svg`)).toHaveAttribute("data-curve-mode", "smooth");
   await expect(card.getByTestId(`${id}:svg`)).toHaveAttribute("data-area-fill", "true");
   await expect(card.getByTestId(`${id}:area-fill`)).toBeVisible();
-  await expect(card.getByTestId(`${id}:reference-line`)).toContainText("Goal 167 lb");
+  await expect(card.getByTestId(`${id}:reference-line`)).toHaveCount(0);
   await expect(card.getByTestId(`${id}:selected-detail-value`)).toContainText("lb");
   await expect(card.getByTestId(`${id}:selected-detail-delta`)).toHaveText(/(Up|Down) \d+(?:\.\d)? lb from |No change from /);
-  await expect(card.getByTestId(`${id}:selected-detail-goal`)).toHaveText(/\d+(?:\.\d)? lb (above|below) 167 lb goal|At 167 lb goal/);
+  await expect(card.getByTestId(`${id}:selected-detail-goal`)).toHaveCount(0);
   await expect(card.getByTestId(`${id}:peer-reference`)).toHaveCount(0);
 });
 
-test("Waist uses the modern family with factual inch-specific goal wording", async ({ page }) => {
+test("retired waist target stays out of chart goal lines", async ({ page }) => {
   const id = "Waist Trend";
   const card = await selectMiddlePoint(page, id);
   await expect(card.getByTestId(`${id}:svg`)).toHaveAttribute("data-curve-mode", "smooth");
   await expect(card.getByTestId(`${id}:svg`)).toHaveAttribute("data-area-fill", "true");
-  await expect(card.getByTestId(`${id}:reference-line`)).toContainText("Goal 34 in");
+  await expect(card.getByTestId(`${id}:reference-line`)).toHaveCount(0);
   await expect(card.getByTestId(`${id}:selected-detail-value`)).toContainText("in");
   await expect(card.getByTestId(`${id}:selected-detail-delta`)).toHaveText(/(Up|Down) \d+(?:\.\d)? in from |No change from /);
-  await expect(card.getByTestId(`${id}:selected-detail-goal`)).toHaveText(/\d+(?:\.\d)? in (above|below) 34 in goal|At 34 in goal/);
+  await expect(card.getByTestId(`${id}:selected-detail-goal`)).toHaveCount(0);
   await expect(card.getByTestId(`${id}:peer-reference`)).toContainText("Peer-group reference · Waist");
   await expect(card.getByTestId(`${id}:peer-reference-content`)).toContainText("Current waist:");
 });
 
-test("raw Body Fat uses percentage-point wording and the shared BF peer profile", async ({ page }) => {
+test("retired body-fat target stays out of chart goal lines while peer evidence remains", async ({ page }) => {
   const id = "Body Fat % Trend";
   const card = await selectMiddlePoint(page, id);
   await expect(card.getByTestId(`${id}:svg`)).toHaveAttribute("data-curve-mode", "smooth");
   await expect(card.getByTestId(`${id}:svg`)).toHaveAttribute("data-area-fill", "true");
-  await expect(card.getByTestId(`${id}:reference-line`)).toContainText("Goal 15%");
+  await expect(card.getByTestId(`${id}:reference-line`)).toHaveCount(0);
   await expect(card.getByTestId(`${id}:selected-detail-delta`)).toHaveText(/(Up|Down) \d+(?:\.\d)? points from |No change from /);
   await expect(card.getByTestId(`${id}:selected-detail-delta`)).not.toContainText("%");
   const peer = card.getByTestId(`${id}:peer-reference`);

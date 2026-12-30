@@ -1482,6 +1482,7 @@ export function buildCoachReport({
     trajectory: fmtStatus(coachState.goals.trajectoryStatus),
     read: fmtGoalRead(coachState),
     targets,
+    lifecycleStates: metrics.goalProgress?.goalStates ?? [],
   };
 
   const learnings: CoachReportLearnings = {
@@ -1514,6 +1515,7 @@ export function buildCoachReport({
 
   return {
     generatedAt: generatedAt != null ? new Date(generatedAt as number).toLocaleString() : undefined,
+    coachingContext: metrics.coachingContext,
     snapshot: {
       status: fmtStatus(coachState.snapshot.overallStatus),
       confidence: fmtConfidence(coachState.snapshot.confidence),

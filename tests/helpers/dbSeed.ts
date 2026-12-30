@@ -12,6 +12,10 @@ export async function resetDexieDb(page: Page) {
   });
 
   await page.goto("/", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => {
+    const db = (window as any).__db;
+    return !!db && (typeof db.isOpen !== "function" || db.isOpen());
+  }, null, { timeout: 15000 });
 }
 
 export async function seedTemplateSession(

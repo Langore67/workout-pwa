@@ -5,7 +5,7 @@ import VisxTrendChartCard from "../charts/VisxTrendChartCard";
 import type { ChartDatum, ChartSeriesConfig, YAxisSide } from "../charts/chartTypes";
 import type { informationRegistry } from "../../config/information/informationRegistry";
 
-type TrendDirection = "improving" | "stable" | "declining" | "watch";
+type TrendDirection = "improving" | "stable" | "declining" | "watch" | "context-only";
 
 type AnalysisRow = {
   label: string;
@@ -49,7 +49,9 @@ function capitalize(value: string) {
 
 function TrendBadge({ direction }: { direction: TrendDirection }) {
   const label =
-    direction === "improving"
+    direction === "context-only"
+      ? "• context only"
+      : direction === "improving"
       ? "↗ improving"
       : direction === "declining"
         ? "↘ declining"

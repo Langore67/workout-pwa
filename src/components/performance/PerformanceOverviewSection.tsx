@@ -18,7 +18,7 @@ type PerformanceOverviewSectionProps = {
   heroSummary: string;
   heroStats: HeroStat[];
   flagshipTitle: string;
-  flagshipScore: number;
+  flagshipScore: number | null;
   flagshipBadge: string;
   flagshipBody: string;
   firstInsight?: InsightViewModel;
@@ -105,12 +105,15 @@ export default function PerformanceOverviewSection({
         <hr />
 
         <div className="row" style={{ alignItems: "center", gap: 8 }}>
-          <label>Current Phase</label>
+          <label>Legacy display phase</label>
           <InfoStubButton pageKey="performance" infoKey="currentPhase" />
         </div>
 
         <div style={{ marginTop: 8 }}>
           <PhaseControl activePhase={activePhase} onChange={setActivePhase} />
+        </div>
+        <div className="muted" style={{ marginTop: 6, fontSize: 12 }}>
+          This legacy display preference does not set the canonical body-composition strategy or alter shared analytical interpretation.
         </div>
 
         <div className="card" style={{ marginTop: 10 }}>
@@ -207,10 +210,10 @@ export default function PerformanceOverviewSection({
             }}
           >
             <div>
-              <div className="dashboard-flagship-score">{Math.round(flagshipScore)}</div>
-              <div className="muted" style={{ fontSize: 13, marginTop: 4 }}>
+              <div className="dashboard-flagship-score">{flagshipScore == null ? "—" : Math.round(flagshipScore)}</div>
+              {flagshipScore != null && <div className="muted" style={{ fontSize: 13, marginTop: 4 }}>
                 out of 100
-              </div>
+              </div>}
             </div>
           </div>
 
@@ -226,7 +229,7 @@ export default function PerformanceOverviewSection({
             >
               <div
                 style={{
-                  width: `${flagshipScore}%`,
+                  width: `${flagshipScore ?? 0}%`,
                   height: "100%",
                   background: "var(--accent)",
                   borderRadius: 999,

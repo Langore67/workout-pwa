@@ -806,9 +806,9 @@ export default function ProgressPage() {
         />
 
         <ProgressTile
-          eyebrow="Cut Quality"
+          eyebrow="Preservation Evidence"
           title="Muscle Preservation"
-          subtitle="Strength signal during fat loss, using MPS and body trends."
+          subtitle="Review comparable strength and body evidence interpreted using the configured strategy."
           onClick={() => nav("/mps")}
         />
       </div>

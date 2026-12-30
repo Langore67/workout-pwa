@@ -10,6 +10,7 @@ import type {
   CoachExportOverallStatus,
   CoachProgrammingContext,
 } from "../coachExport/types";
+import type { ResolvedAnalyticalCoachingContext } from "../../profile/coachingContext";
 
 export type CoachReportLine = {
   label: string;
@@ -102,6 +103,7 @@ export type CoachReportGoals = {
   trajectory?: string;
   read?: string;
   targets: CoachReportLine[];
+  lifecycleStates?: NonNullable<import("../coachExport/goalEngine").GoalProgress["goalStates"]>;
 };
 
 export type CoachReportLearnings = {
@@ -151,6 +153,7 @@ export type CoachActionSummary = {
 
 export type CoachReport = {
   generatedAt?: string;
+  coachingContext?: ResolvedAnalyticalCoachingContext;
   snapshot: CoachReportSnapshot;
   body?: CoachReportBody;
   waistToHeight?: CoachReportSection;

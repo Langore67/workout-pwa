@@ -56,7 +56,7 @@ import {
   type BodyMetricRow,
 } from "../body/bodySignalModel";
 import { computeSignalConfidence } from "../body/signalConfidence";
-import { structuredPreservationPresentation } from '../domain/coaching/structuredStrengthPresentation';
+import { applyCanonicalPreservationPresentation } from '../domain/coaching/structuredStrengthPresentation';
 
 
 
@@ -75,6 +75,7 @@ type BodySnapshot = BodyMetricRow & {
 
 type MpsModel = {
   structuredStrengthContext?: boolean;
+  canonicalPreservationContext?: boolean;
   state: MpsState;
   title: string;
   note: string;
@@ -950,14 +951,11 @@ export default function MpsPage() {
 	          waistTargetCount,
         });
 
-        // Historical display remains unchanged. New intent-bearing observations
-        // use the accepted direct-comparison and body-risk assessments.
-        const [intentSets, intentItems] = await Promise.all([db.sets.toArray(), db.sessionItems.toArray()]);
-        if (intentSets.some(row => row.trainingIntent !== undefined) || intentItems.some(row => row.trainingIntent !== undefined)) {
-          const { buildCoachExportMetrics } = await import('../lib/coachExport/buildCoachExportMetrics');
-          Object.assign(nextModel, structuredPreservationPresentation(await buildCoachExportMetrics()));
-        }
-        if (!cancelled) setModel(nextModel);
+        // Keep established MPS measurements, while routing status through the
+        // shared canonical evidence for every record population.
+        const { buildCoachExportMetrics } = await import('../lib/coachExport/buildCoachExportMetrics');
+        const canonicalMetrics = await buildCoachExportMetrics();
+        if (!cancelled) setModel(applyCanonicalPreservationPresentation(nextModel, canonicalMetrics));
       } catch {
         if (!cancelled) {
           setModel({
@@ -994,7 +992,7 @@ export default function MpsPage() {
     }
 
     paragraphs.push(
-      "On MPS, the current normalized value is compared to a 14-day anchor for the short-term coaching signal, while the 90-day best acts as a reserve check. Waist is the main short-term body confirmation signal, and lean mass, body fat, and waist-to-height ratio remain supporting context."
+      "On MPS, the current normalized value is compared to a 14-day anchor for the short-term signal, while the 90-day best acts as a reserve check. Body measurements remain supporting evidence and are interpreted only when applicable to the configured strategy."
     );
 
     return paragraphs;
@@ -1005,7 +1003,7 @@ export default function MpsPage() {
     
   <ProgressPageHeader
 	breadcrumb="← Progress / Muscle Preservation"
-	description="Strength signal during fat loss, using MPS and body trends."
+	description="Comparable-strength and body evidence interpreted using your configured strategy."
 	onBreadcrumbClick={() => {
 	  window.location.href = "/progress";
 	}}
@@ -1064,7 +1062,7 @@ export default function MpsPage() {
               ) : model?.state === "partial" ? (
                 <div style={{ marginTop: 12, display: "flex", flexDirection: "column", gap: 10 }}>
                    <div style={{ fontSize: 14, fontWeight: 700 }}>
-		   Confidence: {model?.structuredStrengthContext ? model.confidenceLabel ?? 'Unavailable' : `${model?.confidenceScore ?? 0}% (${model?.confidenceLabel ?? 'Low'})`}
+		   Confidence: {model?.canonicalPreservationContext ? model.confidenceLabel ?? 'Unavailable' : `${model?.confidenceScore ?? 0}% (${model?.confidenceLabel ?? 'Low'})`}
                   </div>
       
                   <div style={{ fontSize: 16, fontWeight: 800 }}>

@@ -1,6 +1,6 @@
 import type { CoachExportMetrics } from '../../lib/coachExport/types';
 
-/** Presentation of existing canonical assessments for intent-enabled records.
+/** Presentation of existing canonical assessments.
  * No new risk threshold or aggregate-to-capability inference. */
 export function structuredPreservationPresentation(metrics: Pick<CoachExportMetrics, 'leanPreservation' | 'comparableStrengthAssessment'>) {
   const comparable = metrics.comparableStrengthAssessment;
@@ -8,7 +8,7 @@ export function structuredPreservationPresentation(metrics: Pick<CoachExportMetr
   const direct = comparable?.state === 'maintained' || comparable?.state === 'improving';
   const state = lean?.status === 'Poor' ? 'red' : lean?.status === 'Strong' && direct ? 'green' : direct || comparable?.state === 'declining' ? 'yellow' : 'partial';
   return {
-    structuredStrengthContext: true,
+    canonicalPreservationContext: true,
     state: state as 'red' | 'green' | 'yellow' | 'partial',
     title: lean?.status === 'Poor' ? 'At Risk' : lean?.status === 'Strong' && direct ? 'Preserved' : direct || comparable?.state === 'declining' ? 'Monitor' : 'Insufficient Comparable Evidence',
     note: [
@@ -21,5 +21,20 @@ export function structuredPreservationPresentation(metrics: Pick<CoachExportMetr
     badCutNote: undefined,
     confidenceLabel: lean?.confidence,
     confidenceScore: undefined,
+  };
+}
+
+/** Apply shared preservation results without changing MPS measurements or its
+ * legacy warning outside an explicitly active fat-loss strategy. */
+export function applyCanonicalPreservationPresentation<T extends { badCut: boolean; badCutNote?: string }>(
+  model: T,
+  metrics: Pick<CoachExportMetrics, 'coachingContext' | 'leanPreservation' | 'comparableStrengthAssessment'>
+) {
+  const presentation = structuredPreservationPresentation(metrics);
+  return {
+    ...model,
+    ...presentation,
+    badCut: metrics.coachingContext?.bodyCompositionInterpretation === 'fat_loss' && model.badCut,
+    badCutNote: metrics.coachingContext?.bodyCompositionInterpretation === 'fat_loss' ? model.badCutNote : undefined,
   };
 }
