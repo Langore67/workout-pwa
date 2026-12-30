@@ -792,10 +792,10 @@ no Production or physical-device state was independently verified in this update
 
 ### IF-B042 — Goal lifecycle and objective-aware coaching architecture
 
-- **Intent:** Owner request. **Priority:** P1. **Status:** Audit required; `primaryGoal`
-  is stored/displayed but no downstream analytics consumer was found, and current
-  Coach Intelligence includes phase-independent fat-loss assumptions. Semantics and
-  consumer parity are not yet accepted.
+- **Intent:** Owner request. **Priority:** P1. **Status:** Partial implementation;
+  Slice 1A adds versioned canonical configuration, explicit goal lifecycle, independent
+  context resolution, and Profile editing. Slice 1B consumer migration and analytical
+  acceptance remain outstanding; no release or production acceptance is claimed.
 - **Objective:** Resolve goals and coaching context without reviving retired targets
   or treating one body-composition strategy as the user's universal training objective.
 - **Linked IDs:** IF-B005, IF-B006, IF-B030, IF-B032.
@@ -808,7 +808,10 @@ no Production or physical-device state was independently verified in this update
   unconditional fat-loss interpretation; make Dashboard, Coach Export, and Gym Coach
   Handoff consistent; preserve existing Strength Signal calculations and verify
   missing/retired-goal behavior with reviewed fixtures.
-- **Evidence / related work:** `src/pages/ProfilePage.tsx` stores/renders `primaryGoal`;
+- **Evidence / related work:** Slice 1A implementation is in
+  `src/profile/coachingContext.ts`, `src/components/profile/CanonicalCoachingContextCard.tsx`,
+  and `docs/ifb042-slice1a-goal-context.md`. `src/pages/ProfilePage.tsx` retains the
+  legacy `primaryGoal` field while exposing the explicit canonical editor;
   `src/profile/profileGoals.ts` and `src/lib/coachExport/goalEngine.ts` define adjacent
   goal behavior; `src/lib/coachExport/coachIntelligence.ts` contains
   `aggressiveCut`/`classifyFatLoss`; `src/body/phaseQualityModel.ts` consumes phase;

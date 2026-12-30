@@ -78,7 +78,7 @@ test("ProfilePage saves target goals to app_meta", async ({ page }) => {
   await page.goto(new URL("/profile", BASE_URL).toString(), { waitUntil: "domcontentloaded" });
 
   await page.getByRole("button", { name: "Edit" }).click();
-  const bodyTargets = page.locator(".card").filter({ hasText: "BODY TARGETS" });
+  const bodyTargets = page.locator(".card").filter({ hasText: "BODY TARGETS" }).last();
   await bodyTargets.getByRole("textbox").nth(0).fill("182");
   await bodyTargets.getByRole("textbox").nth(1).fill("16");
   await bodyTargets.getByRole("textbox").nth(2).fill("34");
