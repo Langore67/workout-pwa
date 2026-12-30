@@ -40,6 +40,12 @@ export interface CanonicalCoachingContext {
   missingEvidence: string[];
 }
 
+export type BodyCompositionInterpretation = "fat_loss" | "maintenance" | "muscle_acquisition" | "unknown";
+export interface ResolvedAnalyticalCoachingContext extends CanonicalCoachingContext {
+  bodyCompositionInterpretation: BodyCompositionInterpretation;
+  bodyCompositionInterpretationReason?: string;
+}
+
 const emptyGoal = <T extends GoalValue = GoalValue>(): GoalConfiguration<T> => ({ lifecycle: "unconfigured" });
 export function emptyCanonicalGoalConfiguration(): CanonicalGoalConfiguration {
   return {
@@ -162,8 +168,45 @@ export async function resolveCanonicalCoachingContext(asOf = Date.now()): Promis
   if (configuration.primaryObjective.lifecycle === "unconfigured") missingEvidence.push("primary training objective is unconfigured");
   if (activeMesocycleObjective.lifecycle === "unconfigured") missingEvidence.push("no active mesocycle covers the current date");
   if (activeMesocycleObjective.ambiguousCandidates) missingEvidence.push("multiple active mesocycles cover the current date; objective resolution is ambiguous");
-  else if (!activeMesocycleObjective.value) missingEvidence.push("active mesocycle objective is missing");
+  else if (activeMesocycleObjective.lifecycle === "active" && !activeMesocycleObjective.value) missingEvidence.push("active mesocycle objective is missing");
   if (configuration.bodyCompositionStrategy.lifecycle === "unconfigured") missingEvidence.push("body-composition strategy is unconfigured");
   if (source === "invalid") missingEvidence.push("canonical goal configuration is invalid; legacy values were not applied");
   return { configuration, configurationSource: source, legacyEvidence, activeMesocycleObjective, missingEvidence };
+}
+
+/**
+ * Resolve only explicit body-strategy values. Primary and mesocycle objectives
+ * remain independent context and never choose a body-composition strategy.
+ */
+export function resolveBodyCompositionInterpretation(context: CanonicalCoachingContext): {
+  value: BodyCompositionInterpretation;
+  reason?: string;
+} {
+  if (context.configurationSource !== "canonical") {
+    return {
+      value: "unknown",
+      reason: context.configurationSource === "invalid"
+        ? "Canonical coaching context is invalid; body-composition strategy is unresolved."
+        : "Canonical body-composition strategy is not configured.",
+    };
+  }
+  const strategy = context.configuration.bodyCompositionStrategy;
+  if (strategy.lifecycle !== "active" || !strategy.value) {
+    return { value: "unknown", reason: `Body-composition strategy is ${strategy.lifecycle}.` };
+  }
+  const normalized = strategy.value.trim().toLowerCase().replace(/[_-]+/g, " ").replace(/\s+/g, " ");
+  if (["fat loss", "cut", "weight loss"].includes(normalized)) return { value: "fat_loss" };
+  if (["maintenance", "maintain", "weight maintenance"].includes(normalized)) return { value: "maintenance" };
+  if (["muscle acquisition", "muscle gain", "bulk"].includes(normalized)) return { value: "muscle_acquisition" };
+  return { value: "unknown", reason: `Active body-composition strategy “${strategy.value}” has no established analytical interpretation.` };
+}
+
+export async function resolveAnalyticalCoachingContext(asOf = Date.now()): Promise<ResolvedAnalyticalCoachingContext> {
+  const context = await resolveCanonicalCoachingContext(asOf);
+  const interpretation = resolveBodyCompositionInterpretation(context);
+  return {
+    ...context,
+    bodyCompositionInterpretation: interpretation.value,
+    ...(interpretation.reason ? { bodyCompositionInterpretationReason: interpretation.reason } : {}),
+  };
 }

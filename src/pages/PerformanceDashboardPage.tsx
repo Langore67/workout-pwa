@@ -75,12 +75,14 @@ import {
 } from "../strength/v2/computeStrengthSignalV2";
 import {
   buildPhaseQualityInputsFromBodyRows,
-  evaluatePhaseQuality,
+  evaluateObjectiveAwarePhaseQuality,
   type PhaseQualityResult,
 } from "../body/phaseQualityModel";
 import { dataReadinessConfidenceFromFlags } from "../body/dataReadinessConfidence";
 import { computeHydrationConfidenceFromBodyRows } from "../body/hydrationConfidence";
 import { getBodyMetricTimestamp } from "../body/bodyHistory";
+import { resolveAnalyticalCoachingContext, type ResolvedAnalyticalCoachingContext } from "../profile/coachingContext";
+import { pickWeightLb as sharedPickWeightLb, pickWaistIn as sharedPickWaistIn } from "../body/bodySignalModel";
 import {
   db,
   type Exercise,
@@ -392,20 +394,12 @@ function buildPrimaryCoachingSignal(args: {
 }) {
   const { phase, strengthSignal, bodySnapshot, weightTrend, waistTrend, sharedCutQuality } = args;
 
-  if (phase === "CUT" && sharedCutQuality) {
-    const status =
-      sharedCutQuality.finalStatus === "High-Quality Cut"
-        ? "Strong"
-        : sharedCutQuality.finalStatus === "Acceptable Cut"
-          ? "Good"
-          : sharedCutQuality.finalStatus === "Recomp-Style Cut"
-            ? "Mixed"
-            : sharedCutQuality.finalStatus === "Aggressive Cut / Muscle-Risk Cut"
-              ? "Watch"
-              : "Mixed";
-
-    const score =
-      status === "Strong" ? 85 : status === "Good" ? 72 : status === "Watch" ? 45 : 58;
+  if (sharedCutQuality) {
+    const status = sharedCutQuality.finalStatus;
+    const score = status === "High-Quality Cut" ? 85
+      : status === "Acceptable Cut" ? 72
+        : status === "Aggressive Cut / Muscle-Risk Cut" ? 45
+          : 58;
 
     const strengthEfficiency =
       bodySnapshot.weightValue && bodySnapshot.weightValue > 0
@@ -413,10 +407,10 @@ function buildPrimaryCoachingSignal(args: {
         : undefined;
 
     return {
-      title: "Cut Quality",
+      title: "Body Composition Quality",
       score,
       badge: status,
-      summary: "Cut quality is using the shared Body Composition phase-quality logic.",
+      summary: "Quality is using the canonical body-composition strategy and shared phase-quality evidence.",
       body: `${sharedCutQuality.finalStatus}. ${sharedCutQuality.quadrantNote} Confidence is ${sharedCutQuality.confidence.toLowerCase()}.`,
       confidence: sharedCutQuality.confidence,
       bullets: sharedCutQuality.drivers.slice(0, 3),
@@ -1266,6 +1260,7 @@ export default function PerformanceDashboardPage() {
 
   const [activePhase, setActivePhase] = useState<DashboardPhase>("CUT");
   const [phaseLoaded, setPhaseLoaded] = useState(false);
+  const [coachingContext, setCoachingContext] = useState<ResolvedAnalyticalCoachingContext>();
   const [bodyWeightResolution, setBodyWeightResolution] =
     useState<BodyWeightResolution>(DEFAULT_CHART_TIME_RANGE);
   const [waistResolution, setWaistResolution] = useState<WaistResolution>("W");
@@ -1300,6 +1295,16 @@ export default function PerformanceDashboardPage() {
     return () => {
       cancelled = true;
     };
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    void resolveAnalyticalCoachingContext().then((context) => {
+      if (!cancelled) setCoachingContext(context);
+    }).catch(() => {
+      if (!cancelled) setCoachingContext(undefined);
+    });
+    return () => { cancelled = true; };
   }, []);
 
   useEffect(() => {
@@ -1444,7 +1449,6 @@ export default function PerformanceDashboardPage() {
   );
 
   const sharedCutQuality = useMemo(() => {
-    if (activePhase !== "CUT") return null;
     const bodyRows = dbSource?.bodyMetrics ?? [];
     const hydration = computeHydrationConfidenceFromBodyRows(bodyRows as any);
     const inputs = buildPhaseQualityInputsFromBodyRows(
@@ -1452,9 +1456,17 @@ export default function PerformanceDashboardPage() {
       10,
       !!(hydration?.likelyHydrationDistortion || hydration?.hydrationBaselineLow)
     );
-    if ((inputs.sampleCount ?? 0) < 1) return null;
-    return evaluatePhaseQuality("cut", inputs);
-  }, [activePhase, dbSource, sharedStrengthTrend]);
+    const now = Date.now();
+    const cutoff = now - 14 * 24 * 60 * 60 * 1000;
+    const recentRows = bodyRows.filter((row) => {
+      const at = getBodyMetricTimestamp(row as any);
+      return at >= cutoff && at <= now;
+    });
+    return evaluateObjectiveAwarePhaseQuality(coachingContext, inputs, {
+      weightFresh: recentRows.some((row) => sharedPickWeightLb(row as any) != null),
+      waistFresh: recentRows.some((row) => sharedPickWaistIn(row as any) != null),
+    });
+  }, [coachingContext, dbSource]);
 
   const vm = useMemo(
     () =>

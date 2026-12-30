@@ -1,8 +1,9 @@
 import type { BodyConfidence } from "../../body/bodyConfidenceEngine";
 import type { CoachExportHydration, CoachExportMetric, CoachExportStrengthSignal } from "./types";
 import type { ComparableStrengthAssessment } from "../../strength/strengthComparabilityEvidence";
+import type { ResolvedAnalyticalCoachingContext } from "../../profile/coachingContext";
 
-export type LeanPreservationCompositeStatus = "Strong" | "Acceptable" | "Watch" | "Poor";
+export type LeanPreservationCompositeStatus = "Strong" | "Acceptable" | "Watch" | "Poor" | "Insufficient Data";
 export type LeanPreservationCompositeConfidence = "High" | "Moderate" | "Low";
 
 export type LeanPreservationComposite = {
@@ -30,6 +31,8 @@ type BuildLeanPreservationCompositeInput = {
   comparableStrength?: ComparableStrengthAssessment;
   fatigueSignals?: string[];
   recentPerformanceSignals?: string[];
+  coachingContext?: ResolvedAnalyticalCoachingContext;
+  evidenceFreshness?: { leanMass?: boolean; weight?: boolean; waist?: boolean; bodyFatPct?: boolean };
 };
 
 function finite(value: unknown): value is number {
@@ -113,25 +116,29 @@ function recentPerformanceState(
 export function buildLeanPreservationComposite(
   input: BuildLeanPreservationCompositeInput
 ): LeanPreservationComposite | null {
-  const leanLatest = finite(input.leanMass.latest) ? input.leanMass.latest : null;
-  const leanDelta = finite(input.leanMass.delta14d) ? input.leanMass.delta14d : null;
-  if (leanLatest == null && leanDelta == null) return null;
+  const canonicalContextPresent = Boolean(input.coachingContext);
+  const isFresh = (value: boolean | undefined) => canonicalContextPresent ? value === true : value !== false;
+  const leanLatest = !isFresh(input.evidenceFreshness?.leanMass) ? null : finite(input.leanMass.latest) ? input.leanMass.latest : null;
+  const leanDelta = !isFresh(input.evidenceFreshness?.leanMass) ? null : finite(input.leanMass.delta14d) ? input.leanMass.delta14d : null;
+  if (leanLatest == null && leanDelta == null && !input.coachingContext) return null;
 
   const aggregateStrength = strengthState(input.strengthSignal.delta14d);
   const comparableStrength = input.comparableStrength?.state ?? "insufficient_comparable_evidence";
-  const waist = direction(input.waist.delta14d, 0.25);
-  const bodyFat = direction(input.bodyFatPct.delta14d, 0.3);
-  const leanStable = !finite(leanDelta) || leanDelta >= -0.5;
+  const waist = !isFresh(input.evidenceFreshness?.waist) ? "unknown" : direction(input.waist.delta14d, 0.25);
+  const bodyFat = !isFresh(input.evidenceFreshness?.bodyFatPct) ? "unknown" : direction(input.bodyFatPct.delta14d, 0.3);
+  // Missing lean trend is not evidence of stable lean mass.
+  const leanStable = finite(leanDelta) && leanDelta >= -0.5;
   const leanModestlyDown = finite(leanDelta) && leanDelta < -0.5 && leanDelta >= -1.5;
   const leanDown = finite(leanDelta) && leanDelta < -0.5;
   const leanDeclining = finite(leanDelta) && leanDelta < -1.5;
   const strengthImproving = comparableStrength === "improving";
   const strengthStableOrImproving = comparableStrength === "maintained" || comparableStrength === "improving";
   const strengthDeclining = comparableStrength === "declining";
-  const waistImproving = waist === "down";
+  const fatLossApplicable = input.coachingContext?.bodyCompositionInterpretation === "fat_loss";
+  const waistImproving = fatLossApplicable && waist === "down";
   const waistNotImproving = waist === "flat" || waist === "up" || waist === "unknown";
   const bodyFatImproving = bodyFat === "down";
-  const aggressiveCut = aggressiveWeightLoss(input.weight);
+  const aggressiveCut = fatLossApplicable && isFresh(input.evidenceFreshness?.weight) && aggressiveWeightLoss(input.weight);
   const repeatedFatigue = (input.fatigueSignals ?? []).length >= 2;
   const hasPerformanceMetric = ["improving", "maintained", "declining"].includes(comparableStrength);
   const recentPerformance = recentPerformanceState(input.recentPerformanceSignals);
@@ -165,11 +172,11 @@ export function buildLeanPreservationComposite(
     );
   }
 
-  if (waistImproving) positive.push("Waist decreasing");
-  else if (waist === "up") negative.push("Waist not improving");
+  if (fatLossApplicable && waistImproving) positive.push("Waist decreasing");
+  else if (fatLossApplicable && waist === "up") negative.push("Waist increasing during active fat-loss strategy");
 
-  if (bodyFatImproving) positive.push("BF trend improving");
-  else if (bodyFat === "up") negative.push("BF trend worsening");
+  if (fatLossApplicable && bodyFatImproving) positive.push("BF trend improving");
+  else if (fatLossApplicable && bodyFat === "up") negative.push("BF trend worsening during active fat-loss strategy");
 
   if (bodyConfidenceHydration === "high") positive.push("Hydration confidence high");
   else if (hydrationConfidenceLow) negative.push("Hydration confidence low");
@@ -184,13 +191,13 @@ export function buildLeanPreservationComposite(
   let status: LeanPreservationCompositeStatus = "Watch";
   if (leanStable && strengthImproving) {
     status = "Strong";
-  } else if ((leanStable || leanModestlyDown) && strengthStableOrImproving && waistImproving) {
+  } else if ((leanStable || leanModestlyDown) && strengthStableOrImproving && (!fatLossApplicable || waistImproving)) {
     status = "Acceptable";
-  } else if (leanDeclining && strengthDeclining && waistNotImproving && hasPerformanceMetric) {
+  } else if (leanDeclining && strengthDeclining && (!fatLossApplicable || waistNotImproving) && hasPerformanceMetric) {
     status = "Poor";
   } else if (leanDown && (strengthDeclining || aggressiveCut)) {
     status = "Watch";
-  } else if (strengthStableOrImproving && waistImproving) {
+  } else if (fatLossApplicable && strengthStableOrImproving && waistImproving) {
     status = "Acceptable";
   }
 
@@ -214,6 +221,7 @@ export function buildLeanPreservationComposite(
 
   if (
     aggressiveCut &&
+    finite(leanDelta) &&
     strengthStableOrImproving &&
     status === "Watch" &&
     !(hydrationConfidenceLow && leanMassConfidenceLow && leanDown && !recentPerformanceClearlyNegative)
@@ -235,6 +243,11 @@ export function buildLeanPreservationComposite(
   if (strengthImproving && hasPerformanceMetric) confidence = improveConfidence(confidence);
   if (comparableStrength === "mixed_evidence" || comparableStrength === "insufficient_comparable_evidence") confidence = reduceConfidence(confidence);
   if (hydrationConfidenceLow) confidence = reduceConfidence(confidence);
+
+  if (leanLatest == null && leanDelta == null && input.coachingContext) {
+    status = "Insufficient Data";
+    confidence = "Low";
+  }
 
   let coachInterpretation: string | undefined;
   if (hydrationCapsPoor) {

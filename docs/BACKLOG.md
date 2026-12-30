@@ -156,9 +156,10 @@ no Production or physical-device state was independently verified in this update
 
 ### IF-B006 — Phase Quality audit
 
-- **Intent:** Owner request. **Priority:** P1. **Status:** Audit required; a Phase
-  Quality model is present, but no complete owner-approved audit/acceptance ledger was
-  identified.
+- **Intent:** Owner request. **Priority:** P1. **Status:** Partial implementation;
+  Slice 1B routes Coach Export Phase Quality through canonical body-composition
+  strategy and adds explicit insufficient-context handling. Cross-consumer and
+  physical acceptance remain pending.
 - **Objective:** Confirm Phase Quality and Coach Intelligence are phase-aware,
   evidence-grounded, consistent, and clearly separated from strength and
   body-composition measurements. Audit missing-lean evidence semantics and remove
@@ -174,10 +175,11 @@ no Production or physical-device state was independently verified in this update
   owner review before changing analytical semantics.
 - **Evidence / related work:** `src/body/phaseQualityModel.ts`,
   `src/body/signalConfidence.ts`, `src/pages/MpsPage.tsx`,
-  `src/lib/coachExport/coachIntelligence.ts` (`aggressiveCut` and
-  `classifyFatLoss`), and `RoadMapV2.txt` Layer 3. The existing Phase Quality model
-  does use current phase; phase-independent Coach Intelligence assumptions require
-  objective-level acceptance fixtures. Preserve Strength Signal math.
+  `src/lib/coachExport/coachIntelligence.ts`, and
+  `src/lib/coachExport/buildCoachExportMetrics.ts`. Slice 1B preserves the existing
+  cut/maintenance/bulk calculations and selects them from canonical body strategy;
+  sparse/stale-context and cross-consumer acceptance remains pending. Preserve
+  Strength Signal math. See `docs/ifb042-slice1b-objective-aware-analytics.md`.
 
 ### IF-B007 — Personal Record audit, structured awards, Q.2 policy, and activation safeguards
 
@@ -794,8 +796,9 @@ no Production or physical-device state was independently verified in this update
 
 - **Intent:** Owner request. **Priority:** P1. **Status:** Partial implementation;
   Slice 1A adds versioned canonical configuration, explicit goal lifecycle, independent
-  context resolution, and Profile editing. Slice 1B consumer migration and analytical
-  acceptance remain outstanding; no release or production acceptance is claimed.
+  context resolution, and Profile editing. Slice 1B migrates Coach Export analytical
+  engines to the shared context; regression, cross-consumer and physical acceptance
+  remain outstanding. No release or production acceptance is claimed.
 - **Objective:** Resolve goals and coaching context without reviving retired targets
   or treating one body-composition strategy as the user's universal training objective.
 - **Linked IDs:** IF-B005, IF-B006, IF-B030, IF-B032.
@@ -813,9 +816,12 @@ no Production or physical-device state was independently verified in this update
   and `docs/ifb042-slice1a-goal-context.md`. `src/pages/ProfilePage.tsx` retains the
   legacy `primaryGoal` field while exposing the explicit canonical editor;
   `src/profile/profileGoals.ts` and `src/lib/coachExport/goalEngine.ts` define adjacent
-  goal behavior; `src/lib/coachExport/coachIntelligence.ts` contains
-  `aggressiveCut`/`classifyFatLoss`; `src/body/phaseQualityModel.ts` consumes phase;
-  downstream export construction is in `src/lib/coachExport/buildCoachExportMetrics.ts`.
+  goal behavior; `src/lib/coachExport/coachIntelligence.ts` gates body-composition
+  interpretation on the explicit strategy; `src/body/phaseQualityModel.ts` selects
+  its existing calculations from canonical context; downstream resolution and engine
+  integration are in `src/lib/coachExport/buildCoachExportMetrics.ts`. See
+  `docs/ifb042-slice1b-objective-aware-analytics.md` for the matrix and verification
+  evidence.
   Preserve the shared Strength Signal engine in `src/strength/v2/computeStrengthSignalV2.ts`
   and its anchor configuration. These are source findings, not acceptance of a new
   goal policy.
