@@ -1,14 +1,14 @@
 # IronForge Canonical Backlog (Proposed)
 
 **Review state:** Draft for Jeff's review. This is not an approved delivery plan.
-**Evidence baseline:** `origin/main` at `df346cb` (2026-12-30); open PRs #368 and
+**Evidence baseline:** `origin/main` at `5988358` (2026-12-30); open PRs #368 and
 #369 are noted separately. The owner-reported Production M1 draft import is recorded
 under IF-B001; no Production or physical-device state was independently verified in
 this documentation update.
 
 ## Reading this backlog
 
-- IDs `IF-B001` through `IF-B039` are immutable. Do not recycle an ID when scope or
+- IDs `IF-B001` through `IF-B041` are immutable. Do not recycle an ID when scope or
   status changes. Split work under a new linked ID; retain the original as the parent.
 - Priorities are proposed independently of status: P0 critical defect/data-integrity
   risk; P1 high-value near-term work; P2 planned enhancement; P3 future opportunity.
@@ -16,7 +16,7 @@ this documentation update.
 - Status describes evidence, not priority. `Audit required` means implementation or
   acceptance cannot be established from tracked evidence; it is not a claim of
   absence. `Deferred` retains the stated priority.
-- All 39 entries were supplied by the product owner for this inventory. `Owner
+- All 41 entries were supplied by the product owner for this inventory. `Owner
   request` means retain and assess the item, not authorization to implement it.
   Entries explicitly marked `Owner proposal` are exploration/proposal work and need
   a scope decision before feature implementation.
@@ -699,6 +699,40 @@ this documentation update.
 - **Evidence / related work:** Owner-reported Production M1 draft import and review
   feedback; dependency IF-B001. No UI changes are included in this documentation-only
   update.
+
+### IF-B040 — Legacy V1 Session Notes heading tolerance
+
+- **Intent:** Owner request. **Priority:** P1 (proposed). **Status:** Implemented;
+  local automated acceptance passed; Preview and physical acceptance pending.
+- **Objective:** Accept valid legacy V1 workouts whose standalone Session Notes
+  heading omits the colon, without changing parsed results or existing import safety.
+- **Dependencies:** Existing V1 format detection, legacy parser, import review, and
+  duplicate safeguards.
+- **Acceptance criteria:** Accept an exact standalone Session Notes heading with or
+  without a trailing colon and supported capitalization/spacing; preserve inline
+  colon-delimited and multiline notes; keep format detection and parsing aligned;
+  retain exercise names and ordinary prose rather than misclassifying them as section
+  headings; leave V2 and cardio semantics, validation, bindings, duplicate protection,
+  and persistence unchanged; verify equivalent parsed and persisted workout results.
+- **Evidence / related work:** `tests/activity-import-adapters.spec.ts` passed 88/88
+  cases across Chromium and iPhone WebKit; `tests/import-activity-ui.spec.ts` passed
+  49/52 in the full run, and the three timeout cases passed on isolated retry with a
+  60-second timeout. `npm run build` passed. Related PR: #383.
+
+### IF-B041 — Hume Body Pod Bluetooth Integration
+
+- **Intent:** Owner request. **Priority:** P2 (proposed). **Status:** Backlog.
+- **Objective:** Assess whether Hume Body Pod measurements can be read safely and
+  imported into IronForge without disturbing existing body-composition records or the
+  manual workflow.
+- **Dependencies:** Protocol/SDK feasibility and documented device/platform access.
+- **Acceptance criteria:** Assess protocol and SDK feasibility and platform
+  compatibility; define supported measurement mapping and source provenance; design
+  duplicate prevention; require read-only device access; validate with physical-device
+  acceptance; preserve all historical body-composition records and the existing manual
+  import workflow. No implementation is authorized by this backlog item.
+- **Evidence / related work:** Owner request; protocol and SDK feasibility remain to
+  be established. This item is documentation only in the current PR.
 
 ## Consolidation map from the earlier provisional assessment
 

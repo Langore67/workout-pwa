@@ -14,8 +14,14 @@ const sessionKeys = new Set(['format version', 'session', 'date', 'start', 'end'
 const metricKeys = new Set(['distance', 'active duration', 'elapsed duration', 'duration', 'average hr', 'maximum hr',
   'elevation gain', 'route id', 'route name', 'provider', 'provider workout id', 'source', 'steps', 'steps source', 'energy', 'hr zone source']);
 const setPrefix = /^(warmup|work|drop|failure|practice|technique|mobility|corrective|diagnostic|rehab|conditioning|test|cardio)\s+/i;
-const notesHeader = /^(session notes|start state|end verdict|carry forward)\s*:/i;
+const notesHeader = /^(session[\t ]+notes|start state|end verdict|carry forward)\s*:/i;
+const bareSessionNotesHeader = /^session[\t ]+notes$/i;
 const section = /^(?:exercises?\s*:?|correctives|main lifts|accessories|conditioning)\s*$/i;
+
+function followsSetLine(lines: string[], index: number): boolean {
+  const next = lines.slice(index + 1).find(line => line.trim())?.trim() ?? '';
+  return setPrefix.test(next);
+}
 
 export function detectActivityFormat(originalText: string): ActivityFormatDetection {
   const result: ActivityFormatDetection = { originalText, parserText: '', contractText: '', diagnostics: [], metadata: {} };
@@ -43,7 +49,15 @@ export function detectActivityFormat(originalText: string): ActivityFormatDetect
   }
   if (lines.some(line => /^```|^~~~/.test(line.trim()))) { issue('multiple_blocks', 'Paste one activity with at most one enclosing plain-text code fence.'); return result; }
   // V2 notes are terminal; V1 notes may resume at an explicit section or an exercise.
-  const firstNotes = lines.findIndex(line => notesHeader.test(line.trim()));
+  const firstColonNotes = lines.findIndex(line => notesHeader.test(line.trim()));
+  const firstBareNotes = lines.findIndex((line, index) =>
+    bareSessionNotesHeader.test(line.trim()) && !followsSetLine(lines, index));
+  // A bare heading is a V1 tolerance only. Preserve the prior V2 routing when the
+  // input declares Version 2 before this line.
+  const bareNotesHasV2Preamble = firstBareNotes >= 0 && lines.slice(0, firstBareNotes)
+    .some(line => /^Format\s+Version\s*:\s*2\s*$/i.test(line.trim()));
+  const firstNotes = firstColonNotes >= 0 ? firstColonNotes
+    : firstBareNotes >= 0 && !bareNotesHasV2Preamble ? firstBareNotes : -1;
   const preamble = firstNotes < 0 ? lines : lines.slice(0, firstNotes);
   const v2Notes = preamble.some(line => /^Format\s+Version\s*:\s*2\s*$/i.test(line.trim()));
   const structural = [...lines];
@@ -68,6 +82,10 @@ export function detectActivityFormat(originalText: string): ActivityFormatDetect
     if (notesHeader.test(value)) {
       inNotes = true; structural[index] = '';
       if (v2Notes && /^Session Notes\s*:\s*$/i.test(value)) lines[index] = 'Session Notes:';
+      continue;
+    }
+    if (!v2Notes && bareSessionNotesHeader.test(value) && !followsSetLine(lines, index)) {
+      inNotes = true; structural[index] = '';
       continue;
     }
     if (/^IF\s+Workout$/i.test(value)) {
