@@ -128,6 +128,97 @@ test('V1 notes may resume at an exercise; version prose is not a format declarat
   if (result.preview?.kind === 'v1') { expect(result.preview.parsed.sessionNotes).toContain('Format Version: 99'); expect(result.preview.parsed.exercises).toHaveLength(1); }
 });
 
+test('V1 standalone Session Notes headings with and without colon produce identical parsed and persisted workouts', async ({ page }) => {
+  const note = '- Comfortable pace with clear breathing.  \n  Keep this indentation.\n\nNo route change.';
+  const colonText = `${base}Synthetic Press\nwarmup 45x10\nwork 95x8 @2\nSession Notes:\n${note}`;
+  const bareText = `${base}Synthetic Press\nwarmup 45x10\nwork 95x8 @2\nsEsSiOn   nOtEs   \n${note}`;
+  const result = await page.evaluate(async texts => {
+    const f = (window as any).__adapter;
+    const imports = [];
+    for (const text of texts) {
+      const prepared = await f.prepareActivityImport(text);
+      if (!prepared.canCommit || prepared.preview?.kind !== 'v1') return { failed: prepared };
+      const parsed = prepared.preview.parsed;
+      const committed = await f.commitActivityImport(prepared, f.confirm(prepared));
+      const session = await f.db.sessions.get(committed.sessionId);
+      const items = await f.db.sessionItems.where('sessionId').equals(committed.sessionId).sortBy('orderIndex');
+      const tracks = new Map((await f.db.tracks.toArray()).map((track: any) => [track.id, track.displayName]));
+      const sets = await f.db.sets.where('sessionId').equals(committed.sessionId).sortBy('createdAt');
+      imports.push({ parsed, persisted: {
+        session: { templateName: session.templateName, startedAt: session.startedAt, endedAt: session.endedAt, notes: session.notes, activityType: session.activityType },
+        items: items.map((item: any) => ({ orderIndex: item.orderIndex, exercise: tracks.get(item.trackId), notes: item.notes })),
+        sets: sets.map((set: any) => ({ exercise: tracks.get(set.trackId), setType: set.setType, weight: set.weight, reps: set.reps, seconds: set.seconds, distance: set.distance, distanceUnit: set.distanceUnit, rir: set.rir, notes: set.notes })),
+      } });
+      await f.db.transaction('rw', f.db.tables, async () => { for (const table of f.db.tables) await table.clear(); });
+    }
+    return { imports };
+  }, [colonText, bareText]);
+  expect(result.failed).toBeUndefined();
+  expect(result.imports).toHaveLength(2);
+  expect(result.imports[0].parsed.sessionNotes).toBe(note);
+  expect(result.imports[1].parsed).toEqual(result.imports[0].parsed);
+  expect(result.imports[1].persisted).toEqual(result.imports[0].persisted);
+  expect(result.imports[0].persisted.session.notes).toBe(note);
+});
+
+test('V1 inline Session Notes and multiline body remain supported with capitalization and spacing variations', async ({ page }) => {
+  const text = `${base}Synthetic Press\nwork 95x8\nsEsSiOn   nOtEs :  Kept the first line.\nKept the second line too.`;
+  const result = await page.evaluate(async text => {
+    const f = (window as any).__adapter;
+    const prepared = await f.prepareActivityImport(text);
+    const direct = (await import('/src/domain/import/legacyWorkoutImport.ts')).parseWorkoutText(prepared.detection.parserText, prepared.detection.contractText);
+    return { prepared, direct };
+  }, text);
+  expect(result.prepared.detection.format).toBe('v1');
+  expect(result.prepared.diagnostics.filter((row: any) => row.severity === 'error')).toEqual([]);
+  expect(result.prepared.preview.parsed.sessionNotes).toBe('Kept the first line.\nKept the second line too.');
+  expect(result.direct).toEqual(result.prepared.preview.parsed);
+});
+
+test('V1 duplicate protection blocks a colonless retry and preserves the first persisted workout', async ({ page }) => {
+  const colonText = `${base}Synthetic Press\nwork 95x8 @2\nSession Notes:\nCompleted as planned.`;
+  const bareText = `${base}Synthetic Press\nwork 95x8 @2\nSession Notes\nCompleted as planned.`;
+  const result = await page.evaluate(async texts => {
+    const f = (window as any).__adapter;
+    const first = await f.prepareActivityImport(texts[0]);
+    const inserted = await f.commitActivityImport(first, f.confirm(first));
+    const before = await f.snapshot();
+    const retry = await f.prepareActivityImport(texts[1]);
+    const error = await f.reject(() => f.commitActivityImport(retry, f.confirm(retry)));
+    return { retry, error, before, after: await f.snapshot(), sessionCount: await f.db.sessions.count() };
+  }, [colonText, bareText]);
+  expect(result.retry.detection.format).toBe('v1');
+  expect(result.retry.preview.review.duplicateSessionFound).toBe(true);
+  expect(result.error).toMatch(/possible duplicate session/i);
+  expect(result.sessionCount).toBe(1);
+  expect(result.after).toBe(result.before);
+});
+
+test('bare Session Notes does not replace an exercise name or text inside existing notes', async ({ page }) => {
+  const exerciseNamedNotes = `${base}Session Notes\nwork 45x8`;
+  const notesBody = `${base}Synthetic Press\nwork 45x8\nSession Notes:\nA line of prose.\nSession Notes\nThis remains ordinary multiline note text.`;
+  const results = await page.evaluate(async texts => {
+    const f = (window as any).__adapter;
+    return Promise.all(texts.map(async (text: string) => {
+      const detection = f.detectActivityFormat(text);
+      const prepared = await f.prepareActivityImport(text);
+      return { detection, prepared };
+    }));
+  }, [exerciseNamedNotes, notesBody]);
+  expect(results[0].detection.format).toBe('v1');
+  expect(results[0].prepared.preview.parsed.exercises).toMatchObject([{ exercise: 'Session Notes', sets: [{ setKind: 'work', weight: 45, reps: 8 }] }]);
+  expect(results[0].prepared.preview.parsed.sessionNotes).toBeUndefined();
+  expect(results[1].prepared.preview.parsed.sessionNotes).toBe('A line of prose.\nSession Notes\nThis remains ordinary multiline note text.');
+});
+
+test('V2 detection keeps colonless Session Notes text outside the V1 tolerance', async ({ page }) => {
+  const text = `${v2}\nSession Notes\nThis is ordinary V2 text.`;
+  const result = await page.evaluate(async text => (window as any).__adapter.detectActivityFormat(text), text);
+  expect(result.format).toBe('v2');
+  expect(result.parserText).toBe(text);
+  expect(result.contractText).toBe(text);
+});
+
 test('V1 metadata-like notes that would resume historical parsing require clarification', async ({ page }) => {
   const result = await page.evaluate(async text => (window as any).__adapter.prepareActivityImport(text), strength + '\nSession Notes:\nDate: 2026-12-07');
   expect(result.canCommit).toBe(false); expect(result.diagnostics.some(d => d.code === 'ambiguous_notes')).toBe(true);

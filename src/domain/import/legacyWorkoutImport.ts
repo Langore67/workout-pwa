@@ -542,10 +542,11 @@ function normalizeSetLineForParsing(line: string): string {
 function parseSessionNoteBlockHeader(
   line: string
 ): { label: string; body: string; isSessionNotes: boolean } | null {
-  const match = line.match(/^(session notes|start state|end verdict|carry forward)\s*:\s*(.*)$/i);
-  if (!match) return null;
+  const sessionNotesMatch = line.match(/^session[\t ]+notes(?:[\t ]*:[\t ]*(.*))?$/i);
+  const match = line.match(/^(start state|end verdict|carry forward)\s*:\s*(.*)$/i);
+  if (!sessionNotesMatch && !match) return null;
 
-  const rawLabel = match[1].trim().toLowerCase();
+  const rawLabel = sessionNotesMatch ? "session notes" : match![1].trim().toLowerCase();
   const label =
     rawLabel === "session notes"
       ? "Session Notes"
@@ -557,9 +558,13 @@ function parseSessionNoteBlockHeader(
 
   return {
     label,
-    body: match[2] || "",
+    body: sessionNotesMatch ? sessionNotesMatch[1] || "" : match![2] || "",
     isSessionNotes: rawLabel === "session notes",
   };
+}
+
+function isBareSessionNotesHeading(line: string): boolean {
+  return /^session[\t ]+notes$/i.test(line);
 }
 
 function appendSessionNotesBlock(
@@ -874,7 +879,9 @@ export function parseWorkoutText(text: string, contractText = text): ParsedWorko
     const line = raw.trim();
 
     if (inSessionNotes) {
-      const noteBlockHeader = parseSessionNoteBlockHeader(line);
+      // A bare "Session Notes" line inside an existing notes block is ordinary
+      // note text. Only colon-delimited labels can start nested note blocks.
+      const noteBlockHeader = isBareSessionNotesHeading(line) ? null : parseSessionNoteBlockHeader(line);
       const isMetadataLine =
         /^session\s*:/i.test(line) ||
         /^activity\s+type\s*:/i.test(line) ||
@@ -896,6 +903,7 @@ export function parseWorkoutText(text: string, contractText = text): ParsedWorko
         !isMetadataLine &&
         !isSectionHeader(line) &&
         !line.startsWith("#") &&
+        !isBareSessionNotesHeading(line) &&
         !noteBlockHeader &&
         !parseSetLine(line) &&
         !!nextNonBlankLine &&
@@ -972,7 +980,16 @@ export function parseWorkoutText(text: string, contractText = text): ParsedWorko
     }
 
     const sessionNotesHeader = parseSessionNoteBlockHeader(line);
-    if (sessionNotesHeader) {
+    const nextNonBlankLine = (() => {
+      for (let j = i + 1; j < lines.length; j += 1) {
+        const candidate = lines[j].trim();
+        if (candidate) return candidate;
+      }
+      return "";
+    })();
+    const bareHeadingIsExerciseName =
+      isBareSessionNotesHeading(line) && !!parseSetLine(nextNonBlankLine);
+    if (sessionNotesHeader && !bareHeadingIsExerciseName) {
       sessionNotes = appendSessionNotesBlock(sessionNotes, sessionNotesHeader);
       inSessionNotes = true;
       currentExercise = null;
