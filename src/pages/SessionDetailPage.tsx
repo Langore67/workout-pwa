@@ -57,6 +57,7 @@ import {
 } from "../lib/cardio/cardioActivityType";
 import { CARDIO_INTENT_OPTIONS, parseCardioIntent } from "../lib/cardio/cardioIntent";
 import { CARDIO_FORMAT_OPTIONS, parseCardioFormat } from "../lib/cardio/cardioFormat";
+import { SessionEvidenceDiagnostics } from "../components/SessionEvidenceDiagnostics";
 
 /* =============================================================================
    Breadcrumb 0 — Types
@@ -832,6 +833,7 @@ export default function SessionDetailPage() {
             </button>
           </div>
         )}
+        {Number.isFinite(session.endedAt) ? <SessionEvidenceDiagnostics key={sessionId} sessionId={sessionId} /> : null}
       </div>
 
       {/* --------------------------------------------------------------------

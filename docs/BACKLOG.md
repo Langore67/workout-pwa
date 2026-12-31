@@ -823,8 +823,9 @@ no Production or physical-device state was independently verified in this update
   Coach Handoff and removes identified legacy consumer interpretations. Slice 1D adds
   shared independent-domain assessment coverage and consumer projection; focused
   automated acceptance is recorded in the Slice 1D document. Owner/Mic review, Preview
-  and physical acceptance remain outstanding. No release or production acceptance is
-  claimed.
+  and physical acceptance remain outstanding. Jeff subsequently reported accepting
+  the PR #389 Production deployment; that owner-reported acceptance does not establish
+  physical-device or Mic acceptance. No such acceptance is claimed.
 - **Objective:** Resolve goals and coaching context without reviving retired targets
   or treating one body-composition strategy as the user's universal training objective.
 - **Linked IDs:** IF-B005, IF-B006, IF-B030, IF-B032.
@@ -888,10 +889,15 @@ no Production or physical-device state was independently verified in this update
   focused tests include `tests/training-exposure-persisted.spec.ts`,
   `tests/structured-comparable-strength.spec.ts`, and
   `tests/structured-coach-handoff.spec.ts`; the new synthetic fixture and local `/dev`
-  copyable diagnostic are documented in `docs/ifb043-slice2a-evidence-reconciliation.md`.
-  Focused automated/independent QA and database/analytical invariance checks passed;
-  two pre-existing formatter assertions remain. The owner-reported December 30
-  discrepancy has not been investigated against production evidence.
+  copyable `/dev` diagnostic are documented in `docs/ifb043-slice2a-evidence-reconciliation.md`.
+  Slice 2B adds selected completed-session access from normal Session Detail through
+  `src/components/SessionEvidenceDiagnostics.tsx`; it calls the existing read-only
+  reconciliation service and copies only after explicit user action. Focused synthetic
+  checks pass in Chromium and actual iPhone WebKit, including full-table database
+  snapshot equality, and a production-build check confirms `/dev` still redirects.
+  Independent QA and Preview/owner acceptance remain pending. Two pre-existing formatter
+  assertions remain. The owner-reported December 30 discrepancy has not been investigated
+  against production evidence.
 
 ### IF-B044 — Associate existing completed workouts with mesocycle occurrences
 
