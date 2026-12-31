@@ -23,6 +23,7 @@ import type { Track, SetEntry, BodyMetricEntry } from "../db";
 import { pickTime } from "../body/bodySignalModel";
 import { getProfileGoals } from "../profile/profileGoals";
 import { BUILD_INFO } from "../buildInfo";
+import { reconcileTrainingEvidenceForSession } from "../domain/training/trainingEvidenceReconciliation";
 import seedCatalog from "../seed/exercises.seed.with_cues.json";
 
 const aliasRows = seedCatalog.flatMap((ex: any) =>
@@ -363,6 +364,7 @@ export default function DevDiagnosticsPage() {
   const sidFromUrl = qs.get("sid") ?? "";
 
   const [selectedSessionId, setSelectedSessionId] = useState<string>(sidFromUrl);
+  const [evidenceReport, setEvidenceReport] = useState("");
 
   useEffect(() => {
     if (sidFromUrl && sidFromUrl !== selectedSessionId) {
@@ -548,6 +550,34 @@ export default function DevDiagnosticsPage() {
     if (!ok) window.alert("Could not copy to clipboard in this browser.");
   }
 
+  async function onReconcileEvidence() {
+    if (!selectedSessionId) return;
+    const [selected, sessionSets, allTracks, allExercises, sessionItems, occurrences, revisions] = await Promise.all([
+      db.sessions.get(selectedSessionId),
+      db.sets.where("sessionId").equals(selectedSessionId).toArray(),
+      db.tracks.toArray(),
+      db.exercises.toArray(),
+      db.sessionItems.where("sessionId").equals(selectedSessionId).toArray(),
+      db.mesocycleOccurrences.toArray(),
+      db.mesocycleRevisions.toArray(),
+    ]);
+    if (!selected) {
+      setEvidenceReport(JSON.stringify({ error: "Selected session no longer exists." }, null, 2));
+      return;
+    }
+    const report = reconcileTrainingEvidenceForSession({
+      session: selected,
+      sets: sessionSets,
+      tracks: allTracks,
+      exercises: allExercises,
+      sessionItems,
+      occurrences,
+      revisions,
+      asOf: Date.now(),
+    });
+    setEvidenceReport(JSON.stringify(report, null, 2));
+  }
+
   async function onSyncAliases() {
     try {
       setAliasSyncStatus("Syncing aliases…");
@@ -663,6 +693,10 @@ export default function DevDiagnosticsPage() {
             Copy debug
           </button>
 
+          <button className="btn small" type="button" onClick={() => void onReconcileEvidence()}>
+            Reconcile session evidence
+          </button>
+
           <button
             className="btn small"
             onClick={onSyncAliases}
@@ -753,6 +787,21 @@ export default function DevDiagnosticsPage() {
             <span style={{ fontFamily: "monospace" }}>{selectedSessionId}</span>
           </div>
         ) : null}
+
+        {evidenceReport && (
+          <section aria-label="Read-only training evidence reconciliation" style={{ marginTop: 12 }}>
+            <div className="row" style={{ justifyContent: "space-between", alignItems: "center" }}>
+              <strong>Read-only training evidence reconciliation</strong>
+              <button className="btn small" type="button" onClick={() => void copyTextToClipboard(evidenceReport)}>
+                Copy reconciliation JSON
+              </button>
+            </div>
+            <div className="muted" style={{ margin: "6px 0" }}>
+              Local diagnostic only. It reads the selected session and current catalog; it does not repair records or add this report to Coach Export.
+            </div>
+            <textarea className="input" aria-label="Training evidence reconciliation JSON" readOnly value={evidenceReport} rows={18} style={{ width: "100%", fontFamily: "ui-monospace, SFMono-Regular, Consolas, monospace", fontSize: 12, lineHeight: 1.4 }} onFocus={e => e.currentTarget.select()} />
+          </section>
+        )}
       </div>
 
       <div className="card">
