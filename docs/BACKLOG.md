@@ -847,8 +847,11 @@ no Production or physical-device state was independently verified in this update
   development-only, selected-session read-only per-set projection reuses existing
   Training Exposure, structured evidence, Strength Signal, comparable-strength, and
   PR candidate contracts. The synthetic focused suite passed in Chromium and actual
-  iPhone WebKit, with independent QA confirmation. No database snapshot, full export
-  compatibility run, release, or production acceptance is claimed. The
+  iPhone WebKit, with independent QA confirmation; synthetic database invariance and
+  main-baseline analytical fingerprint checks also passed. Selected export/Handoff
+  checks passed except two stale Training Exposure formatter assertions, confirmed
+  failing on main and documented in the slice evidence. No release or production
+  acceptance is claimed. The
   24-working-set/19-structured-row scenario is a synthetic regression fixture only;
   it does not establish that five actual sets were lost.
 - **Objective:** Make inclusion, exclusion, and timestamp provenance traceable from
@@ -874,8 +877,9 @@ no Production or physical-device state was independently verified in this update
   `tests/structured-comparable-strength.spec.ts`, and
   `tests/structured-coach-handoff.spec.ts`; the new synthetic fixture and local `/dev`
   copyable diagnostic are documented in `docs/ifb043-slice2a-evidence-reconciliation.md`.
-  Focused automated/independent QA passed; the owner-reported December 30 discrepancy
-  has not been investigated against production evidence.
+  Focused automated/independent QA and database/analytical invariance checks passed;
+  two pre-existing formatter assertions remain. The owner-reported December 30
+  discrepancy has not been investigated against production evidence.
 
 ### IF-B044 — Associate existing completed workouts with mesocycle occurrences
 
