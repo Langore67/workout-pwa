@@ -687,7 +687,7 @@ test("coach export phase quality hydration caveat uses body confidence", async (
     bodyConfidence: metrics.bodyConfidence,
   });
 
-  const phaseSection = getSection(formatCoachExportText(metrics), "Cut / Phase Quality", "Hydration");
+  const phaseSection = getSection(formatCoachExportText(metrics), "Body-composition Phase Quality", "Hydration");
 
   expect(phaseSection).toContain("Rapid bodyweight loss may distort impedance-derived metrics.");
   expect(phaseSection).toContain("Low confidence");
@@ -842,7 +842,7 @@ test("coach export includes visceral fat section when estimate data exists", asy
   metrics.bodyComp.visceralFat = { latest: 7, baseline14d: 8, delta14d: -1 };
 
   const text = formatCoachExportText(metrics);
-  const section = getSection(text, "Visceral Fat", "Cut / Phase Quality");
+  const section = getSection(text, "Visceral Fat", "Body-composition Phase Quality");
 
   expect(section).toContain("- Latest estimate: 7");
   expect(section).toContain("- 14d trend: -1");
@@ -865,13 +865,13 @@ test("coach export omits visceral fat section when estimate data is missing", as
 test("coach export visceral fat direction supports flat and worsening trends", async () => {
   const flatMetrics = buildMetrics();
   flatMetrics.bodyComp.visceralFat = { latest: 7, baseline14d: 7, delta14d: 0 };
-  const flatSection = getSection(formatCoachExportText(flatMetrics), "Visceral Fat", "Cut / Phase Quality");
+  const flatSection = getSection(formatCoachExportText(flatMetrics), "Visceral Fat", "Body-composition Phase Quality");
   expect(flatSection).toContain("- Direction: Flat");
   expect(flatSection).toContain("- 14d trend: 0");
 
   const worseningMetrics = buildMetrics();
   worseningMetrics.bodyComp.visceralFat = { latest: 9, baseline14d: 7, delta14d: 2 };
-  const worseningSection = getSection(formatCoachExportText(worseningMetrics), "Visceral Fat", "Cut / Phase Quality");
+  const worseningSection = getSection(formatCoachExportText(worseningMetrics), "Visceral Fat", "Body-composition Phase Quality");
   expect(worseningSection).toContain("- Direction: Worsening");
   expect(worseningSection).toContain("- 14d trend: +2");
 });
@@ -999,7 +999,7 @@ test("coach export includes visceral fat when only visceralFatEstimate exists", 
     { measuredAt: now, visceralFatEstimate: 7, weightLb: 198, waistIn: 35.5 },
     { measuredAt: now - 14 * 24 * 60 * 60 * 1000, visceralFatEstimate: 8, weightLb: 201, waistIn: 36.1 },
   ]);
-  const section = getSection(text, "Visceral Fat", "Cut / Phase Quality");
+  const section = getSection(text, "Visceral Fat", "Body-composition Phase Quality");
 
   expect(section).toContain("- Latest estimate: 7");
   expect(section).toContain("- 14d trend: -1");
@@ -1012,7 +1012,7 @@ test("coach export includes visceral fat when only legacy visceralFatIndex exist
     { measuredAt: now, visceralFatIndex: 9, weightLb: 198, waistIn: 35.5 },
     { measuredAt: now - 14 * 24 * 60 * 60 * 1000, visceralFatIndex: 7, weightLb: 201, waistIn: 36.1 },
   ]);
-  const section = getSection(text, "Visceral Fat", "Cut / Phase Quality");
+  const section = getSection(text, "Visceral Fat", "Body-composition Phase Quality");
 
   expect(section).toContain("- Latest estimate: 9");
   expect(section).toContain("- 14d trend: +2");
@@ -1523,7 +1523,7 @@ test("coach intelligence avoids duplicate phase status lines", async () => {
     ],
   };
 
-  const section = getSection(formatCoachExportText(metrics), "Cut / Phase Quality", "Hydration");
+  const section = getSection(formatCoachExportText(metrics), "Body-composition Phase Quality", "Hydration");
 
   expect(section.match(/Aggressive Cut \/ Muscle-Risk Cut/g) ?? []).toHaveLength(1);
 });
@@ -2179,7 +2179,7 @@ test("Coach Export uses one executive interpretation and preserves factual cardi
   expect(text).not.toContain("Lean Preservation: Good");
   expect(text).not.toMatch(/goal trajectory/i);
   expect(text).toContain("Lean Preservation");
-  expect(text).toContain("Cut / Phase Quality");
+  expect(text).toContain("Body-composition Phase Quality");
   expect(text).not.toContain("Goal Trajectory");
   expect(text).not.toContain("Cardio Status: Solid");
   expect(text).toContain("Cardio");

@@ -4,6 +4,7 @@ import type {
   CoachProgrammingPriority,
   CoachReportLine,
 } from "../coachReport/coachReportTypes";
+import type { CoachAssessmentProjection } from "../coachExport/coachAssessment";
 
 export type CoachDashboardLine = Readonly<Pick<CoachReportLine, "label" | "value">>;
 
@@ -14,6 +15,7 @@ export type CoachDashboardSnapshot = Readonly<{
   today: string;
   programmingPriorities: readonly CoachProgrammingPriority[];
   explanation?: Readonly<CoachExplanation>;
+  assessment?: CoachAssessmentProjection;
 }>;
 
 export type CoachDashboardActions = Readonly<{

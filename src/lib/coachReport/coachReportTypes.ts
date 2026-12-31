@@ -11,6 +11,7 @@ import type {
   CoachProgrammingContext,
 } from "../coachExport/types";
 import type { ResolvedAnalyticalCoachingContext } from "../../profile/coachingContext";
+import type { CoachAssessmentProjection } from "../coachExport/coachAssessment";
 
 export type CoachReportLine = {
   label: string;
@@ -154,6 +155,7 @@ export type CoachActionSummary = {
 export type CoachReport = {
   generatedAt?: string;
   coachingContext?: ResolvedAnalyticalCoachingContext;
+  assessment?: CoachAssessmentProjection;
   snapshot: CoachReportSnapshot;
   body?: CoachReportBody;
   waistToHeight?: CoachReportSection;

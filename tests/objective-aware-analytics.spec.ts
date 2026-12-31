@@ -4,6 +4,11 @@ import { buildGoalProgress } from "../src/lib/coachExport/goalEngine";
 import { buildCoachIntelligence } from "../src/lib/coachExport/coachIntelligence";
 import { buildLeanPreservationComposite } from "../src/lib/coachExport/leanPreservationComposite";
 import { evaluateObjectiveAwarePhaseQuality } from "../src/body/phaseQualityModel";
+import { buildCoachAssessmentProjection } from "../src/lib/coachExport/coachAssessment";
+import { buildCoachReport } from "../src/lib/coachReport/buildCoachReport";
+import { formatCoachReportText } from "../src/lib/coachReport/formatCoachReportText";
+import { buildCoachStateFromExportMetrics } from "../src/lib/coachState/buildCoachState";
+import { buildCoachDashboardModel } from "../src/lib/coachDashboard/buildCoachDashboardModel";
 import type { CoachExportMetrics } from "../src/lib/coachExport/types";
 
 function context(strategy: string | undefined, lifecycle: "active" | "unconfigured" | "retired" | "achieved" = strategy ? "active" : "unconfigured"): ResolvedAnalyticalCoachingContext {
@@ -167,4 +172,102 @@ test("comparable strength deterioration remains visible under every strategy", (
     expect(intelligence.performanceTrendStatus).toBe("Regressing");
     expect(intelligence.watchItems.join(" ")).toMatch(/Comparable exercise performance decline is supported/);
   }
+});
+
+test("assessment coverage is separate from performance and excludes not-applicable domains", () => {
+  const source = metrics(undefined, {
+    comparableStrengthAssessment: { state: "maintained", evidenceScope: "multiple_exercise_sample", wholeProgramConclusion: "not_established", directComparableExerciseCount: 3, directionCounts: { higher: 0, similar: 3, lower: 0 }, staleExerciseNames: [], insufficientExerciseNames: [], missingExerciseNames: [], limitations: [] },
+    strengthSignal: { current: 1.2, delta14d: 0, vs90dBestPct: 0, currentBodyweight: 180, bodyweightDaysUsed: 4 },
+    bodyEvidenceFreshness: { weight: false, waist: false, bodyFatPct: false, leanMass: false },
+  });
+  source.coachIntelligence = buildCoachIntelligence(source);
+  const projection = buildCoachAssessmentProjection(source, source.coachIntelligence.recommendationEvidence);
+  expect(projection.coverage.status).toBe("partial");
+  expect(projection.domains.find((item) => item.id === "strength")).toMatchObject({ availability: "assessable", priority: "primary", classification: "Stable" });
+  expect(projection.domains.find((item) => item.id === "body_composition")?.availability).toBe("unconfigured");
+  expect(projection.coverage.notApplicableDomains).toContain("Mesocycle execution");
+  expect(projection.coverage.limitedDomains).not.toContain("Mesocycle execution");
+});
+
+test("aggregate Strength Signal alone is not direct progression and missing recovery stays unknown", () => {
+  const source = metrics("Maintenance", { comparableStrengthAssessment: undefined });
+  const intelligence = buildCoachIntelligence(source);
+  source.coachIntelligence = intelligence;
+  const projection = buildCoachAssessmentProjection(source, intelligence.recommendationEvidence);
+  expect(intelligence.performanceTrendStatus).not.toBe("Improving");
+  expect(intelligence.recoveryStatus).toBe("Insufficient Data");
+  expect(projection.domains.find((item) => item.id === "strength")).toMatchObject({ availability: "partially_assessable" });
+  expect(projection.domains.find((item) => item.id === "strength")?.limitations.join(" ")).toMatch(/does not establish direct comparable progression/i);
+  expect(projection.domains.find((item) => item.id === "training_recovery")?.limitations.join(" ")).toMatch(/recovery adequacy is unknown/i);
+  const adverseHydration = buildCoachIntelligence(metrics("Maintenance", {
+    hydration: { latestWaterPct: 48, confidenceLabel: "Low", confidenceScore: 20, note: "Synthetic low confidence", distortionLikely: true },
+  }));
+  expect(adverseHydration.recoveryStatus).toBe("Watch");
+  expect(adverseHydration.watchItems).toContain("Hydration confidence is low");
+});
+
+test("recommendations retain domain evidence and no generic fallback is presented", () => {
+  const noRecommendation = buildCoachIntelligence(metrics("Maintenance"));
+  expect(noRecommendation.recommendations).toEqual([]);
+  expect(noRecommendation.recommendationEvidence).toEqual([]);
+  const aggressive = metrics("Fat Loss", {
+    bodyComp: { ...metrics("Fat Loss").bodyComp, weight: { latest: 180, baseline14d: 184, delta14d: -4 } },
+  });
+  const withEvidence = buildCoachIntelligence(aggressive);
+  expect(withEvidence.recommendationEvidence[0]).toMatchObject({ domain: "Body composition and muscle preservation" });
+  expect(withEvidence.recommendationEvidence[0].evidence.length).toBeGreaterThan(0);
+});
+
+test("Dashboard, Coach Export and Handoff consume the same assessment projection", () => {
+  const source = metrics(undefined, {
+    comparableStrengthAssessment: { state: "declining", evidenceScope: "multiple_exercise_sample", wholeProgramConclusion: "not_established", directComparableExerciseCount: 2, directionCounts: { higher: 0, similar: 0, lower: 2 }, staleExerciseNames: [], insufficientExerciseNames: [], missingExerciseNames: [], limitations: [] },
+  });
+  source.coachIntelligence = buildCoachIntelligence(source);
+  source.assessment = buildCoachAssessmentProjection(source, source.coachIntelligence.recommendationEvidence);
+  const report = buildCoachReport({ metrics: source, coachState: buildCoachStateFromExportMetrics(source), generatedAt: source.generatedAt });
+  const dashboard = buildCoachDashboardModel(report);
+  const exportedText = formatCoachReportText(report);
+  const strength = source.assessment.domains.find((item) => item.id === "strength")!;
+  expect(dashboard.snapshot.assessment?.coverage).toEqual(source.assessment.coverage);
+  expect(dashboard.snapshot.assessment?.domains.find((item) => item.id === "strength")?.classification).toBe(strength.classification);
+  expect(exportedText).toContain(`Assessment coverage: ${source.assessment.coverage.status}`);
+  expect(exportedText).toContain(`Strength development (primary; assessable): ${strength.classification}`);
+  expect(exportedText).toContain("Strength development (primary; assessable): Regressing");
+  expect(exportedText).not.toContain("Continue current approach and monitor the next 1-2 check-ins.");
+  expect(exportedText.match(/strategy is unconfigured/gi) ?? []).toHaveLength(1);
+});
+
+test("a configured aerobic target without qualifying activity is not inactivity or adaptation failure", () => {
+  const window = {
+    startAt: 1, endAt: 2, startLocalDate: "2026-12-01", endLocalDate: "2026-12-07",
+    status: "complete", exposureStatus: "none", totalAerobicBaseSeconds: 0, totalCardioSessions: 0,
+    contributingSessions: 0, cardioSessionsWithZoneData: 0, cardioSessionsWithoutZoneData: 0,
+    cardioSessionsWithoutUsableZoneEvidence: 0, observations: [], limitations: [],
+  } as const;
+  const source = metrics("Maintenance", {
+    aerobicBase: { generatedAt: 2, method: "mapmywalk_zone_3_proxy", currentWeekToDate: window, previousCompleteWeek: window, rolling14Days: { ...window, status: "rolling" } } as any,
+    aerobicBaseGoalProgress: { targetMinutes: 300 } as any,
+  });
+  source.coachIntelligence = buildCoachIntelligence(source);
+  const projection = buildCoachAssessmentProjection(source, source.coachIntelligence.recommendationEvidence);
+  const aerobic = projection.domains.find((item) => item.id === "aerobic")!;
+  expect(aerobic.availability).toBe("insufficient_evidence");
+  expect(aerobic.classification).toContain("No qualifying documented");
+  expect(aerobic.limitations.join(" ")).toMatch(/does not establish inactivity or failed adaptation/i);
+});
+
+test("conflicting favorable body and declining comparable-strength findings remain separate", () => {
+  const source = metrics("Fat Loss", {
+    comparableStrengthAssessment: { state: "declining", evidenceScope: "multiple_exercise_sample", wholeProgramConclusion: "not_established", directComparableExerciseCount: 2, directionCounts: { higher: 0, similar: 0, lower: 2 }, staleExerciseNames: [], insufficientExerciseNames: [], missingExerciseNames: [], limitations: [] } as any,
+    bodyComp: { ...metrics("Fat Loss").bodyComp, weight: { latest: 176, baseline14d: 180, delta14d: -4 }, waist: { latest: 35, baseline14d: 36, delta14d: -1 }, bodyFatPct: { latest: 19, baseline14d: 20, delta14d: -1 } },
+    phaseQuality: { finalStatus: "On Track", drivers: [], confidence: "Moderate" } as any,
+  });
+  source.coachIntelligence = buildCoachIntelligence(source);
+  source.assessment = buildCoachAssessmentProjection(source, source.coachIntelligence.recommendationEvidence);
+  const report = buildCoachReport({ metrics: source, coachState: buildCoachStateFromExportMetrics(source), generatedAt: source.generatedAt });
+  const text = formatCoachReportText(report);
+  expect(source.assessment.domains.find((item) => item.id === "strength")?.classification).toBe("Regressing");
+  expect(source.assessment.domains.find((item) => item.id === "body_composition")?.classification).toBe("On Track");
+  expect(text).toContain("Strength development (primary; assessable): Regressing");
+  expect(text).toContain("Body composition (supporting; assessable): On Track");
 });

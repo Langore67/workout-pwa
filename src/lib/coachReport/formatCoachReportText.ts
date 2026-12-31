@@ -682,7 +682,7 @@ function renderBodyRecovery(report: CoachReport, heading: string, suppressOveral
   }
   if (phase || lean) {
     lines.push("", "IronForge derived status");
-    if (phase?.status) lines.push("Cut / Phase Quality", `- IronForge phase status: ${phase.status}${phase.confidence ? ` · ${phase.confidence} confidence` : ""}`);
+    if (phase?.status) lines.push("Body-composition Phase Quality", `- IronForge phase status: ${phase.status}${phase.confidence ? ` · ${phase.confidence} confidence (phase interpretation only)` : ""}`);
     const quadrant = phase?.rows?.find((row) => row.label === "Quadrant");
     const quadrantNote = phase?.rows?.find((row) => row.label === "Quadrant Note");
     if (quadrant) lines.push(`- Body-change quadrant: ${quadrant.value}${quadrantNote ? ` · ${quadrantNote.value}` : ""}`);
@@ -739,10 +739,16 @@ export function formatCoachReportText(
     report.generatedAt ? `Generated: ${report.generatedAt}` : "Generated: Unknown",
     "",
     "Current Context",
-    `- Status: ${report.snapshot.status}`,
-    `- Confidence: ${report.snapshot.confidence}`,
+    `- Legacy performance status (not universal athlete assessment): ${report.snapshot.status}`,
+    `- Legacy composite confidence (body-evidence weighted): ${report.snapshot.confidence}`,
     `- Why: ${report.snapshot.why}`,
     ...(!currentFocusIsRestatedBySchedule(report) ? [`- Current focus: ${report.snapshot.today}`] : []),
+    ...(report.assessment ? [
+      `- Assessment coverage: ${report.assessment.coverage.status} — ${report.assessment.coverage.summary}`,
+      ...report.assessment.domains.map((item) => `- ${item.label} (${item.priority}; ${item.availability}): ${item.classification}. Scope: ${item.scope}${item.confidence ? ` Confidence: ${item.confidence.label} (${item.confidence.meaning})` : ""}${item.observations.length ? ` Evidence: ${item.observations.join("; ")}` : ""}${item.limitations.length ? ` Limitations: ${item.limitations.join("; ")}` : ""}`),
+      ...report.assessment.confidenceScopes.map((item) => `- ${item.label}: ${item.value} (${item.meaning})`),
+      ...(report.assessment.recommendationLimitation ? [`- Recommendation limitation: ${report.assessment.recommendationLimitation}`] : []),
+    ] : []),
     ...(report.coachingContext ? [
       `- Coaching configuration source: ${report.coachingContext.configurationSource}`,
       `- Primary training objective: ${report.coachingContext.configuration.primaryObjective.lifecycle}${report.coachingContext.configuration.primaryObjective.value ? ` — ${report.coachingContext.configuration.primaryObjective.value}` : ""}`,
@@ -750,8 +756,19 @@ export function formatCoachReportText(
       `- Body-composition strategy: ${report.coachingContext.configuration.bodyCompositionStrategy.lifecycle}${report.coachingContext.configuration.bodyCompositionStrategy.value ? ` — ${report.coachingContext.configuration.bodyCompositionStrategy.value}` : ""}${report.coachingContext.bodyCompositionInterpretation === "unknown" ? " (interpretation unresolved)" : ""}`,
       ...(() => {
         const context = report.coachingContext!;
-        const limitations = [...context.missingEvidence, context.bodyCompositionInterpretationReason].filter((item): item is string => Boolean(item));
-        return limitations.length ? [`- Context limitations: ${[...new Set(limitations)].join("; ")}`] : [];
+        const strategyLifecycle = context.configuration.bodyCompositionStrategy.lifecycle;
+        const interpretationReason = context.configurationSource !== "canonical" || strategyLifecycle === "unconfigured"
+          ? undefined
+          : context.bodyCompositionInterpretationReason;
+        const limitations = [...context.missingEvidence, interpretationReason].filter((item): item is string => Boolean(item));
+        const normalized = new Set<string>();
+        const uniqueLimitations = limitations.filter((item) => {
+          const key = item.toLowerCase().replace(/^canonical\s+/, "").replace(/\s+/g, " ").trim();
+          if (normalized.has(key)) return false;
+          normalized.add(key);
+          return true;
+        });
+        return uniqueLimitations.length && !report.assessment ? [`- Context limitations: ${uniqueLimitations.join("; ")}`] : [];
       })(),
     ] : []),
     "",

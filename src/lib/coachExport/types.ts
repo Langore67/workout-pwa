@@ -19,6 +19,7 @@ import type {
   StrengthComparabilityEvidence,
 } from "../../strength/strengthComparabilityEvidence";
 import type { ResolvedAnalyticalCoachingContext } from "../../profile/coachingContext";
+import type { CoachAssessmentProjection } from "./coachAssessment";
 
 export type CoachExportMetric = {
   latest: number | null;
@@ -303,6 +304,8 @@ export type CoachExportMetrics = {
   aerobicBaseGoalProgress?: AerobicBaseGoalProgress;
   bodyConfidence?: BodyConfidence;
   coachIntelligence?: CoachIntelligence | null;
+  /** Shared read-only projection of existing analytical results; contains no new score. */
+  assessment?: CoachAssessmentProjection;
   goalProgress?: GoalProgress | null;
   leanPreservation?: LeanPreservationComposite | null;
   strengthSignal: CoachExportStrengthSignal;
