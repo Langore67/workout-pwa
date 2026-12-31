@@ -89,6 +89,7 @@ export function buildCoachDashboardModel(report?: CoachReport | null): CoachDash
     snapshot: Object.freeze({
       status: report?.snapshot?.status ?? DASH,
       confidence: report?.snapshot?.confidence ?? DASH,
+      ...(report?.assessment ? { assessment: report.assessment } : {}),
       why: report?.snapshot?.why ?? DASH,
       today: report?.snapshot?.today ?? DASH,
       programmingPriorities: firstThree(report?.programming?.priorities),

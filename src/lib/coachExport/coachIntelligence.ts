@@ -1,4 +1,5 @@
 import type { CoachExportMetrics } from "./types";
+import type { CoachAssessmentProjection } from "./coachAssessment";
 
 export type CoachIntelligence = {
   fatLossStatus: "On Track" | "Watch" | "Off Track" | "Not Applicable" | "Insufficient Data";
@@ -6,7 +7,7 @@ export type CoachIntelligence = {
   trainingStatus: "Progressing" | "Stable" | "Mixed" | "Regressing";
   performanceTrendStatus: "Improving" | "Stable" | "Mixed" | "Regressing" | "Insufficient Data";
   movementQualityStatus: "Improving" | "Stable" | "Watch" | "Mixed" | "Insufficient Data";
-  recoveryStatus: "Good" | "Watch" | "Poor";
+  recoveryStatus: "Good" | "Watch" | "Poor" | "Insufficient Data";
   overallStatus: "On Track" | "Watch" | "Intervene" | "Insufficient Data";
   confidence: "High" | "Moderate" | "Low";
   summary?: string;
@@ -15,6 +16,7 @@ export type CoachIntelligence = {
   positives: string[];
   watchItems: string[];
   recommendations: string[];
+  recommendationEvidence: CoachAssessmentProjection["recommendationEvidence"];
   narrative: string[];
 };
 
@@ -255,23 +257,30 @@ function classifyRecovery(metrics: CoachExportMetrics): {
   }
   if (fatigueCount >= 2) watchItems.push("Repeated fatigue signals are present");
 
+  if (fatigueCount === 0 && watchItems.length === 0) return { status: "Insufficient Data", explanation: "No documented fatigue or recovery observations are available; recovery adequacy is unknown.", positives, watchItems };
+
   if (watchItems.length >= 3) return { status: "Poor", explanation: "Recovery evidence is constrained by hydration uncertainty and repeated fatigue.", positives, watchItems };
   if (watchItems.length === 1) return { status: "Watch", explanation: "Recovery is mostly manageable, but one recovery signal needs monitoring.", positives, watchItems };
   if (watchItems.length === 2) return { status: "Watch", explanation: "Recovery is constrained by hydration uncertainty and repeated fatigue, but not enough to call it poor yet.", positives, watchItems };
   return { status: "Good", explanation: "No major recovery limiter is visible in the export evidence.", positives, watchItems };
 }
 
-function recommendationSet(metrics: CoachExportMetrics, movement: ReturnType<typeof classifyMovementQuality>): string[] {
-  const recommendations: string[] = [];
-  if (aggressiveCut(metrics)) recommendations.push("Keep progression conservative while the cut rate is aggressive.");
+function recommendationSet(metrics: CoachExportMetrics, movement: ReturnType<typeof classifyMovementQuality>): CoachAssessmentProjection["recommendationEvidence"] {
+  const recommendations: CoachAssessmentProjection["recommendationEvidence"] = [];
+  if (aggressiveCut(metrics)) recommendations.push({ recommendation: "Keep progression conservative while the cut rate is aggressive.", domain: "Body composition and muscle preservation", evidence: ["Fresh weight evidence meets the existing aggressive-cut condition.", ...(metrics.leanPreservation?.evidence.negative ?? [])] });
   if (movement.watchItems.some((item) => /Pressing endurance/i.test(item))) {
-    recommendations.push("Monitor pressing endurance and stop sets before terminal-rep quality breaks down.");
+    recommendations.push({ recommendation: "Monitor pressing endurance and stop sets before terminal-rep quality breaks down.", domain: "Training execution", evidence: movement.watchItems.filter((item) => /Pressing endurance/i.test(item)) });
   }
   if (movement.watchItems.some((item) => /Technique\/probe/i.test(item))) {
-    recommendations.push("Do not progress rejected technique/probe variations until execution is clean.");
+    recommendations.push({ recommendation: "Do not progress rejected technique/probe variations until execution is clean.", domain: "Training execution", evidence: movement.watchItems.filter((item) => /Technique\/probe/i.test(item)) });
   }
-  if (!recommendations.length) recommendations.push("Continue current approach and monitor the next 1-2 check-ins.");
-  return unique(recommendations, 3);
+  const seen = new Set<string>();
+  return recommendations.filter((item) => {
+    const key = item.recommendation.trim().toLowerCase();
+    if (!key || seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  }).slice(0, 3);
 }
 
 function chooseBiggestWin(
@@ -364,6 +373,7 @@ export function buildCoachIntelligence(metrics: CoachExportMetrics): CoachIntell
   const movement = classifyMovementQuality(metrics);
   const trainingStatus = legacyTrainingStatus(performance, movement);
   const recovery = classifyRecovery(metrics);
+  const recommendations = recommendationSet(metrics, movement);
   const bodyConfidence = metrics.bodyConfidence;
   const muscleStatus = metrics.leanPreservation?.status ?? "Insufficient Data";
   const bodyConfidenceInputs = [
@@ -448,7 +458,8 @@ export function buildCoachIntelligence(metrics: CoachExportMetrics): CoachIntell
     biggestRisk,
     positives,
     watchItems,
-    recommendations: recommendationSet(metrics, movement),
+    recommendations: recommendations.map((item) => item.recommendation),
+    recommendationEvidence: recommendations,
     narrative: [
       `${fatLoss.status === "Not Applicable" ? "Body Composition" : fatLoss.status === "Insufficient Data" ? "Body Composition" : "Fat Loss"}: ${fatLoss.explanation}`,
       `Muscle Preservation: ${muscleExplanation}`,

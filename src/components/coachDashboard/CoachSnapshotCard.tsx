@@ -16,9 +16,24 @@ export function CoachSnapshotCard({
       <CoachCardHeader title="Coach Snapshot" level={2} />
       <div style={{ display: "grid", gap: 12, fontSize: 13 }}>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(132px, 1fr))", gap: 10 }}>
-          <MetricRow label="Status" value={snapshot.status} emphasis="strong" />
-          <MetricRow label="Confidence" value={snapshot.confidence} emphasis="strong" />
+          <MetricRow label="Legacy performance status" value={snapshot.status} emphasis="strong" />
+          <MetricRow label="Legacy composite confidence" value={snapshot.confidence} emphasis="strong" />
         </div>
+        {snapshot.assessment ? (
+          <div data-testid="coach-assessment-coverage" style={{ display: "grid", gap: 6, borderTop: "1px solid var(--line)", paddingTop: 10 }}>
+            <MetricRow label="Assessment coverage" value={snapshot.assessment.coverage.status} emphasis="strong" />
+            <div className="muted" style={{ fontSize: 12 }}>{snapshot.assessment.coverage.summary}</div>
+            <div style={{ display: "grid", gap: 4 }}>
+              {snapshot.assessment.domains.map((domain) => (
+                <div key={domain.id} style={{ fontSize: 12, lineHeight: 1.4 }}>
+                  <strong>{domain.label}</strong>: {domain.availability.replaceAll("_", " ")} — {domain.classification}
+                  {domain.priority === "primary" ? " (primary objective)" : ""}
+                  {domain.limitations.length ? <div className="muted">{domain.limitations.join(" ")}</div> : null}
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : null}
         <div style={{ display: "grid", gap: 8 }}>
           <MetricRow label="Why" value={snapshot.why} emphasis="strong" />
           <MetricRow label="Today" value={snapshot.today} emphasis="strong" />

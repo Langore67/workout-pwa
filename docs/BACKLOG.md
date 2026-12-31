@@ -170,7 +170,10 @@ no Production or physical-device state was independently verified in this update
   Slice 1B routes Coach Export Phase Quality through canonical body-composition
   strategy and adds explicit insufficient-context handling. Slice 1C routes MPS
   legacy bad-cut presentation through canonical preservation results without changing
-  MPS calculations. Cross-consumer, Preview, and physical acceptance remain pending.
+  MPS calculations. Slice 1D adds an independent domain/coverage projection and
+  scope-labeled confidence and recommendation provenance across Dashboard, Coach
+  Export, and Gym Coach Handoff. Cross-consumer Preview and physical acceptance
+  remain pending.
 - **Objective:** Confirm Phase Quality and Coach Intelligence are phase-aware,
   evidence-grounded, consistent, and clearly separated from strength and
   body-composition measurements. Audit missing-lean evidence semantics and remove
@@ -189,9 +192,12 @@ no Production or physical-device state was independently verified in this update
   `src/body/signalConfidence.ts`, `src/pages/MpsPage.tsx`,
   `src/lib/coachExport/coachIntelligence.ts`, and
   `src/lib/coachExport/buildCoachExportMetrics.ts`. Slice 1B preserves the existing
-  cut/maintenance/bulk calculations and selects them from canonical body strategy;
-  sparse/stale-context and cross-consumer acceptance remains pending. Preserve
-  Strength Signal math. See `docs/ifb042-slice1b-objective-aware-analytics.md`.
+  cut/maintenance/bulk calculations and selects them from canonical body strategy.
+  Slice 1D coverage is not performance and does not suppress independent
+  strength/aerobic findings when body strategy is absent; no new score or
+  recommendation rule was added. Preserve Strength Signal math. See
+  `docs/ifb042-slice1b-objective-aware-analytics.md` and
+  `docs/ifb042-slice1d-independent-assessment.md`.
 
 ### IF-B007 — Personal Record audit, structured awards, Q.2 policy, and activation safeguards
 
@@ -623,6 +629,9 @@ no Production or physical-device state was independently verified in this update
 - **Intent:** Owner request. **Priority:** P2. **Status:** Proposed.
 - **Objective:** Show meaningful trend indicators on Start/other dashboards using
   established evidence, not arbitrary or duplicate heuristics.
+- **Slice 1D evidence:** Start Coach Dashboard consumes the shared domain projection
+  and displays its coverage and domain findings; this is not completion of the
+  broader trend-indicator contract.
 - **Dependencies:** IF-B005 shared signal definitions, IF-B006 Phase Quality audit,
   canonical time windows, and confidence/missingness conventions.
 - **Acceptance criteria:** Every indicator traces to a named canonical metric/window;
@@ -811,9 +820,11 @@ no Production or physical-device state was independently verified in this update
   Slice 1A adds versioned canonical configuration, explicit goal lifecycle, independent
   context resolution, and Profile editing. Slice 1B migrates Coach Export analytical
   engines; Slice 1C extends context/lifecycle presentation into Coach Export and Gym
-  Coach Handoff and removes identified legacy consumer interpretations. Integrated QA,
-  Preview and physical acceptance remain outstanding. No release or production
-  acceptance is claimed.
+  Coach Handoff and removes identified legacy consumer interpretations. Slice 1D adds
+  shared independent-domain assessment coverage and consumer projection; focused
+  automated acceptance is recorded in the Slice 1D document. Owner/Mic review, Preview
+  and physical acceptance remain outstanding. No release or production acceptance is
+  claimed.
 - **Objective:** Resolve goals and coaching context without reviving retired targets
   or treating one body-composition strategy as the user's universal training objective.
 - **Linked IDs:** IF-B005, IF-B006, IF-B030, IF-B032.
@@ -835,8 +846,9 @@ no Production or physical-device state was independently verified in this update
   interpretation on the explicit strategy; `src/body/phaseQualityModel.ts` selects
   its existing calculations from canonical context; downstream resolution and engine
   integration are in `src/lib/coachExport/buildCoachExportMetrics.ts`. See
-  `docs/ifb042-slice1b-objective-aware-analytics.md` for the matrix and verification
-  evidence.
+  `docs/ifb042-slice1b-objective-aware-analytics.md` and
+  `docs/ifb042-slice1d-independent-assessment.md` for the interpretation matrix and
+  verification evidence. IF-B042 remains partial pending owner/Mic acceptance.
   Preserve the shared Strength Signal engine in `src/strength/v2/computeStrengthSignalV2.ts`
   and its anchor configuration. These are source findings, not acceptance of a new
   goal policy.

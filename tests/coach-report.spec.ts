@@ -402,7 +402,7 @@ test("coach report includes structured export-only sections", async () => {
   );
   expect(report.exportOnly?.leanPreservation?.positive?.join(" ")).toContain("performance evidence is positive");
   expect(report.exportOnly?.visceralFat?.title).toBe("Visceral Fat");
-  expect(report.exportOnly?.phaseQuality?.title).toBe("Cut / Phase Quality");
+  expect(report.exportOnly?.phaseQuality?.title).toBe("Body-composition Phase Quality");
   expect(report.exportOnly?.phaseQuality?.blocks?.[0].heading).toBe("Drivers");
   expect(report.exportOnly?.strengthSignalDetails?.title).toBe("Strength Signal");
   expect(report.exportOnly?.strengthSignalDetails?.blocks?.[0].heading).toBe("Performance Anchors");

@@ -51,6 +51,7 @@ import {
 } from "./buildPatternSummary";
 import { buildNextWorkoutFocus } from "./buildNextWorkoutFocus";
 import { buildCoachIntelligence } from "./coachIntelligence";
+import { buildCoachAssessmentProjection } from "./coachAssessment";
 import { buildCoachingMemory } from "./coachingMemory";
 import { buildExerciseVocabulary } from "./exerciseVocabulary";
 import { buildCurrentMovementFocus } from "./currentMovementFocus";
@@ -788,6 +789,7 @@ export async function buildCoachExportMetrics(): Promise<CoachExportMetrics> {
     exercises: exercises ?? [],
     asOf: generatedAt,
   });
+  metrics.assessment = buildCoachAssessmentProjection(metrics, metrics.coachIntelligence?.recommendationEvidence ?? []);
   metrics.dataNotes = buildDataNotes(metrics);
   return metrics;
 }

@@ -488,14 +488,14 @@ function buildCoachSummaryReportSection(metrics: CoachExportMetrics): CoachRepor
   return {
     title: "Coach Summary",
     rows: [
-      { label: "Overall", value: intelligence.overallStatus, text: `- Overall: ${intelligence.overallStatus}` },
-      { label: "Confidence", value: intelligence.confidence, text: `- Confidence: ${intelligence.confidence}` },
+      { label: "Legacy performance summary", value: intelligence.overallStatus, text: `- Legacy performance summary (compatibility status; not universal athlete assessment): ${intelligence.overallStatus}` },
+      { label: "Legacy composite confidence", value: intelligence.confidence, text: `- Legacy composite confidence (body-evidence weighted; not overall assessment confidence): ${intelligence.confidence}` },
     ],
     blocks: [
       ...(summary ? [{ heading: "Summary", items: [summary] }] : []),
       ...(biggestWin ? [{ heading: "Biggest Win", items: [biggestWin] }] : []),
       ...(biggestRisk ? [{ heading: "Biggest Risk", items: [biggestRisk] }] : []),
-      { heading: "Body Composition Strategy", items: [intelligence.fatLossStatus, fatLossNarrative.replace(/^(?:Fat Loss|Body Composition):\s*/, "")] },
+      { heading: "Body Composition Strategy", items: [intelligence.fatLossStatus, ...(metrics.assessment ? [] : [fatLossNarrative.replace(/^(?:Fat Loss|Body Composition):\s*/, "")])] },
       {
         heading: "Muscle Preservation",
         items: [intelligence.musclePreservationStatus, muscleNarrative.replace(/^Muscle Preservation:\s*/, "")],
@@ -509,7 +509,9 @@ function buildCoachSummaryReportSection(metrics: CoachExportMetrics): CoachRepor
           movementNarrative.replace(/^Movement Quality:\s*/, ""),
         ],
       },
-      { heading: "Recommendations", items: intelligence.recommendations.slice() },
+      { heading: "Recommendations", items: intelligence.recommendationEvidence.length
+        ? intelligence.recommendationEvidence.map((item) => `${item.recommendation} [${item.domain}: ${item.evidence.join("; ")}]`)
+        : ["No evidence-supported recommendation is available from the current assessment; Mic interpretation is required."] },
     ],
   };
 }
@@ -853,7 +855,7 @@ function buildPhaseQualityReportSection(metrics: CoachExportMetrics): CoachRepor
     .filter((driver) => !/^Lean Preservation\s*:/i.test(driver));
 
   return {
-    title: "Cut / Phase Quality",
+    title: "Body-composition Phase Quality",
     status: phase.finalStatus,
     confidence: phase.confidence,
     rows: [
@@ -1516,6 +1518,7 @@ export function buildCoachReport({
   return {
     generatedAt: generatedAt != null ? new Date(generatedAt as number).toLocaleString() : undefined,
     coachingContext: metrics.coachingContext,
+    assessment: metrics.assessment,
     snapshot: {
       status: fmtStatus(coachState.snapshot.overallStatus),
       confidence: fmtConfidence(coachState.snapshot.confidence),
