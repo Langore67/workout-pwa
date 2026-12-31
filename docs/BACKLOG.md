@@ -96,7 +96,8 @@ no Production or physical-device state was independently verified in this update
 
 - **Intent:** Owner request. **Priority:** P1. **Status:** Partial; canonical movement
   and Training Exposure analytics exist, but this is not evidence of muscle-credit
-  analytics.
+  analytics. IF-B043 adds a per-set diagnostic population reconciliation without
+  changing Training Exposure eligibility or defining muscle credits.
 - **Objective:** Report muscle targets and mesocycle trends using direct, indirect,
   and fractional set exposure without confusing muscle exposure with movement counts.
 - **Dependencies:** Approved exercise-to-muscle target mapping; explicit fractional
@@ -114,7 +115,8 @@ no Production or physical-device state was independently verified in this update
 
 - **Intent:** Owner request. **Priority:** P1. **Status:** Partial; session notes and
   recent observations already persist/export, while the requested complete context
-  lifecycle needs audit.
+  lifecycle needs audit. IF-B043's set-evidence diagnostic remains separate from
+  qualitative note interpretation and does not expand daily handoff scope.
 - **Objective:** Preserve useful movement-quality, stimulus, fatigue, and discussion
   observations across sessions and present them in the right coaching context.
 - **Dependencies:** Existing session-note persistence, Training Signals, current
@@ -600,8 +602,9 @@ no Production or physical-device state was independently verified in this update
 
 ### IF-B031 — Coach Export housekeeping
 
-- **Intent:** Owner request. **Priority:** P1. **Status:** Audit required; do not treat
-  this broad label as authorization for another export redesign.
+- **Intent:** Owner request. **Priority:** P1. **Status:** Partial/audit required; IF-B043
+  supplies a read-only diagnostic baseline, but this broad label is not authorization
+  for another export redesign.
 - **Objective:** Identify and remove confirmed maintenance defects or redundant
   presentation while keeping the canonical evidence and on-demand generation model.
 - **Dependencies:** IF-B043 for read-only evidence reconciliation; a concrete defect
@@ -611,7 +614,7 @@ no Production or physical-device state was independently verified in this update
   Start/Handoff and Progress parity; no silent truncation or automatic background
   regeneration.
 - **Evidence / related work:** Coach Export/Handoff PRs #321–363 and the export format
-  reference; linked evidence-reconciliation scope is tracked under IF-B043. Native
+  reference; focused evidence-reconciliation acceptance is tracked under IF-B043. Native
   handoff acceptance and all-history scope are tracked separately under IF-B033 and
   IF-B034.
 
@@ -840,8 +843,15 @@ no Production or physical-device state was independently verified in this update
 
 ### IF-B043 — Training evidence reconciliation and provenance
 
-- **Intent:** Owner request. **Priority:** P1. **Status:** Backlog; a read-only,
-  per-set reconciliation view across all requested layers was not identified. The
+- **Intent:** Owner request. **Priority:** P1. **Status:** Partial implementation; a
+  development-only, selected-session read-only per-set projection reuses existing
+  Training Exposure, structured evidence, Strength Signal, comparable-strength, and
+  PR candidate contracts. The synthetic focused suite passed in Chromium and actual
+  iPhone WebKit, with independent QA confirmation; synthetic database invariance and
+  main-baseline analytical fingerprint checks also passed. Selected export/Handoff
+  checks passed except two stale Training Exposure formatter assertions, confirmed
+  failing on main and documented in the slice evidence. No release or production
+  acceptance is claimed. The
   24-working-set/19-structured-row scenario is a synthetic regression fixture only;
   it does not establish that five actual sets were lost.
 - **Objective:** Make inclusion, exclusion, and timestamp provenance traceable from
@@ -850,12 +860,14 @@ no Production or physical-device state was independently verified in this update
 - **Dependencies:** Canonical persisted set/session identity, structured-intent and
   Training Exposure rules, analytical eligibility, and on-demand Coach Export.
 - **Acceptance criteria:** Provide read-only per-set inclusion/exclusion reasons across
-  persisted sets, Training Exposure, structured evidence, analytical eligibility, and
-  final export; include a synthetic fixture with 24 working sets and 19 structured
-  rows without asserting any real five-set loss; distinguish observed, inherited,
-  synthetic, and unknown timestamps; never fabricate historical intent; leave source
-  records and analytical calculations unchanged unless a separately reviewed defect is
-  proven.
+  persisted sets, Training Exposure, structured evidence, analytical candidate
+  eligibility, and daily export row/aggregate scope; include the synthetic 24-working /
+  19-structured fixture without asserting any real five-set loss; distinguish inherited
+  session fallback from source-unknown set timestamps and never label stored import
+  sequence values as observed execution; never fabricate historical intent; leave
+  source records and analytical calculations unchanged unless a separately reviewed
+  defect is proven. Slice 2A does not claim aggregate contribution, PR award/history
+  comparison, or all-history export attribution from candidate eligibility.
 - **Evidence / related work:** `src/db.ts` persisted set contract and legacy defaults;
   `src/domain/training/trainingExposureContext.ts` inclusion and timing rules;
   `src/lib/coachExport/structuredTrainingEvidence.ts` structured projection;
@@ -863,8 +875,11 @@ no Production or physical-device state was independently verified in this update
   `src/domain/coaching/recentSessionNotes.ts` timestamp/context handling. Existing
   focused tests include `tests/training-exposure-persisted.spec.ts`,
   `tests/structured-comparable-strength.spec.ts`, and
-  `tests/structured-coach-handoff.spec.ts`; none currently provides the requested
-  complete per-set reconciliation fixture.
+  `tests/structured-coach-handoff.spec.ts`; the new synthetic fixture and local `/dev`
+  copyable diagnostic are documented in `docs/ifb043-slice2a-evidence-reconciliation.md`.
+  Focused automated/independent QA and database/analytical invariance checks passed;
+  two pre-existing formatter assertions remain. The owner-reported December 30
+  discrepancy has not been investigated against production evidence.
 
 ### IF-B044 — Associate existing completed workouts with mesocycle occurrences
 
