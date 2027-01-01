@@ -47,10 +47,11 @@ no Production or physical-device state was independently verified in this update
   remain pending. Slice 3A implements a shared read-only resolver for selected local
   dates and wires Start, Gym Coach Handoff, Coach Export, and planned mesocycle start
   review to the same date-specific precedence and occurrence lifecycle. Today's
-  Actions is moved to the top of Start without adding a second card. Focused browser
-  acceptance passed 10/10 Chromium and 10/10 actual iPhone WebKit tests across the
-  resolver/shortcut, consumer-parity, and ambiguous-start groups. Owner Preview,
-  physical iPhone, and release acceptance remain pending.
+  Actions is moved to the top of Start without adding a second card. Slice 3B adds a
+  compact Monday–Sunday calendar inside that existing section, resolving each date
+  through the shared resolver and keeping browsing separate from today's execution
+  context. Calendar interaction is read-only; Preview, owner, and physical iPhone
+  acceptance remain pending.
 - **Objective:** Safely prepare and import the approved future-dated M1/M2 plans while
   retaining drafts, optional work, trials, alternating carries, and exit-review needs.
 - **Dependencies:** Approved private plan and mapping manifests; production catalog
@@ -78,9 +79,10 @@ no Production or physical-device state was independently verified in this update
   imported successfully as a Production draft; activation and full operational
   acceptance remain pending. Source references: `src/pages/StartPage.tsx`,
   `src/lib/coachExport/buildCoachExportMetrics.ts`,
-  `src/domain/schedule/weeklyTrainingSchedule.ts`, and the proposed
+  `src/domain/schedule/weeklyTrainingSchedule.ts`, and the canonical
   `src/domain/schedule/trainingScheduleResolver.ts`; focused acceptance evidence is
-  tracked in `docs/ifb021-slice3a-canonical-schedule.md`.
+  tracked in `docs/ifb021-slice3a-canonical-schedule.md` and
+  `docs/ifb021-slice3b-weekly-calendar.md`.
 
 ### IF-B002 — Exercise Trial Register
 
@@ -453,30 +455,31 @@ no Production or physical-device state was independently verified in this update
 
 ### IF-B021 — Training Calendar
 
-- **Intent:** Owner request. **Priority:** P1. **Status:** Partial; Slice 3A adds a
-  canonical date resolver and moves the existing Today's Actions section to the top
-  of Start; a generalized calendar is not included or accepted.
+- **Intent:** Owner request. **Priority:** P1. **Status:** Partial; Slice 3A adds
+  a canonical date resolver and moves the existing Today's Actions section to the
+  top of Start. Slice 3B implements a compact Monday–Sunday calendar in that section,
+  pending Preview and physical iPhone/owner acceptance. Full calendar and execution
+  workflows remain outstanding.
 - **Objective:** Present planned and completed training dates, optional/trial choices,
   and schedule changes in one clear calendar view.
 - **Dependencies:** IF-B001 and IF-B035; canonical schedule/lifecycle rules and
-  occurrence links; future full-calendar navigation and retrospective History
-  association remain separate work.
-- **Owner-approved navigation direction:** Start prioritizes daily execution and is
-  the intended home for a compact weekly calendar; full calendar access belongs on
-  Start and under Templates, with no additional primary navigation tab. Calendar
-  UI/navigation is not implemented in Slice 3A.
+  occurrence links; full-calendar navigation, rescheduling/substitution, and
+  retrospective History association remain separate work.
+- **Owner-approved navigation direction:** Start prioritizes daily execution and
+  hosts the compact weekly calendar; full calendar access belongs on Start and under
+  Templates, with no additional primary navigation tab.
 - **Acceptance criteria:** Separate planned, completed, skipped, optional-not-selected,
   and unplanned work; support date/week navigation; preserve future drafts and current
-  schedule; never infer completion from a plan; reconcile calendar with Gym, History,
-  and Coach Handoff. Use one canonical daily schedule resolver so Start, Coach Export,
-  Gym Coach Handoff, and planned-workout start review agree on the selected occurrence
-  and its lifecycle.
-- **Evidence / related work:** PR #365 and
-  [mesocycle report](i8a4c-e-integrated-mesocycle-management.md);
-  `src/domain/schedule/trainingScheduleResolver.ts` and
-  `tests/canonical-training-schedule.spec.ts`; PR is pending and owner Preview/
-  physical-device acceptance remains outstanding. Current schedule manager is not
-  proof of a general calendar feature.
+  schedule; never infer completion from a plan; reconcile the calendar with Gym,
+  History, and Coach Handoff using the canonical resolver.
+- **Evidence / related work:** PR #391 (merged; canonical resolver),
+  `docs/ifb021-slice3a-canonical-schedule.md`,
+  `docs/ifb021-slice3b-weekly-calendar.md`,
+  `src/domain/schedule/trainingScheduleResolver.ts`, and
+  `tests/weekly-training-calendar.spec.ts`. Slice 3B adds no persisted calendar
+  state, association, rescheduling, or full calendar page. Preview and physical-device
+  acceptance remain outstanding. Earlier context: PR #365 and
+  `docs/i8a4c-e-integrated-mesocycle-management.md`.
 
 ### IF-B022 — Aerobic Base Assessment
 

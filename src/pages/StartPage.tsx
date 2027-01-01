@@ -77,6 +77,7 @@ import {
   dispatchCoachDashboardRefresh,
 } from "../lib/coachDashboardEvents";
 import { localCalendarDateKey, readTrainingScheduleForDate } from "../domain/schedule/trainingScheduleResolver";
+import TodayWeeklyCalendar from "../components/TodayWeeklyCalendar";
 
 /* ============================================================================
    Breadcrumb 1 — Helpers
@@ -742,6 +743,7 @@ export default function StartPage() {
     <Page title="Today" subtitle="Start, continue, import, or review your latest training.">
       {/* Existing daily actions stay first; the canonical schedule is integrated here. */}
       <Section title="Today's Actions" subtitle="Choose your next training action.">
+        <TodayWeeklyCalendar />
         <div className="card" data-testid="today-scheduled-workout" style={{ padding: 12, marginTop: 10 }}>
           {!dailySchedule ? <div className="muted">Resolving today's schedule…</div> : <>
             <div className="muted" style={{ fontSize: 11, fontWeight: 800, letterSpacing: "0.05em" }}>
