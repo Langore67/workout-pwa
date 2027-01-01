@@ -76,6 +76,7 @@ import {
   getWeeklyTrainingSchedule,
   resolveIntendedWeeklySchedule,
 } from "../../domain/schedule/weeklyTrainingSchedule";
+import { localCalendarDateKey, resolveTrainingScheduleForDate } from "../../domain/schedule/trainingScheduleResolver";
 import { buildTrainingExposureContext } from "../../domain/training/trainingExposureContext";
 import { buildTrainingExposureEvidence } from '../../domain/training/trainingExposureEvidence';
 import { buildStructuredTrainingEvidence } from './structuredTrainingEvidence';
@@ -562,6 +563,16 @@ export async function buildCoachExportMetrics(): Promise<CoachExportMetrics> {
     db.mesocycleOccurrences.toArray(),
   ]);
   const intendedWeeklySchedule = resolveIntendedWeeklySchedule(weeklySchedule, templates ?? []);
+  const dailySchedule = resolveTrainingScheduleForDate({
+    selectedLocalDate: localCalendarDateKey(new Date(generatedAt)),
+    weeklySchedule,
+    templates: templates ?? [],
+    plans: mesocycles,
+    revisions: mesocycleRevisions,
+    definitions: mesocycleWorkoutDefinitions,
+    occurrences: mesocycleOccurrences,
+    sessions: sessions ?? [],
+  });
   const cardioSummary = buildCardioWalkSummary({
     sessions: sessions ?? [],
     sets: sets ?? [],
@@ -776,10 +787,10 @@ export async function buildCoachExportMetrics(): Promise<CoachExportMetrics> {
     bodyComp: coachBodyComp,
   });
   metrics.plannedWorkoutTemplates = buildPlannedWorkoutTemplates({
-    templates, items: templateItems, folders, tracks, exercises, variants, schedule: intendedWeeklySchedule,
+    templates, items: templateItems, folders, tracks, exercises, variants, schedule: intendedWeeklySchedule, dailySchedule,
   });
   metrics.mesocyclePlanning = buildMesocycleCoachEvidence({ asOf: generatedAt, plans: mesocycles, revisions: mesocycleRevisions,
-    definitions: mesocycleWorkoutDefinitions, occurrences: mesocycleOccurrences, sessions, sessionItems, sets, tracks, exercises });
+    definitions: mesocycleWorkoutDefinitions, occurrences: mesocycleOccurrences, sessions, sessionItems, sets, tracks, exercises, dailySchedule });
   metrics.programmingContext = buildCoachProgrammingContext({
     sessionItems,
     metrics,

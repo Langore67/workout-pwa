@@ -12,6 +12,7 @@ import type {
 } from "../../domain/progression/exerciseProgressionContext";
 import type { StrengthGoalProgressContext } from "../../domain/goals/strengthGoalProgress";
 import type { IntendedWeeklyScheduleContext } from "../../domain/schedule/weeklyTrainingSchedule";
+import type { TrainingScheduleResolution } from "../../domain/schedule/trainingScheduleResolver";
 import type { TrainingExposureContext, TrainingExposureWindow } from "../../domain/training/trainingExposureContext";
 import { formatTrainingExposureEvidence } from './formatTrainingExposureEvidence';
 import { formatStructuredTrainingEvidence } from './formatStructuredTrainingEvidence';
@@ -234,29 +235,39 @@ function compactCardioLimitations(group: CardioProgressionContext["groups"][numb
   return [...new Set(compact)];
 }
 
-function compactWeeklySchedule(schedule?: IntendedWeeklyScheduleContext) {
+function compactWeeklySchedule(schedule?: IntendedWeeklyScheduleContext, dailySchedule?: TrainingScheduleResolution) {
   if (!schedule) return [] as string[];
   if (schedule.status === "unconfigured") return ["- Week: not configured"];
-  const entries = schedule.entries.map((entry) =>
+  const mesocycleGovernsDate = dailySchedule?.source === "mesocycle" || dailySchedule?.source === "ambiguous";
+  const selectedWeekday = dailySchedule ? new Date(`${dailySchedule.selectedLocalDate}T12:00:00`).getDay() || 7 : undefined;
+  const visibleEntries = schedule.entries.filter(entry => !(mesocycleGovernsDate && entry.dayOfWeek === selectedWeekday));
+  const entries = visibleEntries.map((entry) =>
     entry.dayType === "recovery"
       ? `${entry.dayName.slice(0, 3)} Recovery`
       : `${entry.dayName.slice(0, 3)} ${entry.sessionName}${entry.focus ? ` (${entry.focus})` : ""}`
   );
   return [
-    `- Schedule: ${schedule.status}${schedule.status === "inactive" ? " (inactive)" : ""}`,
+    `- Recurring weekly schedule: ${schedule.status}${schedule.status === "inactive" ? " (inactive)" : ""}${mesocycleGovernsDate ? " (context only; selected date is governed by the canonical mesocycle resolution)" : ""}`,
     `- Week: ${entries.join(" · ")}`,
   ];
 }
 
-function renderTrainingExposure(context?: TrainingExposureContext, intendedSchedule?: IntendedWeeklyScheduleContext, evidence?: DailyTrainingExposureEvidence) {
+function renderTrainingExposure(context?: TrainingExposureContext, intendedSchedule?: IntendedWeeklyScheduleContext, evidence?: DailyTrainingExposureEvidence, dailySchedule?: TrainingScheduleResolution) {
   if (!context) return evidence ? formatTrainingExposureEvidence(evidence) : [] as string[];
   const calendar = context.calendar;
   const schedule = calendar.schedule;
+  const resolvedToday = dailySchedule?.source === "mesocycle"
+    ? `${dailySchedule.mesocycle?.name ?? "Active mesocycle"}${dailySchedule.mesocycle?.weekNumber ? ` · week ${dailySchedule.mesocycle.weekNumber}` : ""}${dailySchedule.occurrences.length ? ` · ${dailySchedule.occurrences.map(row => `${row.workoutName} (${row.lifecycle})`).join("; ")}` : dailySchedule.state === "recovery" ? " · recovery week" : " · no workout scheduled"}`
+    : dailySchedule?.source === "ambiguous"
+      ? "ambiguous active mesocycles; no workout selected"
+      : dailySchedule?.source === "weekly_schedule"
+        ? dailySchedule.state === "recovery" ? "Recovery Day" : dailySchedule.weeklyEntry?.sessionName
+        : undefined;
   const lines = [
     "Training Exposure / Schedule",
-    `- Today: ${calendar.dayName}, ${formatLocalDateKey(calendar.localDate, { month: "short", day: "numeric", year: "numeric" })}${schedule.todaySessionName ? ` — ${schedule.todaySessionName}` : schedule.todayAssignment ? ` — ${schedule.todayAssignment}` : ""}${schedule.todayFocus ? ` (${schedule.todayFocus})` : ""}`,
+    `- Today: ${calendar.dayName}, ${formatLocalDateKey(calendar.localDate, { month: "short", day: "numeric", year: "numeric" })}${resolvedToday ? ` — ${resolvedToday}` : dailySchedule ? " — no scheduled workout configured" : schedule.todaySessionName ? ` — ${schedule.todaySessionName}` : schedule.todayAssignment ? ` — ${schedule.todayAssignment}` : ""}${dailySchedule?.source === "weekly_schedule" && dailySchedule.weeklyEntry?.focus ? ` (${dailySchedule.weeklyEntry.focus})` : !dailySchedule && schedule.todayFocus ? ` (${schedule.todayFocus})` : ""}`,
     `- Current week: ${formatLocalDateKey(calendar.weekStartLocalDate)}–${formatLocalDateKey(calendar.weekEndLocalDate)} · day ${calendar.calendarDaysStarted} of 7`,
-    ...compactWeeklySchedule(intendedSchedule),
+    ...compactWeeklySchedule(intendedSchedule, dailySchedule),
   ];
   if (evidence) lines.push('', ...formatTrainingExposureEvidence(evidence));
   else lines.push(
@@ -824,7 +835,7 @@ export function formatCoachReportText(
             "",
           ]
       : []),
-    ...renderTrainingExposure(report.trainingExposure ?? report.programmingContext?.trainingExposure, report.programmingContext?.intendedWeeklySchedule, report.trainingExposureEvidence ? projectDailyTrainingExposure(report.trainingExposureEvidence, report) : undefined),
+    ...renderTrainingExposure(report.trainingExposure ?? report.programmingContext?.trainingExposure, report.programmingContext?.intendedWeeklySchedule, report.trainingExposureEvidence ? projectDailyTrainingExposure(report.trainingExposureEvidence, report) : undefined, report.plannedWorkoutTemplates?.dailySchedule),
     ...formatStructuredTrainingEvidence(report.structuredTrainingEvidence, report.recentSessionObservations),
     ...renderAerobicBaseContext(report.aerobicBase ?? report.programmingContext?.aerobicBase),
     ...renderProgrammingContext(report.programmingContext, { performanceAnchor: performance?.anchor, cardio }),

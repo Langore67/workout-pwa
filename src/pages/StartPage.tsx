@@ -76,12 +76,7 @@ import {
   COACH_DASHBOARD_REFRESH_EVENT,
   dispatchCoachDashboardRefresh,
 } from "../lib/coachDashboardEvents";
-import {
-  getScheduledEntryForDate,
-  getWeeklyTrainingSchedule,
-  isSameLocalCalendarDay,
-  weekdayName,
-} from "../domain/schedule/weeklyTrainingSchedule";
+import { localCalendarDateKey, readTrainingScheduleForDate } from "../domain/schedule/trainingScheduleResolver";
 
 /* ============================================================================
    Breadcrumb 1 — Helpers
@@ -224,17 +219,8 @@ export default function StartPage() {
   const templateItems = useLiveQuery(() => db.templateItems.toArray(), []);
   const tracks = useLiveQuery(() => db.tracks.toArray(), []);
   const sessions = useLiveQuery(() => db.sessions.toArray(), []);
-  const weeklySchedule = useLiveQuery(() => getWeeklyTrainingSchedule(), []);
-  const todayMesocycle = useLiveQuery(async () => {
-    const today = new Date(), date = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
-    const plans = await db.mesocycles.where("status").equals("active").toArray();
-    const plan = plans.find(row => row.startDate <= date && row.endDate >= date);
-    if (!plan) return undefined;
-    const rows = await db.mesocycleOccurrences.where("date").equals(date).toArray();
-    const occurrences = rows.filter(row => row.mesocycleId === plan.id && row.revisionId === plan.currentRevisionId && ["scheduled", "started", "completed"].includes(row.status));
-    const definitions = await db.mesocycleWorkoutDefinitions.bulkGet([...new Set(occurrences.map(row => row.workoutDefinitionId))]);
-    return { plan, date, rows: occurrences.map(row => ({ occurrence: row, definition: definitions.find(def => def?.id === row.workoutDefinitionId) })) };
-  }, []);
+  const todayLocalDate = localCalendarDateKey(new Date());
+  const dailySchedule = useLiveQuery(() => readTrainingScheduleForDate(todayLocalDate), [todayLocalDate]);
 
   /* --------------------------------------------------------------------------
      Breadcrumb 4 — UI state
@@ -395,8 +381,8 @@ export default function StartPage() {
   // live query. Refresh that shared snapshot when today's active occurrence is
   // loaded or changes state so navigation/resumption cannot leave stale plan
   // context in the Handoff.
-  const mesocycleExportKey = todayMesocycle
-    ? `${todayMesocycle.plan.id}:${todayMesocycle.plan.currentRevisionId}:${todayMesocycle.rows.map(row => `${row.occurrence.id}-${row.occurrence.status}`).join(",")}`
+  const mesocycleExportKey = dailySchedule
+    ? JSON.stringify({ source: dailySchedule.source, state: dailySchedule.state, mesocycle: dailySchedule.mesocycle?.id, revision: dailySchedule.mesocycle?.currentRevisionId, occurrences: dailySchedule.occurrences.map(row => `${row.occurrenceId}-${row.lifecycle}-${row.associatedSessionId ?? ""}`), unlinked: dailySchedule.unlinkedCompletedSessions.map(row => row.sessionId), limitations: dailySchedule.limitations })
     : "";
   useEffect(() => {
     if (mesocycleExportKey) void refreshCoachDashboard("background");
@@ -521,53 +507,29 @@ export default function StartPage() {
       .sort((a, b) => (b.endedAt ?? b.startedAt ?? 0) - (a.endedAt ?? a.startedAt ?? 0))[0] ?? null;
   }, [sessions]);
 
-  const todaySchedule = useMemo(() => {
-    const today = new Date();
-    const entry = getScheduledEntryForDate(weeklySchedule, today);
-    if (!entry) return null;
-    if (entry.dayType === "recovery") {
-      return { entry, weekday: weekdayName(entry.dayOfWeek), kind: "recovery" as const, completed: false };
-    }
-    const template = entry.templateId ? (templates ?? []).find((row) => row.id === entry.templateId) : undefined;
-    const normalizedSessionName = entry.sessionName.trim().replace(/\s+/g, " ").toLocaleLowerCase();
-    const completed = (sessions ?? []).some(
-      (session) =>
-        !session.deletedAt &&
-        (entry.templateId ? session.templateId === entry.templateId : String(session.templateName ?? "").trim().replace(/\s+/g, " ").toLocaleLowerCase() === normalizedSessionName) &&
-        typeof session.endedAt === "number" &&
-        Number.isFinite(session.endedAt) &&
-        isSameLocalCalendarDay(session.endedAt, today)
-    );
-    return {
-      entry,
-      weekday: weekdayName(entry.dayOfWeek),
-      kind: "training" as const,
-      template,
-      unavailable: entry.templateId && !template ? "missing" as const : template?.archivedAt ? "archived" as const : undefined,
-      completed,
-    };
-  }, [sessions, templates, weeklySchedule]);
-
   const gymCoachTodayIntent = useMemo(() => {
-    if (!todaySchedule) {
+    if (!dailySchedule) {
       return {
         dayLabel: new Date().toLocaleDateString(undefined, { weekday: "long" }),
-        assignment: "No scheduled session configured",
+        assignment: "Loading today's schedule",
       };
     }
-    if (todaySchedule.kind === "recovery") {
-      return {
-        dayLabel: todaySchedule.weekday,
-        assignment: "Recovery Day",
-      };
-    }
+    const assignment = dailySchedule.source === "ambiguous"
+      ? "Schedule needs review: multiple active mesocycles cover today"
+      : dailySchedule.source === "mesocycle"
+        ? dailySchedule.occurrences.length
+          ? dailySchedule.occurrences.map(row => `${row.workoutName} (${row.lifecycle})`).join("; ")
+          : dailySchedule.state === "recovery" ? "Mesocycle recovery week" : "No mesocycle workout scheduled; weekly schedule does not apply"
+        : dailySchedule.source === "weekly_schedule"
+          ? dailySchedule.state === "recovery" ? "Recovery Day" : dailySchedule.weeklyEntry?.sessionName ?? "No weekly workout scheduled"
+          : "No scheduled session configured";
     return {
-      dayLabel: todaySchedule.weekday,
-      assignment: todaySchedule.entry.sessionName,
-      focus: todaySchedule.entry.focus,
-      completed: todaySchedule.completed,
+      dayLabel: new Date(`${dailySchedule.selectedLocalDate}T12:00:00`).toLocaleDateString(undefined, { weekday: "long" }),
+      assignment,
+      focus: dailySchedule.weeklyEntry?.focus,
+      resolution: dailySchedule,
     };
-  }, [todaySchedule]);
+  }, [dailySchedule]);
 
   /* --------------------------------------------------------------------------
      Breadcrumb 8 — Build template previews + group into folders
@@ -778,53 +740,48 @@ export default function StartPage() {
      ----------------------------------------------------------------------- */
   return (
     <Page title="Today" subtitle="Start, continue, import, or review your latest training.">
-      {todayMesocycle ? <Section>
-        <div className="card" data-testid="today-mesocycle-workout" style={{ padding: 14 }}>
-          <div className="muted" style={{ fontSize: 12, fontWeight: 800 }}>ACTIVE MESOCYCLE · {todayMesocycle.plan.name.toUpperCase()}</div>
-          <div style={{ fontWeight: 900, fontSize: 20, marginTop: 6 }}>Week {todayMesocycle.plan.weeks.find(week => week.startDate <= todayMesocycle.date && week.endDate >= todayMesocycle.date)?.number ?? "—"}</div>
-          {todayMesocycle.rows.length ? todayMesocycle.rows.map(({ occurrence, definition }) => <div key={occurrence.id} style={{ marginTop: 8 }}>
-            <strong>{definition?.name ?? "Planned workout"}</strong>
-            {occurrence.sessionId ? <button className="btn" onClick={() => navigate(`/gym/${occurrence.sessionId}`)}>Continue planned workout</button>
-              : occurrence.status === "scheduled" ? <button className="btn primary" onClick={() => navigate(`/mesocycles/start/${occurrence.id}`)}>Review and start</button> : <span> · {occurrence.status}</span>}
-          </div>) : <p>No scheduled mesocycle workout today. The active plan governs this date, so the legacy weekly schedule is paused for today.</p>}
-        </div>
-      </Section> : todaySchedule ? (
-        <Section>
-          <div className="card" data-testid="today-scheduled-workout" style={{ padding: 14 }}>
-            <div className="muted" style={{ fontSize: 12, fontWeight: 800, letterSpacing: "0.06em" }}>
-              TODAY'S WORKOUT · {todaySchedule.weekday.toUpperCase()}
+      {/* Existing daily actions stay first; the canonical schedule is integrated here. */}
+      <Section title="Today's Actions" subtitle="Choose your next training action.">
+        <div className="card" data-testid="today-scheduled-workout" style={{ padding: 12, marginTop: 10 }}>
+          {!dailySchedule ? <div className="muted">Resolving today's schedule…</div> : <>
+            <div className="muted" style={{ fontSize: 11, fontWeight: 800, letterSpacing: "0.05em" }}>
+              {dailySchedule.selectedLocalDate} · {dailySchedule.source === "mesocycle" ? "MESOCYCLE PLAN" : dailySchedule.source === "weekly_schedule" ? "WEEKLY SCHEDULE" : dailySchedule.source === "ambiguous" ? "SCHEDULE NEEDS REVIEW" : "TRAINING PLAN"}
             </div>
-            {todaySchedule.kind === "recovery" ? (
-              <>
-                <div style={{ fontWeight: 900, fontSize: 20, marginTop: 6 }}>Recovery Day</div>
-                <div className="muted" style={{ marginTop: 4 }}>
-                  Your weekly schedule marks today for recovery. You can still start any workout below.
-                </div>
-              </>
-            ) : (
-              <>
-                <div style={{ fontWeight: 900, fontSize: 20, marginTop: 6 }}>{todaySchedule.entry.sessionName}</div>
-                {todaySchedule.entry.focus ? <div style={{ marginTop: 4 }}>{todaySchedule.entry.focus}</div> : null}
-                <div className="muted" style={{ marginTop: 4 }}>
-                  Scheduled workout{todaySchedule.completed ? " · Completed today" : ""}
-                </div>
-                {todaySchedule.unavailable ? <div role="status" style={{ color: "#92400e", fontWeight: 700, marginTop: 4 }}>
-                  Linked template is {todaySchedule.unavailable}; the schedule entry remains valid.
-                </div> : null}
-                {todaySchedule.template && !todaySchedule.unavailable ? <button
-                  type="button"
-                  className="btn primary"
-                  style={{ marginTop: 10 }}
-                  onClick={() => startFromTemplate(todaySchedule.template!)}
-                >
-                  Start From Template
-                </button> : null}
-              </>
-            )}
-          </div>
-        </Section>
-      ) : null}
-
+            {dailySchedule.mesocycle ? <div style={{ fontWeight: 800, marginTop: 3 }}>
+              {dailySchedule.mesocycle.name} · Week {dailySchedule.mesocycle.weekNumber ?? "—"} of {dailySchedule.mesocycle.totalWeeks}
+            </div> : null}
+            {dailySchedule.source === "ambiguous" ? <div role="status" style={{ marginTop: 4 }}>Multiple active mesocycles cover today ({dailySchedule.activeCandidates?.map(row => row.name).join(", ")}). No workout was selected.</div> : null}
+            {dailySchedule.state === "recovery" ? <div style={{ marginTop: 4, fontWeight: 700 }}>Recovery day, supported by the active plan.</div> : null}
+            {dailySchedule.source === "mesocycle" && dailySchedule.occurrences.length === 0 && dailySchedule.state !== "recovery" ? <div style={{ marginTop: 4 }}>No workout is scheduled in the active mesocycle for today. The weekly schedule does not apply.</div> : null}
+            {dailySchedule.occurrences.map(row => <div key={row.occurrenceId} style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8, marginTop: 7 }}>
+              <span><strong>{row.workoutName}</strong> · {row.lifecycle}</span>
+              {row.lifecycle === "scheduled" ? <button className="btn primary small" onClick={() => navigate(`/mesocycles/start/${row.occurrenceId}`)}>Review and start</button> : null}
+              {row.lifecycle === "started" && row.associatedSessionId ? <button className="btn small" onClick={() => navigate(`/gym/${row.associatedSessionId}`)}>Continue workout</button> : null}
+              {row.lifecycle === "completed" && row.associatedSessionId ? <button className="btn small" onClick={() => navigate(`/session/${row.associatedSessionId}`)}>View completed workout</button> : null}
+            </div>)}
+            {dailySchedule.source === "weekly_schedule" && dailySchedule.weeklyEntry ? <div style={{ marginTop: 4 }}>
+              {dailySchedule.weeklyEntry.dayType === "recovery" ? <strong>Recovery Day</strong> : <>
+                <strong>{dailySchedule.weeklyEntry.sessionName}</strong>
+                {dailySchedule.weeklyEntry.focus ? <span> · {dailySchedule.weeklyEntry.focus}</span> : null}
+                {dailySchedule.weeklyEntry.templateStatus && dailySchedule.weeklyEntry.templateStatus !== "available" ? <div role="status" className="muted">Linked template is {dailySchedule.weeklyEntry.templateStatus}; the assignment remains valid.</div> : null}
+                {dailySchedule.weeklyEntry.templateStatus === "available" ? <button type="button" className="btn primary small" style={{ marginLeft: 8 }} onClick={() => { const template = templates?.find(row => row.id === dailySchedule.weeklyEntry?.templateId); if (template) startFromTemplate(template); }}>Start From Template</button> : null}
+              </>}
+            </div> : null}
+            {dailySchedule.source === "none" ? <div className="muted" style={{ marginTop: 4 }}>No active mesocycle or weekly assignment is configured for today.</div> : null}
+            {dailySchedule.unlinkedCompletedSessions.map(row => <div key={row.sessionId} className="muted" style={{ marginTop: 5 }}>
+              Completed session recorded separately (not linked to a planned occurrence): {row.workoutName}. <button className="btn small" onClick={() => navigate(`/session/${row.sessionId}`)}>Review</button>
+            </div>)}
+            {dailySchedule.limitations.map((limitation, index) => <div key={index} role="status" className="muted" style={{ marginTop: 4 }}>{limitation}</div>)}
+          </>}
+        </div>
+        <div data-testid="start-today-actions" style={{ marginTop: 10, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 4 }}>
+          {activeSession ? <StartActionCard title="Continue Session" subtitle={`${activeSession.templateName ?? "Ad-hoc"} • ${isPausedSession(activeSession.startedAt) ? "Paused" : fmtDurationSince(activeSession.startedAt)}`} onClick={() => navigate(`/gym/${activeSession.id}`)} /> : null}
+          <StartActionCard title="Start Empty Workout" subtitle="Build a workout on the fly and start logging sets" onClick={startEmptyWorkout} />
+          <StartActionCard title="Import Activity" subtitle="Review and import a completed workout or cardio activity" onClick={() => navigate("/import-activity")} />
+          <StartActionCard title="Last Session" subtitle={lastCompletedSession ? `${lastCompletedSession.templateName ?? "Completed session"} | ${fmtAgo(lastCompletedSession.endedAt ?? lastCompletedSession.startedAt)}` : "No completed sessions yet"} onClick={() => navigate(lastCompletedSession ? `/session/${lastCompletedSession.id}` : "/history")} />
+          <StartActionCard title="Progress" subtitle="Review trends and copy Coach Export" onClick={() => navigate("/progress#exports")} />
+        </div>
+      </Section>
       <Section>
         <AICoachingPromptCard
           coachExportText={coachExportText}
@@ -904,66 +861,6 @@ export default function StartPage() {
             </div>
           </div>
         )}
-      </Section>
-
-      {/* Start Hub */}
-      <Section>
-        <div className="row" style={{ justifyContent: "space-between", alignItems: "center", gap: 12 }}>
-          <div>
-            <div style={{ fontWeight: 900, fontSize: 22 }}>Today's Actions</div>
-            <div className="muted" style={{ marginTop: 4 }}>
-              Choose your next training action.
-            </div>
-          </div>
-        </div>
-
-        <div
-          data-testid="start-today-actions"
-          style={{
-            marginTop: 14,
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-            gap: 4,
-          }}
-        >
-          {activeSession ? (
-            <StartActionCard
-              title="Continue Session"
-              subtitle={`${activeSession.templateName ?? "Ad-hoc"} • ${
-                isPausedSession(activeSession.startedAt) ? "Paused" : fmtDurationSince(activeSession.startedAt)
-              }`}
-              onClick={() => navigate(`/gym/${activeSession.id}`)}
-            />
-          ) : null}
-
-          <StartActionCard
-            title="Start Empty Workout"
-            subtitle="Build a workout on the fly and start logging sets"
-            onClick={startEmptyWorkout}
-          />
-
-          <StartActionCard
-            title="Import Activity"
-            subtitle="Review and import a completed workout or cardio activity"
-            onClick={() => navigate("/import-activity")}
-          />
-
-          <StartActionCard
-            title="Last Session"
-            subtitle={
-              lastCompletedSession
-                ? `${lastCompletedSession.templateName ?? "Completed session"} | ${fmtAgo(lastCompletedSession.endedAt ?? lastCompletedSession.startedAt)}`
-                : "No completed sessions yet"
-            }
-            onClick={() => navigate(lastCompletedSession ? `/session/${lastCompletedSession.id}` : "/history")}
-          />
-
-          <StartActionCard
-            title="Progress"
-            subtitle="Review trends and copy Coach Export"
-            onClick={() => navigate("/progress#exports")}
-          />
-        </div>
       </Section>
 
       {/* Templates Launcher */}

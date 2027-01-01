@@ -2,15 +2,30 @@ import { db, type Session, type TemplateItem } from "../../db";
 import { buildSessionPrescriptionSnapshot } from "../trainingPrescription";
 import { canonicalTrainingExerciseId } from "../sets/persistedTrainingIntent";
 import { uuid } from "../../utils";
+import { resolveTrainingScheduleForDate } from "../schedule/trainingScheduleResolver";
+import { getWeeklyTrainingSchedule } from "../schedule/weeklyTrainingSchedule";
 
 export async function startMesocycleWorkout(occurrenceId: string, selectedExerciseOccurrenceIds: string[], options: { now?: number; makeId?: () => string } = {}) {
   const now = options.now ?? Date.now(), makeId = options.makeId ?? uuid, sessionId = makeId();
-  await db.transaction("rw", [db.mesocycles, db.mesocycleRevisions, db.mesocycleWorkoutDefinitions, db.mesocycleOccurrences,
+  await db.transaction("rw", [db.app_meta, db.mesocycles, db.mesocycleRevisions, db.mesocycleWorkoutDefinitions, db.mesocycleOccurrences,
     db.sessions, db.sessionItems, db.sets, db.tracks, db.exercises, db.templates], async () => {
     const occurrence = await db.mesocycleOccurrences.get(occurrenceId);
     if (!occurrence || occurrence.status !== "scheduled") throw new Error("This planned workout is no longer available to start.");
     const plan = await db.mesocycles.get(occurrence.mesocycleId);
     if (!plan || plan.status !== "active" || occurrence.revisionId !== plan.currentRevisionId) throw new Error("Activate the current mesocycle revision before starting this workout.");
+    const resolution = resolveTrainingScheduleForDate({
+      selectedLocalDate: occurrence.date,
+      weeklySchedule: await getWeeklyTrainingSchedule(),
+      templates: await db.templates.toArray(),
+      plans: await db.mesocycles.toArray(),
+      revisions: await db.mesocycleRevisions.toArray(),
+      definitions: await db.mesocycleWorkoutDefinitions.toArray(),
+      occurrences: await db.mesocycleOccurrences.toArray(),
+    });
+    if (resolution.source !== "mesocycle" || resolution.mesocycle?.id !== plan.id
+      || !resolution.occurrences.some(row => row.occurrenceId === occurrence.id && row.lifecycle === "scheduled")) {
+      throw new Error("This occurrence is not the authoritative scheduled workout for its date. Review the current schedule before starting.");
+    }
     const definition = await db.mesocycleWorkoutDefinitions.get(occurrence.workoutDefinitionId);
     if (!definition) throw new Error("The planned workout definition is missing.");
     const items = occurrence.exercisePrescriptions ?? definition.exerciseOccurrences.map(item => ({ sourceExerciseOccurrenceId: item.id, ...item }));
