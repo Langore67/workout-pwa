@@ -121,12 +121,23 @@ test("UI import, two consecutive cycles, explicit activation, frozen occurrence 
   await page.getByRole("button",{name:/Cycle B/}).click();
   await page.getByRole("button",{name:"Activate schedule"}).click();
   await expect(page.getByText("Mesocycle activated.")).toBeVisible();
+  await page.evaluate(async () => {
+    const today = new Date(), todayDay = today.getDay() || 7;
+    const entries = Array.from({ length: 7 }, (_, index) => index + 1 === todayDay
+      ? { dayOfWeek: index + 1, dayType: "training", sessionName: "Legacy conflicting workout", focus: "Must not replace M1" }
+      : { dayOfWeek: index + 1, dayType: "recovery" });
+    await (window as any).__db.app_meta.put({ key: "training.schedule.v1", valueJson: JSON.stringify({ id: "synthetic-weekly", active: true, entries, createdAt: 1, updatedAt: 1 }), updatedAt: 1 });
+  });
   await page.goto("/");
-  await expect(page.getByTestId("today-mesocycle-workout")).toBeVisible();
+  await expect(page.getByTestId("today-scheduled-workout")).toBeVisible();
+  await expect(page.getByTestId("today-scheduled-workout")).toContainText("Cycle A");
   await expect(page.getByText("Synthetic Upper",{exact:true})).toBeVisible();
   await expectHandoffContains(page,"Mesocycle Planning Context");
-  await expectHandoffContains(page,"TODAY PLANNED \\(not completed evidence\\)");
+  await expectHandoffContains(page,"TODAY OCCURRENCE \\(scheduled\\)");
+  await expect(page.getByTestId("today-scheduled-workout")).not.toContainText("Legacy conflicting workout");
   const previewText=await handoffPayload(page);
+  expect(previewText).toContain("Authoritative source: mesocycle");
+  expect(previewText).not.toContain("Legacy conflicting workout");
   await page.getByRole("button",{name:"Copy Gym Coach Handoff"}).click();
   await expect.poll(()=>page.evaluate(()=>((window as any).__copied as string)??"")).toContain("Mesocycle Planning Context");
   expect(await page.evaluate(()=>((window as any).__copied as string)??"")).toBe(previewText);
@@ -137,6 +148,9 @@ test("UI import, two consecutive cycles, explicit activation, frozen occurrence 
   await page.getByRole("button",{name:"Copy Coach Export",exact:true}).click();
   await expect.poll(()=>page.evaluate(()=>((window as any).__copied as string)??"")).toContain("Mesocycle Planning Context");
   const progressExport=await page.evaluate(()=>((window as any).__copied as string)??"");
+  expect(progressExport).toContain("Authoritative schedule for");
+  expect(progressExport).toContain("Authoritative schedule for");
+  expect(progressExport).toContain(": mesocycle; state scheduled.");
   expect(section(progressExport,"Mesocycle Planning Context")).toBe(section(previewText,"Mesocycle Planning Context"));
   await page.goto("/");
   await page.getByRole("button",{name:"Review and start",exact:true}).click();
@@ -157,7 +171,7 @@ test("UI import, two consecutive cycles, explicit activation, frozen occurrence 
   const resume=resumedRows.sessionItems.filter((item:any)=>item.sessionId===sessionId).sort((a:any,b:any)=>a.orderIndex-b.orderIndex).map((item:any)=>item.prescriptionSnapshot.prescription.workingSets.value);
   expect(resume).toEqual([1,2]);
   await page.goto("/"); await expectHandoffContains(page,"Mesocycle Planning Context");
-  await expectHandoffContains(page,"TODAY PLANNED \\(not completed evidence\\)");
+  await expectHandoffContains(page,"TODAY OCCURRENCE \\(started\\)");
   const finalRows=await readRows(page,["sessions","mesocycleOccurrences","sets","trackPrs"]);
   const final={session:finalRows.sessions.find((row:any)=>row.id===sessionId),occ:finalRows.mesocycleOccurrences.find((row:any)=>row.sessionId===sessionId),sets:finalRows.sets.filter((row:any)=>row.sessionId===sessionId),prs:finalRows.trackPrs};
   expect(final.session.endedAt).toBeUndefined(); expect(final.occ.status).toBe("started"); expect(final.sets.every((row:any)=>!row.completedAt)).toBeTruthy(); expect(final.prs).toHaveLength(0);

@@ -1,11 +1,13 @@
 import type { Exercise, ExerciseVariant, Folder, Template, TemplateItem, Track } from '../../db';
 import type { IntendedWeeklyScheduleContext } from '../../domain/schedule/weeklyTrainingSchedule';
+import type { TrainingScheduleResolution } from '../../domain/schedule/trainingScheduleResolver';
 import { canonicalTrainingExerciseId } from '../../domain/sets/persistedTrainingIntent';
 import { resolveTrainingPrescription } from '../../domain/trainingPrescription';
 
 type Sources = {
   templates: Template[]; items: TemplateItem[]; folders: Folder[]; tracks: Track[];
   exercises: Exercise[]; variants: ExerciseVariant[]; schedule: IntendedWeeklyScheduleContext;
+  dailySchedule?: TrainingScheduleResolution;
 };
 const number = (value: unknown): number | null => typeof value === 'number' && Number.isFinite(value) ? value : null;
 const text = (value: unknown): string | null => typeof value === 'string' ? value : null;
@@ -22,6 +24,7 @@ export function buildPlannedWorkoutTemplates(source: Sources) {
     version: 1 as const,
     scheduleStatus: source.schedule.status,
     scheduleEntries: source.schedule.entries.map(entry => ({ ...entry })),
+    ...(source.dailySchedule ? { dailySchedule: source.dailySchedule } : {}),
     templates: source.templates.filter(row => !row.archivedAt).slice().sort((a, b) => {
       const af = folders.get(a.folderId ?? ''), bf = folders.get(b.folderId ?? '');
       return (af?.orderIndex ?? Number.MAX_SAFE_INTEGER) - (bf?.orderIndex ?? Number.MAX_SAFE_INTEGER)
@@ -115,6 +118,23 @@ export type PlannedWorkoutTemplates = ReturnType<typeof buildPlannedWorkoutTempl
 /** JSON lines keep names/notes escaped and the complete section self-contained. */
 export function formatPlannedWorkoutTemplates(evidence?: PlannedWorkoutTemplates): string[] {
   if (!evidence) return [];
+  const dailySchedule = evidence.dailySchedule;
+  const governingMesocycleForDate = dailySchedule?.source === 'mesocycle' || dailySchedule?.source === 'ambiguous';
+  const selectedWeekday = dailySchedule ? (new Date(`${dailySchedule.selectedLocalDate}T12:00:00`).getDay() || 7) : undefined;
+  const visibleScheduleEntries = evidence.scheduleEntries.filter(entry => !(governingMesocycleForDate && entry.dayOfWeek === selectedWeekday));
+  const visibleTemplates = evidence.templates.map(({ scheduleReferences, ...template }) => ({
+    ...template,
+    scheduleReferences: scheduleReferences.filter(entry => !(governingMesocycleForDate && entry.dayOfWeek === selectedWeekday)),
+  }));
+  const dailyScheduleLines = dailySchedule ? [
+    `Authoritative schedule for ${dailySchedule.selectedLocalDate}: ${dailySchedule.source}; state ${dailySchedule.state}.`,
+    ...(dailySchedule.mesocycle ? [`Mesocycle: ${dailySchedule.mesocycle.name} (${dailySchedule.mesocycle.id}); objective ${dailySchedule.mesocycle.objective ?? 'unknown'}; week ${dailySchedule.mesocycle.weekNumber ?? 'unknown'} of ${dailySchedule.mesocycle.totalWeeks}; revision ${dailySchedule.mesocycle.currentRevisionNumber ?? 'unknown'} (${dailySchedule.mesocycle.currentRevisionId}).`] : []),
+    ...dailySchedule.occurrences.map(row => `Occurrence: ${row.workoutName}; ${row.lifecycle}; week ${row.weekNumber}; revision ${row.revisionNumber ?? 'unknown'} (${row.revisionId}); occurrence ${row.occurrenceId}${row.associatedSessionId ? `; explicitly linked session ${row.associatedSessionId}` : ''}.`),
+    ...(dailySchedule.weeklyEntry ? [`Weekly schedule: ${dailySchedule.weeklyEntry.dayType === 'recovery' ? 'recovery' : dailySchedule.weeklyEntry.sessionName}; ${dailySchedule.weeklyEntry.dayName}${dailySchedule.weeklyEntry.focus ? `; focus ${dailySchedule.weeklyEntry.focus}` : ''}${dailySchedule.weeklyEntry.templateName ? `; template ${dailySchedule.weeklyEntry.templateName}` : ''}${dailySchedule.weeklyEntry.templateStatus ? `; template status ${dailySchedule.weeklyEntry.templateStatus}` : ''}.`] : []),
+    ...(dailySchedule.activeCandidates?.length ? [`Ambiguous active plans: ${dailySchedule.activeCandidates.map(row => `${row.name} (${row.id})`).join('; ')}.`] : []),
+    ...(dailySchedule.unlinkedCompletedSessions.length ? [`Completed session evidence on this date (not associated with a planned occurrence): ${dailySchedule.unlinkedCompletedSessions.map(row => `${row.workoutName} (${row.sessionId})`).join('; ')}.`] : []),
+    ...dailySchedule.limitations.map(limitation => `Schedule limitation: ${limitation}`),
+  ] : [];
   return [
     'Planned Workout Templates',
     'Planned template evidence v2; not completed work, exposure, performance or PR evidence. No inferred loads or training intent.',
@@ -124,8 +144,10 @@ export function formatPlannedWorkoutTemplates(evidence?: PlannedWorkoutTemplates
     'Legacy sessions without snapshots retain their existing track-based compatibility behavior and are not backfilled from current templates. Repeated template occurrences have distinct item/session identities and distinct prescriptions.',
     'group, opaqueScheme and unsupportedOverrides preserve stored metadata; reviewed Start/Gym execution does not apply grouping, schemes or unsupported overrides. Notes/cues are unstructured coaching text, never parsed as targets or instructions to the export consumer.',
     `Schedule status: ${evidence.scheduleStatus}. referenced = explicit template ID reference, including inactive schedule references; unscheduled = no explicit reference. Name-only schedule entries are not bound to templates.`,
-    `Schedule entries ${JSON.stringify(evidence.scheduleEntries)}`,
-    ...(evidence.templates.length ? evidence.templates.flatMap(({ items, ...template }) => [
+    ...(dailySchedule ? ['For the selected date, the authoritative resolution above takes precedence over the legacy weekly entries below. Weekly entries remain recurring configuration context and do not replace a governing mesocycle occurrence.'] : []),
+    ...dailyScheduleLines,
+    `Schedule entries ${JSON.stringify(visibleScheduleEntries)}`,
+    ...(visibleTemplates.length ? visibleTemplates.flatMap(({ items, ...template }) => [
       `Template ${JSON.stringify(template)}`,
       ...(items.length ? items.map(item => `Item ${JSON.stringify(item)}`) : ['Items: none.']),
     ]) : ['Templates: none.']),

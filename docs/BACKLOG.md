@@ -44,9 +44,13 @@ no Production or physical-device state was independently verified in this update
   WebKit cases; a final 18/18 mesocycle rerun also passed. A compacted interchange
   instruction string is included; the temporary PWA precache allowance is tracked
   under IF-B038. M2 population and full operational acceptance
-  remain pending. Start prioritizes an active mesocycle occurrence over the legacy
-  weekly schedule, while Coach Export separately resolves weekly-schedule context;
-  shared daily schedule and occurrence lifecycle behavior remains open with IF-B021.
+  remain pending. Slice 3A implements a shared read-only resolver for selected local
+  dates and wires Start, Gym Coach Handoff, Coach Export, and planned mesocycle start
+  review to the same date-specific precedence and occurrence lifecycle. Today's
+  Actions is moved to the top of Start without adding a second card. Focused browser
+  acceptance passed 10/10 Chromium and 10/10 actual iPhone WebKit tests across the
+  resolver/shortcut, consumer-parity, and ambiguous-start groups. Owner Preview,
+  physical iPhone, and release acceptance remain pending.
 - **Objective:** Safely prepare and import the approved future-dated M1/M2 plans while
   retaining drafts, optional work, trials, alternating carries, and exit-review needs.
 - **Dependencies:** Approved private plan and mapping manifests; production catalog
@@ -73,8 +77,10 @@ no Production or physical-device state was independently verified in this update
   `tests/mesocycle-persistence.spec.ts` suite. Per owner report, the approved M1 was
   imported successfully as a Production draft; activation and full operational
   acceptance remain pending. Source references: `src/pages/StartPage.tsx`,
-  `src/lib/coachExport/buildCoachExportMetrics.ts`, and
-  `src/domain/schedule/weeklyTrainingSchedule.ts`.
+  `src/lib/coachExport/buildCoachExportMetrics.ts`,
+  `src/domain/schedule/weeklyTrainingSchedule.ts`, and the proposed
+  `src/domain/schedule/trainingScheduleResolver.ts`; focused acceptance evidence is
+  tracked in `docs/ifb021-slice3a-canonical-schedule.md`.
 
 ### IF-B002 — Exercise Trial Register
 
@@ -447,24 +453,30 @@ no Production or physical-device state was independently verified in this update
 
 ### IF-B021 — Training Calendar
 
-- **Intent:** Owner request. **Priority:** P1. **Status:** Partial; mesocycle schedules
-  exist, but a generalized training calendar was not verified.
+- **Intent:** Owner request. **Priority:** P1. **Status:** Partial; Slice 3A adds a
+  canonical date resolver and moves the existing Today's Actions section to the top
+  of Start; a generalized calendar is not included or accepted.
 - **Objective:** Present planned and completed training dates, optional/trial choices,
   and schedule changes in one clear calendar view.
 - **Dependencies:** IF-B001 and IF-B035; canonical schedule/lifecycle rules and
-  occurrence links.
+  occurrence links; future full-calendar navigation and retrospective History
+  association remain separate work.
+- **Owner-approved navigation direction:** Start prioritizes daily execution and is
+  the intended home for a compact weekly calendar; full calendar access belongs on
+  Start and under Templates, with no additional primary navigation tab. Calendar
+  UI/navigation is not implemented in Slice 3A.
 - **Acceptance criteria:** Separate planned, completed, skipped, optional-not-selected,
   and unplanned work; support date/week navigation; preserve future drafts and current
   schedule; never infer completion from a plan; reconcile calendar with Gym, History,
-  and Coach Handoff. Use one canonical daily schedule resolver so Start's active
-  mesocycle precedence and Gym Coach Handoff's weekly-schedule context agree on the
-  selected occurrence and its lifecycle.
+  and Coach Handoff. Use one canonical daily schedule resolver so Start, Coach Export,
+  Gym Coach Handoff, and planned-workout start review agree on the selected occurrence
+  and its lifecycle.
 - **Evidence / related work:** PR #365 and
   [mesocycle report](i8a4c-e-integrated-mesocycle-management.md);
-  `src/pages/StartPage.tsx` resolves active occurrences before its legacy weekly
-  schedule, while `src/lib/coachExport/buildCoachExportMetrics.ts` separately reads
-  `getWeeklyTrainingSchedule()` and builds weekly context. Current schedule manager
-  is not proof of a general calendar feature.
+  `src/domain/schedule/trainingScheduleResolver.ts` and
+  `tests/canonical-training-schedule.spec.ts`; PR is pending and owner Preview/
+  physical-device acceptance remains outstanding. Current schedule manager is not
+  proof of a general calendar feature.
 
 ### IF-B022 — Aerobic Base Assessment
 
@@ -866,7 +878,13 @@ no Production or physical-device state was independently verified in this update
   failing on main and documented in the slice evidence. No release or production
   acceptance is claimed. The
   24-working-set/19-structured-row scenario is a synthetic regression fixture only;
-  it does not establish that five actual sets were lost.
+  it does not establish that five actual sets were lost. The owner separately reported
+  acceptance of the December 30 evidence reconciliation: 34 persisted sets accounted
+  for (24 working and 10 warmups), 19 structured working rows, five legacy working
+  sets still eligible for relevant analytical populations, and no missing working-set
+  measurements identified. No Production repair was performed. Mixed import intent,
+  invalid stored warmup intent, timestamp provenance, and completed-session association
+  remain open follow-ups; this is not an independent inspection of Production.
 - **Objective:** Make inclusion, exclusion, and timestamp provenance traceable from
   persisted workout evidence through analytics and the final coaching export.
 - **Linked IDs:** IF-B003, IF-B004, IF-B031, IF-B034.

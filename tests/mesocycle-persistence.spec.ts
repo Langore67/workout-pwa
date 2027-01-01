@@ -97,6 +97,34 @@ test("mesocycle revisions, occurrence snapshots, rollback, backup restore and ol
   expect(await page.evaluate(async () => (window as any).__db.templates.get("template-a"))).toMatchObject({ name: "Existing template" });
 });
 
+test("transactional planned start rejects an ambiguous active schedule without writes", async ({ page }) => {
+  await resetDexieDb(page); await seedCatalog(page);
+  const docs = [plan("ambiguous-a"), plan("ambiguous-b")];
+  const receipts = await page.evaluate(async (documents: any[]) => {
+    const { commitMesocycleImport, activateMesocycle } = await import("/src/domain/mesocycle/persistence.ts");
+    const { mesocycleFingerprint } = await import("/src/domain/mesocycle/contract.ts");
+    const first = await commitMesocycleImport(documents[0], await mesocycleFingerprint(documents[0]));
+    await activateMesocycle(first.mesocycleId);
+    const second = await commitMesocycleImport(documents[1], await mesocycleFingerprint(documents[1]));
+    const db = (window as any).__db;
+    // Supported activation prevents overlap. Seed the second active row directly
+    // to model ambiguous/corrupt legacy state and exercise the start-time guard.
+    await db.mesocycles.update(second.mesocycleId, { status: "active" });
+    return { occurrenceId: (await db.mesocycleOccurrences.where("mesocycleId").equals(first.mesocycleId).first()).id };
+  }, docs);
+  const result = await page.evaluate(async (occurrenceId: string) => {
+    const db = (window as any).__db;
+    const before = { sessions: await db.sessions.count(), sessionItems: await db.sessionItems.count(), sets: await db.sets.count(), status: (await db.mesocycleOccurrences.get(occurrenceId)).status };
+    let error = "";
+    try { await (await import("/src/domain/mesocycle/startMesocycleWorkout.ts")).startMesocycleWorkout(occurrenceId, ["press-a", "press-b"], { now: 50 }); }
+    catch (reason) { error = (reason as Error).message; }
+    const after = { sessions: await db.sessions.count(), sessionItems: await db.sessionItems.count(), sets: await db.sets.count(), status: (await db.mesocycleOccurrences.get(occurrenceId)).status };
+    return { error, before, after };
+  }, receipts.occurrenceId);
+  expect(result.error).toContain("not the authoritative scheduled workout");
+  expect(result.after).toEqual(result.before);
+});
+
 test("distance mesocycles omit inherited repetition and RIR defaults and freeze steps with the load unit", async ({ page }) => {
   await resetDexieDb(page);
   const document = {
