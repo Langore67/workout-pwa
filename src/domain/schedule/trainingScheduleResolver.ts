@@ -220,8 +220,8 @@ export function resolveTrainingScheduleForDate(input: {
   };
 }
 
-/** Live application read used by Start; the resolver remains reusable with pure fixtures. */
-export async function readTrainingScheduleForDate(selectedLocalDate: string): Promise<TrainingScheduleResolution> {
+/** Load one read-only schedule snapshot and resolve each requested local date through the canonical resolver. */
+export async function readTrainingSchedulesForDates(selectedLocalDates: readonly string[]): Promise<TrainingScheduleResolution[]> {
   const [weeklySchedule, templates, plans, revisions, definitions, occurrences, sessions] = await Promise.all([
     getWeeklyTrainingSchedule(),
     db.templates.toArray(),
@@ -231,5 +231,10 @@ export async function readTrainingScheduleForDate(selectedLocalDate: string): Pr
     db.mesocycleOccurrences.toArray(),
     db.sessions.toArray(),
   ]);
-  return resolveTrainingScheduleForDate({ selectedLocalDate, weeklySchedule, templates, plans, revisions, definitions, occurrences, sessions });
+  return selectedLocalDates.map(selectedLocalDate => resolveTrainingScheduleForDate({ selectedLocalDate, weeklySchedule, templates, plans, revisions, definitions, occurrences, sessions }));
+}
+
+/** Live application read used by today's execution context. */
+export async function readTrainingScheduleForDate(selectedLocalDate: string): Promise<TrainingScheduleResolution> {
+  return (await readTrainingSchedulesForDates([selectedLocalDate]))[0];
 }
