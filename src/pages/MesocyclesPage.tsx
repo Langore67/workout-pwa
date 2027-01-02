@@ -36,6 +36,7 @@ export default function MesocyclesPage() {
   return <Page title="Mesocycles" subtitle="Review planned training, revisions, and linked workout history.">
     <Section title="Plans">
       <div className="row" style={{ gap: 10, flexWrap: "wrap" }}>
+        <Link className="btn" to="/training-calendar">Training Calendar</Link>
         <button className="btn primary" onClick={() => navigate("/import-activity")}>Import or revise a plan</button>
         <Link className="btn" to="/import-activity">Mesocycle Coach formatting instructions</Link>
       </div>

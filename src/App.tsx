@@ -43,6 +43,7 @@ const IsolatedV2ImportPage = V2_ISOLATED_IMPORT_ENABLED ? React.lazy(() => impor
 const ImportActivityPage = React.lazy(() => import('./pages/ImportActivityPage'));
 const MesocyclesPage = React.lazy(() => import('./pages/MesocyclesPage'));
 const MesocycleWorkoutStartPage = React.lazy(() => import('./pages/MesocycleWorkoutStartPage'));
+const TrainingCalendarPage = React.lazy(() => import('./pages/TrainingCalendarPage'));
 
 import PerformanceDashboardPage from "./pages/PerformanceDashboardPage";
 import ProfilePage from "./pages/ProfilePage";
@@ -417,6 +418,7 @@ export default function App() {
 	    <Route path="/paste-workout" element={<PasteWorkoutPage />} />
             <Route path="/import-activity" element={<React.Suspense fallback={<p>Loading import…</p>}><ImportActivityPage /></React.Suspense>} />
             <Route path="/mesocycles" element={<React.Suspense fallback={<p>Loading mesocycles…</p>}><MesocyclesPage /></React.Suspense>} />
+            <Route path="/training-calendar" element={<React.Suspense fallback={<p>Loading training calendar…</p>}><TrainingCalendarPage /></React.Suspense>} />
             <Route path="/mesocycles/start/:occurrenceId" element={<React.Suspense fallback={<p>Loading planned workout…</p>}><MesocycleWorkoutStartPage /></React.Suspense>} />
             {IsolatedV2ImportPage && <Route path="/import-workout-v2" element={<React.Suspense fallback={<p>Loading import…</p>}><IsolatedV2ImportPage /></React.Suspense>} />}
             <Route path="/profile" element={<ProfilePage />} />
