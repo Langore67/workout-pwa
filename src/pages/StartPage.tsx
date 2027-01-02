@@ -76,8 +76,9 @@ import {
   COACH_DASHBOARD_REFRESH_EVENT,
   dispatchCoachDashboardRefresh,
 } from "../lib/coachDashboardEvents";
-import { localCalendarDateKey, readTrainingScheduleForDate } from "../domain/schedule/trainingScheduleResolver";
+import { readTrainingScheduleForDate } from "../domain/schedule/trainingScheduleResolver";
 import TodayWeeklyCalendar from "../components/TodayWeeklyCalendar";
+import { useLocalTodayDate } from "../hooks/useLocalTodayDate";
 
 /* ============================================================================
    Breadcrumb 1 — Helpers
@@ -220,7 +221,7 @@ export default function StartPage() {
   const templateItems = useLiveQuery(() => db.templateItems.toArray(), []);
   const tracks = useLiveQuery(() => db.tracks.toArray(), []);
   const sessions = useLiveQuery(() => db.sessions.toArray(), []);
-  const todayLocalDate = localCalendarDateKey(new Date());
+  const todayLocalDate = useLocalTodayDate();
   const dailySchedule = useLiveQuery(() => readTrainingScheduleForDate(todayLocalDate), [todayLocalDate]);
 
   /* --------------------------------------------------------------------------

@@ -82,6 +82,7 @@ test("defaults to today, navigates weeks and returns to today without changing d
     rows.app_meta = (rows.app_meta as any[]).filter(row => row.key !== "coach.comparisonSnapshot.v1");
     return JSON.stringify(rows);
   });
+  const todayAction = await page.getByTestId("today-scheduled-workout").innerText();
   await page.getByRole("button", { name: "Previous week" }).click();
   const previous = await page.locator("[data-testid^='calendar-day-'][aria-pressed='true']").getAttribute("data-testid");
   expect(previous).toBe(`calendar-day-${await page.evaluate(async (key: string) => (await import("/src/domain/schedule/trainingCalendarDates.ts")).addLocalCalendarDays(key, -7), today)}`);
@@ -97,6 +98,62 @@ test("defaults to today, navigates weeks and returns to today without changing d
   });
   expect(after).toBe(before);
   await expect(page.getByTestId("today-scheduled-workout")).toBeVisible();
+  const actionAfter = await page.getByTestId("today-scheduled-workout").innerText();
+  expect(actionAfter.replace(/\s+/g, " ").trim()).toBe(todayAction.replace(/\s+/g, " ").trim());
+});
+
+test("open Start page rolls local Today and workout actions across Sunday midnight", async ({ page }) => {
+  const initialTime = new Date("2027-01-03T23:50:00-05:00");
+  const beforeMidnight = new Date("2027-01-03T23:59:59.500-05:00");
+  await page.clock.install({ time: initialTime });
+  await resetDexieDb(page);
+  await page.goto("/");
+  await page.evaluate(async () => {
+    const db = (window as any).__db;
+    const entries = Array.from({ length: 7 }, (_, index) => ({
+      dayOfWeek: index + 1,
+      dayType: "training",
+      sessionName: index === 6 ? "Sunday Workout" : index === 0 ? "Monday Workout" : `Workout ${index + 1}`,
+    }));
+    await db.app_meta.put({
+      key: "training.schedule.v1",
+      valueJson: JSON.stringify({ id: "midnight-rollover", active: true, entries, createdAt: 1, updatedAt: 1 }),
+      updatedAt: 1,
+    });
+  });
+  await page.reload();
+
+  const sunday = page.getByTestId("today-scheduled-workout");
+  await expect(sunday).toContainText("2027-01-03");
+  await expect(sunday).toContainText("Sunday Workout");
+  await expect(page.getByTestId("calendar-day-2027-01-03")).toContainText("Today");
+  await page.clock.pauseAt(beforeMidnight);
+
+  const before = await page.evaluate(async () => {
+    const db = (window as any).__db, rows: Record<string, unknown[]> = {};
+    for (const table of db.tables) rows[table.name] = await table.toArray();
+    rows.app_meta = (rows.app_meta as any[]).filter(row => row.key !== "coach.comparisonSnapshot.v1");
+    return JSON.stringify(rows);
+  });
+
+  await page.clock.fastForward(2_000);
+  await page.clock.runFor(1_000);
+  await page.clock.resume();
+
+  await expect(page.getByTestId("calendar-day-2027-01-04")).toContainText("Today");
+  await expect(page.getByTestId("calendar-day-2027-01-04")).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByTestId("selected-calendar-day-detail")).toContainText("Monday, January 4, 2027 · Today");
+  await expect(page.getByTestId("today-scheduled-workout")).toContainText("2027-01-04");
+  await expect(page.getByTestId("today-scheduled-workout")).toContainText("Monday Workout");
+  await expect(page.getByTestId("today-scheduled-workout")).not.toContainText("Sunday Workout");
+
+  const after = await page.evaluate(async () => {
+    const db = (window as any).__db, rows: Record<string, unknown[]> = {};
+    for (const table of db.tables) rows[table.name] = await table.toArray();
+    rows.app_meta = (rows.app_meta as any[]).filter(row => row.key !== "coach.comparisonSnapshot.v1");
+    return JSON.stringify(rows);
+  });
+  expect(after).toBe(before);
 });
 
 test("calendar resolves every day through mesocycle authority and keeps occurrence/history states separate", async ({ page }) => {

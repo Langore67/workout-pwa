@@ -50,7 +50,9 @@ no Production or physical-device state was independently verified in this update
   Actions is moved to the top of Start without adding a second card. Slice 3B adds a
   compact Monday–Sunday calendar inside that existing section, resolving each date
   through the shared resolver and keeping browsing separate from today's execution
-  context. Calendar interaction is read-only; Preview, owner, and physical iPhone
+  context. A shared local-date refresh now keeps the calendar and today's action card
+  aligned across midnight. Automated Chromium/iPhone WebKit regression evidence is
+  recorded in the Slice 3B acceptance document; Preview, owner, and physical iPhone
   acceptance remain pending.
 - **Objective:** Safely prepare and import the approved future-dated M1/M2 plans while
   retaining drafts, optional work, trials, alternating carries, and exit-review needs.
@@ -458,8 +460,9 @@ no Production or physical-device state was independently verified in this update
 - **Intent:** Owner request. **Priority:** P1. **Status:** Partial; Slice 3A adds
   a canonical date resolver and moves the existing Today's Actions section to the
   top of Start. Slice 3B implements a compact Monday–Sunday calendar in that section,
-  pending Preview and physical iPhone/owner acceptance. Full calendar and execution
-  workflows remain outstanding.
+  including verified local-midnight refresh for both the calendar and today's action
+  card. Automated browser tests pass; Preview and physical iPhone/owner acceptance
+  remain outstanding. Full calendar and execution workflows remain outstanding.
 - **Objective:** Present planned and completed training dates, optional/trial choices,
   and schedule changes in one clear calendar view.
 - **Dependencies:** IF-B001 and IF-B035; canonical schedule/lifecycle rules and
@@ -475,10 +478,15 @@ no Production or physical-device state was independently verified in this update
 - **Evidence / related work:** PR #391 (merged; canonical resolver),
   `docs/ifb021-slice3a-canonical-schedule.md`,
   `docs/ifb021-slice3b-weekly-calendar.md`,
-  `src/domain/schedule/trainingScheduleResolver.ts`, and
-  `tests/weekly-training-calendar.spec.ts`. Slice 3B adds no persisted calendar
-  state, association, rescheduling, or full calendar page. Preview and physical-device
-  acceptance remain outstanding. Earlier context: PR #365 and
+  `src/domain/schedule/trainingScheduleResolver.ts`,
+  `src/hooks/useLocalTodayDate.ts`, and
+  `tests/weekly-training-calendar.spec.ts`. The focused calendar suite passed 6/6
+  in Chromium and 6/6 in iPhone WebKit, including Sunday-to-Monday rollover and
+  database/action invariance under date navigation. The serial iPhone WebKit
+  imported-cycle/Gym start-resume flow passed 2/2 with a 90-second per-test timeout.
+  Slice 3B adds no persisted calendar state, association, rescheduling, or full
+  calendar page. Preview and physical-device acceptance remain outstanding. Earlier
+  context: PR #365 and
   `docs/i8a4c-e-integrated-mesocycle-management.md`.
 
 ### IF-B022 — Aerobic Base Assessment
