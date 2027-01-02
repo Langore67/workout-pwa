@@ -766,6 +766,9 @@ export default function TemplatesPage() {
             </button>
           </div>
         </div>
+        <div style={{ display: "flex", justifyContent: "flex-end", marginTop: 8 }}>
+          <button className="btn small" onClick={() => navigate("/training-calendar")}>Training Calendar</button>
+        </div>
 
         {/* ------------------------------------------------------------------ */}
         {/*  Breadcrumb 08.2 — template list                                   */}

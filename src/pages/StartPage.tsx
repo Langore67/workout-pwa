@@ -39,7 +39,7 @@
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { db, Template, TemplateItem, Track, Folder, Session } from "../db";
 import { uuid } from "../utils";
 import { createTemplateWorkout } from "../domain/startTemplateWorkout";
@@ -745,6 +745,9 @@ export default function StartPage() {
       {/* Existing daily actions stay first; the canonical schedule is integrated here. */}
       <Section title="Today's Actions" subtitle="Choose your next training action.">
         <TodayWeeklyCalendar />
+        <div style={{ display: "flex", justifyContent: "flex-end", marginTop: 8 }}>
+          <Link className="btn small" to="/training-calendar">View Training Calendar</Link>
+        </div>
         <div className="card" data-testid="today-scheduled-workout" style={{ padding: 12, marginTop: 10 }}>
           {!dailySchedule ? <div className="muted">Resolving today's schedule…</div> : <>
             <div className="muted" style={{ fontSize: 11, fontWeight: 800, letterSpacing: "0.05em" }}>

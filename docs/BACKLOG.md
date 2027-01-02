@@ -9,7 +9,7 @@ no Production or physical-device state was independently verified in this update
 
 ## Reading this backlog
 
-- IDs `IF-B001` through `IF-B044` are immutable. Do not recycle an ID when scope or
+- IDs `IF-B001` through `IF-B045` are immutable. Do not recycle an ID when scope or
   status changes. Split work under a new linked ID; retain the original as the parent.
 - Priorities are proposed independently of status: P0 critical defect/data-integrity
   risk; P1 high-value near-term work; P2 planned enhancement; P3 future opportunity.
@@ -462,7 +462,12 @@ no Production or physical-device state was independently verified in this update
   top of Start. Slice 3B implements a compact Monday–Sunday calendar in that section,
   including verified local-midnight refresh for both the calendar and today's action
   card. Automated browser tests pass; Preview and physical iPhone/owner acceptance
-  remain outstanding. Full calendar and execution workflows remain outstanding.
+  remain outstanding. Slice 3C adds a dedicated read-only full calendar and progress
+  counts from existing resolver, occurrence/revision, and explicit session-link data.
+  Its focused synthetic suite passed in Chromium (8/8) and Playwright iPhone WebKit
+  (8/8), and the production build passed. Preview and owner/physical acceptance remain
+  pending. Existing-session association and remaining execution workflows remain
+  outstanding.
 - **Objective:** Present planned and completed training dates, optional/trial choices,
   and schedule changes in one clear calendar view.
 - **Dependencies:** IF-B001 and IF-B035; canonical schedule/lifecycle rules and
@@ -478,10 +483,12 @@ no Production or physical-device state was independently verified in this update
 - **Evidence / related work:** PR #391 (merged; canonical resolver),
   `docs/ifb021-slice3a-canonical-schedule.md`,
   `docs/ifb021-slice3b-weekly-calendar.md`,
+  `docs/ifb021-slice3c-full-training-calendar.md`,
+  `src/pages/TrainingCalendarPage.tsx`,
   `src/domain/schedule/trainingScheduleResolver.ts`,
   `src/hooks/useLocalTodayDate.ts`, and
-  `tests/weekly-training-calendar.spec.ts`. The focused calendar suite passed 6/6
-  in Chromium and 6/6 in iPhone WebKit, including Sunday-to-Monday rollover and
+  `tests/weekly-training-calendar.spec.ts`. Slice 3B's focused calendar suite passed
+  6/6 in Chromium and 6/6 in iPhone WebKit, including Sunday-to-Monday rollover and
   database/action invariance under date navigation. The serial iPhone WebKit
   imported-cycle/Gym start-resume flow passed 2/2 with a 90-second per-test timeout.
   Slice 3B adds no persisted calendar state, association, rescheduling, or full
@@ -949,6 +956,25 @@ no Production or physical-device state was independently verified in this update
   `tests/mesocycle-association.spec.ts` cover explicit association for completed V2
   imports. No History-origin association UI was identified. December 28 and 29 are
   owner-reported UAT cases and have not been independently verified here.
+
+### IF-B045 — Weekly Calendar Mobile UX
+
+- **Intent:** Owner request from physical iPhone review of Slice 3B. **Priority:** P2
+  (proposed). **Status:** Backlog; formatting work is deliberately separate from
+  Slice 3C and has not been implemented here.
+- **Objective:** Make the compact weekly calendar easier to scan and operate on a
+  physical iPhone without changing schedule resolution or execution behavior.
+- **Linked IDs:** IF-B021, IF-B039.
+- **Dependencies:** IF-B021 weekly calendar; retain IF-B039's broader mesocycle
+  review/navigation requirements.
+- **Acceptance criteria:** Prevent “Scheduled” status from wrapping awkwardly;
+  display recognizable abbreviated workout names; reduce unnecessary vertical
+  spacing; remove redundant labels and nested cards; compact calendar navigation;
+  refine Return to Today placement; verify formatting on a physical iPhone. Do not
+  change schedule semantics, persistence, or workout actions.
+- **Evidence / related work:** Owner-reported physical iPhone review of Slice 3B;
+  details recorded in the Slice 3B owner request. This is distinct from automated
+  viewport tests and remains unaccepted until the requested device formatting review.
 
 ## Recommended dependency-ordered development sequence
 
