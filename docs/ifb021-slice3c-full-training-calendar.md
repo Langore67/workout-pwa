@@ -46,7 +46,9 @@ rollover. No private workout evidence is used.
 completed; existing large-chunk and dynamic/static import warnings remain.
 `git diff --check` passed. Playwright iPhone WebKit is not physical iPhone
 acceptance. Cloudflare Preview acceptance and the requested physical iPhone review
-remain pending.
+remain pending. Cloudflare Pages deployed the branch preview successfully at
+<https://feature-ifb021-full-training.workout-pwa-968.pages.dev>; this confirms
+deployment only and does not record owner or physical-device acceptance.
 
 ## Remaining acceptance
 
