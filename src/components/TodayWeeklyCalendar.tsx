@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
-import { localCalendarDateKey, readTrainingSchedulesForDates, type TrainingScheduleResolution } from "../domain/schedule/trainingScheduleResolver";
+import { readTrainingSchedulesForDates, type TrainingScheduleResolution } from "../domain/schedule/trainingScheduleResolver";
 import { addLocalCalendarDays, formatLocalDate, localWeekDateKeys } from "../domain/schedule/trainingCalendarDates";
+import { useLocalTodayDate } from "../hooks/useLocalTodayDate";
 
 function occurrenceSummary(resolution: TrainingScheduleResolution): string {
   if (resolution.source === "ambiguous") return "Ambiguous active plans";
@@ -29,23 +30,15 @@ function lifecycleLabel(value: string): string {
 }
 
 export default function TodayWeeklyCalendar() {
-  const [now, setNow] = useState(() => new Date());
-  const initialToday = localCalendarDateKey(now);
-  const [selectedDate, setSelectedDate] = useState(initialToday);
+  const todayDate = useLocalTodayDate();
+  const [selectedDate, setSelectedDate] = useState(todayDate);
+  const previousToday = useRef(todayDate);
 
   useEffect(() => {
-    const previousToday = localCalendarDateKey(now);
-    const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0, 50);
-    const timer = window.setTimeout(() => {
-      const nextNow = new Date();
-      const nextToday = localCalendarDateKey(nextNow);
-      setNow(nextNow);
-      setSelectedDate(current => current === previousToday ? nextToday : current);
-    }, Math.max(50, nextMidnight.getTime() - now.getTime()));
-    return () => window.clearTimeout(timer);
-  }, [now]);
-
-  const todayDate = localCalendarDateKey(now);
+    const oldToday = previousToday.current;
+    if (selectedDate === oldToday) setSelectedDate(todayDate);
+    previousToday.current = todayDate;
+  }, [selectedDate, todayDate]);
   const weekDates = useMemo(() => localWeekDateKeys(selectedDate), [selectedDate]);
   const weekKey = weekDates.join("|");
   const resolutions = useLiveQuery(() => readTrainingSchedulesForDates(weekDates), [weekKey]);
@@ -71,7 +64,7 @@ export default function TodayWeeklyCalendar() {
         <button type="button" className="btn small" aria-label="Next week" onClick={() => moveWeek(1)}><span className="calendar-nav-word">Next</span> ›</button>
       </div>
       <div style={{ display: "flex", justifyContent: "center", marginTop: 6 }}>
-        <button type="button" className="btn small" onClick={() => setSelectedDate(localCalendarDateKey(new Date()))}>Return to today</button>
+        <button type="button" className="btn small" onClick={() => setSelectedDate(todayDate)}>Return to today</button>
       </div>
 
       <div role="grid" aria-label="Monday through Sunday" data-testid="weekly-calendar-grid" style={{ display: "grid", gridTemplateColumns: "repeat(7, minmax(0, 1fr))", gap: 4, marginTop: 10, minWidth: 0 }}>

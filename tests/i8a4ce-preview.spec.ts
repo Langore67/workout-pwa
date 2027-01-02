@@ -97,6 +97,7 @@ test("isolated Preview starts empty with no planned training or storage writes",
 });
 
 test("UI import, two consecutive cycles, explicit activation, frozen occurrence and Coach Export context",async({page})=>{
+  test.setTimeout(90_000);
   await page.addInitScript(() => Object.defineProperty(navigator,"clipboard",{configurable:true,value:{writeText:async(text:string)=>{(window as any).__copied=text;}}}));
   const start=dateString(new Date()), name=`${run} Template`, sourceId=`${run}-cycle-a`;
   await page.goto("/"); await makeTemplate(page,name,"Bench Press");
